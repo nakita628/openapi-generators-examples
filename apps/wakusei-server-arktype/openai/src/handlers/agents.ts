@@ -1,6 +1,7 @@
 import { os } from '@orpc/server'
 import { type } from 'arktype'
 import {
+  AccessProgramsUpdateParamSchema,
   AgentEnvironmentListResourceSchema,
   AgentListResourceSchema,
   AgentResourceSchema,
@@ -1228,6 +1229,9 @@ export const postAgentsSessionsSessionId = os
         .narrow(
           (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
         ),
+      'access_programs?': type(AccessProgramsUpdateParamSchema)
+        .or('null')
+        .describe('Cyber program for subsequent turns. Send null to restore the model default.'),
       'prompt_cache_options?': type(PromptCacheOptionsParam2Schema)
         .or('null')
         .describe(

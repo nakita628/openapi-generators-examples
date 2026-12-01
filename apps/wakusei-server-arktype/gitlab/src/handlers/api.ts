@@ -45,6 +45,7 @@ import {
   APIEntitiesBatchedBackgroundOperationSchema,
   APIEntitiesBillableMembershipSchema,
   APIEntitiesBlameRangeSchema,
+  APIEntitiesBlobSchema,
   APIEntitiesBoardSchema,
   APIEntitiesBranchSchema,
   APIEntitiesBulkImportSchema,
@@ -55,6 +56,7 @@ import {
   APIEntitiesCdRolloutSchema,
   APIEntitiesChangedPathSchema,
   APIEntitiesChangelogSchema,
+  APIEntitiesCiAllowedAgentsSchema,
   APIEntitiesCiBridgeSchema,
   APIEntitiesCiCatalogResourcesVersionSchema,
   APIEntitiesCiJobArtifactEntrySchema,
@@ -179,6 +181,7 @@ import {
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
   APIEntitiesIssueLinkSchema,
+  APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
   APIEntitiesIterationSchema,
   APIEntitiesJiraForgeSubscriptionsSchema,
@@ -211,10 +214,12 @@ import {
   APIEntitiesMilestoneSchema,
   APIEntitiesMlMlflowGetDownloadSchema,
   APIEntitiesMlMlflowGetExperimentSchema,
+  APIEntitiesMlMlflowGetLatestVersionsSchema,
   APIEntitiesMlMlflowGetMetricHistorySchema,
+  APIEntitiesMlMlflowGetModelVersionSchema,
+  APIEntitiesMlMlflowGetRegisteredModelSchema,
   APIEntitiesMlMlflowListExperimentSchema,
   APIEntitiesMlMlflowListRegisteredModelsSchema,
-  APIEntitiesMlMlflowModelVersionSchema,
   APIEntitiesMlMlflowNewExperimentSchema,
   APIEntitiesMlMlflowRegisteredModelSchema,
   APIEntitiesMlMlflowRunSchema,
@@ -354,6 +359,7 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -381,10 +387,6 @@ import {
   PostApiV4DuoCodeReviewEvaluationsRequestSchema,
   PostApiV4GeoFailuresRequestSchema,
   PostApiV4GeoNodesRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema,
-  PostApiV4GeoProxyGitSshReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshUploadPackRequestSchema,
   PostApiV4GeoSitesRequestSchema,
   PostApiV4GeoStatusRequestSchema,
   PostApiV4GlqlRequestSchema,
@@ -730,7 +732,7 @@ export const getApiV4JobsIdSbomScansSbomDigest = os
       }),
     }),
   )
-  .output(type(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema).array())
+  .output(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const postApiV4JobsIdSbomScansSbomDigest = os
@@ -1283,7 +1285,8 @@ export const postApiV4AiDuoWorkflowsToolsRiskAssessmentResults = os
     path: '/api/v4/ai/duo_workflows/tools/risk_assessment/results',
     tags: ['GitLab Duo workflows'],
     summary: 'Submit risk assessment results for a merge request',
-    description: 'Submits the categorical claims and summary produced by the risk assessment tool.',
+    description:
+      'Submits the risk level and reason for each area produced by the risk assessment flow.',
     successStatus: 204,
   })
   .input(PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema)
@@ -1886,7 +1889,7 @@ export const postApiV4AiDuoWorkflowsWorkflows = os
     tags: ['GitLab Duo workflows'],
     summary: 'Create a flow',
     description:
-      "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default.",
+      "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, disabled by default.",
     successStatus: 201,
   })
   .input(PostApiV4AiDuoWorkflowsWorkflowsRequestSchema)
@@ -2064,7 +2067,7 @@ export const postApiV4AiDuoWorkflowsWorkflowsWorkflowIdRestart = os
     tags: ['GitLab Duo workflows'],
     summary: 'Restart a failed or stopped workflow as a new session',
     description:
-      'Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`. The response describes the new session, so `id` is the ID of the new session.',
+      'Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress. The response describes the new session, so `id` is the ID of the new session.',
     successStatus: 201,
   })
   .input(type({ workflow_id: type('string') }))
@@ -5347,7 +5350,7 @@ export const getApiV4ProjectsIdManagedLicensesManagedLicenseId = os
       managed_license_id: type('string'),
     }),
   )
-  .output(APIEntitiesManagedLicenseSchema)
+  .output(type(APIEntitiesManagedLicenseSchema).array())
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const deleteApiV4ProjectsIdManagedLicensesManagedLicenseId = os
@@ -9653,7 +9656,7 @@ export const putApiV4GroupsIdEpicsEpicIidEpicsChildEpicId = os
       ),
     }),
   )
-  .output(APIEntitiesEpicSchema)
+  .output(type(APIEntitiesEpicSchema).array())
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const deleteApiV4GroupsIdEpicsEpicIidEpicsChildEpicId = os
@@ -12393,7 +12396,7 @@ export const postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsCreate = os
         .describe('Additional metadata for the registered model.'),
     }),
   )
-  .output(APIEntitiesMlMlflowRegisteredModelSchema)
+  .output(APIEntitiesMlMlflowGetRegisteredModelSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGet = os
@@ -12422,7 +12425,7 @@ export const getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGet = os
       'name?': type('string | null'),
     }),
   )
-  .output(APIEntitiesMlMlflowRegisteredModelSchema)
+  .output(APIEntitiesMlMlflowGetRegisteredModelSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const patchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdate = os
@@ -12452,7 +12455,7 @@ export const patchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdate = os
       'description?': type('string | null').describe('Description of the registered model.'),
     }),
   )
-  .output(APIEntitiesMlMlflowRegisteredModelSchema)
+  .output(APIEntitiesMlMlflowGetRegisteredModelSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVersions = os
@@ -12482,7 +12485,7 @@ export const postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVers
       'name?': type('string | null').describe('Name of the registered model.'),
     }),
   )
-  .output(APIEntitiesMlMlflowModelVersionSchema)
+  .output(APIEntitiesMlMlflowGetLatestVersionsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const deleteApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsDelete = os
@@ -12597,6 +12600,7 @@ export const getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsAlias = os
       'alias?': type('string | null'),
     }),
   )
+  .output(APIEntitiesMlMlflowGetModelVersionSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const postApiV4ProjectsIdMlMlflowApi20MlflowRunsCreate = os
@@ -12987,7 +12991,7 @@ export const postApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsCreate = os
       ),
     }),
   )
-  .output(APIEntitiesMlMlflowModelVersionSchema)
+  .output(APIEntitiesMlMlflowGetModelVersionSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGetDownloadUri = os
@@ -13056,7 +13060,7 @@ export const getApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGet = os
       version: type('string | null'),
     }),
   )
-  .output(APIEntitiesMlMlflowModelVersionSchema)
+  .output(APIEntitiesMlMlflowGetModelVersionSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const patchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdate = os
@@ -13086,7 +13090,7 @@ export const patchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdate = os
       'description?': type('string | null').describe('Description of the model version.'),
     }),
   )
-  .output(APIEntitiesMlMlflowModelVersionSchema)
+  .output(APIEntitiesMlMlflowGetModelVersionSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdMlMlflowApi20MlflowMetricsGetHistory = os
@@ -15423,7 +15427,7 @@ export const putApiV4UserAvatar = os
     tags: ['Avatars'],
     summary: 'Upload an avatar',
     description:
-      'Uploads an avatar for the currently authenticated user. The file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels. Supported file types are `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, and `.webp`. This feature was introduced in GitLab 17.0.',
+      'Uploads an avatar for the currently authenticated user. The file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels. Supported file types are `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, and `.webp`. This feature was introduced in GitLab 17.0.',
   })
   .output(APIEntitiesAvatarSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
@@ -15440,6 +15444,26 @@ export const postApiV4UserPersonalAccessTokens = os
   })
   .input(PostApiV4UserPersonalAccessTokensRequestSchema)
   .output(APIEntitiesPersonalAccessTokenWithTokenSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteApiV4UsersIdPhoneNumber = os
+  .route({
+    method: 'DELETE',
+    path: '/api/v4/users/{id}/phone_number',
+    tags: ['Users'],
+    summary: 'Delete the phone number of a user',
+    description:
+      'Deletes the phone number a user provided for identity verification. Administrators only.',
+    successStatus: 204,
+  })
+  .input(
+    type({
+      id: type('string').pipe((data, ctx) => {
+        const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+        return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+      }),
+    }),
+  )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4UserApplications = os
@@ -18085,7 +18109,7 @@ export const postApiV4ProjectsIdIssuesNoteableIdNotes = os
       ),
     }),
   )
-  .output(APIEntitiesNoteSchema)
+  .output(APIEntitiesIssueNoteWithCommandSummarySchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdIssuesNoteableIdNotesNoteId = os
@@ -23674,7 +23698,7 @@ export const getApiV4PackagesTerraformModulesV1ModuleNamespaceModuleNameModuleSy
       module_system: type('string'),
     }),
   )
-  .output(type(APIEntitiesTerraformModuleVersionsSchema).array())
+  .output(APIEntitiesTerraformModuleVersionsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4PackagesTerraformModulesV1ModuleNamespaceModuleNameModuleSystemDownload = os
@@ -24215,6 +24239,35 @@ export const deleteApiV4HooksHookId = os
   .output(APIEntitiesHookSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
+export const getApiV4ProjectsIdPackagesSwiftPackageScopePackageName = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/projects/{id}/packages/swift/{package_scope}/{package_name}',
+    tags: ['Packages: Swift'],
+    summary: 'List all releases for a Swift package',
+    description: 'Lists all releases available for a package identifier, highest version first.',
+  })
+  .input(
+    type({
+      id: type('unknown').pipe((data, ctx) => {
+        for (const branch of [
+          type('string'),
+          type('string').pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          }),
+        ]) {
+          const out = branch(data)
+          if (!(out instanceof type.errors)) return out
+        }
+        return ctx.error('one of the members')
+      }),
+      package_scope: type('string'),
+      package_name: type('string'),
+    }),
+  )
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
 export const getApiV4ProjectsIdAttestationsSigningCertificates = os
   .route({
     method: 'GET',
@@ -24366,7 +24419,7 @@ export const putApiV4SuggestionsBatchApply = os
       'Applies multiple suggested patches in a merge request. You must have the Developer, Maintainer, or Owner role.',
   })
   .input(PutApiV4SuggestionsBatchApplyRequestSchema)
-  .output(APIEntitiesSuggestionSchema)
+  .output(type(APIEntitiesSuggestionSchema).array())
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const putApiV4ProjectsIdRepositorySubmodulesSubmodule = os
@@ -24827,6 +24880,29 @@ export const getApiV4Search = os
       ),
     }),
   )
+  .output(
+    type(
+      type(
+        type(
+          type(
+            type(
+              type(
+                type(
+                  type(
+                    type(
+                      type(type(APIEntitiesBlobSchema).or(APIEntitiesCommitDetailSchema)).or(
+                        APIEntitiesNoteSchema,
+                      ),
+                    ).or(APIEntitiesBasicProjectDetailsSchema),
+                  ).or(APIEntitiesBasicGroupDetailsSchema),
+                ).or(APIEntitiesIssueBasicSchema),
+              ).or(APIEntitiesWorkItemSchema),
+            ).or(APIEntitiesMergeRequestBasicSchema),
+          ).or(APIEntitiesMilestoneSchema),
+        ).or(APIEntitiesSnippetSchema),
+      ).or(APIEntitiesUserBasicSchema),
+    ).array(),
+  )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4GroupsIdSearch = os
@@ -24976,6 +25052,27 @@ export const getApiV4GroupsIdSearch = os
       ),
     }),
   )
+  .output(
+    type(
+      type(
+        type(
+          type(
+            type(
+              type(
+                type(
+                  type(
+                    type(type(APIEntitiesBlobSchema).or(APIEntitiesCommitDetailSchema)).or(
+                      APIEntitiesNoteSchema,
+                    ),
+                  ).or(APIEntitiesBasicProjectDetailsSchema),
+                ).or(APIEntitiesBasicGroupDetailsSchema),
+              ).or(APIEntitiesIssueBasicSchema),
+            ).or(APIEntitiesWorkItemSchema),
+          ).or(APIEntitiesMergeRequestBasicSchema),
+        ).or(APIEntitiesMilestoneSchema),
+      ).or(APIEntitiesUserBasicSchema),
+    ).array(),
+  )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdSearch = os
@@ -25109,6 +25206,23 @@ export const getApiV4ProjectsIdSearch = os
         ).or('null'),
       ),
     }),
+  )
+  .output(
+    type(
+      type(
+        type(
+          type(
+            type(
+              type(
+                type(type(APIEntitiesIssueBasicSchema).or(APIEntitiesWorkItemSchema)).or(
+                  APIEntitiesMergeRequestBasicSchema,
+                ),
+              ).or(APIEntitiesMilestoneSchema),
+            ).or(APIEntitiesNoteSchema),
+          ).or(APIEntitiesBlobSchema),
+        ).or(APIEntitiesCommitDetailSchema),
+      ).or(APIEntitiesUserBasicSchema),
+    ).array(),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
@@ -32719,7 +32833,7 @@ export const getApiV4ProjectsIdExportRelationsStatus = os
     tags: ['Project import'],
     summary: 'Retrieve the status of an relations export for a project',
     description:
-      'Retrieves the status of a relations export for a project. The `status` is one of `-2` (pending), `0` (started), `1` (finished), or `-1` (failed). The instance must meet the direct transfer prerequisites, including the `bulk_import_enabled` application setting. If the setting is disabled, a `404` is returned. This endpoint cannot be used with the file-based group import and export API.',
+      'Retrieves the status of a relations export for a project. The `status` is one of `-2` (pending), `0` (started), `1` (finished), or `-1` (failed). The instance must meet the direct transfer prerequisites, including the `bulk_import_enabled` application setting. If the setting is disabled, a `404` is returned. This endpoint cannot be used with the file-based group import and export API. Without `relation`, returns a list with the status of each relation. With `relation`, returns the status of that relation as a single object.',
   })
   .input(
     type({
@@ -32739,7 +32853,11 @@ export const getApiV4ProjectsIdExportRelationsStatus = os
       'relation?': type('string | null'),
     }),
   )
-  .output(type(APIEntitiesBulkImportsExportStatusSchema).array())
+  .output(
+    type(type(APIEntitiesBulkImportsExportStatusSchema).array()).or(
+      APIEntitiesBulkImportsExportStatusSchema,
+    ),
+  )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdEvents = os
@@ -44781,6 +44899,11 @@ export const putApiV4ProjectsIdServicesDiscord = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -45028,6 +45151,11 @@ export const putApiV4ProjectsIdServicesGitlabSlackApplication = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -45137,6 +45265,11 @@ export const putApiV4ProjectsIdServicesHangoutsChat = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -45520,6 +45653,11 @@ export const putApiV4ProjectsIdServicesMatrix = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -45793,6 +45931,11 @@ export const putApiV4ProjectsIdServicesPumble = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -46107,6 +46250,11 @@ export const putApiV4ProjectsIdServicesSlack = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -46177,6 +46325,11 @@ export const putApiV4ProjectsIdServicesMicrosoftTeams = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -46303,6 +46456,11 @@ export const putApiV4ProjectsIdServicesMattermost = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -46436,6 +46594,11 @@ export const putApiV4ProjectsIdServicesTelegram = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -46506,6 +46669,11 @@ export const putApiV4ProjectsIdServicesUnifyCircuit = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -46576,6 +46744,11 @@ export const putApiV4ProjectsIdServicesWebexTeams = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -47721,6 +47894,11 @@ export const putApiV4ProjectsIdIntegrationsDiscord = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -47968,6 +48146,11 @@ export const putApiV4ProjectsIdIntegrationsGitlabSlackApplication = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -48077,6 +48260,11 @@ export const putApiV4ProjectsIdIntegrationsHangoutsChat = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -48460,6 +48648,11 @@ export const putApiV4ProjectsIdIntegrationsMatrix = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -48733,6 +48926,11 @@ export const putApiV4ProjectsIdIntegrationsPumble = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -49047,6 +49245,11 @@ export const putApiV4ProjectsIdIntegrationsSlack = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -49117,6 +49320,11 @@ export const putApiV4ProjectsIdIntegrationsMicrosoftTeams = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -49243,6 +49451,11 @@ export const putApiV4ProjectsIdIntegrationsMattermost = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -49376,6 +49589,11 @@ export const putApiV4ProjectsIdIntegrationsTelegram = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -49446,6 +49664,11 @@ export const putApiV4ProjectsIdIntegrationsUnifyCircuit = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -49516,6 +49739,11 @@ export const putApiV4ProjectsIdIntegrationsWebexTeams = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -50661,6 +50889,11 @@ export const putApiV4GroupsIdIntegrationsDiscord = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -50908,6 +51141,11 @@ export const putApiV4GroupsIdIntegrationsGitlabSlackApplication = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -51017,6 +51255,11 @@ export const putApiV4GroupsIdIntegrationsHangoutsChat = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -51400,6 +51643,11 @@ export const putApiV4GroupsIdIntegrationsMatrix = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -51673,6 +51921,11 @@ export const putApiV4GroupsIdIntegrationsPumble = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -51987,6 +52240,11 @@ export const putApiV4GroupsIdIntegrationsSlack = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -52057,6 +52315,11 @@ export const putApiV4GroupsIdIntegrationsMicrosoftTeams = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -52183,6 +52446,11 @@ export const putApiV4GroupsIdIntegrationsMattermost = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -52316,6 +52584,11 @@ export const putApiV4GroupsIdIntegrationsTelegram = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -52386,6 +52659,11 @@ export const putApiV4GroupsIdIntegrationsUnifyCircuit = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -52456,6 +52734,11 @@ export const putApiV4GroupsIdIntegrationsWebexTeams = os
       'use_inherited_settings?': type('boolean | null').describe(
         'Indicates whether to inherit the default settings. Defaults to `false`.',
       ),
+      'filter?': type(type({}))
+        .or('null')
+        .describe(
+          'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        ),
     }),
   )
   .output(APIEntitiesIntegrationBasicSchema)
@@ -53590,10 +53873,14 @@ export const getApiV4GroupsIdExportRelationsStatus = os
     tags: ['Group import and export'],
     summary: 'Retrieve the status of an relations export for a group',
     description:
-      'Retrieves the status of a relations export for a group. The status is one of `0` (started), `1` (finished), or `-1` (failed).',
+      'Retrieves the status of a relations export for a group. The status is one of `0` (started), `1` (finished), or `-1` (failed). Without `relation`, returns a list with the status of each relation. With `relation`, returns the status of that relation as a single object.',
   })
   .input(type({ id: type('string'), 'relation?': type('string | null') }))
-  .output(type(APIEntitiesBulkImportsExportStatusSchema).array())
+  .output(
+    type(type(APIEntitiesBulkImportsExportStatusSchema).array()).or(
+      APIEntitiesBulkImportsExportStatusSchema,
+    ),
+  )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4GroupsIdDebianDistributions = os
@@ -54491,7 +54778,7 @@ export const getApiV4GeoRepositoriesGlRepositoryPipelineRefs = os
       'Lists all pipeline refs for a project. Secondary runners use them to check the site is up to date.',
   })
   .input(type({ gl_repository: type('string') }))
-  .output(type(APIEntitiesGeoPipelineRefsSchema).array())
+  .output(APIEntitiesGeoPipelineRefsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const postApiV4GeoStatus = os
@@ -54519,52 +54806,6 @@ export const postApiV4GeoFailures = os
     successDescription: 'Accepted',
   })
   .input(PostApiV4GeoFailuresRequestSchema)
-  .handler(async ({ input }) => { throw new Error('Not implemented') })
-
-export const postApiV4GeoProxyGitSshInfoRefsUploadPack = os
-  .route({
-    method: 'POST',
-    path: '/api/v4/geo/proxy_git_ssh/info_refs_upload_pack',
-    tags: ['Geo'],
-    summary: 'Proxy a git-upload-pack info/refs request to the primary site',
-    description:
-      'Proxies a git-upload-pack info/refs request from a secondary site to the primary site.',
-  })
-  .input(PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema)
-  .handler(async ({ input }) => { throw new Error('Not implemented') })
-
-export const postApiV4GeoProxyGitSshUploadPack = os
-  .route({
-    method: 'POST',
-    path: '/api/v4/geo/proxy_git_ssh/upload_pack',
-    tags: ['Geo'],
-    summary: 'Proxy a git-upload-pack request to the primary site',
-    description: 'Proxies a git-upload-pack request from a secondary site to the primary site.',
-  })
-  .input(PostApiV4GeoProxyGitSshUploadPackRequestSchema)
-  .handler(async ({ input }) => { throw new Error('Not implemented') })
-
-export const postApiV4GeoProxyGitSshInfoRefsReceivePack = os
-  .route({
-    method: 'POST',
-    path: '/api/v4/geo/proxy_git_ssh/info_refs_receive_pack',
-    tags: ['Geo'],
-    summary: 'Proxy a git-receive-pack info/refs request to the primary site',
-    description:
-      'Proxies a git-receive-pack info/refs request from a secondary site to the primary site.',
-  })
-  .input(PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema)
-  .handler(async ({ input }) => { throw new Error('Not implemented') })
-
-export const postApiV4GeoProxyGitSshReceivePack = os
-  .route({
-    method: 'POST',
-    path: '/api/v4/geo/proxy_git_ssh/receive_pack',
-    tags: ['Geo'],
-    summary: 'Proxy a git-receive-pack request to the primary site',
-    description: 'Proxies a git-receive-pack request from a secondary site to the primary site.',
-  })
-  .input(PostApiV4GeoProxyGitSshReceivePackRequestSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const postApiV4GeoNodeProxyIdGraphql = os
@@ -58601,7 +58842,7 @@ export const getApiV4DatabasesDatabaseNameDictionaryTables = os
   })
   .input(
     type({
-      database_name: type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo'"),
+      database_name: type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo'"),
       'table_size?': type("'small' | 'medium' | 'large' | 'over_limit' | null"),
     }),
   )
@@ -65000,7 +65241,7 @@ export const getApiV4JobAllowedAgents = os
     description:
       'Retrieves the job that generated the specified `CI_JOB_TOKEN`, along with a list of the GitLab agents for Kubernetes the job is allowed to access.',
   })
-  .output(APIEntitiesCiJobSchema)
+  .output(APIEntitiesCiAllowedAgentsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4GroupsIdCustomAttributes = os
@@ -69386,7 +69627,9 @@ export const getApiV4AdminMigrationsPending = os
     successDescription: '200 OK',
   })
   .input(
-    type({ 'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null") }),
+    type({
+      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
+    }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
@@ -69407,9 +69650,9 @@ export const postApiV4AdminMigrationsTimestampMark = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-        'Database name for which the migration is skipped.',
-      ),
+      'database?': type(
+        "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+      ).describe('Database name for which the migration is skipped.'),
     }),
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
@@ -69800,7 +70043,7 @@ export const getApiV4AdminBatchedBackgroundOperations = os
   })
   .input(
     type({
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null"),
+      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
       'job_class_name?': type('string | null'),
     }),
   )
@@ -69821,7 +70064,7 @@ export const getApiV4AdminBatchedBackgroundOperationsId = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null"),
+      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
     }),
   )
   .output(APIEntitiesBatchedBackgroundOperationSchema)
@@ -69841,9 +70084,9 @@ export const putApiV4AdminBatchedBackgroundOperationsIdStop = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-        'Name of the database.',
-      ),
+      'database?': type(
+        "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+      ).describe('Name of the database.'),
     }),
   )
   .output(APIEntitiesBatchedBackgroundOperationSchema)
@@ -69863,9 +70106,9 @@ export const putApiV4AdminBatchedBackgroundOperationsIdRestart = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-        'Name of the database.',
-      ),
+      'database?': type(
+        "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+      ).describe('Name of the database.'),
     }),
   )
   .output(APIEntitiesBatchedBackgroundOperationSchema)
@@ -69886,7 +70129,7 @@ export const getApiV4AdminBatchedBackgroundMigrationsId = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null"),
+      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
     }),
   )
   .output(APIEntitiesBatchedBackgroundMigrationSchema)
@@ -69903,7 +70146,7 @@ export const getApiV4AdminBatchedBackgroundMigrations = os
   })
   .input(
     type({
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null"),
+      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null"),
       'job_class_name?': type('string | null'),
     }),
   )
@@ -69924,9 +70167,9 @@ export const putApiV4AdminBatchedBackgroundMigrationsIdResume = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-        'Name of the database.',
-      ),
+      'database?': type(
+        "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+      ).describe('Name of the database.'),
     }),
   )
   .output(APIEntitiesBatchedBackgroundMigrationSchema)
@@ -69946,9 +70189,9 @@ export const putApiV4AdminBatchedBackgroundMigrationsIdPause = os
         const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
         return Number.isSafeInteger(value) ? value : ctx.error('an integer')
       }),
-      'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-        'Name of the database.',
-      ),
+      'database?': type(
+        "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+      ).describe('Name of the database.'),
     }),
   )
   .output(APIEntitiesBatchedBackgroundMigrationSchema)

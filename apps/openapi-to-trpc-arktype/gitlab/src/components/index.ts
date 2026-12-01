@@ -1113,7 +1113,7 @@ export const APIEntitiesGroupSchema = type({
   'duo_code_review_decisions_enabled?': 'string',
   'web_based_commit_signing_enabled?': 'string',
   'allow_personal_snippets?': 'string',
-  'duo_namespace_access_rules?': 'string',
+  'duo_namespace_access_rules?': type(type({})).array(),
   'built_in_project_templates_enabled?': 'boolean',
   'lock_built_in_project_templates_enabled?': 'boolean',
 })
@@ -1322,7 +1322,7 @@ export const APIEntitiesProjectIdentitySchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -1728,8 +1728,8 @@ export const VulnerabilitiesFindingEntitySchema = type({
   'request?': VulnerabilitiesRequestEntitySchema,
   'response?': VulnerabilitiesResponseEntitySchema,
   'evidence_source?': 'string',
-  'supporting_messages?': 'string',
-  'assets?': 'string',
+  'supporting_messages?': type(type(type({})).array()).or('null'),
+  'assets?': type(type({})).array(),
   'details?': 'string',
   'state?': 'string',
   'scan?': 'string',
@@ -3331,17 +3331,17 @@ export const APIEntitiesGeoSiteStatusSchema = type({
   'vulnerability_export_uploads_verified_in_percentage?': 'string',
   'vulnerability_remediation_uploads_synced_in_percentage?': 'string',
   'vulnerability_remediation_uploads_verified_in_percentage?': 'string',
-  'ai_vectorizable_file_uploads_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_checksum_total_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_checksummed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_checksum_failed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_synced_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_failed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_registry_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_verification_total_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_verified_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_verification_failed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_oldest_unsynced_time?': 'number.integer',
+  'ai_vectorizable_file_uploads_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_checksum_total_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_checksummed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_checksum_failed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_synced_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_failed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_registry_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_verification_total_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_verified_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_verification_failed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_oldest_unsynced_time?': 'number.integer | null',
   'ai_vectorizable_file_uploads_synced_in_percentage?': 'string',
   'ai_vectorizable_file_uploads_verified_in_percentage?': 'string',
   'repositories_count?': 'string',
@@ -3975,17 +3975,17 @@ export const APIEntitiesGeoNodeStatusSchema = type({
   'vulnerability_export_uploads_verified_in_percentage?': 'string',
   'vulnerability_remediation_uploads_synced_in_percentage?': 'string',
   'vulnerability_remediation_uploads_verified_in_percentage?': 'string',
-  'ai_vectorizable_file_uploads_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_checksum_total_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_checksummed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_checksum_failed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_synced_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_failed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_registry_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_verification_total_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_verified_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_verification_failed_count?': 'number.integer',
-  'ai_vectorizable_file_uploads_oldest_unsynced_time?': 'number.integer',
+  'ai_vectorizable_file_uploads_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_checksum_total_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_checksummed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_checksum_failed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_synced_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_failed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_registry_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_verification_total_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_verified_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_verification_failed_count?': 'number.integer | null',
+  'ai_vectorizable_file_uploads_oldest_unsynced_time?': 'number.integer | null',
   'ai_vectorizable_file_uploads_synced_in_percentage?': 'string',
   'ai_vectorizable_file_uploads_verified_in_percentage?': 'string',
   'repositories_count?': 'string',
@@ -4446,9 +4446,11 @@ export type APIEntitiesEpicIssueLinkSchema = typeof APIEntitiesEpicIssueLinkSche
 
 export const APIEntitiesDoraMetricSchema = type({
   'date?': type(
-    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
-  ),
-  'value?': 'number',
+    type(
+      /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+    ),
+  ).or('null'),
+  'value?': 'number | null',
 })
 
 export type APIEntitiesDoraMetricSchema = typeof APIEntitiesDoraMetricSchema.infer
@@ -5336,7 +5338,7 @@ export const APIEntitiesBasicProjectDetailsSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -5501,6 +5503,20 @@ export const APIEntitiesMlMlflowRegisteredModelSchema = type({
 export type APIEntitiesMlMlflowRegisteredModelSchema =
   typeof APIEntitiesMlMlflowRegisteredModelSchema.infer
 
+export const APIEntitiesMlMlflowGetRegisteredModelSchema = type({
+  'registered_model?': APIEntitiesMlMlflowRegisteredModelSchema,
+})
+
+export type APIEntitiesMlMlflowGetRegisteredModelSchema =
+  typeof APIEntitiesMlMlflowGetRegisteredModelSchema.infer
+
+export const APIEntitiesMlMlflowGetLatestVersionsSchema = type({
+  'model_versions?': type(APIEntitiesMlMlflowModelVersionSchema).array(),
+})
+
+export type APIEntitiesMlMlflowGetLatestVersionsSchema =
+  typeof APIEntitiesMlMlflowGetLatestVersionsSchema.infer
+
 export const APIEntitiesMlMlflowListRegisteredModelsSchema = type({
   'registered_models?': type(APIEntitiesMlMlflowRegisteredModelSchema).array(),
   'next_page_token?': 'string',
@@ -5508,6 +5524,13 @@ export const APIEntitiesMlMlflowListRegisteredModelsSchema = type({
 
 export type APIEntitiesMlMlflowListRegisteredModelsSchema =
   typeof APIEntitiesMlMlflowListRegisteredModelsSchema.infer
+
+export const APIEntitiesMlMlflowGetModelVersionSchema = type({
+  'model_version?': APIEntitiesMlMlflowModelVersionSchema,
+})
+
+export type APIEntitiesMlMlflowGetModelVersionSchema =
+  typeof APIEntitiesMlMlflowGetModelVersionSchema.infer
 
 export const APIEntitiesMlMlflowRunInfoSchema = type({
   'run_id?': 'string',
@@ -6721,6 +6744,7 @@ export const APIEntitiesApplicationSettingSchema = type({
   'gitlab_product_usage_data_enabled?': 'string',
   'push_event_hooks_limit?': 'string',
   'push_event_activities_limit?': 'string',
+  'max_refs_per_push?': 'string',
   'custom_http_clone_url_root?': 'string',
   'snippet_size_limit?': 'string',
   'description_and_note_max_size?': 'string',
@@ -6740,6 +6764,7 @@ export const APIEntitiesApplicationSettingSchema = type({
   'merge_requests_merge_ref_limit?': 'string',
   'merge_requests_rebase_limit?': 'string',
   'draft_notes_create_limit?': 'string',
+  'notes_update_limit?': 'string',
   'markdown_upload_limit_megabytes_per_day?': 'string',
   'pages_domain_create_limit?': 'string',
   'pages_domain_verify_limit?': 'string',
@@ -7073,6 +7098,7 @@ export const APIEntitiesApplicationSettingSchema = type({
   'orbit_auto_index_root_namespace?': 'string',
   'orbit_dap_enabled_by_default?': 'string',
   'epic_move_list_limit?': 'string',
+  'preview_billable_user_change_limit?': 'string',
   'insights_query_limit?': 'string',
   'issues_analytics_limit?': 'string',
   'dast_configuration_show_limit?': 'string',
@@ -7220,6 +7246,10 @@ export const APIEntitiesApplicationSettingSchema = type({
     .describe('Elasticsearch index settings.'),
   'built_in_project_templates_enabled?': 'boolean',
   'lock_built_in_project_templates_enabled?': 'boolean',
+  'ai_governance_enabled?': 'boolean',
+  'lock_ai_governance_enabled?': 'boolean',
+  'ai_audit_events_storage_enabled?': 'boolean',
+  'lock_ai_audit_events_storage_enabled?': 'boolean',
 })
 
 export type APIEntitiesApplicationSettingSchema = typeof APIEntitiesApplicationSettingSchema.infer
@@ -7331,7 +7361,7 @@ export const APIEntitiesBurndownEventSchema = type({
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
   ),
-  'weight?': 'number.integer',
+  'weight?': 'number.integer | null',
   'action?': 'string',
 })
 
@@ -7440,6 +7470,73 @@ export const APIEntitiesNoteSchema = type({
 })
 
 export type APIEntitiesNoteSchema = typeof APIEntitiesNoteSchema.infer
+
+export const APIEntitiesIssueNoteWithCommandSummarySchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the note.'),
+  'type?': type('string').describe(
+    'Type of the note, such as `DiscussionNote` or `DiffNote`. `null` for a plain note.',
+  ),
+  'body?': type('string').describe('Content of the note.'),
+  'author?': APIEntitiesUserBasicSchema.describe('Author of the note.'),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the note was created.'),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the note was last updated.'),
+  'system?': type('boolean').describe('If `true`, the note is a system note.'),
+  'noteable_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the object the note belongs to, such as an issue or merge request.'),
+  'noteable_type?': type('string').describe(
+    'Type of the object the note belongs to, such as `Issue` or `MergeRequest`.',
+  ),
+  'project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the project the note belongs to.'),
+  'commit_id?': 'string',
+  'position?': type({}).describe('Position of the note in the diff. Returned only for diff notes.'),
+  'resolvable?': type('boolean').describe('If `true`, the note can be resolved.'),
+  'resolved?': type('boolean').describe(
+    'If `true`, the note is resolved. Returned only for resolvable notes.',
+  ),
+  'resolved_by?': APIEntitiesUserBasicSchema.describe(
+    'User who resolved the note. Returned only for resolvable notes.',
+  ),
+  'resolved_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the note was resolved. Returned only for resolvable notes.'),
+  'suggestions?': type(APIEntitiesSuggestionSchema)
+    .array()
+    .describe('Suggestions in the note. Returned only for diff notes on merge requests.'),
+  'confidential?': 'boolean',
+  'internal?': 'boolean',
+  'imported?': 'boolean',
+  'imported_from?': 'string',
+  'noteable_iid?': 'number.integer',
+  'commands_changes?': type({}),
+  'summary?': type('string[]').describe('Response messages from quick actions in the note.'),
+})
+
+export type APIEntitiesIssueNoteWithCommandSummarySchema =
+  typeof APIEntitiesIssueNoteWithCommandSummarySchema.infer
 
 export const APIEntitiesDiscussionSchema = type({
   'id?': type('string').describe('ID of the discussion.'),
@@ -7967,6 +8064,119 @@ export const APIEntitiesUserAgentDetailSchema = type({
 
 export type APIEntitiesUserAgentDetailSchema = typeof APIEntitiesUserAgentDetailSchema.infer
 
+export const APIEntitiesBlobSchema = type({
+  'basename?': 'string',
+  'data?': 'string',
+  'path?': 'string',
+  'filename?': 'string',
+  'id?': 'string',
+  'ref?': 'string',
+  'startline?': 'number.integer',
+  'project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'group_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+})
+
+export type APIEntitiesBlobSchema = typeof APIEntitiesBlobSchema.infer
+
+export const APIEntitiesWorkItemSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'iid?': 'number.integer',
+  'project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'title?': 'string',
+  'description?': 'string',
+  'state?': 'string',
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'closed_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'closed_by?': APIEntitiesUserBasicSchema,
+  'labels?': 'string[]',
+  'milestone?': APIEntitiesMilestoneSchema,
+  'assignees?': type(APIEntitiesUserBasicSchema).array(),
+  'author?': APIEntitiesUserBasicSchema,
+  'type?': type('string').describe(
+    'One of ["ISSUE", "INCIDENT", "TEST_CASE", "REQUIREMENT", "TASK", "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]',
+  ),
+  'assignee?': APIEntitiesUserBasicSchema,
+  'user_notes_count?': 'number.integer',
+  'merge_requests_count?': 'number.integer',
+  'upvotes?': 'number.integer',
+  'downvotes?': 'number.integer',
+  'start_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ),
+  'due_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ),
+  'confidential?': 'boolean',
+  'discussion_locked?': 'boolean',
+  'issue_type?': 'string',
+  'web_url?': 'string',
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
+  'weight?': 'number.integer',
+  'blocking_issues_count?': 'number.integer',
+  'has_tasks?': 'boolean',
+  'task_status?': 'string',
+  '_links?': type({
+    'self?': 'string',
+    'notes?': 'string',
+    'award_emoji?': 'string',
+    'project?': 'string',
+    'closed_as_duplicate_of?': 'string',
+  }),
+  'references?': APIEntitiesIssuableReferencesSchema,
+  'severity?': type("'UNKNOWN' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL'").describe(
+    'The severity of the issue.',
+  ),
+  'subscribed?': 'boolean',
+  'moved_to_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'imported?': 'boolean',
+  'imported_from?': 'string',
+  'service_desk_reply_to?': 'string',
+  'epic_iid?': 'string',
+  'epic?': EpicBaseEntitySchema,
+  'iteration?': APIEntitiesIterationSchema,
+  'health_status?': 'string',
+})
+
+export type APIEntitiesWorkItemSchema = typeof APIEntitiesWorkItemSchema.infer
+
 export const APIEntitiesResourceMilestoneEventSchema = type({
   'id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
@@ -8459,7 +8669,7 @@ export const APIEntitiesProjectWithAccessSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -8928,7 +9138,7 @@ export const APIEntitiesProjectSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -9407,7 +9617,7 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -9866,6 +10076,9 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = type({
   'cicd_catalog_enabled?': type('boolean').describe(
     'Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043) in GitLab 19.3.',
   ),
+  'ai_governance_enabled?': type('boolean').describe(
+    'If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.',
+  ),
 })
 
 export type APIEntitiesProjectsWithAccessAndCatalogSettingSchema =
@@ -9880,7 +10093,7 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -10644,7 +10857,7 @@ export const APIEntitiesProjectImportStatusSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -10759,7 +10972,7 @@ export const APIEntitiesProjectExportStatusSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -11098,7 +11311,7 @@ export const APIEntitiesProjectAssociationDetailsSchema = type({
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
     )
     .describe('ID of the project.'),
-  'description?': type('string').describe('Description of the project.'),
+  'description?': type('string | null').describe('Description of the project.'),
   'name?': type('string').describe('Name of the project.'),
   'name_with_namespace?': type('string').describe('Name of the project with its namespace.'),
   'path?': type('string').describe('Path of the project.'),
@@ -11657,7 +11870,7 @@ export const APIEntitiesMetadataSchema = type({
   'enterprise?': type('boolean').describe(
     'If `true`, the instance runs GitLab Enterprise Edition.',
   ),
-  'plan?': type('string').describe(
+  'plan?': type('string | null').describe(
     'Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. `null` where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.',
   ),
 })
@@ -12673,6 +12886,7 @@ export const APIEntitiesIntegrationSchema = type({
   'inherited?': 'boolean',
   'vulnerability_events?': 'boolean',
   'properties?': type({}),
+  'filter?': type({}),
 })
 
 export type APIEntitiesIntegrationSchema = typeof APIEntitiesIntegrationSchema.infer
@@ -14085,8 +14299,8 @@ export const APIEntitiesCiRunnerDetailsSchema = type({
   'uuid?': type('string').describe(
     'UUID of the runner. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266813) in GitLab 19.6.',
   ),
-  'tag_list?': 'string',
-  'run_untagged?': 'string',
+  'tag_list?': 'string[]',
+  'run_untagged?': 'boolean',
   'locked?': 'string',
   'maximum_timeout?': 'string',
   'access_level?': 'string',
@@ -14178,25 +14392,77 @@ export type APIEntitiesCiJobRouterDiscoveryInformationSchema =
   typeof APIEntitiesCiJobRouterDiscoveryInformationSchema.infer
 
 export const APIEntitiesCiJobRequestJobInfoSchema = type({
-  'id?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'name?': 'string',
   'stage?': 'string',
   'tag_list?': 'string[]',
-  'pipeline_id?': 'string',
-  'project_id?': 'string',
+  'pipeline_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'project_name?': 'string',
   'project_full_path?': 'string',
-  'namespace_id?': 'string',
-  'root_namespace_id?': 'string',
-  'organization_id?': 'string',
+  'namespace_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'root_namespace_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'organization_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'instance_id?': 'string',
   'instance_uuid?': 'string',
-  'user_id?': 'string',
-  'scoped_user_id?': 'string',
-  'time_in_queue_seconds?': 'string',
+  'user_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'scoped_user_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
+  'time_in_queue_seconds?': 'number.integer | null',
   'project_jobs_running_on_instance_runners_count?': 'string',
-  'queue_size?': 'string',
-  'queue_depth?': 'string',
+  'queue_size?': 'number.integer',
+  'queue_depth?': 'number.integer',
 })
 
 export type APIEntitiesCiJobRequestJobInfoSchema = typeof APIEntitiesCiJobRequestJobInfoSchema.infer
@@ -14207,10 +14473,10 @@ export const APIEntitiesCiJobRequestGitInfoSchema = type({
   'sha?': 'string',
   'before_sha?': 'string',
   'ref_type?': 'string',
-  'refspecs?': 'string',
+  'refspecs?': 'string[]',
   'depth?': 'string',
   'repo_object_format?': 'string',
-  'protected?': 'string',
+  'protected?': 'boolean',
 })
 
 export type APIEntitiesCiJobRequestGitInfoSchema = typeof APIEntitiesCiJobRequestGitInfoSchema.infer
@@ -14248,23 +14514,23 @@ export type APIEntitiesCiJobRequestPortSchema = typeof APIEntitiesCiJobRequestPo
 
 export const APIEntitiesCiJobRequestImageSchema = type({
   'name?': 'string',
-  'entrypoint?': 'string',
+  'entrypoint?': 'string[] | null',
   'ports?': type(APIEntitiesCiJobRequestPortSchema).array(),
   'executor_opts?': 'string',
-  'pull_policy?': 'string',
+  'pull_policy?': 'string[] | null',
 })
 
 export type APIEntitiesCiJobRequestImageSchema = typeof APIEntitiesCiJobRequestImageSchema.infer
 
 export const APIEntitiesCiJobRequestServiceSchema = type({
   'name?': 'string',
-  'entrypoint?': 'string',
+  'entrypoint?': 'string[] | null',
   'ports?': type(APIEntitiesCiJobRequestPortSchema).array(),
   'executor_opts?': 'string',
-  'pull_policy?': 'string',
+  'pull_policy?': 'string[] | null',
   'alias?': 'string',
-  'command?': 'string',
-  'variables?': 'string',
+  'command?': 'string[] | null',
+  'variables?': type(type(type({})).array()).or('null'),
 })
 
 export type APIEntitiesCiJobRequestServiceSchema = typeof APIEntitiesCiJobRequestServiceSchema.infer
@@ -14304,15 +14570,38 @@ export const APIEntitiesCiJobRequestCredentialsSchema = type({
 export type APIEntitiesCiJobRequestCredentialsSchema =
   typeof APIEntitiesCiJobRequestCredentialsSchema.infer
 
+export const APIEntitiesCiJobRequestDependencySchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the job.'),
+  'name?': type('string').describe('Name of the job.'),
+  'token?': type('string').describe('Token of the running job, to download the artifacts.'),
+  'artifacts_file?': APIEntitiesCiJobArtifactFileSchema,
+})
+
+export type APIEntitiesCiJobRequestDependencySchema =
+  typeof APIEntitiesCiJobRequestDependencySchema.infer
+
 export const APIEntitiesCiJobRequestResponseSchema = type({
-  'id?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'token?': 'string',
-  'allow_git_fetch?': 'string',
+  'allow_git_fetch?': 'boolean',
   'job_info?': APIEntitiesCiJobRequestJobInfoSchema,
   'git_info?': APIEntitiesCiJobRequestGitInfoSchema,
   'runner_info?': APIEntitiesCiJobRequestRunnerInfoSchema,
-  'inputs?': 'string',
-  'variables?': 'string',
+  'inputs?': type(type({})).array(),
+  'variables?': type(type({})).array(),
   'steps?': type(APIEntitiesCiJobRequestStepSchema).array(),
   'hooks?': type(APIEntitiesCiJobRequestHookSchema).array(),
   'image?': APIEntitiesCiJobRequestImageSchema,
@@ -14321,7 +14610,7 @@ export const APIEntitiesCiJobRequestResponseSchema = type({
   'cache?': type(APIEntitiesCiJobRequestCacheSchema).array(),
   'credentials?': type(APIEntitiesCiJobRequestCredentialsSchema).array(),
   'features?': 'string',
-  'dependencies?': 'string',
+  'dependencies?': type(APIEntitiesCiJobRequestDependencySchema).array(),
   'run?': 'string',
   'suspend_options?': 'string',
   'secrets?': 'string',
@@ -14402,6 +14691,78 @@ export const APIEntitiesCiJobBasicSchema = type({
 })
 
 export type APIEntitiesCiJobBasicSchema = typeof APIEntitiesCiJobBasicSchema.infer
+
+export const APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'config_project?': APIEntitiesProjectIdentitySchema,
+  'configuration?': type({}),
+})
+
+export type APIEntitiesClustersAgentsAuthorizationsCiAccessSchema =
+  typeof APIEntitiesClustersAgentsAuthorizationsCiAccessSchema.infer
+
+export const APIEntitiesCiAllowedAgentsSchema = type({
+  'allowed_agents?': type(APIEntitiesClustersAgentsAuthorizationsCiAccessSchema).array(),
+  'job?': type({
+    'id?': type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  }),
+  'pipeline?': type({
+    'id?': type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  }),
+  'project?': type({
+    'id?': type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+    'groups?': type(
+      type({
+        'id?': type('bigint | number.integer')
+          .or(/^-?\d+$/)
+          .pipe((data) => BigInt(data))
+          .narrow(
+            (data, ctx) =>
+              (data >= -9223372036854775808n && data <= 9223372036854775807n) ||
+              ctx.mustBe('an int64'),
+          ),
+      }),
+    ).array(),
+  }),
+  'user?': type({
+    'id?': type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+    'username?': 'string',
+    'roles_in_project?': 'string[]',
+  }),
+  'environment?': type({ 'tier?': 'string', 'slug?': 'string' }),
+})
+
+export type APIEntitiesCiAllowedAgentsSchema = typeof APIEntitiesCiAllowedAgentsSchema.infer
 
 export const APIEntitiesAiSettingsSchema = type({
   'duo_agent_platform_enabled?': type('boolean').describe(
@@ -14560,7 +14921,7 @@ export const APIEntitiesGroupDetailSchema = type({
   'duo_code_review_decisions_enabled?': 'string',
   'web_based_commit_signing_enabled?': 'string',
   'allow_personal_snippets?': 'string',
-  'duo_namespace_access_rules?': 'string',
+  'duo_namespace_access_rules?': type(type({})).array(),
   'built_in_project_templates_enabled?': 'boolean',
   'lock_built_in_project_templates_enabled?': 'boolean',
   'require_sha_for_merge?': 'boolean',
@@ -15512,43 +15873,30 @@ export type PostApiV4AiDuoWorkflowsWorkflowsIdAuditEventsRequestSchema =
 export const PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = type({
   project_id: type('string | null').describe('The ID or path of the project'),
   merge_request_iid: type('number.integer | null').describe('The IID of the merge request'),
-  diff_sha: type(type('string').and(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/))
-    .or('null')
-    .describe('The full SHA of the diff revision the claims were assessed against'),
   workflow_id: type('number.integer | null').describe(
-    'ID of the Duo workflow session that produced these claims',
+    'ID of the Duo workflow session that produced the assessment',
   ),
-  claims: type(
-    type(
-      type({
-        name: type('string')
-          .and(/^[a-z0-9_]+$/)
-          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-          .narrow((data, ctx) => [...data].length <= 64 || ctx.mustBe('at most 64 characters'))
-          .describe('Name of the claim, for example authorization'),
-        value: type('string')
-          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
-          .describe('Categorical answer, for example true, false, or behavioral. Never a score.'),
-        'evidence?': type(
-          type('string').narrow(
-            (data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'),
-          ),
-        )
-          .or('null')
-          .describe('Where the claim was observed, as a path:line reference'),
-      }),
-    ).array(),
+  diff_sha: type('string')
+    .and(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/)
+    .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+    .describe('The full SHA of the diff revision the areas were assessed against'),
+  areas: type(
+    type({
+      name: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 255 || ctx.mustBe('at most 255 characters'))
+        .describe('Name of the area, as the area definition spells it'),
+      level: type("'low' | 'medium' | 'high' | 'critical'").describe(
+        'Risk level of the change in this area',
+      ),
+      reason: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'))
+        .describe('The file or the change that decided the risk level'),
+    }),
   )
-    .or('null')
-    .describe('Categorical claims about the merge request'),
-  'summary?': type(
-    type('string').narrow(
-      (data, ctx) => [...data].length <= 2048 || ctx.mustBe('at most 2048 characters'),
-    ),
-  )
-    .or('null')
-    .describe('Plain-language explanation of the change and where its risk lies'),
+    .array()
+    .describe('The risk level and reason for each area the merge request touches'),
 })
 
 export type PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema =
@@ -15835,7 +16183,7 @@ export const PostApiV4AiDuoWorkflowsWorkflowsRequestSchema = type({
     'Internal ID of the merge request to associate the flow with. Requires `project_id`.',
   ),
   'source?': type(
-    "'merge_request_code_conflict' | 'merge_request_dependency_bump' | 'merge_request_fix_pipeline' | 'merge_request_resolve_discussion' | 'work_item_to_merge_request' | 'fix_pipeline' | 'convert_platform_ci_pipeline' | 'duo_cli_interactive' | 'duo_cli_run' | 'duo_cli_acp' | 'ide_extension' | 'work_item_plan_to_merge_request' | 'web_chat' | 'vulnerability_leaked_token_rotation' | 'mobile_chat'",
+    "'merge_request_code_conflict' | 'merge_request_dependency_bump' | 'merge_request_fix_pipeline' | 'merge_request_resolve_discussion' | 'work_item_to_merge_request' | 'fix_pipeline' | 'convert_platform_ci_pipeline' | 'duo_cli_interactive' | 'duo_cli_run' | 'duo_cli_acp' | 'ide_extension' | 'work_item_plan_to_merge_request' | 'web_chat' | 'vulnerability_leaked_token_rotation' | 'mobile_chat' | 'work_item_update_implementation'",
   )
     .or('null')
     .describe(
@@ -19486,7 +19834,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
     'Maximum number of deployment, job, and merge request link rows each user can delete with environments every minute.',
   ),
   'iframe_rendering_enabled?': type('boolean | null').describe(
-    'If `true`, allows rendering of iframes in Markdown. Default is `false`.',
+    'If `true`, allows rendering of iframes. Default is `false`.',
   ),
   'iframe_rendering_allowlist?': type('string[] | null').describe(
     'IDs of embed providers users can embed content from. Enter multiple entries separated by commas or on separate lines.',
@@ -19604,6 +19952,9 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
   'max_pages_custom_domains_per_project?': type('number.integer | null').describe(
     'Maximum number of GitLab Pages custom domains per project',
   ),
+  'max_refs_per_push?': type('number.integer | null').describe(
+    'Maximum number of refs (branches or tags) a single Git push can update. Set to `0` for unlimited.',
+  ),
   'max_terraform_state_size_bytes?': type('number.integer | null').describe(
     'Maximum size of the Terraform state file in bytes. Set to `0` for unlimited size.',
   ),
@@ -19624,6 +19975,9 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
   ),
   'metrics_method_call_threshold?': type('number.integer | null').describe(
     'Method call is only tracked if it takes longer than this threshold, in milliseconds.',
+  ),
+  'notes_update_limit?': type('number.integer | null').describe(
+    'Maximum number of note edit requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.',
   ),
   'o11y_provisioner_api_key?': type(
     type('string').narrow(
@@ -20411,7 +20765,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
     'Maximum number of note creation requests every minute for each user. Default: `300`. Set to `0` to disable the rate limit.',
   ),
   'notes_create_limit_allowlist_raw?': type('string | null').describe(
-    'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit` rate limit. Maximum: 100 usernames.',
+    'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit`, `draft_notes_create_limit`, and `notes_update_limit` rate limits. Maximum: 100 usernames.',
   ),
   'notify_on_unknown_sign_in?': type('string | null').describe(
     'If `true`, sends a notification when a sign-in from an unknown IP address occurs.',
@@ -20938,6 +21292,9 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
   'issues_analytics_limit?': type('number.integer | null').describe(
     'Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: `60`. Set to `0` to disable the rate limit.',
   ),
+  'preview_billable_user_change_limit?': type('number.integer | null').describe(
+    'Maximum number of `gitlabSubscriptionsPreviewBillableUserChange` GraphQL requests per minute per user. Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.',
+  ),
   'merge_train_removal_limit_per_user?': type('number.integer | null').describe(
     'Maximum number of merge requests a user can remove from merge trains per minute. Default: `30`. Set to `0` to disable the rate limit.',
   ),
@@ -21108,6 +21465,18 @@ export const PutApiV4ApplicationSettingsRequestSchema = type({
   ),
   'lock_duo_code_suggestions_enabled?': type('boolean | null').describe(
     'If `true`, enforces the Code Suggestions enabled setting for all groups. Always `true` when `duo_code_suggestions_enabled` is `false`. Becomes `false` when `duo_code_suggestions_enabled` changes to `true`, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.',
+  ),
+  'ai_governance_enabled?': type('boolean | null').describe(
+    'If `true`, turns on AI Governance for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+  ),
+  'lock_ai_governance_enabled?': type('boolean | null').describe(
+    'If `true`, enforces the `ai_governance_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+  ),
+  'ai_audit_events_storage_enabled?': type('boolean | null').describe(
+    'If `true`, stores AI audit events for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+  ),
+  'lock_ai_audit_events_storage_enabled?': type('boolean | null').describe(
+    'If `true`, enforces the `ai_audit_events_storage_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
   ),
   'duo_workflows_default_image_registry?': type('string | null').describe(
     'Default container registry for Duo Agent Platform foundational flow images.',
@@ -23994,7 +24363,7 @@ export const PostApiV4ProjectsRequestSchema = type({
     'The list of topics for a project. When updating a project, replaces any existing topics.',
   ),
   'avatar?': type('File | null').describe(
-    'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+    'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
   ),
   'printing_merge_request_link_enabled?': type('boolean | null').describe(
     'Show link to create/view merge request when pushing from the command line',
@@ -24313,7 +24682,7 @@ export const PostApiV4ProjectsUserUserIdRequestSchema = type({
     'The list of topics for a project. When updating a project, replaces any existing topics.',
   ),
   'avatar?': type('File | null').describe(
-    'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+    'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
   ),
   'printing_merge_request_link_enabled?': type('boolean | null').describe(
     'Show link to create/view merge request when pushing from the command line',
@@ -24631,7 +25000,7 @@ export const PutApiV4ProjectsIdRequestSchema = type({
     'The list of topics for a project. When updating a project, replaces any existing topics.',
   ),
   'avatar?': type('File | null').describe(
-    'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+    'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
   ),
   'printing_merge_request_link_enabled?': type('boolean | null').describe(
     'Show link to create/view merge request when pushing from the command line',
@@ -24718,10 +25087,10 @@ export const PutApiV4ProjectsIdRequestSchema = type({
     'Enable GitLab Duo remote flows for this project',
   ),
   'duo_sast_fp_detection_enabled?': type('boolean | null').describe(
-    'Enable GitLab Duo SAST false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+    'Enable GitLab Duo SAST false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
   ),
   'duo_secret_detection_fp_enabled?': type('boolean | null').describe(
-    'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+    'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
   ),
   'duo_dependency_bump_breaking_changes_enabled?': type('boolean | null').describe(
     'Enable Agentic Breaking Change Resolution for this project',
@@ -25260,7 +25629,7 @@ export const PostApiV4ProjectsImportRequestSchema = type({
         'The list of topics for a project. When updating a project, replaces any existing topics.',
       ),
       'avatar?': type('File | null').describe(
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       ),
       'printing_merge_request_link_enabled?': type('boolean | null').describe(
         'Show link to create/view merge request when pushing from the command line',
@@ -25614,7 +25983,7 @@ export const PostApiV4ProjectsRemoteImportRequestSchema = type({
         'The list of topics for a project. When updating a project, replaces any existing topics.',
       ),
       'avatar?': type('File | null').describe(
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       ),
       'printing_merge_request_link_enabled?': type('boolean | null').describe(
         'Show link to create/view merge request when pushing from the command line',
@@ -25975,7 +26344,7 @@ export const PostApiV4ProjectsRemoteImportS3RequestSchema = type({
         'The list of topics for a project. When updating a project, replaces any existing topics.',
       ),
       'avatar?': type('File | null').describe(
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       ),
       'printing_merge_request_link_enabled?': type('boolean | null').describe(
         'Show link to create/view merge request when pushing from the command line',
@@ -28104,6 +28473,11 @@ export const PutApiV4ProjectsIdServicesDiscordRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesDiscordRequestSchema =
@@ -28255,6 +28629,11 @@ export const PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = typ
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema =
@@ -28318,6 +28697,11 @@ export const PutApiV4ProjectsIdServicesHangoutsChatRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesHangoutsChatRequestSchema =
@@ -28537,6 +28921,11 @@ export const PutApiV4ProjectsIdServicesMatrixRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesMatrixRequestSchema =
@@ -28668,6 +29057,11 @@ export const PutApiV4ProjectsIdServicesPumbleRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesPumbleRequestSchema =
@@ -28836,6 +29230,11 @@ export const PutApiV4ProjectsIdServicesSlackRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesSlackRequestSchema =
@@ -28882,6 +29281,11 @@ export const PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema =
@@ -28982,6 +29386,11 @@ export const PutApiV4ProjectsIdServicesMattermostRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesMattermostRequestSchema =
@@ -29061,6 +29470,11 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesTelegramRequestSchema =
@@ -29107,6 +29521,11 @@ export const PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema =
@@ -29153,6 +29572,11 @@ export const PutApiV4ProjectsIdServicesWebexTeamsRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdServicesWebexTeamsRequestSchema =
@@ -29598,6 +30022,11 @@ export const PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsDiscordRequestSchema =
@@ -29749,6 +30178,11 @@ export const PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema =
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema =
@@ -29812,6 +30246,11 @@ export const PutApiV4ProjectsIdIntegrationsHangoutsChatRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsHangoutsChatRequestSchema =
@@ -30031,6 +30470,11 @@ export const PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMatrixRequestSchema =
@@ -30162,6 +30606,11 @@ export const PutApiV4ProjectsIdIntegrationsPumbleRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsPumbleRequestSchema =
@@ -30330,6 +30779,11 @@ export const PutApiV4ProjectsIdIntegrationsSlackRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsSlackRequestSchema =
@@ -30376,6 +30830,11 @@ export const PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema =
@@ -30476,6 +30935,11 @@ export const PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMattermostRequestSchema =
@@ -30555,6 +31019,11 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsTelegramRequestSchema =
@@ -30601,6 +31070,11 @@ export const PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema =
@@ -30647,6 +31121,11 @@ export const PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema =
@@ -31092,6 +31571,11 @@ export const PutApiV4GroupsIdIntegrationsDiscordRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsDiscordRequestSchema =
@@ -31243,6 +31727,11 @@ export const PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = t
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema =
@@ -31306,6 +31795,11 @@ export const PutApiV4GroupsIdIntegrationsHangoutsChatRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsHangoutsChatRequestSchema =
@@ -31525,6 +32019,11 @@ export const PutApiV4GroupsIdIntegrationsMatrixRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMatrixRequestSchema =
@@ -31656,6 +32155,11 @@ export const PutApiV4GroupsIdIntegrationsPumbleRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsPumbleRequestSchema =
@@ -31824,6 +32328,11 @@ export const PutApiV4GroupsIdIntegrationsSlackRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsSlackRequestSchema =
@@ -31870,6 +32379,11 @@ export const PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema =
@@ -31970,6 +32484,11 @@ export const PutApiV4GroupsIdIntegrationsMattermostRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMattermostRequestSchema =
@@ -32049,6 +32568,11 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsTelegramRequestSchema =
@@ -32095,6 +32619,11 @@ export const PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema =
@@ -32141,6 +32670,11 @@ export const PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema = type({
   'use_inherited_settings?': type('boolean | null').describe(
     'Indicates whether to inherit the default settings. Defaults to `false`.',
   ),
+  'filter?': type(type({}))
+    .or('null')
+    .describe(
+      'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    ),
 })
 
 export type PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema =
@@ -33143,76 +33677,6 @@ export const PostApiV4GeoFailuresRequestSchema = type({
 })
 
 export type PostApiV4GeoFailuresRequestSchema = typeof PostApiV4GeoFailuresRequestSchema.infer
-
-export const PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = type({
-  secret_token: type('string | null').describe(
-    'Secret token used to authenticate requests from GitLab Shell.',
-  ),
-  data: type(
-    type({
-      gl_id: type('string | null').describe('ID of the user performing the operation.'),
-      primary_repo: type('string | null').describe('Primary repository to clone or pull from.'),
-    }),
-  )
-    .or('null')
-    .describe('Object that contains the payload data for the Geo operation.'),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema =
-  typeof PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema.infer
-
-export const PostApiV4GeoProxyGitSshUploadPackRequestSchema = type({
-  secret_token: type('string | null').describe(
-    'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-  ),
-  data: type(
-    type({
-      gl_id: type('string | null').describe('ID of the user performing the operation.'),
-      primary_repo: type('string | null').describe('Primary repository to clone or pull from.'),
-    }),
-  )
-    .or('null')
-    .describe('Object that contains the payload data for the Geo operation.'),
-  output: type('string | null').describe('Output from `git-upload-pack`.'),
-})
-
-export type PostApiV4GeoProxyGitSshUploadPackRequestSchema =
-  typeof PostApiV4GeoProxyGitSshUploadPackRequestSchema.infer
-
-export const PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = type({
-  secret_token: type('string | null').describe(
-    'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-  ),
-  data: type(
-    type({
-      gl_id: type('string | null').describe('ID of the user performing the operation.'),
-      primary_repo: type('string | null').describe('Primary repository to push to.'),
-    }),
-  )
-    .or('null')
-    .describe('Object that contains the payload data for the Geo operation.'),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema =
-  typeof PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema.infer
-
-export const PostApiV4GeoProxyGitSshReceivePackRequestSchema = type({
-  secret_token: type('string | null').describe(
-    'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-  ),
-  data: type(
-    type({
-      gl_id: type('string | null').describe('ID of the user performing the operation.'),
-      primary_repo: type('string | null').describe('Primary repository to push to.'),
-    }),
-  )
-    .or('null')
-    .describe('Object that contains the payload data for the Geo operation.'),
-  output: type('string | null').describe('Output from `git-receive-pack`.'),
-})
-
-export type PostApiV4GeoProxyGitSshReceivePackRequestSchema =
-  typeof PostApiV4GeoProxyGitSshReceivePackRequestSchema.infer
 
 export const PutApiV4ProjectsIdPackagesGenericPackageNamePackageVersionFileNameAuthorizeRequestSchema =
   type({ 'status?': type("'default' | 'hidden' | null").describe('Package status') })
@@ -35671,9 +36135,9 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema =
   typeof PutApiV4ApplicationPlanLimitsRequestSchema.infer
 
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = type({
-  'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-    'Database name for which the migration is skipped.',
-  ),
+  'database?': type(
+    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+  ).describe('Database name for which the migration is skipped.'),
 })
 
 export type PostApiV4AdminMigrationsTimestampMarkRequestSchema =
@@ -35888,36 +36352,36 @@ export type PutApiV4BroadcastMessagesIdRequestSchema =
   typeof PutApiV4BroadcastMessagesIdRequestSchema.infer
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = type({
-  'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-    'Name of the database.',
-  ),
+  'database?': type(
+    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+  ).describe('Name of the database.'),
 })
 
 export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema =
   typeof PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema.infer
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = type({
-  'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-    'Name of the database.',
-  ),
+  'database?': type(
+    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+  ).describe('Name of the database.'),
 })
 
 export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema =
   typeof PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema.infer
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = type({
-  'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-    'Name of the database.',
-  ),
+  'database?': type(
+    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+  ).describe('Name of the database.'),
 })
 
 export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema =
   typeof PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema.infer
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = type({
-  'database?': type("'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null").describe(
-    'Name of the database.',
-  ),
+  'database?': type(
+    "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+  ).describe('Name of the database.'),
 })
 
 export type PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema =

@@ -1173,7 +1173,7 @@ export const APIEntitiesGroupSchema = t.Object({
   duo_code_review_decisions_enabled: t.Optional(t.String()),
   web_based_commit_signing_enabled: t.Optional(t.String()),
   allow_personal_snippets: t.Optional(t.String()),
-  duo_namespace_access_rules: t.Optional(t.String()),
+  duo_namespace_access_rules: t.Optional(t.Array(t.Object({}))),
   built_in_project_templates_enabled: t.Optional(t.Boolean()),
   lock_built_in_project_templates_enabled: t.Optional(t.Boolean()),
 })
@@ -1298,7 +1298,7 @@ export const APIEntitiesProjectIdentitySchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -1648,8 +1648,8 @@ export const VulnerabilitiesFindingEntitySchema = t.Object({
   request: t.Optional(VulnerabilitiesRequestEntitySchema),
   response: t.Optional(VulnerabilitiesResponseEntitySchema),
   evidence_source: t.Optional(t.String()),
-  supporting_messages: t.Optional(t.String()),
-  assets: t.Optional(t.String()),
+  supporting_messages: t.Optional(t.Union([t.Array(t.Object({})), t.Null()])),
+  assets: t.Optional(t.Array(t.Object({}))),
   details: t.Optional(t.String()),
   state: t.Optional(t.String()),
   scan: t.Optional(t.String()),
@@ -3319,28 +3319,38 @@ export const APIEntitiesGeoSiteStatusSchema = t.Object({
   vulnerability_export_uploads_verified_in_percentage: t.Optional(t.String()),
   vulnerability_remediation_uploads_synced_in_percentage: t.Optional(t.String()),
   vulnerability_remediation_uploads_verified_in_percentage: t.Optional(t.String()),
-  ai_vectorizable_file_uploads_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  ai_vectorizable_file_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   ai_vectorizable_file_uploads_checksum_total_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_checksummed_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_checksum_failed_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  ai_vectorizable_file_uploads_synced_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  ai_vectorizable_file_uploads_failed_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  ai_vectorizable_file_uploads_registry_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  ai_vectorizable_file_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ai_vectorizable_file_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ai_vectorizable_file_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   ai_vectorizable_file_uploads_verification_total_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  ai_vectorizable_file_uploads_verified_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  ai_vectorizable_file_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   ai_vectorizable_file_uploads_verification_failed_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_oldest_unsynced_time: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_synced_in_percentage: t.Optional(t.String({ example: '0.00%' })),
   ai_vectorizable_file_uploads_verified_in_percentage: t.Optional(t.String({ example: '0.00%' })),
@@ -3981,28 +3991,38 @@ export const APIEntitiesGeoNodeStatusSchema = t.Object({
   vulnerability_export_uploads_verified_in_percentage: t.Optional(t.String()),
   vulnerability_remediation_uploads_synced_in_percentage: t.Optional(t.String()),
   vulnerability_remediation_uploads_verified_in_percentage: t.Optional(t.String()),
-  ai_vectorizable_file_uploads_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  ai_vectorizable_file_uploads_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   ai_vectorizable_file_uploads_checksum_total_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_checksummed_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_checksum_failed_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  ai_vectorizable_file_uploads_synced_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  ai_vectorizable_file_uploads_failed_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  ai_vectorizable_file_uploads_registry_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  ai_vectorizable_file_uploads_synced_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ai_vectorizable_file_uploads_failed_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  ai_vectorizable_file_uploads_registry_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   ai_vectorizable_file_uploads_verification_total_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
-  ai_vectorizable_file_uploads_verified_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  ai_vectorizable_file_uploads_verified_count: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   ai_vectorizable_file_uploads_verification_failed_count: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_oldest_unsynced_time: t.Optional(
-    t.Integer({ maximum: 9007199254740991 }),
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
   ),
   ai_vectorizable_file_uploads_synced_in_percentage: t.Optional(t.String({ example: '0.00%' })),
   ai_vectorizable_file_uploads_verified_in_percentage: t.Optional(t.String({ example: '0.00%' })),
@@ -4341,8 +4361,8 @@ export const APIEntitiesEpicIssueLinkSchema = t.Object({
 })
 
 export const APIEntitiesDoraMetricSchema = t.Object({
-  date: t.Optional(t.Date({ example: '2021-03-01' })),
-  value: t.Optional(t.Number({ example: 3 })),
+  date: t.Optional(t.Union([t.Date({ example: '2021-03-01' }), t.Null()])),
+  value: t.Optional(t.Union([t.Number({ example: 3 }), t.Null()])),
 })
 
 export const APIEntitiesProtectedBranchSchema = t.Object({
@@ -5277,7 +5297,7 @@ export const APIEntitiesBasicProjectDetailsSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -5513,9 +5533,21 @@ export const APIEntitiesMlMlflowRegisteredModelSchema = t.Object({
   latest_versions: t.Optional(t.Array(APIEntitiesMlMlflowModelVersionSchema)),
 })
 
+export const APIEntitiesMlMlflowGetRegisteredModelSchema = t.Object({
+  registered_model: t.Optional(APIEntitiesMlMlflowRegisteredModelSchema),
+})
+
+export const APIEntitiesMlMlflowGetLatestVersionsSchema = t.Object({
+  model_versions: t.Optional(t.Array(APIEntitiesMlMlflowModelVersionSchema)),
+})
+
 export const APIEntitiesMlMlflowListRegisteredModelsSchema = t.Object({
   registered_models: t.Optional(t.Array(APIEntitiesMlMlflowRegisteredModelSchema)),
   next_page_token: t.Optional(t.String()),
+})
+
+export const APIEntitiesMlMlflowGetModelVersionSchema = t.Object({
+  model_version: t.Optional(APIEntitiesMlMlflowModelVersionSchema),
 })
 
 export const APIEntitiesMlMlflowRunInfoSchema = t.Object({
@@ -6774,6 +6806,7 @@ export const APIEntitiesApplicationSettingSchema = t.Object({
   gitlab_product_usage_data_enabled: t.Optional(t.String()),
   push_event_hooks_limit: t.Optional(t.String()),
   push_event_activities_limit: t.Optional(t.String()),
+  max_refs_per_push: t.Optional(t.String()),
   custom_http_clone_url_root: t.Optional(t.String()),
   snippet_size_limit: t.Optional(t.String()),
   description_and_note_max_size: t.Optional(t.String()),
@@ -6793,6 +6826,7 @@ export const APIEntitiesApplicationSettingSchema = t.Object({
   merge_requests_merge_ref_limit: t.Optional(t.String()),
   merge_requests_rebase_limit: t.Optional(t.String()),
   draft_notes_create_limit: t.Optional(t.String()),
+  notes_update_limit: t.Optional(t.String()),
   markdown_upload_limit_megabytes_per_day: t.Optional(t.String()),
   pages_domain_create_limit: t.Optional(t.String()),
   pages_domain_verify_limit: t.Optional(t.String()),
@@ -7126,6 +7160,7 @@ export const APIEntitiesApplicationSettingSchema = t.Object({
   orbit_auto_index_root_namespace: t.Optional(t.String()),
   orbit_dap_enabled_by_default: t.Optional(t.String()),
   epic_move_list_limit: t.Optional(t.String()),
+  preview_billable_user_change_limit: t.Optional(t.String()),
   insights_query_limit: t.Optional(t.String()),
   issues_analytics_limit: t.Optional(t.String()),
   dast_configuration_show_limit: t.Optional(t.String()),
@@ -7279,6 +7314,10 @@ export const APIEntitiesApplicationSettingSchema = t.Object({
   ),
   built_in_project_templates_enabled: t.Optional(t.Boolean()),
   lock_built_in_project_templates_enabled: t.Optional(t.Boolean()),
+  ai_governance_enabled: t.Optional(t.Boolean()),
+  lock_ai_governance_enabled: t.Optional(t.Boolean()),
+  ai_audit_events_storage_enabled: t.Optional(t.Boolean()),
+  lock_ai_audit_events_storage_enabled: t.Optional(t.Boolean()),
 })
 
 export const APIEntitiesServiceAccountSchema = t.Object({
@@ -7352,7 +7391,7 @@ export const APIEntitiesProjectsRepositoryStorageMoveSchema = t.Object({
 
 export const APIEntitiesBurndownEventSchema = t.Object({
   created_at: t.Optional(t.Date({ example: '2021-03-01T10:00:00.000Z' })),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991, example: 2 }), t.Null()])),
   action: t.Optional(t.String({ example: 'created' })),
 })
 
@@ -7516,6 +7555,100 @@ export const APIEntitiesNoteSchema = t.Object({
   imported_from: t.Optional(t.String({ example: 'github' })),
   noteable_iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
   commands_changes: t.Optional(t.Object({})),
+})
+
+export const APIEntitiesIssueNoteWithCommandSummarySchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the note.',
+    }),
+  ),
+  type: t.Optional(
+    t.String({
+      example: 'DiscussionNote',
+      description:
+        'Type of the note, such as `DiscussionNote` or `DiffNote`. `null` for a plain note.',
+    }),
+  ),
+  body: t.Optional(t.String({ example: 'Note body.', description: 'Content of the note.' })),
+  author: t.Optional(APIEntitiesUserBasicSchema),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-01-31T15:10:44.988Z',
+      description: 'Date and time when the note was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-01-31T15:10:44.988Z',
+      description: 'Date and time when the note was last updated.',
+    }),
+  ),
+  system: t.Optional(
+    t.Boolean({ example: false, description: 'If `true`, the note is a system note.' }),
+  ),
+  noteable_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the object the note belongs to, such as an issue or merge request.',
+    }),
+  ),
+  noteable_type: t.Optional(
+    t.String({
+      example: 'Issue',
+      description: 'Type of the object the note belongs to, such as `Issue` or `MergeRequest`.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the project the note belongs to.',
+    }),
+  ),
+  commit_id: t.Optional(t.String({ example: '7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d' })),
+  position: t.Optional(
+    t.Object(
+      {},
+      { description: 'Position of the note in the diff. Returned only for diff notes.' },
+    ),
+  ),
+  resolvable: t.Optional(
+    t.Boolean({ example: false, description: 'If `true`, the note can be resolved.' }),
+  ),
+  resolved: t.Optional(
+    t.Boolean({
+      example: false,
+      description: 'If `true`, the note is resolved. Returned only for resolvable notes.',
+    }),
+  ),
+  resolved_by: t.Optional(APIEntitiesUserBasicSchema),
+  resolved_at: t.Optional(
+    t.Date({
+      example: '2022-01-31T15:10:44.988Z',
+      description: 'Date and time when the note was resolved. Returned only for resolvable notes.',
+    }),
+  ),
+  suggestions: t.Optional(
+    t.Array(APIEntitiesSuggestionSchema, {
+      description: 'Suggestions in the note. Returned only for diff notes on merge requests.',
+    }),
+  ),
+  confidential: t.Optional(t.Boolean({ example: false })),
+  internal: t.Optional(t.Boolean({ example: false })),
+  imported: t.Optional(t.Boolean({ example: false })),
+  imported_from: t.Optional(t.String({ example: 'github' })),
+  noteable_iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  commands_changes: t.Optional(t.Object({})),
+  summary: t.Optional(
+    t.Array(t.String(), { description: 'Response messages from quick actions in the note.' }),
+  ),
 })
 
 export const APIEntitiesDiscussionSchema = t.Object({
@@ -8353,6 +8486,90 @@ export const APIEntitiesUserAgentDetailSchema = t.Object({
   ),
 })
 
+export const APIEntitiesBlobSchema = t.Object({
+  basename: t.Optional(t.String({ example: 'README' })),
+  data: t.Optional(t.String({ example: '---\ntitle: Page\n---' })),
+  path: t.Optional(t.String({ example: 'README.md' })),
+  filename: t.Optional(t.String({ example: 'README.md' })),
+  id: t.Optional(t.String({ example: '2695effb5807a22ff3d138d593fd856244e155e7' })),
+  ref: t.Optional(t.String({ example: 'main' })),
+  startline: t.Optional(t.Integer({ maximum: 9007199254740991, example: 1 })),
+  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  group_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+})
+
+export const APIEntitiesWorkItemSchema = t.Object({
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
+  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
+  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
+  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
+  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
+  state: t.Optional(t.String({ example: 'closed' })),
+  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
+  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  closed_by: t.Optional(APIEntitiesUserBasicSchema),
+  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  milestone: t.Optional(APIEntitiesMilestoneSchema),
+  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  author: t.Optional(APIEntitiesUserBasicSchema),
+  type: t.Optional(
+    t.String({
+      example: 'TASK',
+      description:
+        'One of ["ISSUE", "INCIDENT", "TEST_CASE", "REQUIREMENT", "TASK", "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]',
+    }),
+  ),
+  assignee: t.Optional(APIEntitiesUserBasicSchema),
+  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  start_date: t.Optional(t.Date({ example: '2022-11-18' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
+  confidential: t.Optional(t.Boolean()),
+  discussion_locked: t.Optional(t.Boolean()),
+  issue_type: t.Optional(t.String({ example: 'issue' })),
+  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
+  task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
+  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
+  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  has_tasks: t.Optional(t.Boolean({ example: true })),
+  task_status: t.Optional(t.String({ example: '2 of 4 tasks completed' })),
+  _links: t.Optional(
+    t.Object({
+      self: t.Optional(t.String({ example: 'http://example.com/api/v4/projects/1/issues/2' })),
+      notes: t.Optional(
+        t.String({ example: 'http://example.com/api/v4/projects/1/issues/2/notes' }),
+      ),
+      award_emoji: t.Optional(
+        t.String({ example: 'http://example.com/api/v4/projects/1/issues/2/award_emoji' }),
+      ),
+      project: t.Optional(t.String({ example: 'http://example.com/api/v4/projects/1' })),
+      closed_as_duplicate_of: t.Optional(
+        t.String({ example: 'http://example.com/api/v4/projects/1/issues/75' }),
+      ),
+    }),
+  ),
+  references: t.Optional(APIEntitiesIssuableReferencesSchema),
+  severity: t.Optional(
+    t.UnionEnum(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'], {
+      description: 'The severity of the issue.',
+      default: undefined,
+    }),
+  ),
+  subscribed: t.Optional(t.Boolean({ example: false })),
+  moved_to_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  imported: t.Optional(t.Boolean({ example: false })),
+  imported_from: t.Optional(t.String({ example: 'github' })),
+  service_desk_reply_to: t.Optional(t.String({ example: 'user@example.com' })),
+  epic_iid: t.Optional(t.String()),
+  epic: t.Optional(EpicBaseEntitySchema),
+  iteration: t.Optional(APIEntitiesIterationSchema),
+  health_status: t.Optional(t.String()),
+})
+
 export const APIEntitiesResourceMilestoneEventSchema = t.Object({
   id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 142 })),
   user: t.Optional(APIEntitiesUserBasicSchema),
@@ -8974,7 +9191,7 @@ export const APIEntitiesProjectWithAccessSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -9925,7 +10142,7 @@ export const APIEntitiesProjectSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -10890,7 +11107,7 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -11835,6 +12052,12 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = t.Object({
         'Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043) in GitLab 19.3.',
     }),
   ),
+  ai_governance_enabled: t.Optional(
+    t.Boolean({
+      description:
+        'If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.',
+    }),
+  ),
 })
 
 export const APIEntitiesProjectsWithCatalogSettingSchema = t.Object({
@@ -11847,7 +12070,7 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -13089,7 +13312,7 @@ export const APIEntitiesProjectImportStatusSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -13202,7 +13425,7 @@ export const APIEntitiesProjectExportStatusSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -13480,7 +13703,7 @@ export const APIEntitiesProjectAssociationDetailsSchema = t.Object({
     }),
   ),
   description: t.Optional(
-    t.String({ example: 'desc', description: 'Description of the project.' }),
+    t.Union([t.String({ example: 'desc', description: 'Description of the project.' }), t.Null()]),
   ),
   name: t.Optional(t.String({ example: 'project1', description: 'Name of the project.' })),
   name_with_namespace: t.Optional(
@@ -14186,11 +14409,14 @@ export const APIEntitiesMetadataSchema = t.Object({
     t.Boolean({ description: 'If `true`, the instance runs GitLab Enterprise Edition.' }),
   ),
   plan: t.Optional(
-    t.String({
-      example: 'ultimate',
-      description:
-        'Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. `null` where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.',
-    }),
+    t.Union([
+      t.String({
+        example: 'ultimate',
+        description:
+          'Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. `null` where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.',
+      }),
+      t.Null(),
+    ]),
   ),
 })
 
@@ -15375,6 +15601,16 @@ export const APIEntitiesIntegrationSchema = t.Object({
   inherited: t.Optional(t.Boolean()),
   vulnerability_events: t.Optional(t.Boolean()),
   properties: t.Optional(t.Object({}, { example: { token: 'secr3t' } })),
+  filter: t.Optional(
+    t.Object(
+      {},
+      {
+        example: {
+          merge_request: { rules: [{ field: 'user.username', operator: 'eq', value: 'alice' }] },
+        },
+      },
+    ),
+  ),
 })
 
 export const ProjectImportEntitySchema = t.Object({
@@ -16745,8 +16981,8 @@ export const APIEntitiesCiRunnerDetailsSchema = t.Object({
         'UUID of the runner. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/266813) in GitLab 19.6.',
     }),
   ),
-  tag_list: t.Optional(t.String()),
-  run_untagged: t.Optional(t.String()),
+  tag_list: t.Optional(t.Array(t.String(), { example: ['docker', 'ruby'] })),
+  run_untagged: t.Optional(t.Boolean()),
   locked: t.Optional(t.String()),
   maximum_timeout: t.Optional(t.String()),
   access_level: t.Optional(t.String()),
@@ -16826,25 +17062,29 @@ export const APIEntitiesCiJobRouterDiscoveryInformationSchema = t.Object({
 })
 
 export const APIEntitiesCiJobRequestJobInfoSchema = t.Object({
-  id: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   name: t.Optional(t.String()),
   stage: t.Optional(t.String()),
   tag_list: t.Optional(t.Array(t.String(), { example: ['docker', 'ruby'] })),
-  pipeline_id: t.Optional(t.String()),
-  project_id: t.Optional(t.String()),
+  pipeline_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
+  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   project_name: t.Optional(t.String()),
   project_full_path: t.Optional(t.String()),
-  namespace_id: t.Optional(t.String()),
-  root_namespace_id: t.Optional(t.String()),
-  organization_id: t.Optional(t.String()),
+  namespace_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
+  root_namespace_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
+  organization_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   instance_id: t.Optional(t.String()),
   instance_uuid: t.Optional(t.String()),
-  user_id: t.Optional(t.String()),
-  scoped_user_id: t.Optional(t.String()),
-  time_in_queue_seconds: t.Optional(t.String()),
+  user_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
+  scoped_user_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
+  time_in_queue_seconds: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
   project_jobs_running_on_instance_runners_count: t.Optional(t.String()),
-  queue_size: t.Optional(t.String()),
-  queue_depth: t.Optional(t.String()),
+  queue_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  queue_depth: t.Optional(t.Integer({ maximum: 9007199254740991 })),
 })
 
 export const APIEntitiesCiJobRequestGitInfoSchema = t.Object({
@@ -16853,10 +17093,10 @@ export const APIEntitiesCiJobRequestGitInfoSchema = t.Object({
   sha: t.Optional(t.String()),
   before_sha: t.Optional(t.String()),
   ref_type: t.Optional(t.String()),
-  refspecs: t.Optional(t.String()),
+  refspecs: t.Optional(t.Array(t.String())),
   depth: t.Optional(t.String()),
   repo_object_format: t.Optional(t.String()),
-  protected: t.Optional(t.String()),
+  protected: t.Optional(t.Boolean()),
 })
 
 export const APIEntitiesCiJobRequestRunnerInfoSchema = t.Object({
@@ -16886,21 +17126,21 @@ export const APIEntitiesCiJobRequestPortSchema = t.Object({
 
 export const APIEntitiesCiJobRequestImageSchema = t.Object({
   name: t.Optional(t.String()),
-  entrypoint: t.Optional(t.String()),
+  entrypoint: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
   ports: t.Optional(t.Array(APIEntitiesCiJobRequestPortSchema)),
   executor_opts: t.Optional(t.String()),
-  pull_policy: t.Optional(t.String()),
+  pull_policy: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
 })
 
 export const APIEntitiesCiJobRequestServiceSchema = t.Object({
   name: t.Optional(t.String()),
-  entrypoint: t.Optional(t.String()),
+  entrypoint: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
   ports: t.Optional(t.Array(APIEntitiesCiJobRequestPortSchema)),
   executor_opts: t.Optional(t.String()),
-  pull_policy: t.Optional(t.String()),
+  pull_policy: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
   alias: t.Optional(t.String()),
-  command: t.Optional(t.String()),
-  variables: t.Optional(t.String()),
+  command: t.Optional(t.Union([t.Array(t.String()), t.Null()])),
+  variables: t.Optional(t.Union([t.Array(t.Object({})), t.Null()])),
 })
 
 export const APIEntitiesCiJobRequestArtifactsSchema = t.Object({
@@ -16930,15 +17170,34 @@ export const APIEntitiesCiJobRequestCredentialsSchema = t.Object({
   password: t.Optional(t.String()),
 })
 
+export const APIEntitiesCiJobRequestDependencySchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description: 'ID of the job.',
+    }),
+  ),
+  name: t.Optional(t.String({ example: 'build', description: 'Name of the job.' })),
+  token: t.Optional(
+    t.String({
+      example: 'glcbt-64_abc',
+      description: 'Token of the running job, to download the artifacts.',
+    }),
+  ),
+  artifacts_file: t.Optional(APIEntitiesCiJobArtifactFileSchema),
+})
+
 export const APIEntitiesCiJobRequestResponseSchema = t.Object({
-  id: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   token: t.Optional(t.String()),
-  allow_git_fetch: t.Optional(t.String()),
+  allow_git_fetch: t.Optional(t.Boolean()),
   job_info: t.Optional(APIEntitiesCiJobRequestJobInfoSchema),
   git_info: t.Optional(APIEntitiesCiJobRequestGitInfoSchema),
   runner_info: t.Optional(APIEntitiesCiJobRequestRunnerInfoSchema),
-  inputs: t.Optional(t.String()),
-  variables: t.Optional(t.String()),
+  inputs: t.Optional(t.Array(t.Object({}))),
+  variables: t.Optional(t.Array(t.Object({}))),
   steps: t.Optional(t.Array(APIEntitiesCiJobRequestStepSchema)),
   hooks: t.Optional(t.Array(APIEntitiesCiJobRequestHookSchema)),
   image: t.Optional(APIEntitiesCiJobRequestImageSchema),
@@ -16947,7 +17206,7 @@ export const APIEntitiesCiJobRequestResponseSchema = t.Object({
   cache: t.Optional(t.Array(APIEntitiesCiJobRequestCacheSchema)),
   credentials: t.Optional(t.Array(APIEntitiesCiJobRequestCredentialsSchema)),
   features: t.Optional(t.String()),
-  dependencies: t.Optional(t.String()),
+  dependencies: t.Optional(t.Array(APIEntitiesCiJobRequestDependencySchema)),
   run: t.Optional(t.String()),
   suspend_options: t.Optional(t.String()),
   secrets: t.Optional(t.String()),
@@ -16992,6 +17251,51 @@ export const APIEntitiesCiJobBasicSchema = t.Object({
   web_url: t.Optional(t.String({ example: 'https://example.com/foo/bar/-/jobs/1' })),
   project: t.Optional(
     t.Object({ ci_job_token_scope_enabled: t.Optional(t.String({ example: false })) }),
+  ),
+})
+
+export const APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = t.Object({
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  config_project: t.Optional(APIEntitiesProjectIdentitySchema),
+  configuration: t.Optional(t.Object({})),
+})
+
+export const APIEntitiesCiAllowedAgentsSchema = t.Object({
+  allowed_agents: t.Optional(t.Array(APIEntitiesClustersAgentsAuthorizationsCiAccessSchema)),
+  job: t.Optional(
+    t.Object({
+      id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+    }),
+  ),
+  pipeline: t.Optional(
+    t.Object({
+      id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+    }),
+  ),
+  project: t.Optional(
+    t.Object({
+      id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+      groups: t.Optional(
+        t.Array(
+          t.Object({
+            id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+          }),
+        ),
+      ),
+    }),
+  ),
+  user: t.Optional(
+    t.Object({
+      id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+      username: t.Optional(t.String({ example: 'root' })),
+      roles_in_project: t.Optional(t.Array(t.String(), { example: ['guest', 'developer'] })),
+    }),
+  ),
+  environment: t.Optional(
+    t.Object({
+      tier: t.Optional(t.String({ example: 'production' })),
+      slug: t.Optional(t.String({ example: 'production' })),
+    }),
   ),
 })
 
@@ -17234,7 +17538,7 @@ export const APIEntitiesGroupDetailSchema = t.Object({
   duo_code_review_decisions_enabled: t.Optional(t.String()),
   web_based_commit_signing_enabled: t.Optional(t.String()),
   allow_personal_snippets: t.Optional(t.String()),
-  duo_namespace_access_rules: t.Optional(t.String()),
+  duo_namespace_access_rules: t.Optional(t.Array(t.Object({}))),
   built_in_project_templates_enabled: t.Optional(t.Boolean()),
   lock_built_in_project_templates_enabled: t.Optional(t.Boolean()),
   require_sha_for_merge: t.Optional(t.Boolean()),
@@ -18349,56 +18653,36 @@ export const PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = t.
     t.Integer({ maximum: 9007199254740991, description: 'The IID of the merge request' }),
     t.Null(),
   ]),
-  diff_sha: t.Union([
-    t.String({
-      pattern: '^[0-9a-f]{40}(?:[0-9a-f]{24})?$',
-      description: 'The full SHA of the diff revision the claims were assessed against',
-    }),
-    t.Null(),
-  ]),
   workflow_id: t.Union([
     t.Integer({
       maximum: 9007199254740991,
-      description: 'ID of the Duo workflow session that produced these claims',
+      description: 'ID of the Duo workflow session that produced the assessment',
     }),
     t.Null(),
   ]),
-  claims: t.Union([
-    t.Array(
-      t.Object({
-        name: t.String({
-          pattern: '^[a-z0-9_]+$',
-          minLength: 1,
-          maxLength: 64,
-          description: 'Name of the claim, for example authorization',
-        }),
-        value: t.String({
-          minLength: 1,
-          maxLength: 256,
-          description: 'Categorical answer, for example true, false, or behavioral. Never a score.',
-        }),
-        evidence: t.Optional(
-          t.Union([
-            t.String({
-              maxLength: 256,
-              description: 'Where the claim was observed, as a path:line reference',
-            }),
-            t.Null(),
-          ]),
-        ),
+  diff_sha: t.String({
+    pattern: '^[0-9a-f]{40}(?:[0-9a-f]{24})?$',
+    minLength: 1,
+    description: 'The full SHA of the diff revision the areas were assessed against',
+  }),
+  areas: t.Array(
+    t.Object({
+      name: t.String({
+        minLength: 1,
+        maxLength: 255,
+        description: 'Name of the area, as the area definition spells it',
       }),
-      { description: 'Categorical claims about the merge request' },
-    ),
-    t.Null(),
-  ]),
-  summary: t.Optional(
-    t.Union([
-      t.String({
-        maxLength: 2048,
-        description: 'Plain-language explanation of the change and where its risk lies',
+      level: t.UnionEnum(['low', 'medium', 'high', 'critical'], {
+        description: 'Risk level of the change in this area',
+        default: undefined,
       }),
-      t.Null(),
-    ]),
+      reason: t.String({
+        minLength: 1,
+        maxLength: 1024,
+        description: 'The file or the change that decided the risk level',
+      }),
+    }),
+    { description: 'The risk level and reason for each area the merge request touches' },
   ),
 })
 
@@ -18937,6 +19221,7 @@ export const PostApiV4AiDuoWorkflowsWorkflowsRequestSchema = t.Object({
           'web_chat',
           'vulnerability_leaked_token_rotation',
           'mobile_chat',
+          'work_item_update_implementation',
         ],
         {
           description:
@@ -26969,9 +27254,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
   ),
   iframe_rendering_enabled: t.Optional(
     t.Union([
-      t.Boolean({
-        description: 'If `true`, allows rendering of iframes in Markdown. Default is `false`.',
-      }),
+      t.Boolean({ description: 'If `true`, allows rendering of iframes. Default is `false`.' }),
       t.Null(),
     ]),
   ),
@@ -27311,6 +27594,16 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  max_refs_per_push: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Maximum number of refs (branches or tags) a single Git push can update. Set to `0` for unlimited.',
+      }),
+      t.Null(),
+    ]),
+  ),
   max_terraform_state_size_bytes: t.Optional(
     t.Union([
       t.Integer({
@@ -27377,6 +27670,16 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
         maximum: 9007199254740991,
         description:
           'Method call is only tracked if it takes longer than this threshold, in milliseconds.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  notes_update_limit: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Maximum number of note edit requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.',
       }),
       t.Null(),
     ]),
@@ -29650,7 +29953,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
     t.Union([
       t.String({
         description:
-          'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit` rate limit. Maximum: 100 usernames.',
+          'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit`, `draft_notes_create_limit`, and `notes_update_limit` rate limits. Maximum: 100 usernames.',
       }),
       t.Null(),
     ]),
@@ -31132,6 +31435,16 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  preview_billable_user_change_limit: t.Optional(
+    t.Union([
+      t.Integer({
+        maximum: 9007199254740991,
+        description:
+          'Maximum number of `gitlabSubscriptionsPreviewBillableUserChange` GraphQL requests per minute per user. Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.',
+      }),
+      t.Null(),
+    ]),
+  ),
   merge_train_removal_limit_per_user: t.Optional(
     t.Union([
       t.Integer({
@@ -31659,6 +31972,42 @@ export const PutApiV4ApplicationSettingsRequestSchema = t.Object({
       t.Boolean({
         description:
           'If `true`, enforces the Code Suggestions enabled setting for all groups. Always `true` when `duo_code_suggestions_enabled` is `false`. Becomes `false` when `duo_code_suggestions_enabled` changes to `true`, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  ai_governance_enabled: t.Optional(
+    t.Union([
+      t.Boolean({
+        description:
+          'If `true`, turns on AI Governance for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  lock_ai_governance_enabled: t.Optional(
+    t.Union([
+      t.Boolean({
+        description:
+          'If `true`, enforces the `ai_governance_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  ai_audit_events_storage_enabled: t.Optional(
+    t.Union([
+      t.Boolean({
+        description:
+          'If `true`, stores AI audit events for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+      }),
+      t.Null(),
+    ]),
+  ),
+  lock_ai_audit_events_storage_enabled: t.Optional(
+    t.Union([
+      t.Boolean({
+        description:
+          'If `true`, enforces the `ai_audit_events_storage_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
       }),
       t.Null(),
     ]),
@@ -37061,7 +37410,7 @@ export const PostApiV4ProjectsRequestSchema = t.Object({
     t.Union([
       t.File({
         description:
-          'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+          'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       }),
       t.Null(),
     ]),
@@ -37866,7 +38215,7 @@ export const PostApiV4ProjectsUserUserIdRequestSchema = t.Object({
     t.Union([
       t.File({
         description:
-          'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+          'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       }),
       t.Null(),
     ]),
@@ -38667,7 +39016,7 @@ export const PutApiV4ProjectsIdRequestSchema = t.Object({
     t.Union([
       t.File({
         description:
-          'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+          'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       }),
       t.Null(),
     ]),
@@ -38870,7 +39219,7 @@ export const PutApiV4ProjectsIdRequestSchema = t.Object({
     t.Union([
       t.Boolean({
         description:
-          'Enable GitLab Duo SAST false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+          'Enable GitLab Duo SAST false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
       }),
       t.Null(),
     ]),
@@ -38879,7 +39228,7 @@ export const PutApiV4ProjectsIdRequestSchema = t.Object({
     t.Union([
       t.Boolean({
         description:
-          'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+          'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
       }),
       t.Null(),
     ]),
@@ -40114,7 +40463,7 @@ export const PostApiV4ProjectsImportRequestSchema = t.Object({
             t.Union([
               t.File({
                 description:
-                  'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+                  'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
               }),
               t.Null(),
             ]),
@@ -41021,7 +41370,7 @@ export const PostApiV4ProjectsRemoteImportRequestSchema = t.Object({
             t.Union([
               t.File({
                 description:
-                  'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+                  'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
               }),
               t.Null(),
             ]),
@@ -41931,7 +42280,7 @@ export const PostApiV4ProjectsRemoteImportS3RequestSchema = t.Object({
             t.Union([
               t.File({
                 description:
-                  'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+                  'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
               }),
               t.Null(),
             ]),
@@ -45872,6 +46221,18 @@ export const PutApiV4ProjectsIdServicesDiscordRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesDroneCiRequestSchema = t.Object({
@@ -46170,6 +46531,18 @@ export const PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = t.O
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesGooglePlayRequestSchema = t.Object({
@@ -46286,6 +46659,18 @@ export const PutApiV4ProjectsIdServicesHangoutsChatRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -46741,6 +47126,18 @@ export const PutApiV4ProjectsIdServicesMatrixRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesMattermostSlashCommandsRequestSchema = t.Object({
@@ -46962,6 +47359,18 @@ export const PutApiV4ProjectsIdServicesPumbleRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -47277,6 +47686,18 @@ export const PutApiV4ProjectsIdServicesSlackRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema = t.Object({
@@ -47364,6 +47785,18 @@ export const PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -47584,6 +48017,18 @@ export const PutApiV4ProjectsIdServicesMattermostRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesTeamcityRequestSchema = t.Object({
@@ -47744,6 +48189,18 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = t.Object({
@@ -47834,6 +48291,18 @@ export const PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdServicesWebexTeamsRequestSchema = t.Object({
@@ -47921,6 +48390,18 @@ export const PutApiV4ProjectsIdServicesWebexTeamsRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -48708,6 +49189,18 @@ export const PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsDroneCiRequestSchema = t.Object({
@@ -49006,6 +49499,18 @@ export const PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema =
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsGooglePlayRequestSchema = t.Object({
@@ -49122,6 +49627,18 @@ export const PutApiV4ProjectsIdIntegrationsHangoutsChatRequestSchema = t.Object(
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -49577,6 +50094,18 @@ export const PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsMattermostSlashCommandsRequestSchema = t.Object({
@@ -49798,6 +50327,18 @@ export const PutApiV4ProjectsIdIntegrationsPumbleRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -50113,6 +50654,18 @@ export const PutApiV4ProjectsIdIntegrationsSlackRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema = t.Object({
@@ -50200,6 +50753,18 @@ export const PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema = t.Objec
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -50420,6 +50985,18 @@ export const PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsTeamcityRequestSchema = t.Object({
@@ -50580,6 +51157,18 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = t.Object({
@@ -50670,6 +51259,18 @@ export const PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = t.Object(
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema = t.Object({
@@ -50757,6 +51358,18 @@ export const PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -51545,6 +52158,18 @@ export const PutApiV4GroupsIdIntegrationsDiscordRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsDroneCiRequestSchema = t.Object({
@@ -51843,6 +52468,18 @@ export const PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = t
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsGooglePlayRequestSchema = t.Object({
@@ -51959,6 +52596,18 @@ export const PutApiV4GroupsIdIntegrationsHangoutsChatRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -52414,6 +53063,18 @@ export const PutApiV4GroupsIdIntegrationsMatrixRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsMattermostSlashCommandsRequestSchema = t.Object({
@@ -52635,6 +53296,18 @@ export const PutApiV4GroupsIdIntegrationsPumbleRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -52950,6 +53623,18 @@ export const PutApiV4GroupsIdIntegrationsSlackRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema = t.Object({
@@ -53037,6 +53722,18 @@ export const PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema = t.Object(
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -53257,6 +53954,18 @@ export const PutApiV4GroupsIdIntegrationsMattermostRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsTeamcityRequestSchema = t.Object({
@@ -53417,6 +54126,18 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = t.Object({
@@ -53507,6 +54228,18 @@ export const PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema = t.Object({
@@ -53594,6 +54327,18 @@ export const PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema = t.Object({
       t.Boolean({
         description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
       }),
+      t.Null(),
+    ]),
+  ),
+  filter: t.Optional(
+    t.Union([
+      t.Object(
+        {},
+        {
+          description:
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+        },
+      ),
       t.Null(),
     ]),
   ),
@@ -55928,109 +56673,6 @@ export const PostApiV4GeoFailuresRequestSchema = t.Object({
     ),
     t.Null(),
   ]),
-})
-
-export const PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = t.Object({
-  secret_token: t.Union([
-    t.String({ description: 'Secret token used to authenticate requests from GitLab Shell.' }),
-    t.Null(),
-  ]),
-  data: t.Union([
-    t.Object(
-      {
-        gl_id: t.Union([
-          t.String({ description: 'ID of the user performing the operation.' }),
-          t.Null(),
-        ]),
-        primary_repo: t.Union([
-          t.String({ description: 'Primary repository to clone or pull from.' }),
-          t.Null(),
-        ]),
-      },
-      { description: 'Object that contains the payload data for the Geo operation.' },
-    ),
-    t.Null(),
-  ]),
-})
-
-export const PostApiV4GeoProxyGitSshUploadPackRequestSchema = t.Object({
-  secret_token: t.Union([
-    t.String({
-      description:
-        'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    }),
-    t.Null(),
-  ]),
-  data: t.Union([
-    t.Object(
-      {
-        gl_id: t.Union([
-          t.String({ description: 'ID of the user performing the operation.' }),
-          t.Null(),
-        ]),
-        primary_repo: t.Union([
-          t.String({ description: 'Primary repository to clone or pull from.' }),
-          t.Null(),
-        ]),
-      },
-      { description: 'Object that contains the payload data for the Geo operation.' },
-    ),
-    t.Null(),
-  ]),
-  output: t.Union([t.String({ description: 'Output from `git-upload-pack`.' }), t.Null()]),
-})
-
-export const PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = t.Object({
-  secret_token: t.Union([
-    t.String({
-      description:
-        'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    }),
-    t.Null(),
-  ]),
-  data: t.Union([
-    t.Object(
-      {
-        gl_id: t.Union([
-          t.String({ description: 'ID of the user performing the operation.' }),
-          t.Null(),
-        ]),
-        primary_repo: t.Union([
-          t.String({ description: 'Primary repository to push to.' }),
-          t.Null(),
-        ]),
-      },
-      { description: 'Object that contains the payload data for the Geo operation.' },
-    ),
-    t.Null(),
-  ]),
-})
-
-export const PostApiV4GeoProxyGitSshReceivePackRequestSchema = t.Object({
-  secret_token: t.Union([
-    t.String({
-      description:
-        'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    }),
-    t.Null(),
-  ]),
-  data: t.Union([
-    t.Object(
-      {
-        gl_id: t.Union([
-          t.String({ description: 'ID of the user performing the operation.' }),
-          t.Null(),
-        ]),
-        primary_repo: t.Union([
-          t.String({ description: 'Primary repository to push to.' }),
-          t.Null(),
-        ]),
-      },
-      { description: 'Object that contains the payload data for the Geo operation.' },
-    ),
-    t.Null(),
-  ]),
-  output: t.Union([t.String({ description: 'Output from `git-receive-pack`.' }), t.Null()]),
 })
 
 export const PutApiV4ProjectsIdPackagesGenericPackageNamePackageVersionFileNameAuthorizeRequestSchema =
@@ -60737,7 +61379,7 @@ export const PutApiV4ApplicationPlanLimitsRequestSchema = t.Object({
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'], {
+      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
         description: 'Database name for which the migration is skipped.',
         default: 'main',
       }),
@@ -61190,7 +61832,7 @@ export const PutApiV4BroadcastMessagesIdRequestSchema = t.Object({
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'], {
+      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
         description: 'Name of the database.',
         default: 'main',
       }),
@@ -61202,7 +61844,7 @@ export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = t.Obj
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'], {
+      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
         description: 'Name of the database.',
         default: 'main',
       }),
@@ -61214,7 +61856,7 @@ export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = t.
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'], {
+      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
         description: 'Name of the database.',
         default: 'main',
       }),
@@ -61226,7 +61868,7 @@ export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = t.O
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = t.Object({
   database: t.Optional(
     t.Union([
-      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'], {
+      t.UnionEnum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'], {
         description: 'Name of the database.',
         default: 'main',
       }),

@@ -14991,7 +14991,7 @@ export const PromptSchema = v.pipe(
         variables: v.optional(ResponsePromptVariablesSchema),
       }),
       v.description(
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
       ),
     ),
     v.null(),
@@ -15040,7 +15040,7 @@ export const ResponsePropertiesSchema = v.pipe(
       text: ResponseTextParamSchema,
       tools: ToolsArraySchema,
       tool_choice: ToolChoiceParamSchema,
-      prompt: PromptSchema,
+      prompt: v.pipe(PromptSchema, v.metadata({ deprecated: true })),
     }),
   ),
   v.metadata({ ref: 'ResponseProperties' }),
@@ -27258,6 +27258,30 @@ export const LiveSIPTrunkAuthSchema = v.pipe(
 
 export type LiveSIPTrunkAuth = v.InferOutput<typeof LiveSIPTrunkAuthSchema>
 
+export const LiveSIPAudioCodecPreferencesSchema = v.pipe(
+  v.pipe(
+    v.pipe(
+      v.array(
+        v.pipe(
+          v.string(),
+          v.regex(/^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$/),
+          v.check((input) => !v.safeParse(v.any(), input).success),
+        ),
+      ),
+      v.minLength(1),
+      v.check((input) => new Set(input).size === input.length),
+    ),
+    v.description(
+      'Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.\n\n- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).\n- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).\n- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).\n- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.',
+    ),
+    v.metadata({ examples: [['PCMU']] }),
+    v.check((input) => !v.safeParse(v.union([v.any(), v.any(), v.any(), v.any()]), input).success),
+  ),
+  v.metadata({ ref: 'LiveSIPAudioCodecPreferences' }),
+)
+
+export type LiveSIPAudioCodecPreferences = v.InferOutput<typeof LiveSIPAudioCodecPreferencesSchema>
+
 export const LiveSIPTrunkSchema = v.pipe(
   v.pipe(
     v.strictObject({
@@ -27274,6 +27298,7 @@ export const LiveSIPTrunkSchema = v.pipe(
         v.description('Caller phone number in E.164 format to use in the SIP From header.'),
         v.metadata({ examples: ['+14155550100'] }),
       ),
+      audio_codec_preferences: v.optional(LiveSIPAudioCodecPreferencesSchema),
     }),
     v.description(
       'SIP trunk configuration supplied for this call. Keep trunk credentials on your server. The creation response does not return this configuration.',
@@ -29943,7 +29968,7 @@ export const RealtimeBetaResponseCreateParamsSchema = v.pipe(
         ),
       ),
       metadata: v.optional(MetadataSchema),
-      prompt: v.optional(PromptSchema),
+      prompt: v.optional(v.pipe(PromptSchema, v.metadata({ deprecated: true }))),
       input: v.optional(
         v.pipe(
           v.array(RealtimeConversationItemSchema),
@@ -30243,7 +30268,7 @@ export const RealtimeSessionCreateRequestSchema = v.pipe(
         ),
       ),
       truncation: v.optional(RealtimeTruncationSchema),
-      prompt: v.optional(PromptSchema),
+      prompt: v.optional(v.pipe(PromptSchema, v.metadata({ deprecated: true }))),
     }),
     v.description(
       'A new Realtime session configuration, with an ephemeral key. Default TTL\nfor keys is one minute.\n',
@@ -31979,7 +32004,9 @@ export const RealtimeSessionSchema = v.pipe(
           v.description('Expiration timestamp for the session, in seconds since epoch.'),
         ),
       ),
-      prompt: v.optional(v.union([PromptSchema, v.null()])),
+      prompt: v.optional(
+        v.pipe(v.union([PromptSchema, v.null()]), v.metadata({ deprecated: true })),
+      ),
       include: v.optional(
         v.union([
           v.pipe(
@@ -32400,7 +32427,7 @@ export const RealtimeSessionCreateRequestGASchema = v.pipe(
         ),
       ),
       truncation: v.optional(RealtimeTruncationSchema),
-      prompt: v.optional(PromptSchema),
+      prompt: v.optional(v.pipe(PromptSchema, v.metadata({ deprecated: true }))),
     }),
     v.description('Realtime session object configuration.'),
   ),
@@ -33122,7 +33149,7 @@ export const RealtimeResponseCreateParamsSchema = v.pipe(
         ),
       ),
       metadata: v.optional(MetadataSchema),
-      prompt: v.optional(PromptSchema),
+      prompt: v.optional(v.pipe(PromptSchema, v.metadata({ deprecated: true }))),
       input: v.optional(
         v.pipe(
           v.array(RealtimeResponseInputItemSchema),
@@ -33700,7 +33727,7 @@ export const RealtimeSessionCreateResponseGASchema = v.pipe(
         ),
       ),
       truncation: v.optional(RealtimeTruncationSchema),
-      prompt: v.optional(PromptSchema),
+      prompt: v.optional(v.pipe(PromptSchema, v.metadata({ deprecated: true }))),
     }),
     v.description('A Realtime session configuration object.\n'),
   ),
@@ -45621,6 +45648,27 @@ export const CreateVideoRemixBodySchema = v.pipe(
 
 export type CreateVideoRemixBody = v.InferOutput<typeof CreateVideoRemixBodySchema>
 
+export const TokenCountAccessProgramsParamSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.strictObject({
+        cyber: v.pipe(
+          CyberAccessProgramEnumSchema,
+          v.description(
+            'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Access-program settings to use when counting input tokens.'),
+  ),
+  v.metadata({ ref: 'TokenCountAccessProgramsParam' }),
+)
+
+export type TokenCountAccessProgramsParam = v.InferOutput<
+  typeof TokenCountAccessProgramsParamSchema
+>
+
 export const TruncationEnumSchema = v.pipe(
   v.picklist(['auto', 'disabled']),
   v.metadata({ ref: 'TruncationEnum' }),
@@ -45647,6 +45695,10 @@ export const TokenCountsBodySchema = v.pipe(
         ),
         v.null(),
       ]),
+      access_programs: v.pipe(
+        TokenCountAccessProgramsParamSchema,
+        v.description('Access-program settings to use when counting input tokens.'),
+      ),
       input: v.union([
         v.pipe(
           v.union([
@@ -45944,17 +45996,15 @@ export const CompactResourceSchema = v.pipe(
         v.optional(v.literal('response.compaction'), 'response.compaction'),
         v.description('The object type. Always `response.compaction`.'),
       ),
-      safety_identifier: v.optional(
-        v.union([
-          v.pipe(
-            v.string(),
-            v.description(
-              'A stable identifier that was used for safety monitoring and abuse detection.',
-            ),
+      safety_identifier: v.union([
+        v.pipe(
+          v.string(),
+          v.description(
+            'A stable identifier that was used for safety monitoring and abuse detection.',
           ),
-          v.null(),
-        ]),
-      ),
+        ),
+        v.null(),
+      ]),
       output: v.pipe(
         v.array(ItemFieldSchema),
         v.description('The compacted list of output items.'),
@@ -54603,6 +54653,28 @@ export type DeletedEnvironmentTemplateResource = v.InferOutput<
   typeof DeletedEnvironmentTemplateResourceSchema
 >
 
+export const CyberAccessProgramResourceSchema = v.pipe(
+  v.pipe(
+    v.picklist(['standard', 'daybreak_blue', 'daybreak_red']),
+    v.description('Cyber access program selected for a session.'),
+  ),
+  v.metadata({ ref: 'CyberAccessProgramResource' }),
+)
+
+export type CyberAccessProgramResource = v.InferOutput<typeof CyberAccessProgramResourceSchema>
+
+export const AccessProgramsResourceSchema = v.pipe(
+  v.strictObject({
+    cyber: v.pipe(
+      CyberAccessProgramResourceSchema,
+      v.description('The cyber access program explicitly selected for this session.'),
+    ),
+  }),
+  v.metadata({ ref: 'AccessProgramsResource' }),
+)
+
+export type AccessProgramsResource = v.InferOutput<typeof AccessProgramsResourceSchema>
+
 export const SessionReviewResourceSchema = v.pipe(
   v.pipe(v.picklist(['none', 'auto_review']), v.description('The configured action review mode.')),
   v.metadata({ ref: 'SessionReviewResource' }),
@@ -55100,6 +55172,14 @@ export type EnvironmentResource = v.InferOutput<typeof EnvironmentResourceSchema
 export const SessionResourceSchema = v.pipe(
   v.pipe(
     v.strictObject({
+      access_programs: v.optional(
+        v.pipe(
+          AccessProgramsResourceSchema,
+          v.description(
+            'Access programs explicitly selected for this session. Omitted when the session uses the model default.',
+          ),
+        ),
+      ),
       prompt_cache_options: v.optional(
         v.pipe(
           v.union([PromptCacheOptionsResourceSchema, v.null()]),
@@ -55276,6 +55356,32 @@ export const CreateSessionInputParamSchema = v.pipe(
 
 export type CreateSessionInputParam = v.InferOutput<typeof CreateSessionInputParamSchema>
 
+export const CyberAccessProgramParamSchema = v.pipe(
+  v.pipe(
+    v.picklist(['standard', 'daybreak_blue', 'daybreak_red']),
+    v.description('Cyber access program selected for a session.'),
+  ),
+  v.metadata({ ref: 'CyberAccessProgramParam' }),
+)
+
+export type CyberAccessProgramParam = v.InferOutput<typeof CyberAccessProgramParamSchema>
+
+export const AccessProgramsParam2Schema = v.pipe(
+  v.partial(
+    v.strictObject({
+      cyber: v.pipe(
+        CyberAccessProgramParamSchema,
+        v.description(
+          'Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to use the model default.',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'AccessProgramsParam-2' }),
+)
+
+export type AccessProgramsParam2 = v.InferOutput<typeof AccessProgramsParam2Schema>
+
 export const PromptCacheTtlParamSchema = v.pipe(
   v.pipe(
     v.picklist(['30m', '12h']),
@@ -55376,6 +55482,14 @@ export const CreateAgentSessionParamsSchema = v.pipe(
           v.union([CreateSessionInputParamSchema, v.null()]),
           v.description(
             'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
+          ),
+        ),
+      ),
+      access_programs: v.optional(
+        v.pipe(
+          AccessProgramsParam2Schema,
+          v.description(
+            'Cyber access program for all turns in this session. Omit to use the model default.',
           ),
         ),
       ),
@@ -57325,6 +57439,22 @@ export const SessionEventSchema = v.pipe(
 
 export type SessionEvent = v.InferOutput<typeof SessionEventSchema>
 
+export const AccessProgramsUpdateParamSchema = v.pipe(
+  v.partial(
+    v.strictObject({
+      cyber: v.pipe(
+        v.union([CyberAccessProgramParamSchema, v.null()]),
+        v.description(
+          'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+        ),
+      ),
+    }),
+  ),
+  v.metadata({ ref: 'AccessProgramsUpdateParam' }),
+)
+
+export type AccessProgramsUpdateParam = v.InferOutput<typeof AccessProgramsUpdateParamSchema>
+
 export const UpdateSessionReasoningParamSchema = v.pipe(
   v.pipe(
     v.partial(
@@ -57381,6 +57511,12 @@ export const UpdateAgentSessionParamsSchema = v.pipe(
   v.pipe(
     v.partial(
       v.strictObject({
+        access_programs: v.pipe(
+          v.union([AccessProgramsUpdateParamSchema, v.null()]),
+          v.description(
+            'Cyber program for subsequent turns. Send null to restore the model default.',
+          ),
+        ),
         prompt_cache_options: v.pipe(
           v.union([PromptCacheOptionsParam2Schema, v.null()]),
           v.description(
@@ -59478,6 +59614,34 @@ export const BetaTokenCountsResourceSchema = v.pipe(
 )
 
 export type BetaTokenCountsResource = v.InferOutput<typeof BetaTokenCountsResourceSchema>
+
+export const BetaCyberAccessProgramEnumSchema = v.pipe(
+  v.picklist(['standard', 'daybreak_blue', 'daybreak_red']),
+  v.metadata({ ref: 'BetaCyberAccessProgramEnum' }),
+)
+
+export type BetaCyberAccessProgramEnum = v.InferOutput<typeof BetaCyberAccessProgramEnumSchema>
+
+export const BetaTokenCountAccessProgramsParamSchema = v.pipe(
+  v.pipe(
+    v.partial(
+      v.strictObject({
+        cyber: v.pipe(
+          BetaCyberAccessProgramEnumSchema,
+          v.description(
+            'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+          ),
+        ),
+      }),
+    ),
+    v.description('Access-program settings to use when counting input tokens.'),
+  ),
+  v.metadata({ ref: 'BetaTokenCountAccessProgramsParam' }),
+)
+
+export type BetaTokenCountAccessProgramsParam = v.InferOutput<
+  typeof BetaTokenCountAccessProgramsParamSchema
+>
 
 export const BetaPromptCacheBreakpointConfigSchema = v.pipe(
   v.pipe(
@@ -65541,6 +65705,10 @@ export const BetaTokenCountsBodySchema = v.pipe(
         ),
         v.null(),
       ]),
+      access_programs: v.pipe(
+        BetaTokenCountAccessProgramsParamSchema,
+        v.description('Access-program settings to use when counting input tokens.'),
+      ),
       input: v.union([
         v.pipe(
           v.union([
@@ -67709,17 +67877,15 @@ export const BetaCompactResourceSchema = v.pipe(
         v.optional(v.literal('response.compaction'), 'response.compaction'),
         v.description('The object type. Always `response.compaction`.'),
       ),
-      safety_identifier: v.optional(
-        v.union([
-          v.pipe(
-            v.string(),
-            v.description(
-              'A stable identifier that was used for safety monitoring and abuse detection.',
-            ),
+      safety_identifier: v.union([
+        v.pipe(
+          v.string(),
+          v.description(
+            'A stable identifier that was used for safety monitoring and abuse detection.',
           ),
-          v.null(),
-        ]),
-      ),
+        ),
+        v.null(),
+      ]),
       output: v.pipe(
         v.array(BetaItemFieldSchema),
         v.description('The compacted list of output items.'),
@@ -68009,7 +68175,7 @@ export const BetaPromptSchema = v.pipe(
         variables: v.optional(BetaResponsePromptVariablesSchema),
       }),
       v.description(
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
       ),
     ),
     v.null(),
@@ -68058,7 +68224,7 @@ export const BetaResponsePropertiesSchema = v.pipe(
       text: BetaResponseTextParamSchema,
       tools: BetaToolsArraySchema,
       tool_choice: BetaToolChoiceParamSchema,
-      prompt: BetaPromptSchema,
+      prompt: v.pipe(BetaPromptSchema, v.metadata({ deprecated: true })),
     }),
   ),
   v.metadata({ ref: 'BetaResponseProperties' }),
@@ -68083,13 +68249,6 @@ export const BetaServiceTierResponsesSchema = v.pipe(
 )
 
 export type BetaServiceTierResponses = v.InferOutput<typeof BetaServiceTierResponsesSchema>
-
-export const BetaCyberAccessProgramEnumSchema = v.pipe(
-  v.picklist(['standard', 'daybreak_blue', 'daybreak_red']),
-  v.metadata({ ref: 'BetaCyberAccessProgramEnum' }),
-)
-
-export type BetaCyberAccessProgramEnum = v.InferOutput<typeof BetaCyberAccessProgramEnumSchema>
 
 export const BetaAccessProgramsBodySchema = v.pipe(
   v.object({

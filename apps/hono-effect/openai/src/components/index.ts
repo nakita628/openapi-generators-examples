@@ -16055,7 +16055,7 @@ export const PromptSchema = Schema.Union([
     variables: Schema.optionalKey(ResponsePromptVariablesSchema),
   }).annotate({
     description:
-      'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+      'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
   }),
   Schema.Null,
 ])
@@ -16097,7 +16097,7 @@ export const ResponsePropertiesSchema = Schema.Struct({
   text: Schema.optionalKey(ResponseTextParamSchema),
   tools: Schema.optionalKey(ToolsArraySchema),
   tool_choice: Schema.optionalKey(ToolChoiceParamSchema),
-  prompt: Schema.optionalKey(PromptSchema),
+  prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
 })
 
 export type ResponseProperties = Schema.Schema.Type<typeof ResponsePropertiesSchema>
@@ -34607,6 +34607,24 @@ export const LiveSIPTrunkAuthSchema = Schema.StructWithRest(
 
 export type LiveSIPTrunkAuth = Schema.Schema.Type<typeof LiveSIPTrunkAuthSchema>
 
+export const LiveSIPAudioCodecPreferencesSchema = Schema.Array(
+  Schema.String.check(
+    Schema.isPattern(
+      /^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$/,
+    ),
+  ),
+)
+  .check(Schema.isMinLength(1), Schema.isUnique())
+  .annotate({
+    description:
+      'Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.\n\n- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).\n- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).\n- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).\n- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.',
+    jsonSchemaExamples: [['PCMU']],
+  })
+
+export type LiveSIPAudioCodecPreferences = Schema.Schema.Type<
+  typeof LiveSIPAudioCodecPreferencesSchema
+>
+
 export const LiveSIPTrunkSchema = Schema.StructWithRest(
   Schema.Struct({
     provider_url: Schema.String.annotate({
@@ -34619,12 +34637,15 @@ export const LiveSIPTrunkSchema = Schema.StructWithRest(
       description: 'Caller phone number in E.164 format to use in the SIP From header.',
       jsonSchemaExamples: ['+14155550100'],
     }),
+    audio_codec_preferences: Schema.optionalKey(LiveSIPAudioCodecPreferencesSchema),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
   .check(
     Schema.makeFilter((input) =>
-      Object.keys(input).every((key) => ['provider_url', 'auth', 'caller_number'].includes(key)),
+      Object.keys(input).every((key) =>
+        ['provider_url', 'auth', 'caller_number', 'audio_codec_preferences'].includes(key),
+      ),
     ),
   )
   .annotate({
@@ -38630,7 +38651,7 @@ export const RealtimeBetaResponseCreateParamsSchema = Schema.Struct({
       'Controls which conversation the response is added to. Currently supports\n`auto` and `none`, with `auto` as the default value. The `auto` value\nmeans that the contents of the response will be added to the default\nconversation. Set this to `none` to create an out-of-band response which \nwill not add items to default conversation.\n',
   }),
   metadata: Schema.optionalKey(MetadataSchema),
-  prompt: Schema.optionalKey(PromptSchema),
+  prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
   input: Schema.optionalKey(
     Schema.Array(RealtimeConversationItemSchema).annotate({
       description:
@@ -38857,7 +38878,7 @@ export const RealtimeSessionCreateRequestSchema = Schema.Struct({
     }),
   ),
   truncation: Schema.optionalKey(RealtimeTruncationSchema),
-  prompt: Schema.optionalKey(PromptSchema),
+  prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
 }).annotate({
   description:
     'A new Realtime session configuration, with an ephemeral key. Default TTL\nfor keys is one minute.\n',
@@ -40214,7 +40235,9 @@ export const RealtimeSessionSchema = Schema.Struct({
       description: 'Expiration timestamp for the session, in seconds since epoch.',
     }),
   ),
-  prompt: Schema.optionalKey(Schema.Union([PromptSchema, Schema.Null])),
+  prompt: Schema.optionalKey(
+    Schema.Union([PromptSchema, Schema.Null]).annotate({ jsonSchemaDeprecated: true }),
+  ),
   include: Schema.optionalKey(
     Schema.Union([
       Schema.Array(Schema.Literal('item.input_audio_transcription.logprobs')).annotate({
@@ -40555,7 +40578,7 @@ export const RealtimeSessionCreateRequestGASchema = Schema.Struct({
     }),
   ),
   truncation: Schema.optionalKey(RealtimeTruncationSchema),
-  prompt: Schema.optionalKey(PromptSchema),
+  prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
 }).annotate({ description: 'Realtime session object configuration.' })
 
 export type RealtimeSessionCreateRequestGA = Schema.Schema.Type<
@@ -41333,7 +41356,7 @@ export const RealtimeResponseCreateParamsSchema = Schema.Struct({
       'Controls which conversation the response is added to. Currently supports\n`auto` and `none`, with `auto` as the default value. The `auto` value\nmeans that the contents of the response will be added to the default\nconversation. Set this to `none` to create an out-of-band response which\nwill not add items to default conversation.\n',
   }),
   metadata: Schema.optionalKey(MetadataSchema),
-  prompt: Schema.optionalKey(PromptSchema),
+  prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
   input: Schema.optionalKey(
     Schema.Array(RealtimeResponseInputItemSchema).annotate({
       description:
@@ -41811,7 +41834,7 @@ export const RealtimeSessionCreateResponseGASchema = Schema.Struct({
     }),
   ),
   truncation: Schema.optionalKey(RealtimeTruncationSchema),
-  prompt: Schema.optionalKey(PromptSchema),
+  prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
 }).annotate({ description: 'A Realtime session configuration object.\n' })
 
 export type RealtimeSessionCreateResponseGA = Schema.Schema.Type<
@@ -53789,6 +53812,24 @@ export const CreateVideoRemixBodySchema = Schema.Struct({
 
 export type CreateVideoRemixBody = Schema.Schema.Type<typeof CreateVideoRemixBodySchema>
 
+export const TokenCountAccessProgramsParamSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cyber: Schema.optionalKey(
+      CyberAccessProgramEnumSchema.annotate({
+        description:
+          'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+)
+  .check(Schema.makeFilter((input) => Object.keys(input).every((key) => ['cyber'].includes(key))))
+  .annotate({ description: 'Access-program settings to use when counting input tokens.' })
+
+export type TokenCountAccessProgramsParam = Schema.Schema.Type<
+  typeof TokenCountAccessProgramsParamSchema
+>
+
 export const TruncationEnumSchema = Schema.Literals(['auto', 'disabled'])
 
 export type TruncationEnum = Schema.Schema.Type<typeof TruncationEnumSchema>
@@ -53809,6 +53850,11 @@ export const TokenCountsBodySchema = Schema.Struct({
       }),
       Schema.Null,
     ]),
+  ),
+  access_programs: Schema.optionalKey(
+    TokenCountAccessProgramsParamSchema.annotate({
+      description: 'Access-program settings to use when counting input tokens.',
+    }),
   ),
   input: Schema.optionalKey(
     Schema.Union([
@@ -54851,14 +54897,12 @@ export const CompactResourceSchema = Schema.Struct({
   object: Schema.Literal('response.compaction')
     .pipe(Schema.withDecodingDefault(Effect.succeed('response.compaction')))
     .annotate({ description: 'The object type. Always `response.compaction`.' }),
-  safety_identifier: Schema.optionalKey(
-    Schema.Union([
-      Schema.String.annotate({
-        description: 'A stable identifier that was used for safety monitoring and abuse detection.',
-      }),
-      Schema.Null,
-    ]),
-  ),
+  safety_identifier: Schema.Union([
+    Schema.String.annotate({
+      description: 'A stable identifier that was used for safety monitoring and abuse detection.',
+    }),
+    Schema.Null,
+  ]),
   output: Schema.Array(ItemFieldSchema).annotate({
     description: 'The compacted list of output items.',
   }),
@@ -68506,6 +68550,25 @@ export type DeletedEnvironmentTemplateResource = Schema.Schema.Type<
   typeof DeletedEnvironmentTemplateResourceSchema
 >
 
+export const CyberAccessProgramResourceSchema = Schema.Literals([
+  'standard',
+  'daybreak_blue',
+  'daybreak_red',
+]).annotate({ description: 'Cyber access program selected for a session.' })
+
+export type CyberAccessProgramResource = Schema.Schema.Type<typeof CyberAccessProgramResourceSchema>
+
+export const AccessProgramsResourceSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cyber: CyberAccessProgramResourceSchema.annotate({
+      description: 'The cyber access program explicitly selected for this session.',
+    }),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(Schema.makeFilter((input) => Object.keys(input).every((key) => ['cyber'].includes(key))))
+
+export type AccessProgramsResource = Schema.Schema.Type<typeof AccessProgramsResourceSchema>
+
 export const SessionReviewResourceSchema = Schema.Literals(['none', 'auto_review']).annotate({
   description: 'The configured action review mode.',
 })
@@ -69349,6 +69412,12 @@ export type EnvironmentResource = Schema.Schema.Type<typeof EnvironmentResourceS
 
 export const SessionResourceSchema = Schema.StructWithRest(
   Schema.Struct({
+    access_programs: Schema.optionalKey(
+      AccessProgramsResourceSchema.annotate({
+        description:
+          'Access programs explicitly selected for this session. Omitted when the session uses the model default.',
+      }),
+    ),
     prompt_cache_options: Schema.optionalKey(
       Schema.Union([PromptCacheOptionsResourceSchema, Schema.Null]).annotate({
         description: 'Default prompt cache lifetime for turns in this session, when configured.',
@@ -69457,6 +69526,7 @@ export const SessionResourceSchema = Schema.StructWithRest(
     Schema.makeFilter((input) =>
       Object.keys(input).every((key) =>
         [
+          'access_programs',
           'prompt_cache_options',
           'review',
           'spend_control',
@@ -69579,6 +69649,28 @@ export const CreateSessionInputParamSchema = Schema.Union([
 
 export type CreateSessionInputParam = Schema.Schema.Type<typeof CreateSessionInputParamSchema>
 
+export const CyberAccessProgramParamSchema = Schema.Literals([
+  'standard',
+  'daybreak_blue',
+  'daybreak_red',
+]).annotate({ description: 'Cyber access program selected for a session.' })
+
+export type CyberAccessProgramParam = Schema.Schema.Type<typeof CyberAccessProgramParamSchema>
+
+export const AccessProgramsParam2Schema = Schema.StructWithRest(
+  Schema.Struct({
+    cyber: Schema.optionalKey(
+      CyberAccessProgramParamSchema.annotate({
+        description:
+          'Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to use the model default.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(Schema.makeFilter((input) => Object.keys(input).every((key) => ['cyber'].includes(key))))
+
+export type AccessProgramsParam2 = Schema.Schema.Type<typeof AccessProgramsParam2Schema>
+
 export const PromptCacheTtlParamSchema = Schema.Literals(['30m', '12h']).annotate({
   description: 'Minimum lifetime for prompt cache entries written during the turn.',
 })
@@ -69687,6 +69779,12 @@ export const CreateAgentSessionParamsSchema = Schema.StructWithRest(
           'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
       }),
     ),
+    access_programs: Schema.optionalKey(
+      AccessProgramsParam2Schema.annotate({
+        description:
+          'Cyber access program for all turns in this session. Omit to use the model default.',
+      }),
+    ),
     prompt_cache_options: Schema.optionalKey(
       Schema.Union([PromptCacheOptionsParam2Schema, Schema.Null]).annotate({
         description:
@@ -69716,6 +69814,7 @@ export const CreateAgentSessionParamsSchema = Schema.StructWithRest(
           'agent_id',
           'vault_ids',
           'input',
+          'access_programs',
           'prompt_cache_options',
           'stream',
           'stream_options',
@@ -73490,6 +73589,20 @@ export const SessionEventSchema = Schema.Union([
 
 export type SessionEvent = Schema.Schema.Type<typeof SessionEventSchema>
 
+export const AccessProgramsUpdateParamSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cyber: Schema.optionalKey(
+      Schema.Union([CyberAccessProgramParamSchema, Schema.Null]).annotate({
+        description:
+          'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+).check(Schema.makeFilter((input) => Object.keys(input).every((key) => ['cyber'].includes(key))))
+
+export type AccessProgramsUpdateParam = Schema.Schema.Type<typeof AccessProgramsUpdateParamSchema>
+
 export const UpdateSessionReasoningParamSchema = Schema.StructWithRest(
   Schema.Struct({
     effort: Schema.optionalKey(
@@ -73560,6 +73673,11 @@ export type UpdateSessionAgentParam = Schema.Schema.Type<typeof UpdateSessionAge
 
 export const UpdateAgentSessionParamsSchema = Schema.StructWithRest(
   Schema.Struct({
+    access_programs: Schema.optionalKey(
+      Schema.Union([AccessProgramsUpdateParamSchema, Schema.Null]).annotate({
+        description: 'Cyber program for subsequent turns. Send null to restore the model default.',
+      }),
+    ),
     prompt_cache_options: Schema.optionalKey(
       Schema.Union([PromptCacheOptionsParam2Schema, Schema.Null]).annotate({
         description:
@@ -73625,6 +73743,7 @@ export const UpdateAgentSessionParamsSchema = Schema.StructWithRest(
     Schema.makeFilter((input) =>
       Object.keys(input).every((key) =>
         [
+          'access_programs',
           'prompt_cache_options',
           'vault_ids',
           'review',
@@ -76876,6 +76995,32 @@ export const BetaTokenCountsResourceSchema = Schema.Struct({
 }).annotate({ jsonSchemaExamples: [{ object: 'response.input_tokens', input_tokens: 123 }] })
 
 export type BetaTokenCountsResource = Schema.Schema.Type<typeof BetaTokenCountsResourceSchema>
+
+export const BetaCyberAccessProgramEnumSchema = Schema.Literals([
+  'standard',
+  'daybreak_blue',
+  'daybreak_red',
+])
+
+export type BetaCyberAccessProgramEnum = Schema.Schema.Type<typeof BetaCyberAccessProgramEnumSchema>
+
+export const BetaTokenCountAccessProgramsParamSchema = Schema.StructWithRest(
+  Schema.Struct({
+    cyber: Schema.optionalKey(
+      BetaCyberAccessProgramEnumSchema.annotate({
+        description:
+          'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+      }),
+    ),
+  }),
+  [Schema.Record(Schema.String, Schema.Unknown)],
+)
+  .check(Schema.makeFilter((input) => Object.keys(input).every((key) => ['cyber'].includes(key))))
+  .annotate({ description: 'Access-program settings to use when counting input tokens.' })
+
+export type BetaTokenCountAccessProgramsParam = Schema.Schema.Type<
+  typeof BetaTokenCountAccessProgramsParamSchema
+>
 
 export const BetaPromptCacheBreakpointConfigSchema = Schema.Struct({
   mode: Schema.Literal('explicit')
@@ -85369,6 +85514,11 @@ export const BetaTokenCountsBodySchema = Schema.Struct({
       Schema.Null,
     ]),
   ),
+  access_programs: Schema.optionalKey(
+    BetaTokenCountAccessProgramsParamSchema.annotate({
+      description: 'Access-program settings to use when counting input tokens.',
+    }),
+  ),
   input: Schema.optionalKey(
     Schema.Union([
       Schema.Union([
@@ -89723,14 +89873,12 @@ export const BetaCompactResourceSchema = Schema.Struct({
   object: Schema.Literal('response.compaction')
     .pipe(Schema.withDecodingDefault(Effect.succeed('response.compaction')))
     .annotate({ description: 'The object type. Always `response.compaction`.' }),
-  safety_identifier: Schema.optionalKey(
-    Schema.Union([
-      Schema.String.annotate({
-        description: 'A stable identifier that was used for safety monitoring and abuse detection.',
-      }),
-      Schema.Null,
-    ]),
-  ),
+  safety_identifier: Schema.Union([
+    Schema.String.annotate({
+      description: 'A stable identifier that was used for safety monitoring and abuse detection.',
+    }),
+    Schema.Null,
+  ]),
   output: Schema.Array(BetaItemFieldSchema).annotate({
     description: 'The compacted list of output items.',
   }),
@@ -89973,7 +90121,7 @@ export const BetaPromptSchema = Schema.Union([
     variables: Schema.optionalKey(BetaResponsePromptVariablesSchema),
   }).annotate({
     description:
-      'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+      'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
   }),
   Schema.Null,
 ])
@@ -90015,7 +90163,7 @@ export const BetaResponsePropertiesSchema = Schema.Struct({
   text: Schema.optionalKey(BetaResponseTextParamSchema),
   tools: Schema.optionalKey(BetaToolsArraySchema),
   tool_choice: Schema.optionalKey(BetaToolChoiceParamSchema),
-  prompt: Schema.optionalKey(BetaPromptSchema),
+  prompt: Schema.optionalKey(BetaPromptSchema.annotate({ jsonSchemaDeprecated: true })),
 })
 
 export type BetaResponseProperties = Schema.Schema.Type<typeof BetaResponsePropertiesSchema>
@@ -90031,14 +90179,6 @@ export const BetaServiceTierResponsesSchema = Schema.Union([
 ])
 
 export type BetaServiceTierResponses = Schema.Schema.Type<typeof BetaServiceTierResponsesSchema>
-
-export const BetaCyberAccessProgramEnumSchema = Schema.Literals([
-  'standard',
-  'daybreak_blue',
-  'daybreak_red',
-])
-
-export type BetaCyberAccessProgramEnum = Schema.Schema.Type<typeof BetaCyberAccessProgramEnumSchema>
 
 export const BetaAccessProgramsBodySchema = Schema.Struct({
   cyber: BetaCyberAccessProgramEnumSchema.annotate({

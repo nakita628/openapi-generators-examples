@@ -201,7 +201,7 @@ export const realtimeRouter = t.router({
             }),
           ),
           truncation: Schema.optionalKey(RealtimeTruncationSchema),
-          prompt: Schema.optionalKey(PromptSchema),
+          prompt: Schema.optionalKey(PromptSchema.annotate({ jsonSchemaDeprecated: true })),
         }),
       ),
     )

@@ -54,6 +54,7 @@ import {
   APIEntitiesBillableMembershipSchema,
   APIEntitiesBlameRangeSchema,
   APIEntitiesBlameRangeCommitSchema,
+  APIEntitiesBlobSchema,
   APIEntitiesBoardSchema,
   APIEntitiesBranchSchema,
   APIEntitiesBulkImportSchema,
@@ -65,6 +66,7 @@ import {
   APIEntitiesCdRolloutSchema,
   APIEntitiesChangedPathSchema,
   APIEntitiesChangelogSchema,
+  APIEntitiesCiAllowedAgentsSchema,
   APIEntitiesCiBridgeSchema,
   APIEntitiesCiCatalogResourcesVersionSchema,
   APIEntitiesCiInputSchema,
@@ -77,6 +79,7 @@ import {
   APIEntitiesCiJobRequestArtifactsSchema,
   APIEntitiesCiJobRequestCacheSchema,
   APIEntitiesCiJobRequestCredentialsSchema,
+  APIEntitiesCiJobRequestDependencySchema,
   APIEntitiesCiJobRequestGitInfoSchema,
   APIEntitiesCiJobRequestHookSchema,
   APIEntitiesCiJobRequestImageSchema,
@@ -121,6 +124,7 @@ import {
   APIEntitiesClustersAgentTokenBasicSchema,
   APIEntitiesClustersAgentTokenWithTokenSchema,
   APIEntitiesClustersAgentUrlConfigurationSchema,
+  APIEntitiesClustersAgentsAuthorizationsCiAccessSchema,
   APIEntitiesCommitSchema,
   APIEntitiesCommitDetailSchema,
   APIEntitiesCommitNoteSchema,
@@ -224,6 +228,7 @@ import {
   APIEntitiesIssueSchema,
   APIEntitiesIssueBasicSchema,
   APIEntitiesIssueLinkSchema,
+  APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIterationSchema,
   APIEntitiesJiraForgeSubscriptionsSchema,
   APIEntitiesLabelBasicSchema,
@@ -265,7 +270,10 @@ import {
   APIEntitiesMlMlflowExperimentSchema,
   APIEntitiesMlMlflowGetDownloadSchema,
   APIEntitiesMlMlflowGetExperimentSchema,
+  APIEntitiesMlMlflowGetLatestVersionsSchema,
   APIEntitiesMlMlflowGetMetricHistorySchema,
+  APIEntitiesMlMlflowGetModelVersionSchema,
+  APIEntitiesMlMlflowGetRegisteredModelSchema,
   APIEntitiesMlMlflowKeyValueSchema,
   APIEntitiesMlMlflowListExperimentSchema,
   APIEntitiesMlMlflowListRegisteredModelsSchema,
@@ -452,6 +460,7 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageSchema,
   APIEntitiesWikiPageBasicSchema,
+  APIEntitiesWorkItemSchema,
   APIEntitiesWorkItemsStatusSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -542,10 +551,6 @@ import {
   PostApiV4FeaturesNameRequestSchema,
   PostApiV4GeoFailuresRequestSchema,
   PostApiV4GeoNodesRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema,
-  PostApiV4GeoProxyGitSshReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshUploadPackRequestSchema,
   PostApiV4GeoSitesRequestSchema,
   PostApiV4GeoStatusRequestSchema,
   PostApiV4GlqlRequestSchema,
@@ -1173,6 +1178,7 @@ export const api = new Elysia()
     APIEntitiesBillableMembership: APIEntitiesBillableMembershipSchema,
     APIEntitiesBlameRange: APIEntitiesBlameRangeSchema,
     APIEntitiesBlameRangeCommit: APIEntitiesBlameRangeCommitSchema,
+    APIEntitiesBlob: APIEntitiesBlobSchema,
     APIEntitiesBoard: APIEntitiesBoardSchema,
     APIEntitiesBranch: APIEntitiesBranchSchema,
     APIEntitiesBulkImport: APIEntitiesBulkImportSchema,
@@ -1184,6 +1190,7 @@ export const api = new Elysia()
     APIEntitiesCdRollout: APIEntitiesCdRolloutSchema,
     APIEntitiesChangedPath: APIEntitiesChangedPathSchema,
     APIEntitiesChangelog: APIEntitiesChangelogSchema,
+    APIEntitiesCiAllowedAgents: APIEntitiesCiAllowedAgentsSchema,
     APIEntitiesCiBridge: APIEntitiesCiBridgeSchema,
     APIEntitiesCiCatalogResourcesVersion: APIEntitiesCiCatalogResourcesVersionSchema,
     APIEntitiesCiInput: APIEntitiesCiInputSchema,
@@ -1196,6 +1203,7 @@ export const api = new Elysia()
     APIEntitiesCiJobRequestArtifacts: APIEntitiesCiJobRequestArtifactsSchema,
     APIEntitiesCiJobRequestCache: APIEntitiesCiJobRequestCacheSchema,
     APIEntitiesCiJobRequestCredentials: APIEntitiesCiJobRequestCredentialsSchema,
+    APIEntitiesCiJobRequestDependency: APIEntitiesCiJobRequestDependencySchema,
     APIEntitiesCiJobRequestGitInfo: APIEntitiesCiJobRequestGitInfoSchema,
     APIEntitiesCiJobRequestHook: APIEntitiesCiJobRequestHookSchema,
     APIEntitiesCiJobRequestImage: APIEntitiesCiJobRequestImageSchema,
@@ -1242,6 +1250,8 @@ export const api = new Elysia()
     APIEntitiesClustersAgentTokenBasic: APIEntitiesClustersAgentTokenBasicSchema,
     APIEntitiesClustersAgentTokenWithToken: APIEntitiesClustersAgentTokenWithTokenSchema,
     APIEntitiesClustersAgentUrlConfiguration: APIEntitiesClustersAgentUrlConfigurationSchema,
+    APIEntitiesClustersAgentsAuthorizationsCiAccess:
+      APIEntitiesClustersAgentsAuthorizationsCiAccessSchema,
     APIEntitiesCommit: APIEntitiesCommitSchema,
     APIEntitiesCommitDetail: APIEntitiesCommitDetailSchema,
     APIEntitiesCommitNote: APIEntitiesCommitNoteSchema,
@@ -1345,6 +1355,7 @@ export const api = new Elysia()
     APIEntitiesIssue: APIEntitiesIssueSchema,
     APIEntitiesIssueBasic: APIEntitiesIssueBasicSchema,
     APIEntitiesIssueLink: APIEntitiesIssueLinkSchema,
+    APIEntitiesIssueNoteWithCommandSummary: APIEntitiesIssueNoteWithCommandSummarySchema,
     APIEntitiesIteration: APIEntitiesIterationSchema,
     APIEntitiesJiraForgeSubscriptions: APIEntitiesJiraForgeSubscriptionsSchema,
     APIEntitiesLabelBasic: APIEntitiesLabelBasicSchema,
@@ -1388,7 +1399,10 @@ export const api = new Elysia()
     APIEntitiesMlMlflowExperiment: APIEntitiesMlMlflowExperimentSchema,
     APIEntitiesMlMlflowGetDownload: APIEntitiesMlMlflowGetDownloadSchema,
     APIEntitiesMlMlflowGetExperiment: APIEntitiesMlMlflowGetExperimentSchema,
+    APIEntitiesMlMlflowGetLatestVersions: APIEntitiesMlMlflowGetLatestVersionsSchema,
     APIEntitiesMlMlflowGetMetricHistory: APIEntitiesMlMlflowGetMetricHistorySchema,
+    APIEntitiesMlMlflowGetModelVersion: APIEntitiesMlMlflowGetModelVersionSchema,
+    APIEntitiesMlMlflowGetRegisteredModel: APIEntitiesMlMlflowGetRegisteredModelSchema,
     APIEntitiesMlMlflowKeyValue: APIEntitiesMlMlflowKeyValueSchema,
     APIEntitiesMlMlflowListExperiment: APIEntitiesMlMlflowListExperimentSchema,
     APIEntitiesMlMlflowListRegisteredModels: APIEntitiesMlMlflowListRegisteredModelsSchema,
@@ -1582,6 +1596,7 @@ export const api = new Elysia()
     APIEntitiesWikiAttachment: APIEntitiesWikiAttachmentSchema,
     APIEntitiesWikiPage: APIEntitiesWikiPageSchema,
     APIEntitiesWikiPageBasic: APIEntitiesWikiPageBasicSchema,
+    APIEntitiesWorkItem: APIEntitiesWorkItemSchema,
     APIEntitiesWorkItemsStatus: APIEntitiesWorkItemsStatusSchema,
     APIVsCodeSettingsEntitiesVsCodeManifest: APIVsCodeSettingsEntitiesVsCodeManifestSchema,
     APIVsCodeSettingsEntitiesVsCodeSetting: APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -1705,12 +1720,6 @@ export const api = new Elysia()
     PostApiV4FeaturesNameRequest: PostApiV4FeaturesNameRequestSchema,
     PostApiV4GeoFailuresRequest: PostApiV4GeoFailuresRequestSchema,
     PostApiV4GeoNodesRequest: PostApiV4GeoNodesRequestSchema,
-    PostApiV4GeoProxyGitSshInfoRefsReceivePackRequest:
-      PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema,
-    PostApiV4GeoProxyGitSshInfoRefsUploadPackRequest:
-      PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema,
-    PostApiV4GeoProxyGitSshReceivePackRequest: PostApiV4GeoProxyGitSshReceivePackRequestSchema,
-    PostApiV4GeoProxyGitSshUploadPackRequest: PostApiV4GeoProxyGitSshUploadPackRequestSchema,
     PostApiV4GeoSitesRequest: PostApiV4GeoSitesRequestSchema,
     PostApiV4GeoStatusRequest: PostApiV4GeoStatusRequestSchema,
     PostApiV4GlqlRequest: PostApiV4GlqlRequestSchema,
@@ -2579,7 +2588,18 @@ export const api = new Elysia()
   })
   .post('/api/v4/orbit/query', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4OrbitQueryRequest',
-    response: { 200: 'OrbitQueryResponse', 400: t.Void() },
+    response: {
+      200: 'OrbitQueryResponse',
+      400: t.Void(),
+      401: t.Void(),
+      402: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+      502: t.Void(),
+      504: t.Void(),
+    },
     detail: {
       tags: ['Orbit'],
       summary: 'Execute a query',
@@ -2591,7 +2611,18 @@ export const api = new Elysia()
   .post('/api/v4/orbit/query/:name', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4OrbitQueryNameParams,
     body: 'PostApiV4OrbitQueryNameRequest',
-    response: { 200: 'OrbitQueryResponse', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'OrbitQueryResponse',
+      400: t.Void(),
+      401: t.Void(),
+      402: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+      502: t.Void(),
+      504: t.Void(),
+    },
     detail: {
       tags: ['Orbit'],
       summary: 'Execute a named query',
@@ -2619,7 +2650,15 @@ export const api = new Elysia()
     },
   })
   .get('/api/v4/orbit/skills', () => { throw new Error('Not implemented') }, {
-    response: { 200: 'APIEntitiesOrbitSkillCollection', 401: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesOrbitSkillCollection',
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+      503: t.Void(),
+      504: t.Void(),
+    },
     detail: {
       tags: ['Orbit'],
       summary: 'List deployed Orbit skills',
@@ -2630,7 +2669,16 @@ export const api = new Elysia()
   })
   .get('/api/v4/orbit/skills/:name', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4OrbitSkillsNameParams,
-    response: { 200: 'APIEntitiesOrbitSkill', 400: t.Void(), 401: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesOrbitSkill',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+      503: t.Void(),
+      504: t.Void(),
+    },
     detail: {
       tags: ['Orbit'],
       summary: 'Retrieve a deployed Orbit skill',
@@ -2641,7 +2689,16 @@ export const api = new Elysia()
   })
   .get('/api/v4/orbit/skills/:name/:path', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4OrbitSkillsNamePathParams,
-    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 404: t.Void() },
+    response: {
+      200: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+      503: t.Void(),
+      504: t.Void(),
+    },
     detail: {
       tags: ['Orbit'],
       summary: 'Retrieve a deployed Orbit skill file',
@@ -2681,7 +2738,7 @@ export const api = new Elysia()
   .get('/api/v4/jobs/:id/sbom_scans/:sbom_digest', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4JobsIdSbomScansSbomScanIdParams,
     response: {
-      200: ApiModel.getApiV4JobsIdSbomScansSbomScanIdResponse200,
+      200: 'APIEntitiesSecurityVulnerabilityScanningSbomScan',
       202: t.Void(),
       400: t.Void(),
       403: t.Void(),
@@ -2719,7 +2776,7 @@ export const api = new Elysia()
     {
       params: ApiModel.patchApiV4ProjectsIdComplianceExternalControlsControlIdStatusParams,
       body: 'PatchApiV4ProjectsIdComplianceExternalControlsControlIdStatusRequest',
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Compliance policy settings'],
         summary: 'Set status of an external control',
@@ -2746,7 +2803,7 @@ export const api = new Elysia()
   )
   .post('/api/v4/duo_code_review/evaluations', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4DuoCodeReviewEvaluationsRequest',
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['GitLab Duo'],
       summary: 'Evaluate code review',
@@ -2756,7 +2813,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/chat/completions', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4ChatCompletionsRequest',
-    response: { 201: t.Void(), 400: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['GitLab Duo'],
       summary: 'Generate a Chat response',
@@ -3007,7 +3071,7 @@ export const api = new Elysia()
       tags: ['GitLab Duo workflows'],
       summary: 'Submit risk assessment results for a merge request',
       description:
-        'Submits the categorical claims and summary produced by the risk assessment tool.',
+        'Submits the risk level and reason for each area produced by the risk assessment flow.',
       operationId: 'postApiV4AiDuoWorkflowsToolsRiskAssessmentResults',
     },
   })
@@ -3383,6 +3447,7 @@ export const api = new Elysia()
       401: t.Void(),
       403: t.Void(),
       404: t.Void(),
+      409: t.Void(),
       422: t.Void(),
       429: t.Void(),
     },
@@ -3390,7 +3455,7 @@ export const api = new Elysia()
       tags: ['GitLab Duo workflows'],
       summary: 'Create a flow',
       description:
-        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default.",
+        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, disabled by default.",
       operationId: 'postApiV4AiDuoWorkflowsWorkflows',
     },
   })
@@ -3440,7 +3505,14 @@ export const api = new Elysia()
   .post('/api/v4/ai/duo_workflows/workflows/:workflow_id/session_files', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4AiDuoWorkflowsWorkflowsWorkflowIdSessionFilesParams,
     body: ApiModel.postApiV4AiDuoWorkflowsWorkflowsWorkflowIdSessionFilesBody,
-    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['GitLab Duo workflows'],
       summary: 'Upload a session file',
@@ -3512,13 +3584,13 @@ export const api = new Elysia()
       tags: ['GitLab Duo workflows'],
       summary: 'Restart a failed or stopped workflow as a new session',
       description:
-        'Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`. The response describes the new session, so `id` is the ID of the new session.',
+        'Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress. The response describes the new session, so `id` is the ID of the new session.',
       operationId: 'postApiV4AiDuoWorkflowsWorkflowsWorkflowIdRestart',
     },
   })
   .post('/api/v4/ai/llm/git_command', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4AiLlmGitCommandRequest',
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 429: t.Void() },
     detail: {
       tags: ['GitLab Duo'],
       summary: 'Generate Git commands from natural text',
@@ -3591,7 +3663,14 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/dependency_list_exports', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdDependencyListExportsParams,
     body: 'PostApiV4ProjectsIdDependencyListExportsRequest',
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Dependency management'],
       summary: 'Create a dependency list export',
@@ -3603,7 +3682,14 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/dependency_list_exports', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdDependencyListExportsParams,
     body: 'PostApiV4GroupsIdDependencyListExportsRequest',
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Dependency management'],
       summary: 'Create a dependency list export',
@@ -3615,7 +3701,14 @@ export const api = new Elysia()
   .post('/api/v4/pipelines/:id/dependency_list_exports', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4PipelinesIdDependencyListExportsParams,
     body: 'PostApiV4PipelinesIdDependencyListExportsRequest',
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Dependency management'],
       summary: 'Create a dependency list export',
@@ -3626,7 +3719,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/dependency_list_exports/:export_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4DependencyListExportsExportIdParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Dependency management'],
       summary: 'Retrieve a single dependency list export',
@@ -3636,7 +3729,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/dependency_list_exports/:export_id/download', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4DependencyListExportsExportIdDownloadParams,
-    response: { 200: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Dependency management'],
       summary: 'Download dependency list export',
@@ -3728,7 +3821,12 @@ export const api = new Elysia()
   })
   .get('/api/v4/group_repository_storage_moves', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4GroupRepositoryStorageMovesQuery,
-    response: { 200: ApiModel.getApiV4GroupRepositoryStorageMovesResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4GroupRepositoryStorageMovesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'List all group repository storage moves',
@@ -3738,7 +3836,7 @@ export const api = new Elysia()
   })
   .post('/api/v4/group_repository_storage_moves', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4GroupRepositoryStorageMovesRequest',
-    response: { 202: t.Void(), 400: t.Void() },
+    response: { 202: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Storage moves'],
       summary: 'Create group repository storage moves for a storage shard',
@@ -3748,7 +3846,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/group_repository_storage_moves/:repository_storage_move_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupRepositoryStorageMovesRepositoryStorageMoveIdParams,
-    response: { 200: 'APIEntitiesGroupsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesGroupsRepositoryStorageMove',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'Retrieve a group repository storage move',
@@ -3763,6 +3867,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdRepositoryStorageMovesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -3775,7 +3881,13 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/repository_storage_moves', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdRepositoryStorageMovesParams,
     body: 'PostApiV4GroupsIdRepositoryStorageMovesRequest',
-    response: { 201: 'APIEntitiesGroupsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesGroupsRepositoryStorageMove',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'Create a group repository storage move',
@@ -3789,7 +3901,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4GroupsIdRepositoryStorageMovesRepositoryStorageMoveIdParams,
-      response: { 200: 'APIEntitiesGroupsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesGroupsRepositoryStorageMove',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Storage moves'],
         summary: 'Retrieve a repository storage move for a group',
@@ -3805,6 +3923,7 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdIterationsResponse200,
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -3818,7 +3937,12 @@ export const api = new Elysia()
   .get('/api/v4/groups/:id/iterations', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdIterationsParams,
     query: ApiModel.getApiV4GroupsIdIterationsQuery,
-    response: { 200: ApiModel.getApiV4GroupsIdIterationsResponse200, 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4GroupsIdIterationsResponse200,
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Iterations'],
       summary: 'List all group iterations',
@@ -3829,7 +3953,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/occurrences/vulnerabilities', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4OccurrencesVulnerabilitiesQuery,
-    response: { 200: ApiModel.getApiV4OccurrencesVulnerabilitiesResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4OccurrencesVulnerabilitiesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Dependency management'],
       summary: 'Get vulnerabilities',
@@ -3842,6 +3972,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdSamlGroupLinksResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -3854,7 +3986,14 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/saml_group_links', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdSamlGroupLinksParams,
     body: 'PostApiV4GroupsIdSamlGroupLinksRequest',
-    response: { 201: 'APIEntitiesSamlGroupLink', 400: t.Void(), 404: t.Void(), 422: t.Void() },
+    response: {
+      201: 'APIEntitiesSamlGroupLink',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['SAML group links'],
       summary: 'Add SAML group link',
@@ -3865,7 +4004,14 @@ export const api = new Elysia()
   .get('/api/v4/groups/:id/saml_group_links/:saml_group_name', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdSamlGroupLinksSamlGroupNameParams,
     query: ApiModel.getApiV4GroupsIdSamlGroupLinksSamlGroupNameQuery,
-    response: { 200: 'APIEntitiesSamlGroupLink', 400: t.Void(), 404: t.Void(), 422: t.Void() },
+    response: {
+      200: 'APIEntitiesSamlGroupLink',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['SAML group links'],
       summary: 'Get SAML group link',
@@ -3876,7 +4022,14 @@ export const api = new Elysia()
   .delete('/api/v4/groups/:id/saml_group_links/:saml_group_name', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdSamlGroupLinksSamlGroupNameParams,
     query: ApiModel.deleteApiV4GroupsIdSamlGroupLinksSamlGroupNameQuery,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void(), 422: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['SAML group links'],
       summary: 'Delete SAML group link',
@@ -3893,6 +4046,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceIterationEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -3908,7 +4063,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceIterationEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceIterationEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceIterationEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve an issue iteration event',
@@ -3926,6 +4087,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceWeightEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -3941,7 +4104,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceWeightEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceWeightEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceWeightEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve single issue weight event',
@@ -3956,6 +4125,7 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdProtectedEnvironmentsResponse200,
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -3971,6 +4141,7 @@ export const api = new Elysia()
     response: {
       201: 'APIEntitiesProtectedEnvironment',
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
       409: t.Void(),
       422: t.Void(),
@@ -3985,7 +4156,12 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/protected_environments/:name', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdProtectedEnvironmentsNameParams,
-    response: { 200: 'APIEntitiesProtectedEnvironment', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesProtectedEnvironment',
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Protected environments'],
       summary: 'Retrieve a protected environment for a project',
@@ -3999,6 +4175,7 @@ export const api = new Elysia()
     response: {
       200: 'APIEntitiesProtectedEnvironment',
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
       422: t.Void(),
     },
@@ -4012,7 +4189,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/projects/:project_id/protected_environments/:name', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4ProjectsIdProtectedEnvironmentsNameParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void(), 412: t.Void() },
     detail: {
       tags: ['Protected environments'],
       summary: 'Unprotect a protected environment for a project',
@@ -4026,6 +4203,7 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdProtectedEnvironmentsResponse200,
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4041,6 +4219,7 @@ export const api = new Elysia()
     response: {
       201: 'APIEntitiesProtectedEnvironment',
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
       409: t.Void(),
       422: t.Void(),
@@ -4055,7 +4234,12 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/protected_environments/:name', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdProtectedEnvironmentsNameParams,
-    response: { 200: 'APIEntitiesProtectedEnvironment', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesProtectedEnvironment',
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Protected environments'],
       summary: 'Retrieve a protected environment for a group',
@@ -4069,6 +4253,7 @@ export const api = new Elysia()
     response: {
       200: 'APIEntitiesProtectedEnvironment',
       400: t.Void(),
+      403: t.Void(),
       404: t.Void(),
       422: t.Void(),
     },
@@ -4082,7 +4267,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/protected_environments/:name', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdProtectedEnvironmentsNameParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void(), 412: t.Void() },
     detail: {
       tags: ['Protected environments'],
       summary: 'Unprotect a group environment',
@@ -4096,6 +4281,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdAnalyticsDeploymentFrequencyResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4107,7 +4294,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/analytics/group_activity/issues_count', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4AnalyticsGroupActivityIssuesCountQuery,
-    response: { 200: 'APIEntitiesAnalyticsGroupActivityIssuesCount', 400: t.Void() },
+    response: {
+      200: 'APIEntitiesAnalyticsGroupActivityIssuesCount',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Analytics'],
       summary: 'Retrieve count of recently created issues for a group',
@@ -4117,7 +4310,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/analytics/group_activity/merge_requests_count', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4AnalyticsGroupActivityMergeRequestsCountQuery,
-    response: { 200: 'APIEntitiesAnalyticsGroupActivityMergeRequestsCount', 400: t.Void() },
+    response: {
+      200: 'APIEntitiesAnalyticsGroupActivityMergeRequestsCount',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Analytics'],
       summary: 'Retrieve count of recently created merge requests for a group',
@@ -4127,7 +4326,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/analytics/group_activity/new_members_count', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4AnalyticsGroupActivityNewMembersCountQuery,
-    response: { 200: 'APIEntitiesAnalyticsGroupActivityNewMembersCount', 400: t.Void() },
+    response: {
+      200: 'APIEntitiesAnalyticsGroupActivityNewMembersCount',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Analytics'],
       summary: 'Retrieve count of members recently added to a group',
@@ -4137,7 +4342,12 @@ export const api = new Elysia()
   })
   .get('/api/v4/analytics/code_review', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4AnalyticsCodeReviewQuery,
-    response: { 200: ApiModel.getApiV4AnalyticsCodeReviewResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4AnalyticsCodeReviewResponse200,
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Code review analytics'],
       summary: 'List code review information about project',
@@ -4294,7 +4504,15 @@ export const api = new Elysia()
   .post('/api/v4/security/projects/:id/vulnerability_exports', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4SecurityProjectsIdVulnerabilityExportsParams,
     body: 'PostApiV4SecurityProjectsIdVulnerabilityExportsRequest',
-    response: { 201: 'APIEntitiesVulnerabilityExport', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerabilityExport',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Create a project-level vulnerability export',
@@ -4306,7 +4524,15 @@ export const api = new Elysia()
   .post('/api/v4/security/groups/:id/vulnerability_exports', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4SecurityGroupsIdVulnerabilityExportsParams,
     body: 'PostApiV4SecurityGroupsIdVulnerabilityExportsRequest',
-    response: { 201: 'APIEntitiesVulnerabilityExport', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerabilityExport',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Create a group-level vulnerability export',
@@ -4317,7 +4543,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/security/vulnerability_exports', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4SecurityVulnerabilityExportsRequest',
-    response: { 201: 'APIEntitiesVulnerabilityExport', 400: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerabilityExport',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Create an instance-level vulnerability export',
@@ -4328,7 +4561,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/security/vulnerability_exports/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4SecurityVulnerabilityExportsIdParams,
-    response: { 200: 'APIEntitiesVulnerabilityExport', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesVulnerabilityExport',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Retrieve a vulnerability export',
@@ -4338,7 +4577,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/security/vulnerability_exports/:id/download', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4SecurityVulnerabilityExportsIdDownloadParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Download a vulnerability export',
@@ -4350,7 +4589,13 @@ export const api = new Elysia()
   .post('/api/v4/security/projects/:id/vulnerability_archive_exports', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4SecurityProjectsIdVulnerabilityArchiveExportsParams,
     body: 'PostApiV4SecurityProjectsIdVulnerabilityArchiveExportsRequest',
-    response: { 201: 'APIEntitiesVulnerabilityArchiveExport', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerabilityArchiveExport',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Create an export for archived vulnerabilities',
@@ -4361,7 +4606,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/security/vulnerability_archive_exports/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4SecurityVulnerabilityArchiveExportsIdParams,
-    response: { 200: 'APIEntitiesVulnerabilityArchiveExport', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesVulnerabilityArchiveExport',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Retrieve a vulnerability archive export',
@@ -4372,7 +4623,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/security/vulnerability_archive_exports/:id/download', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4SecurityVulnerabilityArchiveExportsIdDownloadParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Download a vulnerability archive export',
@@ -4386,6 +4637,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4VulnerabilitiesIdIssueLinksResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4398,7 +4651,14 @@ export const api = new Elysia()
   .post('/api/v4/vulnerabilities/:vulnerability_id/issue_links', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4VulnerabilitiesIdIssueLinksParams,
     body: 'PostApiV4VulnerabilitiesIdIssueLinksRequest',
-    response: { 201: 'APIEntitiesVulnerabilityIssueLink', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerabilityIssueLink',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Relate an issue to a vulnerability',
@@ -4411,7 +4671,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.deleteApiV4VulnerabilitiesIdIssueLinksIssueLinkIdParams,
-      response: { 200: 'APIEntitiesVulnerabilityIssueLink', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesVulnerabilityIssueLink',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Vulnerabilities'],
         summary: 'Delete a link between an issue and a vulnerability',
@@ -4426,6 +4692,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdVulnerabilityFindingsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4450,7 +4718,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/vulnerabilities/:vulnerability_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4VulnerabilitiesIdParams,
-    response: { 200: 'APIEntitiesVulnerability', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesVulnerability',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Retrieve a vulnerability',
@@ -4461,7 +4735,13 @@ export const api = new Elysia()
   .post('/api/v4/vulnerabilities/:vulnerability_id/resolve', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4VulnerabilitiesIdResolveParams,
     body: 'PostApiV4VulnerabilitiesIdResolveRequest',
-    response: { 201: 'APIEntitiesVulnerability', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerability',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Resolve a vulnerability',
@@ -4472,7 +4752,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/vulnerabilities/:vulnerability_id/dismiss', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4VulnerabilitiesIdDismissParams,
-    response: { 201: 'APIEntitiesVulnerability', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerability',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Dismiss a vulnerability',
@@ -4484,7 +4770,13 @@ export const api = new Elysia()
   .post('/api/v4/vulnerabilities/:vulnerability_id/confirm', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4VulnerabilitiesIdConfirmParams,
     body: 'PostApiV4VulnerabilitiesIdConfirmRequest',
-    response: { 201: 'APIEntitiesVulnerability', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerability',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Confirm a vulnerability',
@@ -4496,7 +4788,13 @@ export const api = new Elysia()
   .post('/api/v4/vulnerabilities/:vulnerability_id/revert', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4VulnerabilitiesIdRevertParams,
     body: 'PostApiV4VulnerabilitiesIdRevertRequest',
-    response: { 201: 'APIEntitiesVulnerability', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerability',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Revert a vulnerability to detected state',
@@ -4511,6 +4809,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdVulnerabilitiesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4523,7 +4823,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/vulnerabilities', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdVulnerabilitiesParams,
     body: 'PostApiV4ProjectsIdVulnerabilitiesRequest',
-    response: { 201: 'APIEntitiesVulnerability', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesVulnerability',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Vulnerabilities'],
       summary: 'Create a new vulnerability',
@@ -4538,7 +4844,7 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdGoogleCloudSetupIntegrationsShParams,
       query: ApiModel.getApiV4ProjectsIdGoogleCloudSetupIntegrationsShQuery,
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Project Google Cloud integration'],
         summary: 'Retrieve setup script for Google Cloud integration',
@@ -4554,7 +4860,7 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdGoogleCloudSetupRunnerDeploymentProjectShParams,
       query: ApiModel.getApiV4ProjectsIdGoogleCloudSetupRunnerDeploymentProjectShQuery,
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Project Google Cloud integration'],
         summary: 'Retrieve configuration script for Google Cloud runner provisioning',
@@ -4566,7 +4872,13 @@ export const api = new Elysia()
   )
   .get('/api/v4/projects/:project_id/approvals', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdApprovalsParams,
-    response: { 200: 'APIEntitiesApprovalSettings', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesApprovalSettings',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Project approvals'],
       summary: 'Retrieve approval configuration for a project',
@@ -4577,7 +4889,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/approvals', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdApprovalsParams,
     body: 'PostApiV4ProjectsIdApprovalsRequest',
-    response: { 201: 'APIEntitiesApprovalSettings', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesApprovalSettings',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Project approvals'],
       summary: 'Create or update approval configuration for a project',
@@ -4623,7 +4941,7 @@ export const api = new Elysia()
   .get('/api/v4/projects/:project_id/managed_licenses/:managed_license_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdManagedLicensesManagedLicenseIdParams,
     response: {
-      200: 'APIEntitiesManagedLicense',
+      200: ApiModel.getApiV4ProjectsIdManagedLicensesManagedLicenseIdResponse200,
       400: t.Void(),
       401: t.Void(),
       403: t.Void(),
@@ -4673,6 +4991,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdManagePersonalAccessTokensResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4685,7 +5005,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/manage/personal_access_tokens/:pat_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdManagePersonalAccessTokensPatIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Group credentials inventory'],
       summary: 'Revoke a personal access token for an enterprise user',
@@ -4699,7 +5019,13 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4GroupsIdManagePersonalAccessTokensPatIdRotateParams,
       body: 'PostApiV4GroupsIdManagePersonalAccessTokensPatIdRotateRequest',
-      response: { 201: 'APIEntitiesPersonalAccessTokenWithToken', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesPersonalAccessTokenWithToken',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Group credentials inventory'],
         summary: 'Rotate a personal access token for an enterprise user',
@@ -4715,6 +5041,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdManageResourceAccessTokensResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4728,7 +5056,7 @@ export const api = new Elysia()
   .delete('/api/v4/groups/:id/manage/resource_access_tokens/:prat_id', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdManageResourceAccessTokensPratIdParams,
     query: ApiModel.deleteApiV4GroupsIdManageResourceAccessTokensPratIdQuery,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Group credentials inventory'],
       summary: 'Revoke a group or project access token for a group',
@@ -4743,7 +5071,7 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4GroupsIdManageResourceAccessTokensPratIdRotateParams,
       body: 'PostApiV4GroupsIdManageResourceAccessTokensPratIdRotateRequest',
-      response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Group credentials inventory'],
         summary: 'Rotate a group or project access token for a group',
@@ -4759,6 +5087,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdManageSshKeysResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -4771,7 +5101,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/manage/ssh_keys/:key_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdManageSshKeysKeyIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Group credentials inventory'],
       summary: 'Delete an SSH key for an enterprise user',
@@ -4789,6 +5126,7 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsMergeRequestIidBlocksResponse200,
         400: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -4806,7 +5144,7 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdMergeRequestsMergeRequestIidBlocksParams,
       body: 'PostApiV4ProjectsIdMergeRequestsMergeRequestIidBlocksRequest',
-      response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 201: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void(), 409: t.Void() },
       detail: {
         tags: ['Merge requests'],
         summary: 'Create a merge request dependency',
@@ -4821,7 +5159,7 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdMergeRequestsMergeRequestIidBlocksBlockIdParams,
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Merge requests'],
         summary: 'Retrieve a merge request dependency',
@@ -4835,7 +5173,7 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.deleteApiV4ProjectsIdMergeRequestsMergeRequestIidBlocksBlockIdParams,
-      response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 204: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Merge requests'],
         summary: 'Remove a merge request dependency',
@@ -4853,6 +5191,7 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsMergeRequestIidBlockeesResponse200,
         400: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -4928,7 +5267,13 @@ export const api = new Elysia()
   .get('/api/v4/groups/:id/hooks', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdHooksParams,
     query: ApiModel.getApiV4GroupsIdHooksQuery,
-    response: { 200: ApiModel.getApiV4GroupsIdHooksResponse200, 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4GroupsIdHooksResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Hooks'],
       summary: 'List all group hooks',
@@ -4942,6 +5287,8 @@ export const api = new Elysia()
     response: {
       201: 'APIEntitiesGroupHook',
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
       422: t.Void(),
       429: t.Void(),
@@ -4956,7 +5303,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/hooks/:hook_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdHooksHookIdParams,
-    response: { 200: 'APIEntitiesGroupHook', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesGroupHook',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Hooks'],
       summary: 'Retrieve a group hook',
@@ -4967,7 +5320,14 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/hooks/:hook_id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdHooksHookIdParams,
     body: 'PutApiV4GroupsIdHooksHookIdRequest',
-    response: { 200: 'APIEntitiesGroupHook', 400: t.Void(), 404: t.Void(), 422: t.Void() },
+    response: {
+      200: 'APIEntitiesGroupHook',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Hooks'],
       summary: 'Update a group hook',
@@ -4978,7 +5338,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/hooks/:hook_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdHooksHookIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Hooks'],
       summary: 'Delete a group hook',
@@ -5083,6 +5450,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdSamlIdentitiesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -5094,7 +5463,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/saml/:uid', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdSamlUidParams,
-    response: { 200: 'APIEntitiesIdentityDetail', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIdentityDetail',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Provider identities'],
       summary: 'Retrieve a SAML identity',
@@ -5104,7 +5479,13 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/saml/:uid', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdSamlUidParams,
-    response: { 200: 'APIEntitiesIdentityDetail', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIdentityDetail',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Provider identities'],
       summary: 'Delete a SAML identity',
@@ -5115,7 +5496,13 @@ export const api = new Elysia()
   .patch('/api/v4/groups/:id/saml/:uid', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.patchApiV4GroupsIdSamlUidParams,
     body: 'PatchApiV4GroupsIdSamlUidRequest',
-    response: { 200: 'APIEntitiesIdentityDetail', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIdentityDetail',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Provider identities'],
       summary: 'Update `extern_uid` field for a SAML identity',
@@ -5128,6 +5515,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdScimIdentitiesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -5139,7 +5528,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/scim/:uid', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdScimUidParams,
-    response: { 200: 'APIEntitiesIdentityDetail', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIdentityDetail',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Provider identities'],
       summary: 'Retrieve a SCIM identity',
@@ -5149,7 +5544,13 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/scim/:uid', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdScimUidParams,
-    response: { 200: 'APIEntitiesIdentityDetail', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIdentityDetail',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Provider identities'],
       summary: 'Delete a SCIM identity',
@@ -5160,7 +5561,13 @@ export const api = new Elysia()
   .patch('/api/v4/groups/:id/scim/:uid', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.patchApiV4GroupsIdScimUidParams,
     body: 'PatchApiV4GroupsIdScimUidRequest',
-    response: { 200: 'APIEntitiesIdentityDetail', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIdentityDetail',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Provider identities'],
       summary: 'Update `extern_uid` field for a SCIM identity',
@@ -5516,6 +5923,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdLdapGroupLinksResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -5528,7 +5937,15 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/ldap_group_links', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdLdapGroupLinksParams,
     body: 'PostApiV4GroupsIdLdapGroupLinksRequest',
-    response: { 201: 'APIEntitiesLdapGroupLink', 400: t.Void(), 404: t.Void(), 422: t.Void() },
+    response: {
+      201: 'APIEntitiesLdapGroupLink',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      409: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['LDAP'],
       summary: 'Add an LDAP group link with CN or filter',
@@ -5539,7 +5956,7 @@ export const api = new Elysia()
   .delete('/api/v4/groups/:id/ldap_group_links', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdLdapGroupLinksParams,
     query: ApiModel.deleteApiV4GroupsIdLdapGroupLinksQuery,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['LDAP'],
       summary: 'Delete an LDAP group link with CN or filter',
@@ -5549,7 +5966,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/ldap_group_links/:provider', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdLdapGroupLinksCnParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['LDAP'],
       summary: 'Delete LDAP group link',
@@ -5560,7 +5977,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/ldap_group_links/:provider/:cn', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdLdapGroupLinksProviderCnParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['LDAP'],
       summary: 'Delete LDAP group link',
@@ -5901,7 +6318,7 @@ export const api = new Elysia()
   })
   .put('/api/v4/elasticsearch_indexed_namespaces/rollout', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PutApiV4ElasticsearchIndexedNamespacesRolloutRequest',
-    response: { 200: t.Void(), 400: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Advanced search rollout'],
       summary: 'Rollout namespaces to be indexed up to n%',
@@ -5912,7 +6329,7 @@ export const api = new Elysia()
   })
   .put('/api/v4/elasticsearch_indexed_namespaces/rollback', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PutApiV4ElasticsearchIndexedNamespacesRollbackRequest',
-    response: { 200: t.Void(), 400: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Advanced search rollout'],
       summary: 'Rollback namespaces to be indexed down to n%',
@@ -6224,7 +6641,12 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/(-/)epics/:epic_iid/epics/:child_epic_id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicIdParams,
     body: 'PutApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicIdRequest',
-    response: { 200: 'APIEntitiesEpic', 400: t.Void(), 401: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.putApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicIdResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Epics'],
       summary: 'Reorder child epics',
@@ -6436,6 +6858,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdExternalStatusChecksResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -6448,7 +6872,14 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/external_status_checks', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdExternalStatusChecksParams,
     body: 'PostApiV4ProjectsIdExternalStatusChecksRequest',
-    response: { 201: 'APIEntitiesExternalStatusCheck', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesExternalStatusCheck',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['External status checks'],
       summary: 'Create external status check service',
@@ -6460,7 +6891,14 @@ export const api = new Elysia()
   .put('/api/v4/projects/:project_id/external_status_checks/:check_id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4ProjectsIdExternalStatusChecksCheckIdParams,
     body: 'PutApiV4ProjectsIdExternalStatusChecksCheckIdRequest',
-    response: { 200: 'APIEntitiesExternalStatusCheck', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesExternalStatusCheck',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['External status checks'],
       summary: 'Update external status check service',
@@ -6470,7 +6908,15 @@ export const api = new Elysia()
   })
   .delete('/api/v4/projects/:project_id/external_status_checks/:check_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4ProjectsIdExternalStatusChecksCheckIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['External status checks'],
       summary: 'Delete external status check service',
@@ -6487,7 +6933,10 @@ export const api = new Elysia()
       response: {
         201: 'APIEntitiesMergeRequestsStatusCheckResponse',
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
+        409: t.Void(),
       },
       detail: {
         tags: ['External status checks'],
@@ -6506,6 +6955,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsMergeRequestIidStatusChecksResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -6523,7 +6974,14 @@ export const api = new Elysia()
     {
       params:
         ApiModel.postApiV4ProjectsIdMergeRequestsMergeRequestIidStatusChecksExternalStatusCheckIdRetryParams,
-      response: { 202: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: {
+        202: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
       detail: {
         tags: ['External status checks'],
         summary: 'Retry failed status check for a merge request',
@@ -6540,6 +6998,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdApprovalRulesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -6553,7 +7013,13 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/approval_rules', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdApprovalRulesParams,
     body: 'PostApiV4GroupsIdApprovalRulesRequest',
-    response: { 201: 'APIEntitiesGroupApprovalRule', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesGroupApprovalRule',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Approval rules'],
       summary: 'Create an approval rule for a group',
@@ -6565,7 +7031,13 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/approval_rules/:approval_rule_id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdApprovalRulesApprovalRuleIdParams,
     body: 'PutApiV4GroupsIdApprovalRulesApprovalRuleIdRequest',
-    response: { 200: 'APIEntitiesGroupApprovalRule', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesGroupApprovalRule',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Approval rules'],
       summary: 'Update group approval rule',
@@ -6577,7 +7049,7 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/security_settings', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdSecuritySettingsParams,
     body: 'PutApiV4GroupsIdSecuritySettingsRequest',
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Groups'],
       summary: 'Update group security settings',
@@ -6588,7 +7060,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/security_settings', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdSecuritySettingsParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Projects'],
       summary: 'List all project security settings',
@@ -6600,7 +7072,7 @@ export const api = new Elysia()
   .put('/api/v4/projects/:project_id/security_settings', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4ProjectsIdSecuritySettingsParams,
     body: 'PutApiV4ProjectsIdSecuritySettingsRequest',
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Projects'],
       summary: 'Update project security settings',
@@ -6677,6 +7149,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -6694,7 +7168,13 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsParams,
       body: 'PostApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsRequest',
-      response: { 201: 'APIEntitiesClustersAgentUrlConfiguration', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesClustersAgentUrlConfiguration',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Cluster agents'],
         summary: 'Create an agent URL configuration',
@@ -6710,7 +7190,13 @@ export const api = new Elysia()
     {
       params:
         ApiModel.getApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsUrlConfigurationIdParams,
-      response: { 200: 'APIEntitiesClustersAgentUrlConfiguration', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesClustersAgentUrlConfiguration',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Cluster agents'],
         summary: 'Retrieve an agent URL configuration',
@@ -6726,7 +7212,14 @@ export const api = new Elysia()
     {
       params:
         ApiModel.deleteApiV4ProjectsIdClusterAgentsAgentIdUrlConfigurationsUrlConfigurationIdParams,
-      response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: {
+        204: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        412: t.Void(),
+      },
       detail: {
         tags: ['Cluster agents'],
         summary: 'Delete an agent URL configuration',
@@ -6940,7 +7433,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/audit_events', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4AuditEventsQuery,
-    response: { 200: ApiModel.getApiV4AuditEventsResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4AuditEventsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Audit events'],
       summary: 'List all instance audit events',
@@ -6951,7 +7450,14 @@ export const api = new Elysia()
   })
   .get('/api/v4/audit_events/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4AuditEventsIdParams,
-    response: { 200: 'APIEntitiesAuditEvent', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesAuditEvent',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Audit events'],
       summary: 'Retrieve an instance audit event',
@@ -7406,7 +7912,13 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/boards', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdBoardsParams,
     body: 'PostApiV4GroupsIdBoardsRequest',
-    response: { 201: 'APIEntitiesBoard', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesBoard',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Boards'],
       summary: 'Create a group issue board',
@@ -7437,7 +7949,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/boards/:board_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdBoardsBoardIdParams,
-    response: { 200: 'APIEntitiesBoard', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesBoard',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Boards'],
       summary: 'Delete a group issue board',
@@ -7451,7 +7970,7 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifactsParams,
       query: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifactsQuery,
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'MLflow artifact API',
@@ -7466,7 +7985,7 @@ export const api = new Elysia()
     {
       params:
         ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowArtifactsArtifactsModelVersionFilePathParams,
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Get MLflow artifact file',
@@ -7481,7 +8000,7 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsCreateParams,
       body: 'PostApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsCreateRequest',
-      response: { 201: 'APIEntitiesMlMlflowRegisteredModel', 400: t.Void(), 404: t.Void() },
+      response: { 201: 'APIEntitiesMlMlflowGetRegisteredModel', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Creates a Registered Model.',
@@ -7497,7 +8016,7 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetParams,
       query: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetQuery,
-      response: { 200: 'APIEntitiesMlMlflowRegisteredModel', 400: t.Void(), 404: t.Void() },
+      response: { 200: 'APIEntitiesMlMlflowGetRegisteredModel', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Fetch a Registered Model by Name',
@@ -7512,7 +8031,7 @@ export const api = new Elysia()
     {
       params: ApiModel.patchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdateParams,
       body: 'PatchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdateRequest',
-      response: { 200: 'APIEntitiesMlMlflowRegisteredModel', 400: t.Void(), 404: t.Void() },
+      response: { 200: 'APIEntitiesMlMlflowGetRegisteredModel', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Update a Registered Model by Name',
@@ -7528,7 +8047,7 @@ export const api = new Elysia()
       params:
         ApiModel.postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVersionsParams,
       body: 'PostApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVersionsRequest',
-      response: { 201: 'APIEntitiesMlMlflowModelVersion', 400: t.Void(), 404: t.Void() },
+      response: { 201: 'APIEntitiesMlMlflowGetLatestVersions', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Fetch the latest Model Version for the given Registered Model Name',
@@ -7573,7 +8092,7 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsAliasParams,
       query: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsAliasQuery,
-      response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 200: 'APIEntitiesMlMlflowGetModelVersion', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Gets a Model Version by alias',
@@ -7726,7 +8245,7 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsCreateParams,
       body: 'PostApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsCreateRequest',
-      response: { 201: 'APIEntitiesMlMlflowModelVersion', 400: t.Void(), 404: t.Void() },
+      response: { 201: 'APIEntitiesMlMlflowGetModelVersion', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Creates a Model Version.',
@@ -7758,7 +8277,7 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGetParams,
       query: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGetQuery,
-      response: { 200: 'APIEntitiesMlMlflowModelVersion', 400: t.Void(), 404: t.Void() },
+      response: { 200: 'APIEntitiesMlMlflowGetModelVersion', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Fetch model version by name and version',
@@ -7773,7 +8292,7 @@ export const api = new Elysia()
     {
       params: ApiModel.patchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdateParams,
       body: 'PatchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdateRequest',
-      response: { 200: 'APIEntitiesMlMlflowModelVersion', 400: t.Void(), 404: t.Void() },
+      response: { 200: 'APIEntitiesMlMlflowGetModelVersion', 400: t.Void(), 404: t.Void() },
       detail: {
         tags: ['MLOps'],
         summary: 'Updates a Model Version.',
@@ -7788,7 +8307,13 @@ export const api = new Elysia()
     {
       params: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowMetricsGetHistoryParams,
       query: ApiModel.getApiV4ProjectsIdMlMlflowApi20MlflowMetricsGetHistoryQuery,
-      response: { 200: 'APIEntitiesMlMlflowGetMetricHistory', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesMlMlflowGetMetricHistory',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['MLOps'],
         summary: 'Gets metric history for a run',
@@ -8051,6 +8576,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4UsersIdCustomAttributesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -8062,7 +8589,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/users/:user_id/custom_attributes/:key', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4UsersIdCustomAttributesKeyParams,
-    response: { 200: 'APIEntitiesCustomAttribute', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCustomAttribute',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Retrieve a custom attribute for a user',
@@ -8073,7 +8606,13 @@ export const api = new Elysia()
   .put('/api/v4/users/:user_id/custom_attributes/:key', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4UsersIdCustomAttributesKeyParams,
     body: 'PutApiV4UsersIdCustomAttributesKeyRequest',
-    response: { 200: 'APIEntitiesCustomAttribute', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCustomAttribute',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Creates or updates a custom attribute for a user',
@@ -8084,7 +8623,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/users/:user_id/custom_attributes/:key', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4UsersIdCustomAttributesKeyParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Delete a custom attribute for a user',
@@ -8815,7 +9354,7 @@ export const api = new Elysia()
       tags: ['Avatars'],
       summary: 'Upload an avatar',
       description:
-        'Uploads an avatar for the currently authenticated user. The file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels. Supported file types are `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, and `.webp`. This feature was introduced in GitLab 17.0.',
+        'Uploads an avatar for the currently authenticated user. The file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels. Supported file types are `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, and `.webp`. This feature was introduced in GitLab 17.0.',
       operationId: 'putApiV4UserAvatar',
     },
   })
@@ -8830,6 +9369,24 @@ export const api = new Elysia()
       operationId: 'postApiV4UserPersonalAccessTokens',
     },
   })
+  .delete('/api/v4/users/:user_id/phone_number', ({ params }) => { throw new Error('Not implemented') }, {
+    params: ApiModel.deleteApiV4UsersIdPhoneNumberParams,
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
+    detail: {
+      tags: ['Users'],
+      summary: 'Delete the phone number of a user',
+      description:
+        'Deletes the phone number a user provided for identity verification. Administrators only.',
+      operationId: 'deleteApiV4UsersIdPhoneNumber',
+    },
+  })
   .get('/api/v4/user/applications', () => { throw new Error('Not implemented') }, {
     response: { 200: ApiModel.getApiV4UserApplicationsResponse200, 401: t.Void(), 403: t.Void() },
     detail: {
@@ -8841,7 +9398,12 @@ export const api = new Elysia()
   })
   .post('/api/v4/user/applications', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4UserApplicationsRequest',
-    response: { 201: 'APIEntitiesApplicationWithSecret', 400: t.Void() },
+    response: {
+      201: 'APIEntitiesApplicationWithSecret',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+    },
     detail: {
       tags: ['Applications'],
       summary: 'Create an application',
@@ -8852,7 +9414,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/user/applications/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4UserApplicationsIdParams,
-    response: { 200: 'APIEntitiesApplication', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesApplication',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Applications'],
       summary: 'Retrieve an application',
@@ -8863,7 +9431,13 @@ export const api = new Elysia()
   .put('/api/v4/user/applications/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4UserApplicationsIdParams,
     body: 'PutApiV4UserApplicationsIdRequest',
-    response: { 200: 'APIEntitiesApplication', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesApplication',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Applications'],
       summary: 'Update an application',
@@ -8873,7 +9447,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/user/applications/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4UserApplicationsIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Applications'],
       summary: 'Delete an application',
@@ -8883,7 +9457,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/merge_requests/:merge_request_iid/todo', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdMergeRequestsMergeRequestIidTodoParams,
-    response: { 201: 'APIEntitiesTodo', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesTodo',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['To-dos'],
       summary: 'Create a to-do item for an issuable',
@@ -8894,7 +9474,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/issues/:subscribable_id/todo', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdIssuesIssueIidTodoParams,
-    response: { 201: 'APIEntitiesTodo', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesTodo',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['To-dos'],
       summary: 'Create a to-do item for an issuable',
@@ -8905,7 +9491,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/todos', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4TodosQuery,
-    response: { 200: ApiModel.getApiV4TodosResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4TodosResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['To-dos'],
       summary: 'List all to-do items',
@@ -8916,7 +9508,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/todos/:id/mark_as_done', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4TodosIdMarkAsDoneParams,
-    response: { 201: 'APIEntitiesTodo', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesTodo',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['To-dos'],
       summary: 'Mark a to-do item as done',
@@ -8925,7 +9523,7 @@ export const api = new Elysia()
     },
   })
   .post('/api/v4/todos/mark_as_done', () => { throw new Error('Not implemented') }, {
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['To-dos'],
       summary: 'Mark all to-do items as done',
@@ -8936,7 +9534,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/epics/:eventable_id/todo', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdEpicsEpicIidTodoParams,
-    response: { 201: 'APIEntitiesTodo', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesTodo',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Epics'],
       summary: 'Create a to-do item for an epic',
@@ -9032,7 +9636,14 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.postApiV4ProjectsIdMergeRequestsSubscribableIdSubscribeParams,
-      response: { 201: 'APIEntitiesMergeRequest', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesMergeRequest',
+        304: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource subscriptions'],
         summary: 'Subscribe to a merge request',
@@ -9047,7 +9658,14 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.postApiV4ProjectsIdMergeRequestsSubscribableIdUnsubscribeParams,
-      response: { 201: 'APIEntitiesMergeRequest', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesMergeRequest',
+        304: t.Void(),
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource subscriptions'],
         summary: 'Unsubscribe to a merge request',
@@ -9059,7 +9677,14 @@ export const api = new Elysia()
   )
   .post('/api/v4/projects/:project_id/issues/:subscribable_id/subscribe', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdIssuesSubscribableIdSubscribeParams,
-    response: { 201: 'APIEntitiesIssue', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesIssue',
+      304: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Resource subscriptions'],
       summary: 'Subscribe to an issue',
@@ -9070,7 +9695,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/issues/:subscribable_id/unsubscribe', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdIssuesSubscribableIdUnsubscribeParams,
-    response: { 201: 'APIEntitiesIssue', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesIssue',
+      304: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Resource subscriptions'],
       summary: 'Unsubscribe to an issue',
@@ -9081,7 +9713,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/labels/:subscribable_id/subscribe', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdLabelsSubscribableIdSubscribeParams,
-    response: { 201: 'APIEntitiesProjectLabel', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesProjectLabel',
+      304: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Resource subscriptions'],
       summary: 'Subscribe to a project label',
@@ -9092,7 +9731,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/labels/:subscribable_id/unsubscribe', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdLabelsSubscribableIdUnsubscribeParams,
-    response: { 201: 'APIEntitiesProjectLabel', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesProjectLabel',
+      304: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Resource subscriptions'],
       summary: 'Unsubscribe to a project label',
@@ -9103,7 +9749,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/labels/:subscribable_id/subscribe', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdLabelsSubscribableIdSubscribeParams,
-    response: { 201: 'APIEntitiesGroupLabel', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesGroupLabel',
+      304: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Resource subscriptions'],
       summary: 'Subscribe to a group label',
@@ -9114,7 +9767,14 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/labels/:subscribable_id/unsubscribe', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdLabelsSubscribableIdUnsubscribeParams,
-    response: { 201: 'APIEntitiesGroupLabel', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesGroupLabel',
+      304: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Resource subscriptions'],
       summary: 'Unsubscribe to a group label',
@@ -9309,6 +9969,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceStateEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -9324,7 +9986,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceStateEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceStateEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceStateEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve an issue state event',
@@ -9342,6 +10010,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsEventableIdResourceStateEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -9357,7 +10027,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdMergeRequestsEventableIdResourceStateEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceStateEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceStateEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve a merge request state event',
@@ -9372,6 +10048,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdEpicsEventableIdResourceStateEventsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -9386,7 +10064,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4GroupsIdEpicsEventableIdResourceStateEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceStateEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceStateEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve an epic state event',
@@ -9404,6 +10088,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceLabelEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -9419,7 +10105,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceLabelEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceLabelEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceLabelEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve an issue label event',
@@ -9437,6 +10129,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsEventableIdResourceLabelEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -9452,7 +10146,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdMergeRequestsEventableIdResourceLabelEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceLabelEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceLabelEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve a merge request label event',
@@ -9467,6 +10167,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdEpicsEventableIdResourceLabelEventsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -9481,7 +10183,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4GroupsIdEpicsEventableIdResourceLabelEventsEventIdParams,
-      response: { 200: 'APIEntitiesResourceLabelEvent', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesResourceLabelEvent',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Resource events'],
         summary: 'Retrieve an epic label event',
@@ -9598,7 +10306,14 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdServiceAccountsUserIdPersonalAccessTokensParams,
       body: 'PostApiV4ProjectsIdServiceAccountsUserIdPersonalAccessTokensRequest',
-      response: { 201: 'APIEntitiesPersonalAccessTokenWithToken', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesPersonalAccessTokenWithToken',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
       detail: {
         tags: ['Access tokens', 'Service accounts'],
         summary: 'Create a personal access token for a project service account',
@@ -9629,7 +10344,13 @@ export const api = new Elysia()
       params:
         ApiModel.postApiV4ProjectsIdServiceAccountsUserIdPersonalAccessTokensTokenIdRotateParams,
       body: 'PostApiV4ProjectsIdServiceAccountsUserIdPersonalAccessTokensTokenIdRotateRequest',
-      response: { 201: 'APIEntitiesPersonalAccessTokenWithToken', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesPersonalAccessTokenWithToken',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Access tokens', 'Service accounts'],
         summary: 'Rotate a personal access token for a project service account',
@@ -9821,7 +10542,10 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMilestonesMilestoneIdBurndownEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
+        405: t.Void(),
       },
       detail: {
         tags: ['Milestones'],
@@ -9934,7 +10658,7 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/issues/:subscribable_id/notes', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdIssuesNoteableIdNotesParams,
     body: 'PostApiV4ProjectsIdIssuesNoteableIdNotesRequest',
-    response: { 201: 'APIEntitiesNote', 400: t.Void(), 404: t.Void() },
+    response: { 201: 'APIEntitiesIssueNoteWithCommandSummary', 400: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Notes'],
       summary: 'Create an issue note',
@@ -10512,7 +11236,14 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4GroupsIdServiceAccountsUserIdPersonalAccessTokensParams,
       body: 'PostApiV4GroupsIdServiceAccountsUserIdPersonalAccessTokensRequest',
-      response: { 201: 'APIEntitiesPersonalAccessTokenWithToken', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesPersonalAccessTokenWithToken',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
       detail: {
         tags: ['Access tokens', 'Service accounts'],
         summary: 'Create a personal access token for a group service account',
@@ -10544,7 +11275,13 @@ export const api = new Elysia()
       params:
         ApiModel.postApiV4GroupsIdServiceAccountsUserIdPersonalAccessTokensTokenIdRotateParams,
       body: 'PostApiV4GroupsIdServiceAccountsUserIdPersonalAccessTokensTokenIdRotateRequest',
-      response: { 201: 'APIEntitiesPersonalAccessTokenWithToken', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesPersonalAccessTokenWithToken',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Access tokens', 'Service accounts'],
         summary: 'Rotate a personal access token for a group service account',
@@ -10642,7 +11379,10 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdMilestonesMilestoneIdBurndownEventsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
+      405: t.Void(),
     },
     detail: {
       tags: ['Milestones'],
@@ -11734,7 +12474,7 @@ export const api = new Elysia()
   .delete('/api/v4/admin/sidekiq/queues/:queue_name', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4AdminSidekiqQueuesQueueNameParams,
     query: ApiModel.deleteApiV4AdminSidekiqQueuesQueueNameQuery,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Sidekiq'],
       summary: 'Delete jobs from a Sidekiq queue',
@@ -12353,7 +13093,7 @@ export const api = new Elysia()
       params:
         ApiModel.getApiV4PackagesTerraformModulesV1ModuleNamespaceModuleNameModuleSystemVersionsParams,
       response: {
-        200: ApiModel.getApiV4PackagesTerraformModulesV1ModuleNamespaceModuleNameModuleSystemVersionsResponse200,
+        200: 'APIEntitiesTerraformModuleVersions',
         400: t.Void(),
         403: t.Void(),
         404: t.Void(),
@@ -12635,6 +13375,21 @@ export const api = new Elysia()
     },
   })
   .get(
+    '/api/v4/projects/:project_id/packages/swift/:package_scope/:package_name',
+    ({ params }) => { throw new Error('Not implemented') },
+    {
+      params: ApiModel.getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameParams,
+      response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
+      detail: {
+        tags: ['Packages: Swift'],
+        summary: 'List all releases for a Swift package',
+        description:
+          'Lists all releases available for a package identifier, highest version first.',
+        operationId: 'getApiV4ProjectsIdPackagesSwiftPackageScopePackageName',
+      },
+    },
+  )
+  .get(
     '/api/v4/projects/:project_id/attestations/signing_certificates',
     ({ params, query }) => { throw new Error('Not implemented') },
     {
@@ -12684,7 +13439,13 @@ export const api = new Elysia()
   .put('/api/v4/suggestions/:id/apply', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4SuggestionsIdApplyParams,
     body: 'PutApiV4SuggestionsIdApplyRequest',
-    response: { 200: 'APIEntitiesSuggestion', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesSuggestion',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Suggestions'],
       summary: 'Apply a suggestion to a merge request',
@@ -12695,7 +13456,13 @@ export const api = new Elysia()
   })
   .put('/api/v4/suggestions/batch_apply', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PutApiV4SuggestionsBatchApplyRequest',
-    response: { 200: 'APIEntitiesSuggestion', 400: t.Void() },
+    response: {
+      200: ApiModel.putApiV4SuggestionsBatchApplyResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Suggestions'],
       summary: 'Apply multiple suggestions to a merge request',
@@ -12833,7 +13600,15 @@ export const api = new Elysia()
   })
   .get('/api/v4/search', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4SearchQuery,
-    response: { 200: t.Void(), 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4SearchResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      408: t.Void(),
+      429: t.Void(),
+      503: t.Void(),
+    },
     detail: {
       tags: ['Search'],
       summary: 'Search an instance',
@@ -12845,7 +13620,16 @@ export const api = new Elysia()
   .get('/api/v4/groups/:id/(-/)search', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdDashSearchParams,
     query: ApiModel.getApiV4GroupsIdDashSearchQuery,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4GroupsIdDashSearchResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      408: t.Void(),
+      429: t.Void(),
+      503: t.Void(),
+    },
     detail: {
       tags: ['Search'],
       summary: 'Search on GitLab within a group',
@@ -12857,7 +13641,16 @@ export const api = new Elysia()
   .get('/api/v4/projects/:project_id/(-/)search', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdDashSearchParams,
     query: ApiModel.getApiV4ProjectsIdDashSearchQuery,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4ProjectsIdDashSearchResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      408: t.Void(),
+      429: t.Void(),
+      503: t.Void(),
+    },
     detail: {
       tags: ['Search', 'Projects'],
       summary: 'Search a project',
@@ -12996,6 +13789,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdIssuesEventableIdResourceMilestoneEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -13029,6 +13824,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsEventableIdResourceMilestoneEventsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -13587,7 +14384,13 @@ export const api = new Elysia()
   .get('/api/v4/projects/:project_id/releases', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdReleasesParams,
     query: ApiModel.getApiV4ProjectsIdReleasesQuery,
-    response: { 200: ApiModel.getApiV4ProjectsIdReleasesResponse200, 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4ProjectsIdReleasesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Releases'],
       summary: 'List all releases in a project',
@@ -13995,6 +14798,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdCustomAttributesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -14006,7 +14811,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/custom_attributes/:key', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdCustomAttributesKeyParams,
-    response: { 200: 'APIEntitiesCustomAttribute', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCustomAttribute',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Retrieve a custom attribute for a project',
@@ -14017,7 +14828,13 @@ export const api = new Elysia()
   .put('/api/v4/projects/:project_id/custom_attributes/:key', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4ProjectsIdCustomAttributesKeyParams,
     body: 'PutApiV4ProjectsIdCustomAttributesKeyRequest',
-    response: { 200: 'APIEntitiesCustomAttribute', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCustomAttribute',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Creates or updates a custom attribute for a project',
@@ -14028,7 +14845,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/projects/:project_id/custom_attributes/:key', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4ProjectsIdCustomAttributesKeyParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Delete a custom attribute for a project',
@@ -14445,7 +15262,10 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdAuditEventsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
+      429: t.Void(),
     },
     detail: {
       tags: ['Projects'],
@@ -14457,7 +15277,14 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/audit_events/:audit_event_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdAuditEventsAuditEventIdParams,
-    response: { 200: 'APIEntitiesAuditEvent', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesAuditEvent',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Projects'],
       summary: 'Retrieve a project audit event',
@@ -14866,7 +15693,7 @@ export const api = new Elysia()
     },
   )
   .post('/api/v4/projects/import/authorize', () => { throw new Error('Not implemented') }, {
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Project import'],
       summary: 'Workhorse authorize the project import upload',
@@ -14950,7 +15777,7 @@ export const api = new Elysia()
     },
   })
   .post('/api/v4/projects/import-relation/authorize', () => { throw new Error('Not implemented') }, {
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Project import'],
       summary: 'Authorize project relation import',
@@ -15285,14 +16112,19 @@ export const api = new Elysia()
       tags: ['Project import'],
       summary: 'Retrieve the status of an relations export for a project',
       description:
-        'Retrieves the status of a relations export for a project. The `status` is one of `-2` (pending), `0` (started), `1` (finished), or `-1` (failed). The instance must meet the direct transfer prerequisites, including the `bulk_import_enabled` application setting. If the setting is disabled, a `404` is returned. This endpoint cannot be used with the file-based group import and export API.',
+        'Retrieves the status of a relations export for a project. The `status` is one of `-2` (pending), `0` (started), `1` (finished), or `-1` (failed). The instance must meet the direct transfer prerequisites, including the `bulk_import_enabled` application setting. If the setting is disabled, a `404` is returned. This endpoint cannot be used with the file-based group import and export API. Without `relation`, returns a list with the status of each relation. With `relation`, returns the status of that relation as a single object.',
       operationId: 'getApiV4ProjectsIdExportRelationsStatus',
     },
   })
   .get('/api/v4/projects/:project_id/events', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdEventsParams,
     query: ApiModel.getApiV4ProjectsIdEventsQuery,
-    response: { 200: ApiModel.getApiV4ProjectsIdEventsResponse200, 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4ProjectsIdEventsResponse200,
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Events'],
       summary: 'List all visible events for a project',
@@ -15713,7 +16545,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/avatar', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdAvatarParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Avatars'],
       summary: 'Download a project avatar',
@@ -15965,6 +16797,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdPackagesPackageIdPackageFilesResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -16007,7 +16841,13 @@ export const api = new Elysia()
   )
   .post('/api/v4/organizations', ({ body }) => { throw new Error('Not implemented') }, {
     body: ApiModel.postApiV4OrganizationsBody,
-    response: { 201: 'APIEntitiesOrganizationsOrganization', 400: t.Void() },
+    response: {
+      201: 'APIEntitiesOrganizationsOrganization',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Organizations'],
       summary: 'Create an organization',
@@ -16150,7 +16990,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/offline_exports', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4OfflineExportsQuery,
-    response: { 200: ApiModel.getApiV4OfflineExportsResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4OfflineExportsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Offline transfers'],
       summary: 'List all offline transfer exports',
@@ -16161,7 +17007,15 @@ export const api = new Elysia()
   })
   .post('/api/v4/offline_exports', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4OfflineExportsRequest',
-    response: { 201: t.Void(), 400: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Offline transfers'],
       summary: 'Start a new offline transfer export',
@@ -16172,7 +17026,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/offline_exports/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4OfflineExportsIdParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Offline transfers'],
       summary: 'Get offline transfer export details',
@@ -16892,7 +17746,13 @@ export const api = new Elysia()
   .put('/api/v4/namespaces/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4NamespacesIdParams,
     body: 'PutApiV4NamespacesIdRequest',
-    response: { 200: 'APIEntitiesNamespace', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesNamespace',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Namespaces'],
       summary: 'Update a namespace',
@@ -16902,7 +17762,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/namespaces/:id/gitlab_subscription', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4NamespacesIdGitlabSubscriptionParams,
-    response: { 200: 'APIEntitiesGitlabSubscription', 404: t.Void() },
+    response: {
+      200: 'APIEntitiesGitlabSubscription',
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Namespaces'],
       summary: 'Retrieve namespace subscription',
@@ -17128,6 +17994,8 @@ export const api = new Elysia()
       response: {
         200: ApiModel.getApiV4ProjectsIdMergeRequestsMergeRequestIidVersionsResponse200,
         400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
         404: t.Void(),
       },
       detail: {
@@ -17179,7 +18047,14 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalsParams,
       body: 'PostApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalsRequest',
-      response: { 201: 'APIEntitiesApprovalState', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesApprovalState',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+        422: t.Void(),
+      },
       detail: {
         tags: ['Merge request approvals'],
         summary: 'Change approval-related configuration',
@@ -17249,7 +18124,12 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdMergeRequestsMergeRequestIidApprovalStateParams,
-      response: { 200: 'APIEntitiesMergeRequestApprovalState', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesMergeRequestApprovalState',
+        400: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Merge request approvals'],
         summary: 'Retrieve approval details for a merge request',
@@ -17996,7 +18876,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/members/:member_id/override', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdMembersUserIdOverrideParams,
-    response: { 201: 'APIEntitiesMember', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesMember',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Members'],
       summary: 'Set override flag for a member of a group',
@@ -18007,7 +18893,13 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/members/:member_id/override', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdMembersUserIdOverrideParams,
-    response: { 200: 'APIEntitiesMember', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesMember',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Members'],
       summary: 'Remove an LDAP access level override',
@@ -18018,7 +18910,7 @@ export const api = new Elysia()
   })
   .put('/api/v4/groups/:id/members/:member_id/approve', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdMembersMemberIdApproveParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Members'],
       summary: 'Approve a group member',
@@ -18029,7 +18921,7 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/members/approve_all', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdMembersApproveAllParams,
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Members'],
       summary: 'Approve all pending group members',
@@ -18044,6 +18936,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdPendingMembersResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -18060,7 +18954,10 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdBillableMembersResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
+      429: t.Void(),
     },
     detail: {
       tags: ['Groups'],
@@ -18073,7 +18970,14 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/members/:member_id/state', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdMembersUserIdStateParams,
     body: 'PutApiV4GroupsIdMembersUserIdStateRequest',
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      200: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Members'],
       summary: 'Update group membership state for a user',
@@ -18088,6 +18992,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdBillableMembersUserIdMembershipsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -18104,6 +19010,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdBillableMembersUserIdIndirectResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -18116,7 +19024,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/billable_members/:user_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdBillableMembersUserIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Members'],
       summary: 'Remove a billable member from a group',
@@ -18404,7 +19319,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/ci/lint', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdCiLintParams,
     body: 'PostApiV4ProjectsIdCiLintRequest',
-    response: { 200: 'APIEntitiesCiLintResult', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCiLintResult',
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['CI lint'],
       summary: 'Validate a CI/CD configuration',
@@ -18415,7 +19336,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/keys/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4KeysIdParams,
-    response: { 200: 'APIEntitiesSSHKeyWithUser', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesSSHKeyWithUser',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Keys'],
       summary: 'Retrieve user by SSH key ID',
@@ -18425,7 +19352,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/keys', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4KeysQuery,
-    response: { 200: 'APIEntitiesSSHKeyWithUser', 400: t.Void() },
+    response: {
+      200: 'APIEntitiesSSHKeyWithUser',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Keys'],
       summary: 'Retrieve user by SSH key fingerprint',
@@ -18749,7 +19682,7 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.postApiV4ProjectsIdIssuesIssueIidMetricImagesAuthorizeParams,
-      response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Metric images'],
         summary: 'Authorize metric image upload',
@@ -18763,6 +19696,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdIssuesIssueIidMetricImagesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -18778,7 +19713,13 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdIssuesIssueIidMetricImagesParams,
       body: ApiModel.postApiV4ProjectsIdIssuesIssueIidMetricImagesBody,
-      response: { 201: 'APIEntitiesIssuableMetricImage', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesIssuableMetricImage',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Metric images'],
         summary: 'Upload a metric image for an incident',
@@ -18794,7 +19735,13 @@ export const api = new Elysia()
     {
       params: ApiModel.putApiV4ProjectsIdIssuesIssueIidMetricImagesMetricImageIdParams,
       body: 'PutApiV4ProjectsIdIssuesIssueIidMetricImagesMetricImageIdRequest',
-      response: { 200: 'APIEntitiesIssuableMetricImage', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesIssuableMetricImage',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Metric images'],
         summary: 'Update a metric image for an incident',
@@ -18808,7 +19755,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.deleteApiV4ProjectsIdIssuesIssueIidMetricImagesMetricImageIdParams,
-      response: { 200: 'APIEntitiesIssuableMetricImage', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesIssuableMetricImage',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Metric images'],
         summary: 'Delete a metric image from an incident',
@@ -18879,6 +19832,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdInvitationsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -18892,7 +19847,13 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/invitations', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdInvitationsParams,
     body: 'PostApiV4GroupsIdInvitationsRequest',
-    response: { 201: 'APIEntitiesInvitation', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesInvitation',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Invitations'],
       summary: 'Add a member to a group',
@@ -18904,7 +19865,13 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/invitations/:email', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdInvitationsEmailParams,
     body: 'PutApiV4GroupsIdInvitationsEmailRequest',
-    response: { 200: 'APIEntitiesInvitation', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesInvitation',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Invitations'],
       summary: 'Update an invitation to a group',
@@ -18928,6 +19895,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdInvitationsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -18941,7 +19910,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/invitations', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdInvitationsParams,
     body: 'PostApiV4ProjectsIdInvitationsRequest',
-    response: { 201: 'APIEntitiesInvitation', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesInvitation',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Invitations'],
       summary: 'Add a member to a project',
@@ -18953,7 +19928,13 @@ export const api = new Elysia()
   .put('/api/v4/projects/:project_id/invitations/:email', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4ProjectsIdInvitationsEmailParams,
     body: 'PutApiV4ProjectsIdInvitationsEmailRequest',
-    response: { 200: 'APIEntitiesInvitation', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesInvitation',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Invitations'],
       summary: 'Update an invitation to a project',
@@ -19080,7 +20061,7 @@ export const api = new Elysia()
     },
   })
   .post('/api/v4/integrations/slack/options', () => { throw new Error('Not implemented') }, {
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void() },
     detail: {
       tags: ['Integrations', 'Internal operations'],
       summary: 'Get Slack interactive component options',
@@ -19089,7 +20070,7 @@ export const api = new Elysia()
     },
   })
   .post('/api/v4/integrations/slack/interactions', () => { throw new Error('Not implemented') }, {
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void() },
     detail: {
       tags: ['Integrations', 'Internal operations'],
       summary: 'Process Slack interaction events',
@@ -22132,7 +23113,13 @@ export const api = new Elysia()
   .get('/api/v4/groups/:id/variables', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdVariablesParams,
     query: ApiModel.getApiV4GroupsIdVariablesQuery,
-    response: { 200: ApiModel.getApiV4GroupsIdVariablesResponse200, 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4GroupsIdVariablesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['CI variables'],
       summary: 'List all group variables',
@@ -22188,7 +23175,14 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/placeholder_reassignments', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdPlaceholderReassignmentsParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      200: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+    },
     detail: {
       tags: ['Groups'],
       summary: 'Retrieve pending reassignments',
@@ -22200,7 +23194,15 @@ export const api = new Elysia()
   .post('/api/v4/groups/:id/placeholder_reassignments', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdPlaceholderReassignmentsParams,
     body: ApiModel.postApiV4GroupsIdPlaceholderReassignmentsBody,
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      201: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      422: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Groups'],
       summary: 'Reassign placeholders',
@@ -22210,7 +23212,7 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/placeholder_reassignments/authorize', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdPlaceholderReassignmentsAuthorizeParams,
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Groups'],
       summary: 'Workhorse authorization for the reassignment CSV file',
@@ -22237,7 +23239,7 @@ export const api = new Elysia()
     },
   })
   .post('/api/v4/groups/import/authorize', () => { throw new Error('Not implemented') }, {
-    response: { 201: t.Void(), 400: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Group import and export'],
       summary: 'Workhorse authorize the group import upload',
@@ -22354,7 +23356,7 @@ export const api = new Elysia()
       tags: ['Group import and export'],
       summary: 'Retrieve the status of an relations export for a group',
       description:
-        'Retrieves the status of a relations export for a group. The status is one of `0` (started), `1` (finished), or `-1` (failed).',
+        'Retrieves the status of a relations export for a group. The status is one of `0` (started), `1` (finished), or `-1` (failed). Without `relation`, returns a list with the status of each relation. With `relation`, returns the status of that relation as a single object.',
       operationId: 'getApiV4GroupsIdExportRelationsStatus',
     },
   })
@@ -22532,7 +23534,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/avatar', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdAvatarParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Avatars'],
       summary: 'Download a group avatar',
@@ -22622,7 +23624,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/packages/go/:module_name/@v/list', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdPackagesGoModuleNameVListParams,
-    response: { 200: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 200: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Packages'],
       summary: 'List',
@@ -22653,12 +23655,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/geo/repositories/:gl_repository/pipeline_refs', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GeoRepositoriesGlRepositoryPipelineRefsParams,
-    response: {
-      200: ApiModel.getApiV4GeoRepositoriesGlRepositoryPipelineRefsResponse200,
-      400: t.Void(),
-      401: t.Void(),
-      404: t.Void(),
-    },
+    response: { 200: 'APIEntitiesGeoPipelineRefs', 400: t.Void(), 401: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Geo'],
       summary: 'List all pipeline refs for a project',
@@ -22687,48 +23684,6 @@ export const api = new Elysia()
       description:
         'Creates a report on the primary site of resources that persistently fail verification on a secondary site.',
       operationId: 'postApiV4GeoFailures',
-    },
-  })
-  .post('/api/v4/geo/proxy_git_ssh/info_refs_upload_pack', ({ body }) => { throw new Error('Not implemented') }, {
-    body: 'PostApiV4GeoProxyGitSshInfoRefsUploadPackRequest',
-    response: { 200: t.Void(), 400: t.Void(), 401: t.Void() },
-    detail: {
-      tags: ['Geo'],
-      summary: 'Proxy a git-upload-pack info/refs request to the primary site',
-      description:
-        'Proxies a git-upload-pack info/refs request from a secondary site to the primary site.',
-      operationId: 'postApiV4GeoProxyGitSshInfoRefsUploadPack',
-    },
-  })
-  .post('/api/v4/geo/proxy_git_ssh/upload_pack', ({ body }) => { throw new Error('Not implemented') }, {
-    body: 'PostApiV4GeoProxyGitSshUploadPackRequest',
-    response: { 200: t.Void(), 400: t.Void(), 401: t.Void() },
-    detail: {
-      tags: ['Geo'],
-      summary: 'Proxy a git-upload-pack request to the primary site',
-      description: 'Proxies a git-upload-pack request from a secondary site to the primary site.',
-      operationId: 'postApiV4GeoProxyGitSshUploadPack',
-    },
-  })
-  .post('/api/v4/geo/proxy_git_ssh/info_refs_receive_pack', ({ body }) => { throw new Error('Not implemented') }, {
-    body: 'PostApiV4GeoProxyGitSshInfoRefsReceivePackRequest',
-    response: { 200: t.Void(), 400: t.Void(), 401: t.Void() },
-    detail: {
-      tags: ['Geo'],
-      summary: 'Proxy a git-receive-pack info/refs request to the primary site',
-      description:
-        'Proxies a git-receive-pack info/refs request from a secondary site to the primary site.',
-      operationId: 'postApiV4GeoProxyGitSshInfoRefsReceivePack',
-    },
-  })
-  .post('/api/v4/geo/proxy_git_ssh/receive_pack', ({ body }) => { throw new Error('Not implemented') }, {
-    body: 'PostApiV4GeoProxyGitSshReceivePackRequest',
-    response: { 200: t.Void(), 400: t.Void(), 401: t.Void() },
-    detail: {
-      tags: ['Geo'],
-      summary: 'Proxy a git-receive-pack request to the primary site',
-      description: 'Proxies a git-receive-pack request from a secondary site to the primary site.',
-      operationId: 'postApiV4GeoProxyGitSshReceivePack',
     },
   })
   .post('/api/v4/geo/node_proxy/:id/graphql', ({ params }) => { throw new Error('Not implemented') }, {
@@ -23062,7 +24017,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/features/:name', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4FeaturesNameParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Features'],
       summary: 'Delete a feature',
@@ -23285,7 +24240,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/error_tracking/settings', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdErrorTrackingSettingsParams,
-    response: { 200: 'APIEntitiesErrorTrackingProjectSetting', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesErrorTrackingProjectSetting',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Error tracking'],
       summary: 'Retrieve Error Tracking settings for a project',
@@ -23332,6 +24293,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdErrorTrackingClientKeysResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -23343,7 +24306,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/error_tracking/client_keys', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdErrorTrackingClientKeysParams,
-    response: { 201: 'APIEntitiesErrorTrackingClientKey', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesErrorTrackingClientKey',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Error tracking'],
       summary: 'Create a client key',
@@ -23684,7 +24653,13 @@ export const api = new Elysia()
     {
       params: ApiModel.postApiV4ProjectsIdDeploymentsDeploymentIdApprovalParams,
       body: 'PostApiV4ProjectsIdDeploymentsDeploymentIdApprovalRequest',
-      response: { 201: 'APIEntitiesDeploymentsApproval', 400: t.Void(), 404: t.Void() },
+      response: {
+        201: 'APIEntitiesDeploymentsApproval',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Deploy resources'],
         summary: 'Approve or reject a deployment',
@@ -25860,6 +26835,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdClusterAgentsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -25873,7 +26850,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/cluster_agents', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdClusterAgentsParams,
     body: 'PostApiV4ProjectsIdClusterAgentsRequest',
-    response: { 201: 'APIEntitiesClustersAgent', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesClustersAgent',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Cluster agents'],
       summary: 'Create an agent',
@@ -25884,7 +26867,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/cluster_agents/:agent_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdClusterAgentsAgentIdParams,
-    response: { 200: 'APIEntitiesClustersAgent', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesClustersAgent',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Cluster agents'],
       summary: 'Retrieve details on an agent',
@@ -25895,7 +26884,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/projects/:project_id/cluster_agents/:agent_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4ProjectsIdClusterAgentsAgentIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Cluster agents'],
       summary: 'Delete an agent',
@@ -25910,6 +26906,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdClusterAgentsAgentIdTokensResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -25923,7 +26921,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/cluster_agents/:agent_id/tokens', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdClusterAgentsAgentIdTokensParams,
     body: 'PostApiV4ProjectsIdClusterAgentsAgentIdTokensRequest',
-    response: { 201: 'APIEntitiesClustersAgentTokenWithToken', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesClustersAgentTokenWithToken',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Cluster agents'],
       summary: 'Create an agent token',
@@ -25937,7 +26941,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdClusterAgentsAgentIdTokensTokenIdParams,
-      response: { 200: 'APIEntitiesClustersAgentToken', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesClustersAgentToken',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Cluster agents'],
         summary: 'Retrieve an agent token',
@@ -25952,7 +26962,7 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.deleteApiV4ProjectsIdClusterAgentsAgentIdTokensTokenIdParams,
-      response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+      response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
       detail: {
         tags: ['Cluster agents'],
         summary: 'Revoke an agent token',
@@ -25979,6 +26989,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdVariablesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -26672,6 +27684,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdSecureFilesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -27389,7 +28403,7 @@ export const api = new Elysia()
     },
   })
   .get('/api/v4/job/allowed_agents', () => { throw new Error('Not implemented') }, {
-    response: { 200: 'APIEntitiesCiJob', 400: t.Void(), 401: t.Void(), 404: t.Void() },
+    response: { 200: 'APIEntitiesCiAllowedAgents', 400: t.Void(), 401: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Agents'],
       summary: 'List all GitLab agents for Kubernetes by job token',
@@ -27403,6 +28417,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdCustomAttributesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -27414,7 +28430,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/custom_attributes/:key', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdCustomAttributesKeyParams,
-    response: { 200: 'APIEntitiesCustomAttribute', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCustomAttribute',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Retrieve a custom attribute for a group',
@@ -27425,7 +28447,13 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/custom_attributes/:key', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdCustomAttributesKeyParams,
     body: 'PutApiV4GroupsIdCustomAttributesKeyRequest',
-    response: { 200: 'APIEntitiesCustomAttribute', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesCustomAttribute',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Creates or updates a custom attribute for a group',
@@ -27436,7 +28464,7 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/custom_attributes/:key', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdCustomAttributesKeyParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 204: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Custom attributes'],
       summary: 'Delete a custom attribute for a group',
@@ -27712,7 +28740,7 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/ldap_sync', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdLdapSyncParams,
-    response: { 201: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: { 201: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void(), 404: t.Void() },
     detail: {
       tags: ['LDAP'],
       summary: 'Sync a group with LDAP',
@@ -27727,7 +28755,10 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdAuditEventsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
+      429: t.Void(),
     },
     detail: {
       tags: ['Audit events'],
@@ -27738,7 +28769,14 @@ export const api = new Elysia()
   })
   .get('/api/v4/groups/:id/audit_events/:audit_event_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdAuditEventsAuditEventIdParams,
-    response: { 200: 'APIEntitiesAuditEvent', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesAuditEvent',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Groups'],
       summary: 'Retrieve a group audit event',
@@ -27750,7 +28788,13 @@ export const api = new Elysia()
   .get('/api/v4/groups/:id/saml_users', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4GroupsIdSamlUsersParams,
     query: ApiModel.getApiV4GroupsIdSamlUsersQuery,
-    response: { 200: ApiModel.getApiV4GroupsIdSamlUsersResponse200, 400: t.Void(), 404: t.Void() },
+    response: {
+      200: ApiModel.getApiV4GroupsIdSamlUsersResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Groups'],
       summary: 'List all SAML users',
@@ -27765,6 +28809,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdProvisionedUsersResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -29187,7 +30233,12 @@ export const api = new Elysia()
   })
   .get('/api/v4/admin/ci/variables', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4AdminCiVariablesQuery,
-    response: { 200: ApiModel.getApiV4AdminCiVariablesResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4AdminCiVariablesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+    },
     detail: {
       tags: ['CI variables'],
       summary: 'List all instance variables',
@@ -29437,6 +30488,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4GroupsIdAccessRequestsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -29449,7 +30502,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/groups/:id/access_requests', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4GroupsIdAccessRequestsParams,
-    response: { 200: 'APIEntitiesAccessRequester', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesAccessRequester',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Access requests'],
       summary: 'Request access to a group',
@@ -29460,7 +30519,13 @@ export const api = new Elysia()
   .put('/api/v4/groups/:id/access_requests/:user_id/approve', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4GroupsIdAccessRequestsUserIdApproveParams,
     body: 'PutApiV4GroupsIdAccessRequestsUserIdApproveRequest',
-    response: { 201: 'APIEntitiesMember', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesMember',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Access requests'],
       summary: 'Approve an access request',
@@ -29470,7 +30535,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/access_requests/:user_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdAccessRequestsUserIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Access requests'],
       summary: 'Deny an access request',
@@ -29484,6 +30556,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdAccessRequestsResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -29496,7 +30570,13 @@ export const api = new Elysia()
   })
   .post('/api/v4/projects/:project_id/access_requests', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdAccessRequestsParams,
-    response: { 200: 'APIEntitiesAccessRequester', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesAccessRequester',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Access requests'],
       summary: 'Request access to a project',
@@ -29507,7 +30587,13 @@ export const api = new Elysia()
   .put('/api/v4/projects/:project_id/access_requests/:user_id/approve', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4ProjectsIdAccessRequestsUserIdApproveParams,
     body: 'PutApiV4ProjectsIdAccessRequestsUserIdApproveRequest',
-    response: { 201: 'APIEntitiesMember', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesMember',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Access requests'],
       summary: 'Approve an access request',
@@ -29517,7 +30603,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/projects/:project_id/access_requests/:user_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4ProjectsIdAccessRequestsUserIdParams,
-    response: { 204: t.Void(), 400: t.Void(), 404: t.Void() },
+    response: {
+      204: t.Void(),
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Access requests'],
       summary: 'Deny an access request',

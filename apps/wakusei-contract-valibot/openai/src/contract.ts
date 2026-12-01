@@ -1,6 +1,7 @@
 import { oc } from '@orpc/contract'
 import * as v from 'valibot'
 import {
+  AccessProgramsUpdateParamSchema,
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
   AgentEnvironmentListResourceSchema,
@@ -1195,7 +1196,9 @@ export const contract = {
       path: '/evals',
       tags: ['Evals'],
       summary: 'List evals',
-      description: 'List evaluations for a project.\n',
+      description:
+        'List evaluations for a project.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'A list of evals',
     })
     .input(
@@ -1229,7 +1232,8 @@ export const contract = {
       tags: ['Evals'],
       summary: 'Create eval',
       description:
-        "Create the structure of an evaluation that can be used to test a model's performance.\nAn evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.\nFor more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).\n",
+        "Create the structure of an evaluation that can be used to test a model's performance.\nAn evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.\nFor more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+      deprecated: true,
       successStatus: 201,
     })
     .input(CreateEvalRequestSchema)
@@ -1240,7 +1244,9 @@ export const contract = {
       path: '/evals/{eval_id}',
       tags: ['Evals'],
       summary: 'Get an eval',
-      description: 'Get an evaluation by ID.\n',
+      description:
+        'Get an evaluation by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'The evaluation',
     })
     .input(v.object({ eval_id: v.string() }))
@@ -1251,7 +1257,9 @@ export const contract = {
       path: '/evals/{eval_id}',
       tags: ['Evals'],
       summary: 'Update an eval',
-      description: 'Update certain properties of an evaluation.\n',
+      description:
+        'Update certain properties of an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'The updated evaluation',
     })
     .input(
@@ -1268,7 +1276,9 @@ export const contract = {
       path: '/evals/{eval_id}',
       tags: ['Evals'],
       summary: 'Delete an eval',
-      description: 'Delete an evaluation.\n',
+      description:
+        'Delete an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'Successfully deleted the evaluation.',
     })
     .input(v.object({ eval_id: v.string() }))
@@ -1285,7 +1295,9 @@ export const contract = {
       path: '/evals/{eval_id}/runs',
       tags: ['Evals'],
       summary: 'Get eval runs',
-      description: 'Get a list of runs for an evaluation.\n',
+      description:
+        'Get a list of runs for an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'A list of runs for the evaluation',
     })
     .input(
@@ -1322,7 +1334,8 @@ export const contract = {
       tags: ['Evals'],
       summary: 'Create eval run',
       description:
-        'Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.\n',
+        'Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successStatus: 201,
       successDescription: 'Successfully created a run for the evaluation',
     })
@@ -1348,7 +1361,9 @@ export const contract = {
       path: '/evals/{eval_id}/runs/{run_id}',
       tags: ['Evals'],
       summary: 'Get an eval run',
-      description: 'Get an evaluation run by ID.\n',
+      description:
+        'Get an evaluation run by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'The evaluation run',
     })
     .input(v.object({ eval_id: v.string(), run_id: v.string() }))
@@ -1359,7 +1374,9 @@ export const contract = {
       path: '/evals/{eval_id}/runs/{run_id}',
       tags: ['Evals'],
       summary: 'Delete eval run',
-      description: 'Delete an eval run.\n',
+      description:
+        'Delete an eval run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'Successfully deleted the eval run',
     })
     .input(v.object({ eval_id: v.string(), run_id: v.string() }))
@@ -1381,7 +1398,9 @@ export const contract = {
       path: '/evals/{eval_id}/runs/{run_id}/cancel',
       tags: ['Evals'],
       summary: 'Cancel eval run',
-      description: 'Cancel an ongoing evaluation run.\n',
+      description:
+        'Cancel an ongoing evaluation run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'The canceled eval run object',
     })
     .input(v.object({ eval_id: v.string(), run_id: v.string() }))
@@ -1392,7 +1411,9 @@ export const contract = {
       path: '/evals/{eval_id}/runs/{run_id}/output_items',
       tags: ['Evals'],
       summary: 'Get eval run output items',
-      description: 'Get a list of output items for an evaluation run.\n',
+      description:
+        'Get a list of output items for an evaluation run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'A list of output items for the evaluation run',
     })
     .input(
@@ -1427,7 +1448,9 @@ export const contract = {
       path: '/evals/{eval_id}/runs/{run_id}/output_items/{output_item_id}',
       tags: ['Evals'],
       summary: 'Get an output item of an eval run',
-      description: 'Get an evaluation run output item by ID.\n',
+      description:
+        'Get an evaluation run output item by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       successDescription: 'The evaluation run output item',
     })
     .input(v.object({ eval_id: v.string(), run_id: v.string(), output_item_id: v.string() }))
@@ -8823,6 +8846,14 @@ export const contract = {
     .input(
       v.object({
         session_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+        access_programs: v.optional(
+          v.pipe(
+            v.union([AccessProgramsUpdateParamSchema, v.null()]),
+            v.description(
+              'Cyber program for subsequent turns. Send null to restore the model default.',
+            ),
+          ),
+        ),
         prompt_cache_options: v.optional(
           v.pipe(
             v.union([PromptCacheOptionsParam2Schema, v.null()]),

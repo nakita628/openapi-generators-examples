@@ -1,0 +1,63 @@
+import { injectMutation, mutationOptions } from '@tanstack/angular-query'
+import type { CreateMutationOptions } from '@tanstack/angular-query'
+import { client } from '../lib'
+
+export function getCallbackKey() {
+  return ['callback'] as const
+}
+
+export function getPostCallbackMutationKey() {
+  return ['callback', '/callback', 'POST'] as const
+}
+
+export function getPostCallbackMutationOptions<
+  TError = Exclude<Awaited<ReturnType<typeof client.callback.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<Awaited<ReturnType<typeof client.callback.post>>, { error: null }>['data'],
+    TError,
+    {
+      body: Parameters<typeof client.callback.post>[0]
+      options?: Parameters<typeof client.callback.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostCallbackMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.callback.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function injectPostCallback<
+  TError = Exclude<Awaited<ReturnType<typeof client.callback.post>>['error'], null>,
+  TOnMutateResult = unknown,
+>(
+  options?: () => {
+    mutation?: Omit<
+      CreateMutationOptions<
+        Extract<Awaited<ReturnType<typeof client.callback.post>>, { error: null }>['data'],
+        TError,
+        {
+          body: Parameters<typeof client.callback.post>[0]
+          options?: Parameters<typeof client.callback.post>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+) {
+  return injectMutation(() => {
+    const { mutation } = options?.() ?? {}
+    const mutationDefaults = getPostCallbackMutationOptions<TError, TOnMutateResult>()
+    return {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    }
+  })
+}

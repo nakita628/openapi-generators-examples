@@ -1726,7 +1726,7 @@ export const APIEntitiesGroupSchema = z.object({
   duo_code_review_decisions_enabled: z.string().exactOptional(),
   web_based_commit_signing_enabled: z.string().exactOptional(),
   allow_personal_snippets: z.string().exactOptional(),
-  duo_namespace_access_rules: z.string().exactOptional(),
+  duo_namespace_access_rules: z.array(z.object({})).exactOptional(),
   built_in_project_templates_enabled: z.boolean().exactOptional(),
   lock_built_in_project_templates_enabled: z.boolean().exactOptional(),
 })
@@ -1984,6 +1984,7 @@ export const APIEntitiesProjectIdentitySchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -2518,8 +2519,8 @@ export const VulnerabilitiesFindingEntitySchema = z.object({
   request: VulnerabilitiesRequestEntitySchema.exactOptional(),
   response: VulnerabilitiesResponseEntitySchema.exactOptional(),
   evidence_source: z.string().exactOptional(),
-  supporting_messages: z.string().exactOptional(),
-  assets: z.string().exactOptional(),
+  supporting_messages: z.array(z.object({})).nullable().exactOptional(),
+  assets: z.array(z.object({})).exactOptional(),
   details: z.string().exactOptional(),
   state: z.string().exactOptional(),
   scan: z.string().exactOptional(),
@@ -4779,17 +4780,17 @@ export const APIEntitiesGeoSiteStatusSchema = z.object({
   vulnerability_export_uploads_verified_in_percentage: z.string().exactOptional(),
   vulnerability_remediation_uploads_synced_in_percentage: z.string().exactOptional(),
   vulnerability_remediation_uploads_verified_in_percentage: z.string().exactOptional(),
-  ai_vectorizable_file_uploads_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_checksum_total_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_checksummed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_checksum_failed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_synced_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_failed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_registry_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_verification_total_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_verified_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_verification_failed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_oldest_unsynced_time: z.int().exactOptional(),
+  ai_vectorizable_file_uploads_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_synced_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_failed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_registry_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_verified_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
   ai_vectorizable_file_uploads_synced_in_percentage: z
     .string()
     .meta({ examples: ['0.00%'] })
@@ -5451,17 +5452,17 @@ export const APIEntitiesGeoNodeStatusSchema = z.object({
   vulnerability_export_uploads_verified_in_percentage: z.string().exactOptional(),
   vulnerability_remediation_uploads_synced_in_percentage: z.string().exactOptional(),
   vulnerability_remediation_uploads_verified_in_percentage: z.string().exactOptional(),
-  ai_vectorizable_file_uploads_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_checksum_total_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_checksummed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_checksum_failed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_synced_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_failed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_registry_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_verification_total_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_verified_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_verification_failed_count: z.int().exactOptional(),
-  ai_vectorizable_file_uploads_oldest_unsynced_time: z.int().exactOptional(),
+  ai_vectorizable_file_uploads_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_checksum_total_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_checksummed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_checksum_failed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_synced_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_failed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_registry_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_verification_total_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_verified_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_verification_failed_count: z.int().nullable().exactOptional(),
+  ai_vectorizable_file_uploads_oldest_unsynced_time: z.int().nullable().exactOptional(),
   ai_vectorizable_file_uploads_synced_in_percentage: z
     .string()
     .meta({ examples: ['0.00%'] })
@@ -6237,10 +6238,12 @@ export type APIEntitiesEpicIssueLinkSchema = z.infer<typeof APIEntitiesEpicIssue
 export const APIEntitiesDoraMetricSchema = z.object({
   date: z.iso
     .date()
+    .nullable()
     .meta({ examples: ['2021-03-01'] })
     .exactOptional(),
   value: z
     .number()
+    .nullable()
     .meta({ examples: [3] })
     .exactOptional(),
 })
@@ -7673,6 +7676,7 @@ export const APIEntitiesBasicProjectDetailsSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -8002,6 +8006,22 @@ export type APIEntitiesMlMlflowRegisteredModelSchema = z.infer<
   typeof APIEntitiesMlMlflowRegisteredModelSchema
 >
 
+export const APIEntitiesMlMlflowGetRegisteredModelSchema = z.object({
+  registered_model: APIEntitiesMlMlflowRegisteredModelSchema.exactOptional(),
+})
+
+export type APIEntitiesMlMlflowGetRegisteredModelSchema = z.infer<
+  typeof APIEntitiesMlMlflowGetRegisteredModelSchema
+>
+
+export const APIEntitiesMlMlflowGetLatestVersionsSchema = z.object({
+  model_versions: z.array(APIEntitiesMlMlflowModelVersionSchema).exactOptional(),
+})
+
+export type APIEntitiesMlMlflowGetLatestVersionsSchema = z.infer<
+  typeof APIEntitiesMlMlflowGetLatestVersionsSchema
+>
+
 export const APIEntitiesMlMlflowListRegisteredModelsSchema = z.object({
   registered_models: z.array(APIEntitiesMlMlflowRegisteredModelSchema).exactOptional(),
   next_page_token: z.string().exactOptional(),
@@ -8009,6 +8029,14 @@ export const APIEntitiesMlMlflowListRegisteredModelsSchema = z.object({
 
 export type APIEntitiesMlMlflowListRegisteredModelsSchema = z.infer<
   typeof APIEntitiesMlMlflowListRegisteredModelsSchema
+>
+
+export const APIEntitiesMlMlflowGetModelVersionSchema = z.object({
+  model_version: APIEntitiesMlMlflowModelVersionSchema.exactOptional(),
+})
+
+export type APIEntitiesMlMlflowGetModelVersionSchema = z.infer<
+  typeof APIEntitiesMlMlflowGetModelVersionSchema
 >
 
 export const APIEntitiesMlMlflowRunInfoSchema = z.object({
@@ -9879,6 +9907,7 @@ export const APIEntitiesApplicationSettingSchema = z.object({
   gitlab_product_usage_data_enabled: z.string().exactOptional(),
   push_event_hooks_limit: z.string().exactOptional(),
   push_event_activities_limit: z.string().exactOptional(),
+  max_refs_per_push: z.string().exactOptional(),
   custom_http_clone_url_root: z.string().exactOptional(),
   snippet_size_limit: z.string().exactOptional(),
   description_and_note_max_size: z.string().exactOptional(),
@@ -9898,6 +9927,7 @@ export const APIEntitiesApplicationSettingSchema = z.object({
   merge_requests_merge_ref_limit: z.string().exactOptional(),
   merge_requests_rebase_limit: z.string().exactOptional(),
   draft_notes_create_limit: z.string().exactOptional(),
+  notes_update_limit: z.string().exactOptional(),
   markdown_upload_limit_megabytes_per_day: z.string().exactOptional(),
   pages_domain_create_limit: z.string().exactOptional(),
   pages_domain_verify_limit: z.string().exactOptional(),
@@ -10231,6 +10261,7 @@ export const APIEntitiesApplicationSettingSchema = z.object({
   orbit_auto_index_root_namespace: z.string().exactOptional(),
   orbit_dap_enabled_by_default: z.string().exactOptional(),
   epic_move_list_limit: z.string().exactOptional(),
+  preview_billable_user_change_limit: z.string().exactOptional(),
   insights_query_limit: z.string().exactOptional(),
   issues_analytics_limit: z.string().exactOptional(),
   dast_configuration_show_limit: z.string().exactOptional(),
@@ -10390,6 +10421,10 @@ export const APIEntitiesApplicationSettingSchema = z.object({
     .exactOptional(),
   built_in_project_templates_enabled: z.boolean().exactOptional(),
   lock_built_in_project_templates_enabled: z.boolean().exactOptional(),
+  ai_governance_enabled: z.boolean().exactOptional(),
+  lock_ai_governance_enabled: z.boolean().exactOptional(),
+  ai_audit_events_storage_enabled: z.boolean().exactOptional(),
+  lock_ai_audit_events_storage_enabled: z.boolean().exactOptional(),
 })
 
 export type APIEntitiesApplicationSettingSchema = z.infer<
@@ -10558,6 +10593,7 @@ export const APIEntitiesBurndownEventSchema = z.object({
     .exactOptional(),
   weight: z
     .int()
+    .nullable()
     .meta({ examples: [2] })
     .exactOptional(),
   action: z
@@ -10759,6 +10795,132 @@ export const APIEntitiesNoteSchema = z.object({
 })
 
 export type APIEntitiesNoteSchema = z.infer<typeof APIEntitiesNoteSchema>
+
+export const APIEntitiesIssueNoteWithCommandSummarySchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the note.', examples: [1] })
+    .exactOptional(),
+  type: z
+    .string()
+    .meta({
+      description:
+        'Type of the note, such as `DiscussionNote` or `DiffNote`. `null` for a plain note.',
+      examples: ['DiscussionNote'],
+    })
+    .exactOptional(),
+  body: z
+    .string()
+    .meta({ description: 'Content of the note.', examples: ['Note body.'] })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({ description: 'Author of the note.' }).exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Date and time when the note was created.',
+      examples: ['2022-01-31T15:10:44.988Z'],
+    })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Date and time when the note was last updated.',
+      examples: ['2022-01-31T15:10:44.988Z'],
+    })
+    .exactOptional(),
+  system: z
+    .boolean()
+    .meta({ description: 'If `true`, the note is a system note.', examples: [false] })
+    .exactOptional(),
+  noteable_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({
+      description: 'ID of the object the note belongs to, such as an issue or merge request.',
+      examples: [1],
+    })
+    .exactOptional(),
+  noteable_type: z
+    .string()
+    .meta({
+      description: 'Type of the object the note belongs to, such as `Issue` or `MergeRequest`.',
+      examples: ['Issue'],
+    })
+    .exactOptional(),
+  project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the project the note belongs to.', examples: [1] })
+    .exactOptional(),
+  commit_id: z
+    .string()
+    .meta({ examples: ['7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d'] })
+    .exactOptional(),
+  position: z
+    .object({})
+    .meta({ description: 'Position of the note in the diff. Returned only for diff notes.' })
+    .exactOptional(),
+  resolvable: z
+    .boolean()
+    .meta({ description: 'If `true`, the note can be resolved.', examples: [false] })
+    .exactOptional(),
+  resolved: z
+    .boolean()
+    .meta({
+      description: 'If `true`, the note is resolved. Returned only for resolvable notes.',
+      examples: [false],
+    })
+    .exactOptional(),
+  resolved_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who resolved the note. Returned only for resolvable notes.',
+  }).exactOptional(),
+  resolved_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Date and time when the note was resolved. Returned only for resolvable notes.',
+      examples: ['2022-01-31T15:10:44.988Z'],
+    })
+    .exactOptional(),
+  suggestions: z
+    .array(APIEntitiesSuggestionSchema)
+    .meta({
+      description: 'Suggestions in the note. Returned only for diff notes on merge requests.',
+    })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  internal: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  imported: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  imported_from: z
+    .string()
+    .meta({ examples: ['github'] })
+    .exactOptional(),
+  noteable_iid: z
+    .int()
+    .meta({ examples: [1] })
+    .exactOptional(),
+  commands_changes: z.object({}).exactOptional(),
+  summary: z
+    .array(z.string())
+    .meta({ description: 'Response messages from quick actions in the note.' })
+    .exactOptional(),
+})
+
+export type APIEntitiesIssueNoteWithCommandSummarySchema = z.infer<
+  typeof APIEntitiesIssueNoteWithCommandSummarySchema
+>
 
 export const APIEntitiesDiscussionSchema = z.object({
   id: z
@@ -11875,6 +12037,208 @@ export const APIEntitiesUserAgentDetailSchema = z.object({
 
 export type APIEntitiesUserAgentDetailSchema = z.infer<typeof APIEntitiesUserAgentDetailSchema>
 
+export const APIEntitiesBlobSchema = z.object({
+  basename: z
+    .string()
+    .meta({ examples: ['README'] })
+    .exactOptional(),
+  data: z
+    .string()
+    .meta({ examples: ['---\ntitle: Page\n---'] })
+    .exactOptional(),
+  path: z
+    .string()
+    .meta({ examples: ['README.md'] })
+    .exactOptional(),
+  filename: z
+    .string()
+    .meta({ examples: ['README.md'] })
+    .exactOptional(),
+  id: z
+    .string()
+    .meta({ examples: ['2695effb5807a22ff3d138d593fd856244e155e7'] })
+    .exactOptional(),
+  ref: z
+    .string()
+    .meta({ examples: ['main'] })
+    .exactOptional(),
+  startline: z
+    .int()
+    .meta({ examples: [1] })
+    .exactOptional(),
+  project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  group_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+})
+
+export type APIEntitiesBlobSchema = z.infer<typeof APIEntitiesBlobSchema>
+
+export const APIEntitiesWorkItemSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [84] })
+    .exactOptional(),
+  iid: z
+    .int()
+    .meta({ examples: [14] })
+    .exactOptional(),
+  project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [4] })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .exactOptional(),
+  description: z
+    .string()
+    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ examples: ['closed'] })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .exactOptional(),
+  closed_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  labels: z
+    .array(z.string())
+    .meta({ examples: [['bug']] })
+    .exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.exactOptional(),
+  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
+  author: APIEntitiesUserBasicSchema.exactOptional(),
+  type: z
+    .string()
+    .meta({
+      description:
+        'One of ["ISSUE", "INCIDENT", "TEST_CASE", "REQUIREMENT", "TASK", "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]',
+      examples: ['TASK'],
+    })
+    .exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.exactOptional(),
+  user_notes_count: z.int().exactOptional(),
+  merge_requests_count: z.int().exactOptional(),
+  upvotes: z.int().exactOptional(),
+  downvotes: z.int().exactOptional(),
+  start_date: z.iso
+    .date()
+    .meta({ examples: ['2022-11-18'] })
+    .exactOptional(),
+  due_date: z.iso
+    .date()
+    .meta({ examples: ['2022-11-20'] })
+    .exactOptional(),
+  confidential: z.boolean().exactOptional(),
+  discussion_locked: z.boolean().exactOptional(),
+  issue_type: z
+    .string()
+    .meta({ examples: ['issue'] })
+    .exactOptional(),
+  web_url: z
+    .string()
+    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  weight: z
+    .int()
+    .meta({ examples: [5] })
+    .exactOptional(),
+  blocking_issues_count: z
+    .int()
+    .meta({ examples: [2] })
+    .exactOptional(),
+  has_tasks: z
+    .boolean()
+    .meta({ examples: [true] })
+    .exactOptional(),
+  task_status: z
+    .string()
+    .meta({ examples: ['2 of 4 tasks completed'] })
+    .exactOptional(),
+  _links: z
+    .object({
+      self: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/2'] })
+        .exactOptional(),
+      notes: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/2/notes'] })
+        .exactOptional(),
+      award_emoji: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/2/award_emoji'] })
+        .exactOptional(),
+      project: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1'] })
+        .exactOptional(),
+      closed_as_duplicate_of: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/75'] })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  references: APIEntitiesIssuableReferencesSchema.exactOptional(),
+  severity: z
+    .enum(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'])
+    .meta({ description: 'The severity of the issue.' })
+    .exactOptional(),
+  subscribed: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  moved_to_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  imported: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  imported_from: z
+    .string()
+    .meta({ examples: ['github'] })
+    .exactOptional(),
+  service_desk_reply_to: z
+    .string()
+    .meta({ examples: ['user@example.com'] })
+    .exactOptional(),
+  epic_iid: z.string().exactOptional(),
+  epic: EpicBaseEntitySchema.exactOptional(),
+  iteration: APIEntitiesIterationSchema.exactOptional(),
+  health_status: z.string().exactOptional(),
+})
+
+export type APIEntitiesWorkItemSchema = z.infer<typeof APIEntitiesWorkItemSchema>
+
 export const APIEntitiesResourceMilestoneEventSchema = z.object({
   id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
@@ -12753,6 +13117,7 @@ export const APIEntitiesProjectWithAccessSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -13850,6 +14215,7 @@ export const APIEntitiesProjectSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -14975,6 +15341,7 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -16066,6 +16433,13 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = z.object({
         'Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043) in GitLab 19.3.',
     })
     .exactOptional(),
+  ai_governance_enabled: z
+    .boolean()
+    .meta({
+      description:
+        'If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.',
+    })
+    .exactOptional(),
 })
 
 export type APIEntitiesProjectsWithAccessAndCatalogSettingSchema = z.infer<
@@ -16081,6 +16455,7 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -17630,6 +18005,7 @@ export const APIEntitiesProjectImportStatusSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -17837,6 +18213,7 @@ export const APIEntitiesProjectExportStatusSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -18409,6 +18786,7 @@ export const APIEntitiesProjectAssociationDetailsSchema = z.object({
     .exactOptional(),
   description: z
     .string()
+    .nullable()
     .meta({ description: 'Description of the project.', examples: ['desc'] })
     .exactOptional(),
   name: z
@@ -19544,6 +19922,7 @@ export const APIEntitiesMetadataSchema = z.object({
     .exactOptional(),
   plan: z
     .string()
+    .nullable()
     .meta({
       description:
         'Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. `null` where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.',
@@ -21297,6 +21676,14 @@ export const APIEntitiesIntegrationSchema = z.object({
   properties: z
     .object({})
     .meta({ examples: [{ token: 'secr3t' }] })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .meta({
+      examples: [
+        { merge_request: { rules: [{ field: 'user.username', operator: 'eq', value: 'alice' }] } },
+      ],
+    })
     .exactOptional(),
 })
 
@@ -23771,8 +24158,11 @@ export const APIEntitiesCiRunnerDetailsSchema = z.object({
       examples: ['01966aa0-f383-7a6b-b694-cd4f2f96cca1'],
     })
     .exactOptional(),
-  tag_list: z.string().exactOptional(),
-  run_untagged: z.string().exactOptional(),
+  tag_list: z
+    .array(z.string())
+    .meta({ examples: [['docker', 'ruby']] })
+    .exactOptional(),
+  run_untagged: z.boolean().exactOptional(),
   locked: z.string().exactOptional(),
   maximum_timeout: z.string().exactOptional(),
   access_level: z.string().exactOptional(),
@@ -23918,28 +24308,62 @@ export type APIEntitiesCiJobRouterDiscoveryInformationSchema = z.infer<
 >
 
 export const APIEntitiesCiJobRequestJobInfoSchema = z.object({
-  id: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   name: z.string().exactOptional(),
   stage: z.string().exactOptional(),
   tag_list: z
     .array(z.string())
     .meta({ examples: [['docker', 'ruby']] })
     .exactOptional(),
-  pipeline_id: z.string().exactOptional(),
-  project_id: z.string().exactOptional(),
+  pipeline_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   project_name: z.string().exactOptional(),
   project_full_path: z.string().exactOptional(),
-  namespace_id: z.string().exactOptional(),
-  root_namespace_id: z.string().exactOptional(),
-  organization_id: z.string().exactOptional(),
+  namespace_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  root_namespace_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  organization_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   instance_id: z.string().exactOptional(),
   instance_uuid: z.string().exactOptional(),
-  user_id: z.string().exactOptional(),
-  scoped_user_id: z.string().exactOptional(),
-  time_in_queue_seconds: z.string().exactOptional(),
+  user_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
+  scoped_user_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
+  time_in_queue_seconds: z.int().nullable().exactOptional(),
   project_jobs_running_on_instance_runners_count: z.string().exactOptional(),
-  queue_size: z.string().exactOptional(),
-  queue_depth: z.string().exactOptional(),
+  queue_size: z.int().exactOptional(),
+  queue_depth: z.int().exactOptional(),
 })
 
 export type APIEntitiesCiJobRequestJobInfoSchema = z.infer<
@@ -23952,10 +24376,10 @@ export const APIEntitiesCiJobRequestGitInfoSchema = z.object({
   sha: z.string().exactOptional(),
   before_sha: z.string().exactOptional(),
   ref_type: z.string().exactOptional(),
-  refspecs: z.string().exactOptional(),
+  refspecs: z.array(z.string()).exactOptional(),
   depth: z.string().exactOptional(),
   repo_object_format: z.string().exactOptional(),
-  protected: z.string().exactOptional(),
+  protected: z.boolean().exactOptional(),
 })
 
 export type APIEntitiesCiJobRequestGitInfoSchema = z.infer<
@@ -23999,23 +24423,23 @@ export type APIEntitiesCiJobRequestPortSchema = z.infer<typeof APIEntitiesCiJobR
 
 export const APIEntitiesCiJobRequestImageSchema = z.object({
   name: z.string().exactOptional(),
-  entrypoint: z.string().exactOptional(),
+  entrypoint: z.array(z.string()).nullable().exactOptional(),
   ports: z.array(APIEntitiesCiJobRequestPortSchema).exactOptional(),
   executor_opts: z.string().exactOptional(),
-  pull_policy: z.string().exactOptional(),
+  pull_policy: z.array(z.string()).nullable().exactOptional(),
 })
 
 export type APIEntitiesCiJobRequestImageSchema = z.infer<typeof APIEntitiesCiJobRequestImageSchema>
 
 export const APIEntitiesCiJobRequestServiceSchema = z.object({
   name: z.string().exactOptional(),
-  entrypoint: z.string().exactOptional(),
+  entrypoint: z.array(z.string()).nullable().exactOptional(),
   ports: z.array(APIEntitiesCiJobRequestPortSchema).exactOptional(),
   executor_opts: z.string().exactOptional(),
-  pull_policy: z.string().exactOptional(),
+  pull_policy: z.array(z.string()).nullable().exactOptional(),
   alias: z.string().exactOptional(),
-  command: z.string().exactOptional(),
-  variables: z.string().exactOptional(),
+  command: z.array(z.string()).nullable().exactOptional(),
+  variables: z.array(z.object({})).nullable().exactOptional(),
 })
 
 export type APIEntitiesCiJobRequestServiceSchema = z.infer<
@@ -24059,15 +24483,44 @@ export type APIEntitiesCiJobRequestCredentialsSchema = z.infer<
   typeof APIEntitiesCiJobRequestCredentialsSchema
 >
 
+export const APIEntitiesCiJobRequestDependencySchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the job.', examples: [1] })
+    .exactOptional(),
+  name: z
+    .string()
+    .meta({ description: 'Name of the job.', examples: ['build'] })
+    .exactOptional(),
+  token: z
+    .string()
+    .meta({
+      description: 'Token of the running job, to download the artifacts.',
+      examples: ['glcbt-64_abc'],
+    })
+    .exactOptional(),
+  artifacts_file: APIEntitiesCiJobArtifactFileSchema.exactOptional(),
+})
+
+export type APIEntitiesCiJobRequestDependencySchema = z.infer<
+  typeof APIEntitiesCiJobRequestDependencySchema
+>
+
 export const APIEntitiesCiJobRequestResponseSchema = z.object({
-  id: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   token: z.string().exactOptional(),
-  allow_git_fetch: z.string().exactOptional(),
+  allow_git_fetch: z.boolean().exactOptional(),
   job_info: APIEntitiesCiJobRequestJobInfoSchema.exactOptional(),
   git_info: APIEntitiesCiJobRequestGitInfoSchema.exactOptional(),
   runner_info: APIEntitiesCiJobRequestRunnerInfoSchema.exactOptional(),
-  inputs: z.string().exactOptional(),
-  variables: z.string().exactOptional(),
+  inputs: z.array(z.object({})).exactOptional(),
+  variables: z.array(z.object({})).exactOptional(),
   steps: z.array(APIEntitiesCiJobRequestStepSchema).exactOptional(),
   hooks: z.array(APIEntitiesCiJobRequestHookSchema).exactOptional(),
   image: APIEntitiesCiJobRequestImageSchema.exactOptional(),
@@ -24076,7 +24529,7 @@ export const APIEntitiesCiJobRequestResponseSchema = z.object({
   cache: z.array(APIEntitiesCiJobRequestCacheSchema).exactOptional(),
   credentials: z.array(APIEntitiesCiJobRequestCredentialsSchema).exactOptional(),
   features: z.string().exactOptional(),
-  dependencies: z.string().exactOptional(),
+  dependencies: z.array(APIEntitiesCiJobRequestDependencySchema).exactOptional(),
   run: z.string().exactOptional(),
   suspend_options: z.string().exactOptional(),
   secrets: z.string().exactOptional(),
@@ -24200,6 +24653,99 @@ export const APIEntitiesCiJobBasicSchema = z.object({
 })
 
 export type APIEntitiesCiJobBasicSchema = z.infer<typeof APIEntitiesCiJobBasicSchema>
+
+export const APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  config_project: APIEntitiesProjectIdentitySchema.exactOptional(),
+  configuration: z.object({}).exactOptional(),
+})
+
+export type APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = z.infer<
+  typeof APIEntitiesClustersAgentsAuthorizationsCiAccessSchema
+>
+
+export const APIEntitiesCiAllowedAgentsSchema = z.object({
+  allowed_agents: z.array(APIEntitiesClustersAgentsAuthorizationsCiAccessSchema).exactOptional(),
+  job: z
+    .object({
+      id: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ examples: [1] })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  pipeline: z
+    .object({
+      id: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ examples: [1] })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  project: z
+    .object({
+      id: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ examples: [1] })
+        .exactOptional(),
+      groups: z
+        .array(
+          z.object({
+            id: z
+              .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+              .transform((val) => BigInt(val))
+              .pipe(z.int64())
+              .meta({ examples: [1] })
+              .exactOptional(),
+          }),
+        )
+        .exactOptional(),
+    })
+    .exactOptional(),
+  user: z
+    .object({
+      id: z
+        .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+        .transform((val) => BigInt(val))
+        .pipe(z.int64())
+        .meta({ examples: [1] })
+        .exactOptional(),
+      username: z
+        .string()
+        .meta({ examples: ['root'] })
+        .exactOptional(),
+      roles_in_project: z
+        .array(z.string())
+        .meta({ examples: [['guest', 'developer']] })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  environment: z
+    .object({
+      tier: z
+        .string()
+        .meta({ examples: ['production'] })
+        .exactOptional(),
+      slug: z
+        .string()
+        .meta({ examples: ['production'] })
+        .exactOptional(),
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesCiAllowedAgentsSchema = z.infer<typeof APIEntitiesCiAllowedAgentsSchema>
 
 export const APIEntitiesAiSettingsSchema = z.object({
   duo_agent_platform_enabled: z
@@ -24471,7 +25017,7 @@ export const APIEntitiesGroupDetailSchema = z.object({
   duo_code_review_decisions_enabled: z.string().exactOptional(),
   web_based_commit_signing_enabled: z.string().exactOptional(),
   allow_personal_snippets: z.string().exactOptional(),
-  duo_namespace_access_rules: z.string().exactOptional(),
+  duo_namespace_access_rules: z.array(z.object({})).exactOptional(),
   built_in_project_templates_enabled: z.boolean().exactOptional(),
   lock_built_in_project_templates_enabled: z.boolean().exactOptional(),
   require_sha_for_merge: z.boolean().exactOptional(),
@@ -26026,48 +26572,34 @@ export type PostApiV4AiDuoWorkflowsWorkflowsIdAuditEventsRequestSchema = z.infer
 export const PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = z.object({
   project_id: z.string().nullable().meta({ description: 'The ID or path of the project' }),
   merge_request_iid: z.int().nullable().meta({ description: 'The IID of the merge request' }),
-  diff_sha: z
-    .string()
-    .regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/)
-    .nullable()
-    .meta({ description: 'The full SHA of the diff revision the claims were assessed against' }),
   workflow_id: z
     .int()
     .nullable()
-    .meta({ description: 'ID of the Duo workflow session that produced these claims' }),
-  claims: z
+    .meta({ description: 'ID of the Duo workflow session that produced the assessment' }),
+  diff_sha: z
+    .string()
+    .regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/)
+    .min(1)
+    .meta({ description: 'The full SHA of the diff revision the areas were assessed against' }),
+  areas: z
     .array(
       z.object({
         name: z
           .string()
-          .regex(/^[a-z0-9_]+$/)
           .min(1)
-          .max(64)
-          .meta({ description: 'Name of the claim, for example authorization' }),
-        value: z
+          .max(255)
+          .meta({ description: 'Name of the area, as the area definition spells it' }),
+        level: z
+          .enum(['low', 'medium', 'high', 'critical'])
+          .meta({ description: 'Risk level of the change in this area' }),
+        reason: z
           .string()
           .min(1)
-          .max(256)
-          .meta({
-            description:
-              'Categorical answer, for example true, false, or behavioral. Never a score.',
-          }),
-        evidence: z
-          .string()
-          .max(256)
-          .nullable()
-          .meta({ description: 'Where the claim was observed, as a path:line reference' })
-          .exactOptional(),
+          .max(1024)
+          .meta({ description: 'The file or the change that decided the risk level' }),
       }),
     )
-    .nullable()
-    .meta({ description: 'Categorical claims about the merge request' }),
-  summary: z
-    .string()
-    .max(2048)
-    .nullable()
-    .meta({ description: 'Plain-language explanation of the change and where its risk lies' })
-    .exactOptional(),
+    .meta({ description: 'The risk level and reason for each area the merge request touches' }),
 })
 
 export type PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = z.infer<
@@ -26558,6 +27090,7 @@ export const PostApiV4AiDuoWorkflowsWorkflowsRequestSchema = z.object({
       'web_chat',
       'vulnerability_leaked_token_rotation',
       'mobile_chat',
+      'work_item_update_implementation',
     ])
     .nullable()
     .meta({
@@ -33819,9 +34352,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
   iframe_rendering_enabled: z
     .boolean()
     .nullable()
-    .meta({
-      description: 'If `true`, allows rendering of iframes in Markdown. Default is `false`.',
-    })
+    .meta({ description: 'If `true`, allows rendering of iframes. Default is `false`.' })
     .exactOptional(),
   iframe_rendering_allowlist: z
     .array(z.string())
@@ -34104,6 +34635,14 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .nullable()
     .meta({ description: 'Maximum number of GitLab Pages custom domains per project' })
     .exactOptional(),
+  max_refs_per_push: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Maximum number of refs (branches or tags) a single Git push can update. Set to `0` for unlimited.',
+    })
+    .exactOptional(),
   max_terraform_state_size_bytes: z
     .int()
     .nullable()
@@ -34158,6 +34697,14 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .meta({
       description:
         'Method call is only tracked if it takes longer than this threshold, in milliseconds.',
+    })
+    .exactOptional(),
+  notes_update_limit: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Maximum number of note edit requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.',
     })
     .exactOptional(),
   o11y_provisioner_api_key: z
@@ -36106,7 +36653,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit` rate limit. Maximum: 100 usernames.',
+        'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit`, `draft_notes_create_limit`, and `notes_update_limit` rate limits. Maximum: 100 usernames.',
     })
     .exactOptional(),
   notify_on_unknown_sign_in: z
@@ -37419,6 +37966,14 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
         'Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: `60`. Set to `0` to disable the rate limit.',
     })
     .exactOptional(),
+  preview_billable_user_change_limit: z
+    .int()
+    .nullable()
+    .meta({
+      description:
+        'Maximum number of `gitlabSubscriptionsPreviewBillableUserChange` GraphQL requests per minute per user. Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.',
+    })
+    .exactOptional(),
   merge_train_removal_limit_per_user: z
     .int()
     .nullable()
@@ -37856,6 +38411,38 @@ export const PutApiV4ApplicationSettingsRequestSchema = z.object({
     .meta({
       description:
         'If `true`, enforces the Code Suggestions enabled setting for all groups. Always `true` when `duo_code_suggestions_enabled` is `false`. Becomes `false` when `duo_code_suggestions_enabled` changes to `true`, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.',
+    })
+    .exactOptional(),
+  ai_governance_enabled: z
+    .boolean()
+    .nullable()
+    .meta({
+      description:
+        'If `true`, turns on AI Governance for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+    })
+    .exactOptional(),
+  lock_ai_governance_enabled: z
+    .boolean()
+    .nullable()
+    .meta({
+      description:
+        'If `true`, enforces the `ai_governance_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+    })
+    .exactOptional(),
+  ai_audit_events_storage_enabled: z
+    .boolean()
+    .nullable()
+    .meta({
+      description:
+        'If `true`, stores AI audit events for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+    })
+    .exactOptional(),
+  lock_ai_audit_events_storage_enabled: z
+    .boolean()
+    .nullable()
+    .meta({
+      description:
+        'If `true`, enforces the `ai_audit_events_storage_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
     })
     .exactOptional(),
   duo_workflows_default_image_registry: z
@@ -43029,7 +43616,7 @@ export const PostApiV4ProjectsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
     })
     .exactOptional(),
   printing_merge_request_link_enabled: z
@@ -43674,7 +44261,7 @@ export const PostApiV4ProjectsUserUserIdRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
     })
     .exactOptional(),
   printing_merge_request_link_enabled: z
@@ -44319,7 +44906,7 @@ export const PutApiV4ProjectsIdRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
     })
     .exactOptional(),
   printing_merge_request_link_enabled: z
@@ -44492,7 +45079,7 @@ export const PutApiV4ProjectsIdRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Enable GitLab Duo SAST false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+        'Enable GitLab Duo SAST false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
     })
     .exactOptional(),
   duo_secret_detection_fp_enabled: z
@@ -44500,7 +45087,7 @@ export const PutApiV4ProjectsIdRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+        'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
     })
     .exactOptional(),
   duo_dependency_bump_breaking_changes_enabled: z
@@ -45578,7 +46165,7 @@ export const PostApiV4ProjectsImportRequestSchema = z.object({
         .nullable()
         .meta({
           description:
-            'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+            'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
         })
         .exactOptional(),
       printing_merge_request_link_enabled: z
@@ -46292,7 +46879,7 @@ export const PostApiV4ProjectsRemoteImportRequestSchema = z.object({
         .nullable()
         .meta({
           description:
-            'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+            'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
         })
         .exactOptional(),
       printing_merge_request_link_enabled: z
@@ -47004,7 +47591,7 @@ export const PostApiV4ProjectsRemoteImportS3RequestSchema = z.object({
         .nullable()
         .meta({
           description:
-            'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+            'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
         })
         .exactOptional(),
       printing_merge_request_link_enabled: z
@@ -50748,6 +51335,14 @@ export const PutApiV4ProjectsIdServicesDiscordRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesDiscordRequestSchema = z.infer<
@@ -51028,6 +51623,14 @@ export const PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = z.o
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = z.infer<
@@ -51145,6 +51748,14 @@ export const PutApiV4ProjectsIdServicesHangoutsChatRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -51596,6 +52207,14 @@ export const PutApiV4ProjectsIdServicesMatrixRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesMatrixRequestSchema = z.infer<
@@ -51834,6 +52453,14 @@ export const PutApiV4ProjectsIdServicesPumbleRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -52153,6 +52780,14 @@ export const PutApiV4ProjectsIdServicesSlackRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesSlackRequestSchema = z.infer<
@@ -52239,6 +52874,14 @@ export const PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -52435,6 +53078,14 @@ export const PutApiV4ProjectsIdServicesMattermostRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesMattermostRequestSchema = z.infer<
@@ -52593,6 +53244,14 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesTelegramRequestSchema = z.infer<
@@ -52681,6 +53340,14 @@ export const PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = z.infer<
@@ -52767,6 +53434,14 @@ export const PutApiV4ProjectsIdServicesWebexTeamsRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -53579,6 +54254,14 @@ export const PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = z.infer<
@@ -53859,6 +54542,14 @@ export const PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema =
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema = z.infer<
@@ -53976,6 +54667,14 @@ export const PutApiV4ProjectsIdIntegrationsHangoutsChatRequestSchema = z.object(
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -54427,6 +55126,14 @@ export const PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = z.infer<
@@ -54665,6 +55372,14 @@ export const PutApiV4ProjectsIdIntegrationsPumbleRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -54984,6 +55699,14 @@ export const PutApiV4ProjectsIdIntegrationsSlackRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsSlackRequestSchema = z.infer<
@@ -55070,6 +55793,14 @@ export const PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema = z.objec
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -55266,6 +55997,14 @@ export const PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = z.infer<
@@ -55424,6 +56163,14 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = z.infer<
@@ -55512,6 +56259,14 @@ export const PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = z.object(
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = z.infer<
@@ -55598,6 +56353,14 @@ export const PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -56410,6 +57173,14 @@ export const PutApiV4GroupsIdIntegrationsDiscordRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsDiscordRequestSchema = z.infer<
@@ -56690,6 +57461,14 @@ export const PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = z
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = z.infer<
@@ -56807,6 +57586,14 @@ export const PutApiV4GroupsIdIntegrationsHangoutsChatRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -57258,6 +58045,14 @@ export const PutApiV4GroupsIdIntegrationsMatrixRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsMatrixRequestSchema = z.infer<
@@ -57496,6 +58291,14 @@ export const PutApiV4GroupsIdIntegrationsPumbleRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -57815,6 +58618,14 @@ export const PutApiV4GroupsIdIntegrationsSlackRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsSlackRequestSchema = z.infer<
@@ -57901,6 +58712,14 @@ export const PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema = z.object(
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -58097,6 +58916,14 @@ export const PutApiV4GroupsIdIntegrationsMattermostRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsMattermostRequestSchema = z.infer<
@@ -58255,6 +59082,14 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsTelegramRequestSchema = z.infer<
@@ -58343,6 +59178,14 @@ export const PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = z.object({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     })
     .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = z.infer<
@@ -58429,6 +59272,14 @@ export const PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema = z.object({
     .nullable()
     .meta({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    })
+    .exactOptional(),
+  filter: z
+    .object({})
+    .nullable()
+    .meta({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     })
     .exactOptional(),
 })
@@ -60238,107 +61089,6 @@ export const PostApiV4GeoFailuresRequestSchema = z.object({
 })
 
 export type PostApiV4GeoFailuresRequestSchema = z.infer<typeof PostApiV4GeoFailuresRequestSchema>
-
-export const PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = z.object({
-  secret_token: z
-    .string()
-    .nullable()
-    .meta({ description: 'Secret token used to authenticate requests from GitLab Shell.' }),
-  data: z
-    .object({
-      gl_id: z
-        .string()
-        .nullable()
-        .meta({ description: 'ID of the user performing the operation.' }),
-      primary_repo: z
-        .string()
-        .nullable()
-        .meta({ description: 'Primary repository to clone or pull from.' }),
-    })
-    .nullable()
-    .meta({ description: 'Object that contains the payload data for the Geo operation.' }),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = z.infer<
-  typeof PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshUploadPackRequestSchema = z.object({
-  secret_token: z
-    .string()
-    .nullable()
-    .meta({
-      description:
-        'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    }),
-  data: z
-    .object({
-      gl_id: z
-        .string()
-        .nullable()
-        .meta({ description: 'ID of the user performing the operation.' }),
-      primary_repo: z
-        .string()
-        .nullable()
-        .meta({ description: 'Primary repository to clone or pull from.' }),
-    })
-    .nullable()
-    .meta({ description: 'Object that contains the payload data for the Geo operation.' }),
-  output: z.string().nullable().meta({ description: 'Output from `git-upload-pack`.' }),
-})
-
-export type PostApiV4GeoProxyGitSshUploadPackRequestSchema = z.infer<
-  typeof PostApiV4GeoProxyGitSshUploadPackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = z.object({
-  secret_token: z
-    .string()
-    .nullable()
-    .meta({
-      description:
-        'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    }),
-  data: z
-    .object({
-      gl_id: z
-        .string()
-        .nullable()
-        .meta({ description: 'ID of the user performing the operation.' }),
-      primary_repo: z.string().nullable().meta({ description: 'Primary repository to push to.' }),
-    })
-    .nullable()
-    .meta({ description: 'Object that contains the payload data for the Geo operation.' }),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = z.infer<
-  typeof PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshReceivePackRequestSchema = z.object({
-  secret_token: z
-    .string()
-    .nullable()
-    .meta({
-      description:
-        'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    }),
-  data: z
-    .object({
-      gl_id: z
-        .string()
-        .nullable()
-        .meta({ description: 'ID of the user performing the operation.' }),
-      primary_repo: z.string().nullable().meta({ description: 'Primary repository to push to.' }),
-    })
-    .nullable()
-    .meta({ description: 'Object that contains the payload data for the Geo operation.' }),
-  output: z.string().nullable().meta({ description: 'Output from `git-receive-pack`.' }),
-})
-
-export type PostApiV4GeoProxyGitSshReceivePackRequestSchema = z.infer<
-  typeof PostApiV4GeoProxyGitSshReceivePackRequestSchema
->
 
 export const PutApiV4ProjectsIdPackagesGenericPackageNamePackageVersionFileNameAuthorizeRequestSchema =
   z.object({
@@ -64777,7 +65527,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = z.infer<
 
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
     .nullable()
     .default('main')
     .meta({ description: 'Database name for which the migration is skipped.' })
@@ -65226,7 +65976,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = z.infer<
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })
@@ -65239,7 +65989,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = z.infe
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })
@@ -65252,7 +66002,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = z.i
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })
@@ -65265,7 +66015,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = z.in
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = z.object({
   database: z
-    .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+    .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
     .nullable()
     .default('main')
     .meta({ description: 'Name of the database.' })

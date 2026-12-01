@@ -45,6 +45,7 @@ import {
   APIEntitiesBatchedBackgroundOperationSchema,
   APIEntitiesBillableMembershipSchema,
   APIEntitiesBlameRangeSchema,
+  APIEntitiesBlobSchema,
   APIEntitiesBoardSchema,
   APIEntitiesBranchSchema,
   APIEntitiesBulkImportSchema,
@@ -55,6 +56,7 @@ import {
   APIEntitiesCdRolloutSchema,
   APIEntitiesChangedPathSchema,
   APIEntitiesChangelogSchema,
+  APIEntitiesCiAllowedAgentsSchema,
   APIEntitiesCiBridgeSchema,
   APIEntitiesCiCatalogResourcesVersionSchema,
   APIEntitiesCiJobArtifactEntrySchema,
@@ -179,6 +181,7 @@ import {
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
   APIEntitiesIssueLinkSchema,
+  APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
   APIEntitiesIterationSchema,
   APIEntitiesJiraForgeSubscriptionsSchema,
@@ -211,10 +214,12 @@ import {
   APIEntitiesMilestoneSchema,
   APIEntitiesMlMlflowGetDownloadSchema,
   APIEntitiesMlMlflowGetExperimentSchema,
+  APIEntitiesMlMlflowGetLatestVersionsSchema,
   APIEntitiesMlMlflowGetMetricHistorySchema,
+  APIEntitiesMlMlflowGetModelVersionSchema,
+  APIEntitiesMlMlflowGetRegisteredModelSchema,
   APIEntitiesMlMlflowListExperimentSchema,
   APIEntitiesMlMlflowListRegisteredModelsSchema,
-  APIEntitiesMlMlflowModelVersionSchema,
   APIEntitiesMlMlflowNewExperimentSchema,
   APIEntitiesMlMlflowRegisteredModelSchema,
   APIEntitiesMlMlflowRunSchema,
@@ -354,6 +359,7 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -381,10 +387,6 @@ import {
   PostApiV4DuoCodeReviewEvaluationsRequestSchema,
   PostApiV4GeoFailuresRequestSchema,
   PostApiV4GeoNodesRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema,
-  PostApiV4GeoProxyGitSshReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshUploadPackRequestSchema,
   PostApiV4GeoSitesRequestSchema,
   PostApiV4GeoStatusRequestSchema,
   PostApiV4GlqlRequestSchema,
@@ -698,11 +700,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(
-      Schema.toStandardSchemaV1(
-        Schema.Array(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema),
-      ),
-    )
+    .output(Schema.toStandardSchemaV1(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -4089,7 +4087,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesManagedLicenseSchema))
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesManagedLicenseSchema)))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -7549,7 +7547,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesEpicSchema))
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesEpicSchema)))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9322,7 +9320,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowRegisteredModelSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetRegisteredModelSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9335,7 +9333,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowRegisteredModelSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetRegisteredModelSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9355,7 +9353,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowRegisteredModelSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetRegisteredModelSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9370,7 +9368,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowModelVersionSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetLatestVersionsSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9420,6 +9418,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetModelVersionSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9688,7 +9687,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowModelVersionSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetModelVersionSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9716,7 +9715,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowModelVersionSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetModelVersionSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -9736,7 +9735,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowModelVersionSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesMlMlflowGetModelVersionSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -11115,6 +11114,11 @@ export const apiRouter = t.router({
   postApiV4UserPersonalAccessTokens: t.procedure
     .input(Schema.toStandardSchemaV1(PostApiV4UserPersonalAccessTokensRequestSchema))
     .output(Schema.toStandardSchemaV1(APIEntitiesPersonalAccessTokenWithTokenSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteApiV4UsersIdPhoneNumber: t.procedure
+    .input(Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.Number.check(Schema.isInt()) })))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -12797,7 +12801,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesNoteSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesIssueNoteWithCommandSummarySchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -16647,7 +16651,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesTerraformModuleVersionsSchema)))
+    .output(Schema.toStandardSchemaV1(APIEntitiesTerraformModuleVersionsSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -17018,6 +17022,19 @@ export const apiRouter = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  getApiV4ProjectsIdPackagesSwiftPackageScopePackageName: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
+          package_scope: Schema.String,
+          package_name: Schema.String,
+        }),
+      ),
+    )
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   getApiV4ProjectsIdAttestationsSigningCertificates: t.procedure
     .input(
       Schema.toStandardSchemaV1(
@@ -17081,7 +17098,7 @@ export const apiRouter = t.router({
     }),
   putApiV4SuggestionsBatchApply: t.procedure
     .input(Schema.toStandardSchemaV1(PutApiV4SuggestionsBatchApplyRequestSchema))
-    .output(Schema.toStandardSchemaV1(APIEntitiesSuggestionSchema))
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesSuggestionSchema)))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -17399,6 +17416,25 @@ export const apiRouter = t.router({
         }),
       ),
     )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Array(
+          Schema.Union([
+            APIEntitiesBlobSchema,
+            APIEntitiesCommitDetailSchema,
+            APIEntitiesNoteSchema,
+            APIEntitiesBasicProjectDetailsSchema,
+            APIEntitiesBasicGroupDetailsSchema,
+            APIEntitiesIssueBasicSchema,
+            APIEntitiesWorkItemSchema,
+            APIEntitiesMergeRequestBasicSchema,
+            APIEntitiesMilestoneSchema,
+            APIEntitiesSnippetSchema,
+            APIEntitiesUserBasicSchema,
+          ]),
+        ),
+      ),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -17458,6 +17494,24 @@ export const apiRouter = t.router({
         }),
       ),
     )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Array(
+          Schema.Union([
+            APIEntitiesBlobSchema,
+            APIEntitiesCommitDetailSchema,
+            APIEntitiesNoteSchema,
+            APIEntitiesBasicProjectDetailsSchema,
+            APIEntitiesBasicGroupDetailsSchema,
+            APIEntitiesIssueBasicSchema,
+            APIEntitiesWorkItemSchema,
+            APIEntitiesMergeRequestBasicSchema,
+            APIEntitiesMilestoneSchema,
+            APIEntitiesUserBasicSchema,
+          ]),
+        ),
+      ),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -17510,6 +17564,22 @@ export const apiRouter = t.router({
             Schema.withDecodingDefault(Effect.succeed(20)),
           ),
         }),
+      ),
+    )
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Array(
+          Schema.Union([
+            APIEntitiesIssueBasicSchema,
+            APIEntitiesWorkItemSchema,
+            APIEntitiesMergeRequestBasicSchema,
+            APIEntitiesMilestoneSchema,
+            APIEntitiesNoteSchema,
+            APIEntitiesBlobSchema,
+            APIEntitiesCommitDetailSchema,
+            APIEntitiesUserBasicSchema,
+          ]),
+        ),
       ),
     )
     .query(() => {
@@ -21940,7 +22010,14 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesBulkImportsExportStatusSchema)))
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Union([
+          Schema.Array(APIEntitiesBulkImportsExportStatusSchema),
+          APIEntitiesBulkImportsExportStatusSchema,
+        ]),
+      ),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -28832,6 +28909,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -29120,6 +29203,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -29236,6 +29325,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -29668,6 +29763,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -29927,6 +30028,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -30268,6 +30375,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -30352,6 +30465,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -30540,6 +30659,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -30693,6 +30818,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -30779,6 +30910,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -30863,6 +31000,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -31861,6 +32004,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -32149,6 +32298,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -32265,6 +32420,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -32697,6 +32858,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -32956,6 +33123,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -33297,6 +33470,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -33381,6 +33560,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -33569,6 +33754,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -33722,6 +33913,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -33808,6 +34005,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -33892,6 +34095,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -34890,6 +35099,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -35178,6 +35393,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -35294,6 +35515,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -35726,6 +35953,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -35985,6 +36218,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -36326,6 +36565,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -36410,6 +36655,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -36598,6 +36849,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -36751,6 +37008,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -36837,6 +37100,12 @@ export const apiRouter = t.router({
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
             }),
           ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+            }),
+          ),
         }),
       ),
     )
@@ -36921,6 +37190,12 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 'Indicates whether to inherit the default settings. Defaults to `false`.',
+            }),
+          ),
+          filter: Schema.optionalKey(
+            Schema.NullOr(Schema.Struct({})).annotate({
+              description:
+                'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
             }),
           ),
         }),
@@ -37713,7 +37988,14 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesBulkImportsExportStatusSchema)))
+    .output(
+      Schema.toStandardSchemaV1(
+        Schema.Union([
+          Schema.Array(APIEntitiesBulkImportsExportStatusSchema),
+          APIEntitiesBulkImportsExportStatusSchema,
+        ]),
+      ),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -38382,7 +38664,7 @@ export const apiRouter = t.router({
     }),
   getApiV4GeoRepositoriesGlRepositoryPipelineRefs: t.procedure
     .input(Schema.toStandardSchemaV1(Schema.Struct({ gl_repository: Schema.String })))
-    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesGeoPipelineRefsSchema)))
+    .output(Schema.toStandardSchemaV1(APIEntitiesGeoPipelineRefsSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -38394,26 +38676,6 @@ export const apiRouter = t.router({
     }),
   postApiV4GeoFailures: t.procedure
     .input(Schema.toStandardSchemaV1(PostApiV4GeoFailuresRequestSchema))
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshInfoRefsUploadPack: t.procedure
-    .input(Schema.toStandardSchemaV1(PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema))
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshUploadPack: t.procedure
-    .input(Schema.toStandardSchemaV1(PostApiV4GeoProxyGitSshUploadPackRequestSchema))
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshInfoRefsReceivePack: t.procedure
-    .input(Schema.toStandardSchemaV1(PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema))
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshReceivePack: t.procedure
-    .input(Schema.toStandardSchemaV1(PostApiV4GeoProxyGitSshReceivePackRequestSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -41022,7 +41284,15 @@ export const apiRouter = t.router({
     .input(
       Schema.toStandardSchemaV1(
         Schema.Struct({
-          database_name: Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+          database_name: Schema.Literals([
+            'main',
+            'ci',
+            'sec',
+            'mr_diff',
+            'pm',
+            'embedding',
+            'geo',
+          ]),
           table_size: Schema.optionalKey(
             Schema.NullOr(Schema.Literals(['small', 'medium', 'large', 'over_limit'])),
           ),
@@ -44861,7 +45131,7 @@ export const apiRouter = t.router({
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
   getApiV4JobAllowedAgents: t.procedure
-    .output(Schema.toStandardSchemaV1(APIEntitiesCiJobSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesCiAllowedAgentsSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -46930,7 +47200,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -46944,7 +47214,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           timestamp: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Database name for which the migration is skipped.' }),
@@ -47281,7 +47551,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
           job_class_name: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
@@ -47297,7 +47567,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47312,7 +47582,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47329,7 +47599,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47346,7 +47616,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
         }),
       ),
@@ -47360,7 +47630,7 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           ).pipe(Schema.withDecodingDefault(Effect.succeed('main'))),
           job_class_name: Schema.optionalKey(Schema.NullOr(Schema.String)),
         }),
@@ -47376,7 +47646,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),
@@ -47393,7 +47663,7 @@ export const apiRouter = t.router({
         Schema.Struct({
           id: Schema.Number.check(Schema.isInt()),
           database: Schema.NullOr(
-            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+            Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
           )
             .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
             .annotate({ description: 'Name of the database.' }),

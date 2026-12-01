@@ -2283,7 +2283,7 @@ export const APIEntitiesGroupSchema = Schema.Struct({
   duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
   web_based_commit_signing_enabled: Schema.optionalKey(Schema.String),
   allow_personal_snippets: Schema.optionalKey(Schema.String),
-  duo_namespace_access_rules: Schema.optionalKey(Schema.String),
+  duo_namespace_access_rules: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
   built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
   lock_built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
 })
@@ -2730,7 +2730,7 @@ export const APIEntitiesProjectIdentitySchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -3510,8 +3510,8 @@ export const VulnerabilitiesFindingEntitySchema = Schema.Struct({
   request: Schema.optionalKey(VulnerabilitiesRequestEntitySchema),
   response: Schema.optionalKey(VulnerabilitiesResponseEntitySchema),
   evidence_source: Schema.optionalKey(Schema.String),
-  supporting_messages: Schema.optionalKey(Schema.String),
-  assets: Schema.optionalKey(Schema.String),
+  supporting_messages: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Struct({})))),
+  assets: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
   details: Schema.optionalKey(Schema.String),
   state: Schema.optionalKey(Schema.String),
   scan: Schema.optionalKey(Schema.String),
@@ -6402,36 +6402,38 @@ export const APIEntitiesGeoSiteStatusSchema = Schema.Struct({
   vulnerability_export_uploads_verified_in_percentage: Schema.optionalKey(Schema.String),
   vulnerability_remediation_uploads_synced_in_percentage: Schema.optionalKey(Schema.String),
   vulnerability_remediation_uploads_verified_in_percentage: Schema.optionalKey(Schema.String),
-  ai_vectorizable_file_uploads_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  ai_vectorizable_file_uploads_count: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
+  ),
   ai_vectorizable_file_uploads_checksum_total_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_checksummed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_checksum_failed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_synced_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_failed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_registry_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_verification_total_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_verified_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_verification_failed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_oldest_unsynced_time: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_synced_in_percentage: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['0.00%'] }),
@@ -7128,36 +7130,38 @@ export const APIEntitiesGeoNodeStatusSchema = Schema.Struct({
   vulnerability_export_uploads_verified_in_percentage: Schema.optionalKey(Schema.String),
   vulnerability_remediation_uploads_synced_in_percentage: Schema.optionalKey(Schema.String),
   vulnerability_remediation_uploads_verified_in_percentage: Schema.optionalKey(Schema.String),
-  ai_vectorizable_file_uploads_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  ai_vectorizable_file_uploads_count: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
+  ),
   ai_vectorizable_file_uploads_checksum_total_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_checksummed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_checksum_failed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_synced_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_failed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_registry_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_verification_total_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_verified_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_verification_failed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_oldest_unsynced_time: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
   ),
   ai_vectorizable_file_uploads_synced_in_percentage: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['0.00%'] }),
@@ -8114,13 +8118,15 @@ export type APIEntitiesEpicIssueLinkSchema = Schema.Schema.Type<
 
 export const APIEntitiesDoraMetricSchema = Schema.Struct({
   date: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+    Schema.NullOr(
+      Schema.String.check(
+        Schema.isPattern(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
       ),
     ).annotate({ jsonSchemaExamples: ['2021-03-01'] }),
   ),
-  value: Schema.optionalKey(Schema.Number.annotate({ jsonSchemaExamples: [3] })),
+  value: Schema.optionalKey(Schema.NullOr(Schema.Number).annotate({ jsonSchemaExamples: [3] })),
 })
 
 export type APIEntitiesDoraMetricSchema = Schema.Schema.Type<typeof APIEntitiesDoraMetricSchema>
@@ -10116,7 +10122,7 @@ export const APIEntitiesBasicProjectDetailsSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -10478,6 +10484,22 @@ export type APIEntitiesMlMlflowRegisteredModelSchema = Schema.Schema.Type<
   typeof APIEntitiesMlMlflowRegisteredModelSchema
 >
 
+export const APIEntitiesMlMlflowGetRegisteredModelSchema = Schema.Struct({
+  registered_model: Schema.optionalKey(APIEntitiesMlMlflowRegisteredModelSchema),
+})
+
+export type APIEntitiesMlMlflowGetRegisteredModelSchema = Schema.Schema.Type<
+  typeof APIEntitiesMlMlflowGetRegisteredModelSchema
+>
+
+export const APIEntitiesMlMlflowGetLatestVersionsSchema = Schema.Struct({
+  model_versions: Schema.optionalKey(Schema.Array(APIEntitiesMlMlflowModelVersionSchema)),
+})
+
+export type APIEntitiesMlMlflowGetLatestVersionsSchema = Schema.Schema.Type<
+  typeof APIEntitiesMlMlflowGetLatestVersionsSchema
+>
+
 export const APIEntitiesMlMlflowListRegisteredModelsSchema = Schema.Struct({
   registered_models: Schema.optionalKey(Schema.Array(APIEntitiesMlMlflowRegisteredModelSchema)),
   next_page_token: Schema.optionalKey(Schema.String),
@@ -10485,6 +10507,14 @@ export const APIEntitiesMlMlflowListRegisteredModelsSchema = Schema.Struct({
 
 export type APIEntitiesMlMlflowListRegisteredModelsSchema = Schema.Schema.Type<
   typeof APIEntitiesMlMlflowListRegisteredModelsSchema
+>
+
+export const APIEntitiesMlMlflowGetModelVersionSchema = Schema.Struct({
+  model_version: Schema.optionalKey(APIEntitiesMlMlflowModelVersionSchema),
+})
+
+export type APIEntitiesMlMlflowGetModelVersionSchema = Schema.Schema.Type<
+  typeof APIEntitiesMlMlflowGetModelVersionSchema
 >
 
 export const APIEntitiesMlMlflowRunInfoSchema = Schema.Struct({
@@ -12744,6 +12774,7 @@ export const APIEntitiesApplicationSettingSchema = Schema.Struct({
   gitlab_product_usage_data_enabled: Schema.optionalKey(Schema.String),
   push_event_hooks_limit: Schema.optionalKey(Schema.String),
   push_event_activities_limit: Schema.optionalKey(Schema.String),
+  max_refs_per_push: Schema.optionalKey(Schema.String),
   custom_http_clone_url_root: Schema.optionalKey(Schema.String),
   snippet_size_limit: Schema.optionalKey(Schema.String),
   description_and_note_max_size: Schema.optionalKey(Schema.String),
@@ -12763,6 +12794,7 @@ export const APIEntitiesApplicationSettingSchema = Schema.Struct({
   merge_requests_merge_ref_limit: Schema.optionalKey(Schema.String),
   merge_requests_rebase_limit: Schema.optionalKey(Schema.String),
   draft_notes_create_limit: Schema.optionalKey(Schema.String),
+  notes_update_limit: Schema.optionalKey(Schema.String),
   markdown_upload_limit_megabytes_per_day: Schema.optionalKey(Schema.String),
   pages_domain_create_limit: Schema.optionalKey(Schema.String),
   pages_domain_verify_limit: Schema.optionalKey(Schema.String),
@@ -13100,6 +13132,7 @@ export const APIEntitiesApplicationSettingSchema = Schema.Struct({
   orbit_auto_index_root_namespace: Schema.optionalKey(Schema.String),
   orbit_dap_enabled_by_default: Schema.optionalKey(Schema.String),
   epic_move_list_limit: Schema.optionalKey(Schema.String),
+  preview_billable_user_change_limit: Schema.optionalKey(Schema.String),
   insights_query_limit: Schema.optionalKey(Schema.String),
   issues_analytics_limit: Schema.optionalKey(Schema.String),
   dast_configuration_show_limit: Schema.optionalKey(Schema.String),
@@ -13259,6 +13292,10 @@ export const APIEntitiesApplicationSettingSchema = Schema.Struct({
   ),
   built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
   lock_built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
+  ai_governance_enabled: Schema.optionalKey(Schema.Boolean),
+  lock_ai_governance_enabled: Schema.optionalKey(Schema.Boolean),
+  ai_audit_events_storage_enabled: Schema.optionalKey(Schema.Boolean),
+  lock_ai_audit_events_storage_enabled: Schema.optionalKey(Schema.Boolean),
 })
 
 export type APIEntitiesApplicationSettingSchema = Schema.Schema.Type<
@@ -13514,7 +13551,7 @@ export const APIEntitiesBurndownEventSchema = Schema.Struct({
     ).annotate({ jsonSchemaExamples: ['2021-03-01T10:00:00.000Z'] }),
   ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({ jsonSchemaExamples: [2] }),
   ),
   action: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['created'] })),
 })
@@ -13779,6 +13816,177 @@ export const APIEntitiesNoteSchema = Schema.Struct({
 })
 
 export type APIEntitiesNoteSchema = Schema.Schema.Type<typeof APIEntitiesNoteSchema>
+
+export const APIEntitiesIssueNoteWithCommandSummarySchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'ID of the note.', jsonSchemaExamples: [1] }),
+  ),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the note, such as `DiscussionNote` or `DiffNote`. `null` for a plain note.',
+      jsonSchemaExamples: ['DiscussionNote'],
+    }),
+  ),
+  body: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Content of the note.',
+      jsonSchemaExamples: ['Note body.'],
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'Author of the note.' }),
+  ),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'Date and time when the note was created.',
+      jsonSchemaExamples: ['2022-01-31T15:10:44.988Z'],
+    }),
+  ),
+  updated_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'Date and time when the note was last updated.',
+      jsonSchemaExamples: ['2022-01-31T15:10:44.988Z'],
+    }),
+  ),
+  system: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'If `true`, the note is a system note.',
+      jsonSchemaExamples: [false],
+    }),
+  ),
+  noteable_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description: 'ID of the object the note belongs to, such as an issue or merge request.',
+        jsonSchemaExamples: [1],
+      }),
+  ),
+  noteable_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Type of the object the note belongs to, such as `Issue` or `MergeRequest`.',
+      jsonSchemaExamples: ['Issue'],
+    }),
+  ),
+  project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'ID of the project the note belongs to.', jsonSchemaExamples: [1] }),
+  ),
+  commit_id: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d'] }),
+  ),
+  position: Schema.optionalKey(
+    Schema.Struct({}).annotate({
+      description: 'Position of the note in the diff. Returned only for diff notes.',
+    }),
+  ),
+  resolvable: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'If `true`, the note can be resolved.',
+      jsonSchemaExamples: [false],
+    }),
+  ),
+  resolved: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'If `true`, the note is resolved. Returned only for resolvable notes.',
+      jsonSchemaExamples: [false],
+    }),
+  ),
+  resolved_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'User who resolved the note. Returned only for resolvable notes.',
+    }),
+  ),
+  resolved_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'Date and time when the note was resolved. Returned only for resolvable notes.',
+      jsonSchemaExamples: ['2022-01-31T15:10:44.988Z'],
+    }),
+  ),
+  suggestions: Schema.optionalKey(
+    Schema.Array(APIEntitiesSuggestionSchema).annotate({
+      description: 'Suggestions in the note. Returned only for diff notes on merge requests.',
+    }),
+  ),
+  confidential: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  internal: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  imported: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  imported_from: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['github'] })),
+  noteable_iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [1] }),
+  ),
+  commands_changes: Schema.optionalKey(Schema.Struct({})),
+  summary: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: 'Response messages from quick actions in the note.',
+    }),
+  ),
+})
+
+export type APIEntitiesIssueNoteWithCommandSummarySchema = Schema.Schema.Type<
+  typeof APIEntitiesIssueNoteWithCommandSummarySchema
+>
 
 export const APIEntitiesDiscussionSchema = Schema.Struct({
   id: Schema.optionalKey(
@@ -15190,6 +15398,260 @@ export type APIEntitiesUserAgentDetailSchema = Schema.Schema.Type<
   typeof APIEntitiesUserAgentDetailSchema
 >
 
+export const APIEntitiesBlobSchema = Schema.Struct({
+  basename: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['README'] })),
+  data: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['---\ntitle: Page\n---'] }),
+  ),
+  path: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['README.md'] })),
+  filename: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['README.md'] })),
+  id: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['2695effb5807a22ff3d138d593fd856244e155e7'] }),
+  ),
+  ref: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['main'] })),
+  startline: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [1] }),
+  ),
+  project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+  group_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+})
+
+export type APIEntitiesBlobSchema = Schema.Schema.Type<typeof APIEntitiesBlobSchema>
+
+export const APIEntitiesWorkItemSchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [84] }),
+  ),
+  iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+  ),
+  project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [4] }),
+  ),
+  title: Schema.optionalKey(
+    Schema.String.annotate({
+      jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
+    }),
+  ),
+  description: Schema.optionalKey(
+    Schema.String.annotate({
+      jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
+    }),
+  ),
+  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+  ),
+  updated_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+  ),
+  closed_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+  ),
+  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  labels: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+  ),
+  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
+  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
+  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'One of ["ISSUE", "INCIDENT", "TEST_CASE", "REQUIREMENT", "TASK", "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]',
+      jsonSchemaExamples: ['TASK'],
+    }),
+  ),
+  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  start_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-11-18'] }),
+  ),
+  due_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+  ),
+  confidential: Schema.optionalKey(Schema.Boolean),
+  discussion_locked: Schema.optionalKey(Schema.Boolean),
+  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  web_url: Schema.optionalKey(
+    Schema.String.annotate({
+      jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
+    }),
+  ),
+  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
+  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  weight: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+  ),
+  blocking_issues_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+  ),
+  has_tasks: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
+  task_status: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['2 of 4 tasks completed'] }),
+  ),
+  _links: Schema.optionalKey(
+    Schema.Struct({
+      self: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/2'],
+        }),
+      ),
+      notes: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/2/notes'],
+        }),
+      ),
+      award_emoji: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/2/award_emoji'],
+        }),
+      ),
+      project: Schema.optionalKey(
+        Schema.String.annotate({ jsonSchemaExamples: ['http://example.com/api/v4/projects/1'] }),
+      ),
+      closed_as_duplicate_of: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/75'],
+        }),
+      ),
+    }),
+  ),
+  references: Schema.optionalKey(APIEntitiesIssuableReferencesSchema),
+  severity: Schema.optionalKey(
+    Schema.Literals(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).annotate({
+      description: 'The severity of the issue.',
+    }),
+  ),
+  subscribed: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  moved_to_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+  imported: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  imported_from: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['github'] })),
+  service_desk_reply_to: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['user@example.com'] }),
+  ),
+  epic_iid: Schema.optionalKey(Schema.String),
+  epic: Schema.optionalKey(EpicBaseEntitySchema),
+  iteration: Schema.optionalKey(APIEntitiesIterationSchema),
+  health_status: Schema.optionalKey(Schema.String),
+})
+
+export type APIEntitiesWorkItemSchema = Schema.Schema.Type<typeof APIEntitiesWorkItemSchema>
+
 export const APIEntitiesResourceMilestoneEventSchema = Schema.Struct({
   id: Schema.optionalKey(
     Schema.Union([
@@ -16246,7 +16708,7 @@ export const APIEntitiesProjectWithAccessSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -17315,7 +17777,7 @@ export const APIEntitiesProjectSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -18422,7 +18884,7 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = Schema.Struc
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -19469,6 +19931,12 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = Schema.Struc
         'Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043) in GitLab 19.3.',
     }),
   ),
+  ai_governance_enabled: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        'If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.',
+    }),
+  ),
 })
 
 export type APIEntitiesProjectsWithAccessAndCatalogSettingSchema = Schema.Schema.Type<
@@ -19497,7 +19965,7 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -21300,7 +21768,7 @@ export const APIEntitiesProjectImportStatusSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -21555,7 +22023,7 @@ export const APIEntitiesProjectExportStatusSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -22269,7 +22737,7 @@ export const APIEntitiesProjectAssociationDetailsSchema = Schema.Struct({
       .annotate({ description: 'ID of the project.', jsonSchemaExamples: [1] }),
   ),
   description: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description: 'Description of the project.',
       jsonSchemaExamples: ['desc'],
     }),
@@ -23520,7 +23988,7 @@ export const APIEntitiesMetadataSchema = Schema.Struct({
     }),
   ),
   plan: Schema.optionalKey(
-    Schema.String.annotate({
+    Schema.NullOr(Schema.String).annotate({
       description:
         'Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. `null` where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.',
       jsonSchemaExamples: ['ultimate'],
@@ -25723,6 +26191,13 @@ export const APIEntitiesIntegrationSchema = Schema.Struct({
   vulnerability_events: Schema.optionalKey(Schema.Boolean),
   properties: Schema.optionalKey(
     Schema.Struct({}).annotate({ jsonSchemaExamples: [{ token: 'secr3t' }] }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.Struct({}).annotate({
+      jsonSchemaExamples: [
+        { merge_request: { rules: [{ field: 'user.username', operator: 'eq', value: 'alice' }] } },
+      ],
+    }),
   ),
 })
 
@@ -28798,8 +29273,10 @@ export const APIEntitiesCiRunnerDetailsSchema = Schema.Struct({
       jsonSchemaExamples: ['01966aa0-f383-7a6b-b694-cd4f2f96cca1'],
     }),
   ),
-  tag_list: Schema.optionalKey(Schema.String),
-  run_untagged: Schema.optionalKey(Schema.String),
+  tag_list: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['docker', 'ruby']] }),
+  ),
+  run_untagged: Schema.optionalKey(Schema.Boolean),
   locked: Schema.optionalKey(Schema.String),
   maximum_timeout: Schema.optionalKey(Schema.String),
   access_level: Schema.optionalKey(Schema.String),
@@ -28967,27 +29444,175 @@ export type APIEntitiesCiJobRouterDiscoveryInformationSchema = Schema.Schema.Typ
 >
 
 export const APIEntitiesCiJobRequestJobInfoSchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   name: Schema.optionalKey(Schema.String),
   stage: Schema.optionalKey(Schema.String),
   tag_list: Schema.optionalKey(
     Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['docker', 'ruby']] }),
   ),
-  pipeline_id: Schema.optionalKey(Schema.String),
-  project_id: Schema.optionalKey(Schema.String),
+  pipeline_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
+  project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   project_name: Schema.optionalKey(Schema.String),
   project_full_path: Schema.optionalKey(Schema.String),
-  namespace_id: Schema.optionalKey(Schema.String),
-  root_namespace_id: Schema.optionalKey(Schema.String),
-  organization_id: Schema.optionalKey(Schema.String),
+  namespace_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
+  root_namespace_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
+  organization_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   instance_id: Schema.optionalKey(Schema.String),
   instance_uuid: Schema.optionalKey(Schema.String),
-  user_id: Schema.optionalKey(Schema.String),
-  scoped_user_id: Schema.optionalKey(Schema.String),
-  time_in_queue_seconds: Schema.optionalKey(Schema.String),
+  user_id: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        ),
+    ),
+  ),
+  scoped_user_id: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        ),
+    ),
+  ),
+  time_in_queue_seconds: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
   project_jobs_running_on_instance_runners_count: Schema.optionalKey(Schema.String),
-  queue_size: Schema.optionalKey(Schema.String),
-  queue_depth: Schema.optionalKey(Schema.String),
+  queue_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  queue_depth: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
 })
 
 export type APIEntitiesCiJobRequestJobInfoSchema = Schema.Schema.Type<
@@ -29000,10 +29625,10 @@ export const APIEntitiesCiJobRequestGitInfoSchema = Schema.Struct({
   sha: Schema.optionalKey(Schema.String),
   before_sha: Schema.optionalKey(Schema.String),
   ref_type: Schema.optionalKey(Schema.String),
-  refspecs: Schema.optionalKey(Schema.String),
+  refspecs: Schema.optionalKey(Schema.Array(Schema.String)),
   depth: Schema.optionalKey(Schema.String),
   repo_object_format: Schema.optionalKey(Schema.String),
-  protected: Schema.optionalKey(Schema.String),
+  protected: Schema.optionalKey(Schema.Boolean),
 })
 
 export type APIEntitiesCiJobRequestGitInfoSchema = Schema.Schema.Type<
@@ -29053,10 +29678,10 @@ export type APIEntitiesCiJobRequestPortSchema = Schema.Schema.Type<
 
 export const APIEntitiesCiJobRequestImageSchema = Schema.Struct({
   name: Schema.optionalKey(Schema.String),
-  entrypoint: Schema.optionalKey(Schema.String),
+  entrypoint: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
   ports: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestPortSchema)),
   executor_opts: Schema.optionalKey(Schema.String),
-  pull_policy: Schema.optionalKey(Schema.String),
+  pull_policy: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
 })
 
 export type APIEntitiesCiJobRequestImageSchema = Schema.Schema.Type<
@@ -29065,13 +29690,13 @@ export type APIEntitiesCiJobRequestImageSchema = Schema.Schema.Type<
 
 export const APIEntitiesCiJobRequestServiceSchema = Schema.Struct({
   name: Schema.optionalKey(Schema.String),
-  entrypoint: Schema.optionalKey(Schema.String),
+  entrypoint: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
   ports: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestPortSchema)),
   executor_opts: Schema.optionalKey(Schema.String),
-  pull_policy: Schema.optionalKey(Schema.String),
+  pull_policy: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
   alias: Schema.optionalKey(Schema.String),
-  command: Schema.optionalKey(Schema.String),
-  variables: Schema.optionalKey(Schema.String),
+  command: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.String))),
+  variables: Schema.optionalKey(Schema.NullOr(Schema.Array(Schema.Struct({})))),
 })
 
 export type APIEntitiesCiJobRequestServiceSchema = Schema.Schema.Type<
@@ -29117,15 +29742,70 @@ export type APIEntitiesCiJobRequestCredentialsSchema = Schema.Schema.Type<
   typeof APIEntitiesCiJobRequestCredentialsSchema
 >
 
+export const APIEntitiesCiJobRequestDependencySchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'ID of the job.', jsonSchemaExamples: [1] }),
+  ),
+  name: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Name of the job.', jsonSchemaExamples: ['build'] }),
+  ),
+  token: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Token of the running job, to download the artifacts.',
+      jsonSchemaExamples: ['glcbt-64_abc'],
+    }),
+  ),
+  artifacts_file: Schema.optionalKey(APIEntitiesCiJobArtifactFileSchema),
+})
+
+export type APIEntitiesCiJobRequestDependencySchema = Schema.Schema.Type<
+  typeof APIEntitiesCiJobRequestDependencySchema
+>
+
 export const APIEntitiesCiJobRequestResponseSchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   token: Schema.optionalKey(Schema.String),
-  allow_git_fetch: Schema.optionalKey(Schema.String),
+  allow_git_fetch: Schema.optionalKey(Schema.Boolean),
   job_info: Schema.optionalKey(APIEntitiesCiJobRequestJobInfoSchema),
   git_info: Schema.optionalKey(APIEntitiesCiJobRequestGitInfoSchema),
   runner_info: Schema.optionalKey(APIEntitiesCiJobRequestRunnerInfoSchema),
-  inputs: Schema.optionalKey(Schema.String),
-  variables: Schema.optionalKey(Schema.String),
+  inputs: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
+  variables: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
   steps: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestStepSchema)),
   hooks: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestHookSchema)),
   image: Schema.optionalKey(APIEntitiesCiJobRequestImageSchema),
@@ -29134,7 +29814,7 @@ export const APIEntitiesCiJobRequestResponseSchema = Schema.Struct({
   cache: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestCacheSchema)),
   credentials: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestCredentialsSchema)),
   features: Schema.optionalKey(Schema.String),
-  dependencies: Schema.optionalKey(Schema.String),
+  dependencies: Schema.optionalKey(Schema.Array(APIEntitiesCiJobRequestDependencySchema)),
   run: Schema.optionalKey(Schema.String),
   suspend_options: Schema.optionalKey(Schema.String),
   secrets: Schema.optionalKey(Schema.String),
@@ -29291,6 +29971,192 @@ export const APIEntitiesCiJobBasicSchema = Schema.Struct({
 })
 
 export type APIEntitiesCiJobBasicSchema = Schema.Schema.Type<typeof APIEntitiesCiJobBasicSchema>
+
+export const APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+  config_project: Schema.optionalKey(APIEntitiesProjectIdentitySchema),
+  configuration: Schema.optionalKey(Schema.Struct({})),
+})
+
+export type APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = Schema.Schema.Type<
+  typeof APIEntitiesClustersAgentsAuthorizationsCiAccessSchema
+>
+
+export const APIEntitiesCiAllowedAgentsSchema = Schema.Struct({
+  allowed_agents: Schema.optionalKey(
+    Schema.Array(APIEntitiesClustersAgentsAuthorizationsCiAccessSchema),
+  ),
+  job: Schema.optionalKey(
+    Schema.Struct({
+      id: Schema.optionalKey(
+        Schema.Union([
+          Schema.BigInt,
+          Schema.Number.check(Schema.isInt()),
+          Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+        ])
+          .pipe(
+            Schema.decodeTo(
+              Schema.BigInt,
+              SchemaTransformation.transform({
+                decode: (input) => BigInt(input),
+                encode: (output) => output,
+              }),
+            ),
+          )
+          .check(
+            Schema.isBetweenBigInt({
+              minimum: -9223372036854775808n,
+              maximum: 9223372036854775807n,
+            }),
+          )
+          .annotate({ jsonSchemaExamples: [1] }),
+      ),
+    }),
+  ),
+  pipeline: Schema.optionalKey(
+    Schema.Struct({
+      id: Schema.optionalKey(
+        Schema.Union([
+          Schema.BigInt,
+          Schema.Number.check(Schema.isInt()),
+          Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+        ])
+          .pipe(
+            Schema.decodeTo(
+              Schema.BigInt,
+              SchemaTransformation.transform({
+                decode: (input) => BigInt(input),
+                encode: (output) => output,
+              }),
+            ),
+          )
+          .check(
+            Schema.isBetweenBigInt({
+              minimum: -9223372036854775808n,
+              maximum: 9223372036854775807n,
+            }),
+          )
+          .annotate({ jsonSchemaExamples: [1] }),
+      ),
+    }),
+  ),
+  project: Schema.optionalKey(
+    Schema.Struct({
+      id: Schema.optionalKey(
+        Schema.Union([
+          Schema.BigInt,
+          Schema.Number.check(Schema.isInt()),
+          Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+        ])
+          .pipe(
+            Schema.decodeTo(
+              Schema.BigInt,
+              SchemaTransformation.transform({
+                decode: (input) => BigInt(input),
+                encode: (output) => output,
+              }),
+            ),
+          )
+          .check(
+            Schema.isBetweenBigInt({
+              minimum: -9223372036854775808n,
+              maximum: 9223372036854775807n,
+            }),
+          )
+          .annotate({ jsonSchemaExamples: [1] }),
+      ),
+      groups: Schema.optionalKey(
+        Schema.Array(
+          Schema.Struct({
+            id: Schema.optionalKey(
+              Schema.Union([
+                Schema.BigInt,
+                Schema.Number.check(Schema.isInt()),
+                Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+              ])
+                .pipe(
+                  Schema.decodeTo(
+                    Schema.BigInt,
+                    SchemaTransformation.transform({
+                      decode: (input) => BigInt(input),
+                      encode: (output) => output,
+                    }),
+                  ),
+                )
+                .check(
+                  Schema.isBetweenBigInt({
+                    minimum: -9223372036854775808n,
+                    maximum: 9223372036854775807n,
+                  }),
+                )
+                .annotate({ jsonSchemaExamples: [1] }),
+            ),
+          }),
+        ),
+      ),
+    }),
+  ),
+  user: Schema.optionalKey(
+    Schema.Struct({
+      id: Schema.optionalKey(
+        Schema.Union([
+          Schema.BigInt,
+          Schema.Number.check(Schema.isInt()),
+          Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+        ])
+          .pipe(
+            Schema.decodeTo(
+              Schema.BigInt,
+              SchemaTransformation.transform({
+                decode: (input) => BigInt(input),
+                encode: (output) => output,
+              }),
+            ),
+          )
+          .check(
+            Schema.isBetweenBigInt({
+              minimum: -9223372036854775808n,
+              maximum: 9223372036854775807n,
+            }),
+          )
+          .annotate({ jsonSchemaExamples: [1] }),
+      ),
+      username: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['root'] })),
+      roles_in_project: Schema.optionalKey(
+        Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['guest', 'developer']] }),
+      ),
+    }),
+  ),
+  environment: Schema.optionalKey(
+    Schema.Struct({
+      tier: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['production'] })),
+      slug: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['production'] })),
+    }),
+  ),
+})
+
+export type APIEntitiesCiAllowedAgentsSchema = Schema.Schema.Type<
+  typeof APIEntitiesCiAllowedAgentsSchema
+>
 
 export const APIEntitiesAiSettingsSchema = Schema.Struct({
   duo_agent_platform_enabled: Schema.optionalKey(
@@ -29569,7 +30435,7 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
   duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
   web_based_commit_signing_enabled: Schema.optionalKey(Schema.String),
   allow_personal_snippets: Schema.optionalKey(Schema.String),
-  duo_namespace_access_rules: Schema.optionalKey(Schema.String),
+  duo_namespace_access_rules: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
   built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
   lock_built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
   require_sha_for_merge: Schema.optionalKey(Schema.Boolean),
@@ -31336,55 +32202,38 @@ export const PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = Sc
   merge_request_iid: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
     description: 'The IID of the merge request',
   }),
-  diff_sha: Schema.NullOr(
-    Schema.String.check(Schema.isPattern(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/)),
-  ).annotate({ description: 'The full SHA of the diff revision the claims were assessed against' }),
   workflow_id: Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-    description: 'ID of the Duo workflow session that produced these claims',
+    description: 'ID of the Duo workflow session that produced the assessment',
   }),
-  claims: Schema.NullOr(
-    Schema.Array(
-      Schema.Struct({
-        name: Schema.String.check(
-          Schema.isPattern(/^[a-z0-9_]+$/),
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 64, {
-            expected: 'a string of at most 64 characters',
-          }),
-        ).annotate({ description: 'Name of the claim, for example authorization' }),
-        value: Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 1, {
-            expected: 'a string of at least 1 character',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 256, {
-            expected: 'a string of at most 256 characters',
-          }),
-        ).annotate({
-          description: 'Categorical answer, for example true, false, or behavioral. Never a score.',
+  diff_sha: Schema.String.check(
+    Schema.isPattern(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/),
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+  ).annotate({ description: 'The full SHA of the diff revision the areas were assessed against' }),
+  areas: Schema.Array(
+    Schema.Struct({
+      name: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
         }),
-        evidence: Schema.optionalKey(
-          Schema.NullOr(
-            Schema.String.check(
-              Schema.makeFilter((input) => [...input].length <= 256, {
-                expected: 'a string of at most 256 characters',
-              }),
-            ),
-          ).annotate({ description: 'Where the claim was observed, as a path:line reference' }),
-        ),
+        Schema.makeFilter((input) => [...input].length <= 255, {
+          expected: 'a string of at most 255 characters',
+        }),
+      ).annotate({ description: 'Name of the area, as the area definition spells it' }),
+      level: Schema.Literals(['low', 'medium', 'high', 'critical']).annotate({
+        description: 'Risk level of the change in this area',
       }),
-    ),
-  ).annotate({ description: 'Categorical claims about the merge request' }),
-  summary: Schema.optionalKey(
-    Schema.NullOr(
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length <= 2048, {
-          expected: 'a string of at most 2048 characters',
+      reason: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
         }),
-      ),
-    ).annotate({ description: 'Plain-language explanation of the change and where its risk lies' }),
-  ),
+        Schema.makeFilter((input) => [...input].length <= 1024, {
+          expected: 'a string of at most 1024 characters',
+        }),
+      ).annotate({ description: 'The file or the change that decided the risk level' }),
+    }),
+  ).annotate({ description: 'The risk level and reason for each area the merge request touches' }),
 })
 
 export type PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = Schema.Schema.Type<
@@ -31873,6 +32722,7 @@ export const PostApiV4AiDuoWorkflowsWorkflowsRequestSchema = Schema.Struct({
         'web_chat',
         'vulnerability_leaked_token_rotation',
         'mobile_chat',
+        'work_item_update_implementation',
       ]),
     ).annotate({
       description:
@@ -38133,7 +38983,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
   ),
   iframe_rendering_enabled: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
-      description: 'If `true`, allows rendering of iframes in Markdown. Default is `false`.',
+      description: 'If `true`, allows rendering of iframes. Default is `false`.',
     }),
   ),
   iframe_rendering_allowlist: Schema.optionalKey(
@@ -38367,6 +39217,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
       description: 'Maximum number of GitLab Pages custom domains per project',
     }),
   ),
+  max_refs_per_push: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description:
+        'Maximum number of refs (branches or tags) a single Git push can update. Set to `0` for unlimited.',
+    }),
+  ),
   max_terraform_state_size_bytes: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
@@ -38407,6 +39263,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
         'Method call is only tracked if it takes longer than this threshold, in milliseconds.',
+    }),
+  ),
+  notes_update_limit: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description:
+        'Maximum number of note edit requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.',
     }),
   ),
   o11y_provisioner_api_key: Schema.optionalKey(
@@ -39916,7 +40778,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
   notes_create_limit_allowlist_raw: Schema.optionalKey(
     Schema.NullOr(Schema.String).annotate({
       description:
-        'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit` rate limit. Maximum: 100 usernames.',
+        'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit`, `draft_notes_create_limit`, and `notes_update_limit` rate limits. Maximum: 100 usernames.',
     }),
   ),
   notify_on_unknown_sign_in: Schema.optionalKey(
@@ -40919,6 +41781,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
         'Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: `60`. Set to `0` to disable the rate limit.',
     }),
   ),
+  preview_billable_user_change_limit: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
+      description:
+        'Maximum number of `gitlabSubscriptionsPreviewBillableUserChange` GraphQL requests per minute per user. Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.',
+    }),
+  ),
   merge_train_removal_limit_per_user: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
@@ -41252,6 +42120,30 @@ export const PutApiV4ApplicationSettingsRequestSchema = Schema.Struct({
     Schema.NullOr(Schema.Boolean).annotate({
       description:
         'If `true`, enforces the Code Suggestions enabled setting for all groups. Always `true` when `duo_code_suggestions_enabled` is `false`. Becomes `false` when `duo_code_suggestions_enabled` changes to `true`, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.',
+    }),
+  ),
+  ai_governance_enabled: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean).annotate({
+      description:
+        'If `true`, turns on AI Governance for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+    }),
+  ),
+  lock_ai_governance_enabled: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean).annotate({
+      description:
+        'If `true`, enforces the `ai_governance_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+    }),
+  ),
+  ai_audit_events_storage_enabled: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean).annotate({
+      description:
+        'If `true`, stores AI audit events for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+    }),
+  ),
+  lock_ai_audit_events_storage_enabled: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean).annotate({
+      description:
+        'If `true`, enforces the `ai_audit_events_storage_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
     }),
   ),
   duo_workflows_default_image_registry: Schema.optionalKey(
@@ -45871,7 +46763,7 @@ export const PostApiV4ProjectsRequestSchema = Schema.Struct({
   avatar: Schema.optionalKey(
     Schema.NullOr(Schema.instanceOf(File)).annotate({
       description:
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
     }),
   ),
   printing_merge_request_link_enabled: Schema.optionalKey(
@@ -46433,7 +47325,7 @@ export const PostApiV4ProjectsUserUserIdRequestSchema = Schema.Struct({
   avatar: Schema.optionalKey(
     Schema.NullOr(Schema.instanceOf(File)).annotate({
       description:
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
     }),
   ),
   printing_merge_request_link_enabled: Schema.optionalKey(
@@ -46997,7 +47889,7 @@ export const PutApiV4ProjectsIdRequestSchema = Schema.Struct({
   avatar: Schema.optionalKey(
     Schema.NullOr(Schema.instanceOf(File)).annotate({
       description:
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
     }),
   ),
   printing_merge_request_link_enabled: Schema.optionalKey(
@@ -47148,13 +48040,13 @@ export const PutApiV4ProjectsIdRequestSchema = Schema.Struct({
   duo_sast_fp_detection_enabled: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description:
-        'Enable GitLab Duo SAST false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+        'Enable GitLab Duo SAST false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
     }),
   ),
   duo_secret_detection_fp_enabled: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description:
-        'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+        'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
     }),
   ),
   duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(
@@ -48096,7 +48988,7 @@ export const PostApiV4ProjectsImportRequestSchema = Schema.Struct({
         avatar: Schema.optionalKey(
           Schema.NullOr(Schema.instanceOf(File)).annotate({
             description:
-              'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+              'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
           }),
         ),
         printing_merge_request_link_enabled: Schema.optionalKey(
@@ -48716,7 +49608,7 @@ export const PostApiV4ProjectsRemoteImportRequestSchema = Schema.Struct({
         avatar: Schema.optionalKey(
           Schema.NullOr(Schema.instanceOf(File)).annotate({
             description:
-              'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+              'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
           }),
         ),
         printing_merge_request_link_enabled: Schema.optionalKey(
@@ -49338,7 +50230,7 @@ export const PostApiV4ProjectsRemoteImportS3RequestSchema = Schema.Struct({
         avatar: Schema.optionalKey(
           Schema.NullOr(Schema.instanceOf(File)).annotate({
             description:
-              'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+              'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
           }),
         ),
         printing_merge_request_link_enabled: Schema.optionalKey(
@@ -52720,6 +53612,12 @@ export const PutApiV4ProjectsIdServicesDiscordRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesDiscordRequestSchema = Schema.Schema.Type<
@@ -52979,6 +53877,12 @@ export const PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = Sch
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = Schema.Schema.Type<
@@ -53080,6 +53984,12 @@ export const PutApiV4ProjectsIdServicesHangoutsChatRequestSchema = Schema.Struct
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -53454,6 +54364,12 @@ export const PutApiV4ProjectsIdServicesMatrixRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesMatrixRequestSchema = Schema.Schema.Type<
@@ -53668,6 +54584,12 @@ export const PutApiV4ProjectsIdServicesPumbleRequestSchema = Schema.Struct({
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -53952,6 +54874,12 @@ export const PutApiV4ProjectsIdServicesSlackRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesSlackRequestSchema = Schema.Schema.Type<
@@ -54027,6 +54955,12 @@ export const PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema = Schema.Stru
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -54202,6 +55136,12 @@ export const PutApiV4ProjectsIdServicesMattermostRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesMattermostRequestSchema = Schema.Schema.Type<
@@ -54337,6 +55277,12 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesTelegramRequestSchema = Schema.Schema.Type<
@@ -54414,6 +55360,12 @@ export const PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = Schema.Struct
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = Schema.Schema.Type<
@@ -54489,6 +55441,12 @@ export const PutApiV4ProjectsIdServicesWebexTeamsRequestSchema = Schema.Struct({
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -55191,6 +56149,12 @@ export const PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = Schema.Struct(
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = Schema.Schema.Type<
@@ -55450,6 +56414,12 @@ export const PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema =
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema = Schema.Schema.Type<
@@ -55551,6 +56521,12 @@ export const PutApiV4ProjectsIdIntegrationsHangoutsChatRequestSchema = Schema.St
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -55925,6 +56901,12 @@ export const PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = Schema.Schema.Type<
@@ -56139,6 +57121,12 @@ export const PutApiV4ProjectsIdIntegrationsPumbleRequestSchema = Schema.Struct({
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -56423,6 +57411,12 @@ export const PutApiV4ProjectsIdIntegrationsSlackRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsSlackRequestSchema = Schema.Schema.Type<
@@ -56498,6 +57492,12 @@ export const PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema = Schema.
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -56673,6 +57673,12 @@ export const PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = Schema.Stru
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = Schema.Schema.Type<
@@ -56808,6 +57814,12 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = Schema.Struct
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = Schema.Schema.Type<
@@ -56885,6 +57897,12 @@ export const PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = Schema.St
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = Schema.Schema.Type<
@@ -56960,6 +57978,12 @@ export const PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema = Schema.Stru
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -57665,6 +58689,12 @@ export const PutApiV4GroupsIdIntegrationsDiscordRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsDiscordRequestSchema = Schema.Schema.Type<
@@ -57924,6 +58954,12 @@ export const PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = S
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = Schema.Schema.Type<
@@ -58025,6 +59061,12 @@ export const PutApiV4GroupsIdIntegrationsHangoutsChatRequestSchema = Schema.Stru
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -58399,6 +59441,12 @@ export const PutApiV4GroupsIdIntegrationsMatrixRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMatrixRequestSchema = Schema.Schema.Type<
@@ -58613,6 +59661,12 @@ export const PutApiV4GroupsIdIntegrationsPumbleRequestSchema = Schema.Struct({
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -58897,6 +59951,12 @@ export const PutApiV4GroupsIdIntegrationsSlackRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsSlackRequestSchema = Schema.Schema.Type<
@@ -58972,6 +60032,12 @@ export const PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema = Schema.St
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -59147,6 +60213,12 @@ export const PutApiV4GroupsIdIntegrationsMattermostRequestSchema = Schema.Struct
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMattermostRequestSchema = Schema.Schema.Type<
@@ -59282,6 +60354,12 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = Schema.Struct({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsTelegramRequestSchema = Schema.Schema.Type<
@@ -59359,6 +60437,12 @@ export const PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = Schema.Stru
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
     }),
   ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+    }),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = Schema.Schema.Type<
@@ -59434,6 +60518,12 @@ export const PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema = Schema.Struct
   use_inherited_settings: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
       description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+    }),
+  ),
+  filter: Schema.optionalKey(
+    Schema.NullOr(Schema.Struct({})).annotate({
+      description:
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
     }),
   ),
 })
@@ -61101,91 +62191,6 @@ export const PostApiV4GeoFailuresRequestSchema = Schema.Struct({
 
 export type PostApiV4GeoFailuresRequestSchema = Schema.Schema.Type<
   typeof PostApiV4GeoFailuresRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = Schema.Struct({
-  secret_token: Schema.NullOr(Schema.String).annotate({
-    description: 'Secret token used to authenticate requests from GitLab Shell.',
-  }),
-  data: Schema.NullOr(
-    Schema.Struct({
-      gl_id: Schema.NullOr(Schema.String).annotate({
-        description: 'ID of the user performing the operation.',
-      }),
-      primary_repo: Schema.NullOr(Schema.String).annotate({
-        description: 'Primary repository to clone or pull from.',
-      }),
-    }),
-  ).annotate({ description: 'Object that contains the payload data for the Geo operation.' }),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = Schema.Schema.Type<
-  typeof PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshUploadPackRequestSchema = Schema.Struct({
-  secret_token: Schema.NullOr(Schema.String).annotate({
-    description:
-      'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-  }),
-  data: Schema.NullOr(
-    Schema.Struct({
-      gl_id: Schema.NullOr(Schema.String).annotate({
-        description: 'ID of the user performing the operation.',
-      }),
-      primary_repo: Schema.NullOr(Schema.String).annotate({
-        description: 'Primary repository to clone or pull from.',
-      }),
-    }),
-  ).annotate({ description: 'Object that contains the payload data for the Geo operation.' }),
-  output: Schema.NullOr(Schema.String).annotate({ description: 'Output from `git-upload-pack`.' }),
-})
-
-export type PostApiV4GeoProxyGitSshUploadPackRequestSchema = Schema.Schema.Type<
-  typeof PostApiV4GeoProxyGitSshUploadPackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = Schema.Struct({
-  secret_token: Schema.NullOr(Schema.String).annotate({
-    description:
-      'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-  }),
-  data: Schema.NullOr(
-    Schema.Struct({
-      gl_id: Schema.NullOr(Schema.String).annotate({
-        description: 'ID of the user performing the operation.',
-      }),
-      primary_repo: Schema.NullOr(Schema.String).annotate({
-        description: 'Primary repository to push to.',
-      }),
-    }),
-  ).annotate({ description: 'Object that contains the payload data for the Geo operation.' }),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = Schema.Schema.Type<
-  typeof PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshReceivePackRequestSchema = Schema.Struct({
-  secret_token: Schema.NullOr(Schema.String).annotate({
-    description:
-      'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-  }),
-  data: Schema.NullOr(
-    Schema.Struct({
-      gl_id: Schema.NullOr(Schema.String).annotate({
-        description: 'ID of the user performing the operation.',
-      }),
-      primary_repo: Schema.NullOr(Schema.String).annotate({
-        description: 'Primary repository to push to.',
-      }),
-    }),
-  ).annotate({ description: 'Object that contains the payload data for the Geo operation.' }),
-  output: Schema.NullOr(Schema.String).annotate({ description: 'Output from `git-receive-pack`.' }),
-})
-
-export type PostApiV4GeoProxyGitSshReceivePackRequestSchema = Schema.Schema.Type<
-  typeof PostApiV4GeoProxyGitSshReceivePackRequestSchema
 >
 
 export const PutApiV4ProjectsIdPackagesGenericPackageNamePackageVersionFileNameAuthorizeRequestSchema =
@@ -65215,7 +66220,9 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = Schema.Schema.Type<
 >
 
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = Schema.Struct({
-  database: Schema.NullOr(Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']))
+  database: Schema.NullOr(
+    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+  )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Database name for which the migration is skipped.' }),
 })
@@ -65594,7 +66601,9 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = Schema.Schema.Type<
 >
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = Schema.Struct({
-  database: Schema.NullOr(Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']))
+  database: Schema.NullOr(
+    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+  )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
 })
@@ -65604,7 +66613,9 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = Schema
 >
 
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = Schema.Struct({
-  database: Schema.NullOr(Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']))
+  database: Schema.NullOr(
+    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+  )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
 })
@@ -65614,7 +66625,9 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = Sch
 >
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = Schema.Struct({
-  database: Schema.NullOr(Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']))
+  database: Schema.NullOr(
+    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+  )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
 })
@@ -65624,7 +66637,9 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = Sche
 >
 
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = Schema.Struct({
-  database: Schema.NullOr(Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']))
+  database: Schema.NullOr(
+    Schema.Literals(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
+  )
     .pipe(Schema.withDecodingDefault(Effect.succeed('main')))
     .annotate({ description: 'Name of the database.' }),
 })

@@ -45,6 +45,7 @@ import {
   APIEntitiesBatchedBackgroundOperationSchema,
   APIEntitiesBillableMembershipSchema,
   APIEntitiesBlameRangeSchema,
+  APIEntitiesBlobSchema,
   APIEntitiesBoardSchema,
   APIEntitiesBranchSchema,
   APIEntitiesBulkImportSchema,
@@ -55,6 +56,7 @@ import {
   APIEntitiesCdRolloutSchema,
   APIEntitiesChangedPathSchema,
   APIEntitiesChangelogSchema,
+  APIEntitiesCiAllowedAgentsSchema,
   APIEntitiesCiBridgeSchema,
   APIEntitiesCiCatalogResourcesVersionSchema,
   APIEntitiesCiJobArtifactEntrySchema,
@@ -179,6 +181,7 @@ import {
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
   APIEntitiesIssueLinkSchema,
+  APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
   APIEntitiesIterationSchema,
   APIEntitiesJiraForgeSubscriptionsSchema,
@@ -211,10 +214,12 @@ import {
   APIEntitiesMilestoneSchema,
   APIEntitiesMlMlflowGetDownloadSchema,
   APIEntitiesMlMlflowGetExperimentSchema,
+  APIEntitiesMlMlflowGetLatestVersionsSchema,
   APIEntitiesMlMlflowGetMetricHistorySchema,
+  APIEntitiesMlMlflowGetModelVersionSchema,
+  APIEntitiesMlMlflowGetRegisteredModelSchema,
   APIEntitiesMlMlflowListExperimentSchema,
   APIEntitiesMlMlflowListRegisteredModelsSchema,
-  APIEntitiesMlMlflowModelVersionSchema,
   APIEntitiesMlMlflowNewExperimentSchema,
   APIEntitiesMlMlflowRegisteredModelSchema,
   APIEntitiesMlMlflowRunSchema,
@@ -354,6 +359,7 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -381,10 +387,6 @@ import {
   PostApiV4DuoCodeReviewEvaluationsRequestSchema,
   PostApiV4GeoFailuresRequestSchema,
   PostApiV4GeoNodesRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema,
-  PostApiV4GeoProxyGitSshReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshUploadPackRequestSchema,
   PostApiV4GeoSitesRequestSchema,
   PostApiV4GeoStatusRequestSchema,
   PostApiV4GlqlRequestSchema,
@@ -635,7 +637,7 @@ export const apiRouter = t.router({
     }),
   getApiV4JobsIdSbomScansSbomDigest: t.procedure
     .input(type({ id: 'number.integer', sbom_scan_id: 'number.integer' }))
-    .output(type(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema).array())
+    .output(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -2816,7 +2818,7 @@ export const apiRouter = t.router({
     }),
   getApiV4ProjectsIdManagedLicensesManagedLicenseId: t.procedure
     .input(type({ id: 'string | number.integer', managed_license_id: 'string' }))
-    .output(APIEntitiesManagedLicenseSchema)
+    .output(type(APIEntitiesManagedLicenseSchema).array())
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -4873,7 +4875,7 @@ export const apiRouter = t.router({
         ),
       }),
     )
-    .output(APIEntitiesEpicSchema)
+    .output(type(APIEntitiesEpicSchema).array())
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -5980,13 +5982,13 @@ export const apiRouter = t.router({
           .describe('Additional metadata for the registered model.'),
       }),
     )
-    .output(APIEntitiesMlMlflowRegisteredModelSchema)
+    .output(APIEntitiesMlMlflowGetRegisteredModelSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGet: t.procedure
     .input(type({ 'name?': 'string | null', id: 'string | number.integer' }))
-    .output(APIEntitiesMlMlflowRegisteredModelSchema)
+    .output(APIEntitiesMlMlflowGetRegisteredModelSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -5998,7 +6000,7 @@ export const apiRouter = t.router({
         'description?': type('string | null').describe('Description of the registered model.'),
       }),
     )
-    .output(APIEntitiesMlMlflowRegisteredModelSchema)
+    .output(APIEntitiesMlMlflowGetRegisteredModelSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -6009,7 +6011,7 @@ export const apiRouter = t.router({
         'name?': type('string | null').describe('Name of the registered model.'),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema)
+    .output(APIEntitiesMlMlflowGetLatestVersionsSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -6037,6 +6039,7 @@ export const apiRouter = t.router({
     .input(
       type({ 'name?': 'string | null', 'alias?': 'string | null', id: 'string | number.integer' }),
     )
+    .output(APIEntitiesMlMlflowGetModelVersionSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -6236,7 +6239,7 @@ export const apiRouter = t.router({
         ),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema)
+    .output(APIEntitiesMlMlflowGetModelVersionSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -6254,7 +6257,7 @@ export const apiRouter = t.router({
     }),
   getApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGet: t.procedure
     .input(type({ name: 'string | null', version: 'string | null', id: 'string | number.integer' }))
-    .output(APIEntitiesMlMlflowModelVersionSchema)
+    .output(APIEntitiesMlMlflowGetModelVersionSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -6266,7 +6269,7 @@ export const apiRouter = t.router({
         'description?': type('string | null').describe('Description of the model version.'),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema)
+    .output(APIEntitiesMlMlflowGetModelVersionSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -7154,6 +7157,9 @@ export const apiRouter = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  deleteApiV4UsersIdPhoneNumber: t.procedure.input(type({ id: 'number.integer' })).mutation(() => {
+    throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+  }),
   getApiV4UserApplications: t.procedure
     .output(type(APIEntitiesApplicationSchema).array())
     .query(() => {
@@ -8194,7 +8200,7 @@ export const apiRouter = t.router({
         ),
       }),
     )
-    .output(APIEntitiesNoteSchema)
+    .output(APIEntitiesIssueNoteWithCommandSummarySchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -10660,7 +10666,7 @@ export const apiRouter = t.router({
     }),
   getApiV4PackagesTerraformModulesV1ModuleNamespaceModuleNameModuleSystemVersions: t.procedure
     .input(type({ module_namespace: 'string', module_name: 'string', module_system: 'string' }))
-    .output(type(APIEntitiesTerraformModuleVersionsSchema).array())
+    .output(APIEntitiesTerraformModuleVersionsSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -10890,6 +10896,11 @@ export const apiRouter = t.router({
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  getApiV4ProjectsIdPackagesSwiftPackageScopePackageName: t.procedure
+    .input(type({ id: 'string | number.integer', package_scope: 'string', package_name: 'string' }))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   getApiV4ProjectsIdAttestationsSigningCertificates: t.procedure
     .input(
       type({
@@ -10928,7 +10939,7 @@ export const apiRouter = t.router({
     }),
   putApiV4SuggestionsBatchApply: t.procedure
     .input(PutApiV4SuggestionsBatchApplyRequestSchema)
-    .output(APIEntitiesSuggestionSchema)
+    .output(type(APIEntitiesSuggestionSchema).array())
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -11124,6 +11135,29 @@ export const apiRouter = t.router({
         'per_page?': 'number.integer | null',
       }),
     )
+    .output(
+      type(
+        type(
+          type(
+            type(
+              type(
+                type(
+                  type(
+                    type(
+                      type(
+                        type(type(APIEntitiesBlobSchema).or(APIEntitiesCommitDetailSchema)).or(
+                          APIEntitiesNoteSchema,
+                        ),
+                      ).or(APIEntitiesBasicProjectDetailsSchema),
+                    ).or(APIEntitiesBasicGroupDetailsSchema),
+                  ).or(APIEntitiesIssueBasicSchema),
+                ).or(APIEntitiesWorkItemSchema),
+              ).or(APIEntitiesMergeRequestBasicSchema),
+            ).or(APIEntitiesMilestoneSchema),
+          ).or(APIEntitiesSnippetSchema),
+        ).or(APIEntitiesUserBasicSchema),
+      ).array(),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -11154,6 +11188,27 @@ export const apiRouter = t.router({
         'per_page?': 'number.integer | null',
       }),
     )
+    .output(
+      type(
+        type(
+          type(
+            type(
+              type(
+                type(
+                  type(
+                    type(
+                      type(type(APIEntitiesBlobSchema).or(APIEntitiesCommitDetailSchema)).or(
+                        APIEntitiesNoteSchema,
+                      ),
+                    ).or(APIEntitiesBasicProjectDetailsSchema),
+                  ).or(APIEntitiesBasicGroupDetailsSchema),
+                ).or(APIEntitiesIssueBasicSchema),
+              ).or(APIEntitiesWorkItemSchema),
+            ).or(APIEntitiesMergeRequestBasicSchema),
+          ).or(APIEntitiesMilestoneSchema),
+        ).or(APIEntitiesUserBasicSchema),
+      ).array(),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -11182,6 +11237,23 @@ export const apiRouter = t.router({
         'page?': 'number.integer | null',
         'per_page?': 'number.integer | null',
       }),
+    )
+    .output(
+      type(
+        type(
+          type(
+            type(
+              type(
+                type(
+                  type(type(APIEntitiesIssueBasicSchema).or(APIEntitiesWorkItemSchema)).or(
+                    APIEntitiesMergeRequestBasicSchema,
+                  ),
+                ).or(APIEntitiesMilestoneSchema),
+              ).or(APIEntitiesNoteSchema),
+            ).or(APIEntitiesBlobSchema),
+          ).or(APIEntitiesCommitDetailSchema),
+        ).or(APIEntitiesUserBasicSchema),
+      ).array(),
     )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -13833,7 +13905,11 @@ export const apiRouter = t.router({
     }),
   getApiV4ProjectsIdExportRelationsStatus: t.procedure
     .input(type({ id: 'string | number.integer', 'relation?': 'string | null' }))
-    .output(type(APIEntitiesBulkImportsExportStatusSchema).array())
+    .output(
+      type(type(APIEntitiesBulkImportsExportStatusSchema).array()).or(
+        APIEntitiesBulkImportsExportStatusSchema,
+      ),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -17864,6 +17940,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18039,6 +18120,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18112,6 +18198,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18369,6 +18460,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18534,6 +18630,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18740,6 +18841,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18792,6 +18898,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18900,6 +19011,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -18997,6 +19113,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -19049,6 +19170,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -19101,6 +19227,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -19791,6 +19922,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -19966,6 +20102,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20039,6 +20180,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20296,6 +20442,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20461,6 +20612,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20667,6 +20823,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20719,6 +20880,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20827,6 +20993,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20924,6 +21095,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -20976,6 +21152,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -21028,6 +21209,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -21718,6 +21904,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -21893,6 +22084,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -21966,6 +22162,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22223,6 +22424,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22388,6 +22594,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22594,6 +22805,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22646,6 +22862,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22754,6 +22975,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22851,6 +23077,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22903,6 +23134,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -22955,6 +23191,11 @@ export const apiRouter = t.router({
         'use_inherited_settings?': type('boolean | null').describe(
           'Indicates whether to inherit the default settings. Defaults to `false`.',
         ),
+        'filter?': type(type({}))
+          .or('null')
+          .describe(
+            'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          ),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema)
@@ -23523,7 +23764,11 @@ export const apiRouter = t.router({
     }),
   getApiV4GroupsIdExportRelationsStatus: t.procedure
     .input(type({ id: 'string', 'relation?': 'string | null' }))
-    .output(type(APIEntitiesBulkImportsExportStatusSchema).array())
+    .output(
+      type(type(APIEntitiesBulkImportsExportStatusSchema).array()).or(
+        APIEntitiesBulkImportsExportStatusSchema,
+      ),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -23912,7 +24157,7 @@ export const apiRouter = t.router({
     }),
   getApiV4GeoRepositoriesGlRepositoryPipelineRefs: t.procedure
     .input(type({ gl_repository: 'string' }))
-    .output(type(APIEntitiesGeoPipelineRefsSchema).array())
+    .output(APIEntitiesGeoPipelineRefsSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -23925,26 +24170,6 @@ export const apiRouter = t.router({
   postApiV4GeoFailures: t.procedure.input(PostApiV4GeoFailuresRequestSchema).mutation(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
-  postApiV4GeoProxyGitSshInfoRefsUploadPack: t.procedure
-    .input(PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema)
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshUploadPack: t.procedure
-    .input(PostApiV4GeoProxyGitSshUploadPackRequestSchema)
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshInfoRefsReceivePack: t.procedure
-    .input(PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema)
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
-  postApiV4GeoProxyGitSshReceivePack: t.procedure
-    .input(PostApiV4GeoProxyGitSshReceivePackRequestSchema)
-    .mutation(() => {
-      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
-    }),
   postApiV4GeoNodeProxyIdGraphql: t.procedure.input(type({ id: 'number.integer' })).mutation(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
@@ -25568,7 +25793,7 @@ export const apiRouter = t.router({
   getApiV4DatabasesDatabaseNameDictionaryTables: t.procedure
     .input(
       type({
-        database_name: "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo'",
+        database_name: "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo'",
         'table_size?': "'small' | 'medium' | 'large' | 'over_limit' | null",
       }),
     )
@@ -28020,7 +28245,7 @@ export const apiRouter = t.router({
   getApiV4Job: t.procedure.output(APIEntitiesCiJobSchema).query(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
-  getApiV4JobAllowedAgents: t.procedure.output(APIEntitiesCiJobSchema).query(() => {
+  getApiV4JobAllowedAgents: t.procedure.output(APIEntitiesCiAllowedAgentsSchema).query(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
   getApiV4GroupsIdCustomAttributes: t.procedure
@@ -29365,7 +29590,11 @@ export const apiRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getApiV4AdminMigrationsPending: t.procedure
-    .input(type({ 'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null" }))
+    .input(
+      type({
+        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
+      }),
+    )
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -29374,7 +29603,7 @@ export const apiRouter = t.router({
       type({
         timestamp: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         ).describe('Database name for which the migration is skipped.'),
       }),
     )
@@ -29578,7 +29807,7 @@ export const apiRouter = t.router({
   getApiV4AdminBatchedBackgroundOperations: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         'job_class_name?': 'string | null',
       }),
     )
@@ -29590,7 +29819,7 @@ export const apiRouter = t.router({
     .input(
       type({
         id: 'number.integer',
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
       }),
     )
     .output(APIEntitiesBatchedBackgroundOperationSchema)
@@ -29602,7 +29831,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29615,7 +29844,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29627,7 +29856,7 @@ export const apiRouter = t.router({
     .input(
       type({
         id: 'number.integer',
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
       }),
     )
     .output(APIEntitiesBatchedBackgroundMigrationSchema)
@@ -29637,7 +29866,7 @@ export const apiRouter = t.router({
   getApiV4AdminBatchedBackgroundMigrations: t.procedure
     .input(
       type({
-        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+        'database?': "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         'job_class_name?': 'string | null',
       }),
     )
@@ -29650,7 +29879,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         ).describe('Name of the database.'),
       }),
     )
@@ -29663,7 +29892,7 @@ export const apiRouter = t.router({
       type({
         id: 'number.integer',
         'database?': type(
-          "'main' | 'ci' | 'sec' | 'mr_diff' | 'embedding' | 'geo' | null",
+          "'main' | 'ci' | 'sec' | 'mr_diff' | 'pm' | 'embedding' | 'geo' | null",
         ).describe('Name of the database.'),
       }),
     )

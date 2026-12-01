@@ -22,7 +22,9 @@ export const evalsHandler = new Hono()
       operationId: 'listEvals',
       tags: ['Evals'],
       summary: 'List evals',
-      description: 'List evaluations for a project.\n',
+      description:
+        'List evaluations for a project.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'A list of evals',
@@ -62,7 +64,8 @@ export const evalsHandler = new Hono()
       tags: ['Evals'],
       summary: 'Create eval',
       description:
-        "Create the structure of an evaluation that can be used to test a model's performance.\nAn evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.\nFor more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).\n",
+        "Create the structure of an evaluation that can be used to test a model's performance.\nAn evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources.\nFor more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n",
+      deprecated: true,
       responses: {
         '201': {
           description: 'OK',
@@ -84,7 +87,9 @@ export const evalsHandler = new Hono()
       operationId: 'getEval',
       tags: ['Evals'],
       summary: 'Get an eval',
-      description: 'Get an evaluation by ID.\n',
+      description:
+        'Get an evaluation by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'The evaluation',
@@ -106,7 +111,9 @@ export const evalsHandler = new Hono()
       operationId: 'updateEval',
       tags: ['Evals'],
       summary: 'Update an eval',
-      description: 'Update certain properties of an evaluation.\n',
+      description:
+        'Update certain properties of an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'The updated evaluation',
@@ -141,7 +148,9 @@ export const evalsHandler = new Hono()
       operationId: 'deleteEval',
       tags: ['Evals'],
       summary: 'Delete an eval',
-      description: 'Delete an evaluation.\n',
+      description:
+        'Delete an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'Successfully deleted the evaluation.',
@@ -177,7 +186,9 @@ export const evalsHandler = new Hono()
       operationId: 'getEvalRuns',
       tags: ['Evals'],
       summary: 'Get eval runs',
-      description: 'Get a list of runs for an evaluation.\n',
+      description:
+        'Get a list of runs for an evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'A list of runs for the evaluation',
@@ -228,7 +239,8 @@ export const evalsHandler = new Hono()
       tags: ['Evals'],
       summary: 'Create eval run',
       description:
-        'Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.\n',
+        'Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '201': {
           description: 'Successfully created a run for the evaluation',
@@ -259,7 +271,9 @@ export const evalsHandler = new Hono()
       operationId: 'getEvalRun',
       tags: ['Evals'],
       summary: 'Get an eval run',
-      description: 'Get an evaluation run by ID.\n',
+      description:
+        'Get an evaluation run by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'The evaluation run',
@@ -285,7 +299,9 @@ export const evalsHandler = new Hono()
       operationId: 'deleteEvalRun',
       tags: ['Evals'],
       summary: 'Delete eval run',
-      description: 'Delete an eval run.\n',
+      description:
+        'Delete an eval run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'Successfully deleted the eval run',
@@ -326,7 +342,9 @@ export const evalsHandler = new Hono()
       operationId: 'cancelEvalRun',
       tags: ['Evals'],
       summary: 'Cancel eval run',
-      description: 'Cancel an ongoing evaluation run.\n',
+      description:
+        'Cancel an ongoing evaluation run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'The canceled eval run object',
@@ -344,7 +362,9 @@ export const evalsHandler = new Hono()
       operationId: 'getEvalRunOutputItems',
       tags: ['Evals'],
       summary: 'Get eval run output items',
-      description: 'Get a list of output items for an evaluation run.\n',
+      description:
+        'Get a list of output items for an evaluation run.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'A list of output items for the evaluation run',
@@ -392,7 +412,9 @@ export const evalsHandler = new Hono()
       operationId: 'getEvalRunOutputItem',
       tags: ['Evals'],
       summary: 'Get an output item of an eval run',
-      description: 'Get an evaluation run output item by ID.\n',
+      description:
+        'Get an evaluation run output item by ID.\n\nDeprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026.\n[Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).\n',
+      deprecated: true,
       responses: {
         '200': {
           description: 'The evaluation run output item',

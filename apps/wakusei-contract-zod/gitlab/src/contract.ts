@@ -45,6 +45,7 @@ import {
   APIEntitiesBatchedBackgroundOperationSchema,
   APIEntitiesBillableMembershipSchema,
   APIEntitiesBlameRangeSchema,
+  APIEntitiesBlobSchema,
   APIEntitiesBoardSchema,
   APIEntitiesBranchSchema,
   APIEntitiesBulkImportSchema,
@@ -55,6 +56,7 @@ import {
   APIEntitiesCdRolloutSchema,
   APIEntitiesChangedPathSchema,
   APIEntitiesChangelogSchema,
+  APIEntitiesCiAllowedAgentsSchema,
   APIEntitiesCiBridgeSchema,
   APIEntitiesCiCatalogResourcesVersionSchema,
   APIEntitiesCiJobArtifactEntrySchema,
@@ -179,6 +181,7 @@ import {
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
   APIEntitiesIssueLinkSchema,
+  APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
   APIEntitiesIterationSchema,
   APIEntitiesJiraForgeSubscriptionsSchema,
@@ -211,10 +214,12 @@ import {
   APIEntitiesMilestoneSchema,
   APIEntitiesMlMlflowGetDownloadSchema,
   APIEntitiesMlMlflowGetExperimentSchema,
+  APIEntitiesMlMlflowGetLatestVersionsSchema,
   APIEntitiesMlMlflowGetMetricHistorySchema,
+  APIEntitiesMlMlflowGetModelVersionSchema,
+  APIEntitiesMlMlflowGetRegisteredModelSchema,
   APIEntitiesMlMlflowListExperimentSchema,
   APIEntitiesMlMlflowListRegisteredModelsSchema,
-  APIEntitiesMlMlflowModelVersionSchema,
   APIEntitiesMlMlflowNewExperimentSchema,
   APIEntitiesMlMlflowRegisteredModelSchema,
   APIEntitiesMlMlflowRunSchema,
@@ -354,6 +359,7 @@ import {
   APIEntitiesWikiAttachmentSchema,
   APIEntitiesWikiPageBasicSchema,
   APIEntitiesWikiPageSchema,
+  APIEntitiesWorkItemSchema,
   APIVsCodeSettingsEntitiesVsCodeManifestSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingReferenceSchema,
   APIVsCodeSettingsEntitiesVsCodeSettingSchema,
@@ -381,10 +387,6 @@ import {
   PostApiV4DuoCodeReviewEvaluationsRequestSchema,
   PostApiV4GeoFailuresRequestSchema,
   PostApiV4GeoNodesRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema,
-  PostApiV4GeoProxyGitSshReceivePackRequestSchema,
-  PostApiV4GeoProxyGitSshUploadPackRequestSchema,
   PostApiV4GeoSitesRequestSchema,
   PostApiV4GeoStatusRequestSchema,
   PostApiV4GlqlRequestSchema,
@@ -733,7 +735,7 @@ export const contract = {
         ),
       }),
     )
-    .output(z.array(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema)),
+    .output(APIEntitiesSecurityVulnerabilityScanningSbomScanSchema),
   postApiV4JobsIdSbomScansSbomDigest: oc
     .route({
       method: 'POST',
@@ -1238,7 +1240,7 @@ export const contract = {
       tags: ['GitLab Duo workflows'],
       summary: 'Submit risk assessment results for a merge request',
       description:
-        'Submits the categorical claims and summary produced by the risk assessment tool.',
+        'Submits the risk level and reason for each area produced by the risk assessment flow.',
       successStatus: 204,
     })
     .input(PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema),
@@ -1808,7 +1810,7 @@ export const contract = {
       tags: ['GitLab Duo workflows'],
       summary: 'Create a flow',
       description:
-        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default.",
+        "Creates and starts a flow. Returns `403 Forbidden` if the user must complete identity verification before using GitLab Duo Agent Platform. If `start_workflow` is `true` and the project has an empty repository, returns `422 Unprocessable entity` with `reason` set to `repository_empty`. If `start_workflow` is `true`, the flow must have a composite identity service account, either configured for the flow in the AI Catalog or behind the request's composite identity. This requirement is behind a feature flag named `enforce_composite_identity_for_api_started_workflows`, disabled by default. If the flow resolves a SAST vulnerability that already has a resolution in progress, returns `409 Conflict` with `reason` set to `resolution_in_progress` or `resolution_merge_request_open`. This check is behind a feature flag named `prevent_duplicate_sast_vulnerability_resolutions`, disabled by default.",
       successStatus: 201,
     })
     .input(PostApiV4AiDuoWorkflowsWorkflowsRequestSchema)
@@ -1994,7 +1996,7 @@ export const contract = {
       tags: ['GitLab Duo workflows'],
       summary: 'Restart a failed or stopped workflow as a new session',
       description:
-        'Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`. The response describes the new session, so `id` is the ID of the new session.',
+        'Creates and starts a new session with the flow, goal, noteable, source, privileges and trigger of the given workflow. The new session runs from the beginning. The original workflow is not modified and keeps its `failed` or `stopped` status. Only project-level workflows with a `failed` or `stopped` status can be restarted. Other workflows return `403 Forbidden`. Restarting a workflow while a restart of it is in progress returns `409 Conflict`, as does restarting a SAST vulnerability resolution while another resolution of the vulnerability is in progress. The response describes the new session, so `id` is the ID of the new session.',
       successStatus: 201,
     })
     .input(z.object({ workflow_id: z.string() })),
@@ -5749,7 +5751,7 @@ export const contract = {
         managed_license_id: z.string(),
       }),
     )
-    .output(APIEntitiesManagedLicenseSchema),
+    .output(z.array(APIEntitiesManagedLicenseSchema)),
   deleteApiV4ProjectsIdManagedLicensesManagedLicenseId: oc
     .route({
       method: 'DELETE',
@@ -10836,7 +10838,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesEpicSchema),
+    .output(z.array(APIEntitiesEpicSchema)),
   deleteApiV4GroupsIdEpicsEpicIidEpicsChildEpicId: oc
     .route({
       method: 'DELETE',
@@ -13650,7 +13652,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesMlMlflowRegisteredModelSchema),
+    .output(APIEntitiesMlMlflowGetRegisteredModelSchema),
   getApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGet: oc
     .route({
       method: 'GET',
@@ -13672,7 +13674,7 @@ export const contract = {
         name: z.string().nullable().default('').exactOptional(),
       }),
     )
-    .output(APIEntitiesMlMlflowRegisteredModelSchema),
+    .output(APIEntitiesMlMlflowGetRegisteredModelSchema),
   patchApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsUpdate: oc
     .route({
       method: 'PATCH',
@@ -13703,7 +13705,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesMlMlflowRegisteredModelSchema),
+    .output(APIEntitiesMlMlflowGetRegisteredModelSchema),
   postApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsGetLatestVersions: oc
     .route({
       method: 'POST',
@@ -13730,7 +13732,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema),
+    .output(APIEntitiesMlMlflowGetLatestVersionsSchema),
   deleteApiV4ProjectsIdMlMlflowApi20MlflowRegisteredModelsDelete: oc
     .route({
       method: 'DELETE',
@@ -13824,7 +13826,8 @@ export const contract = {
         name: z.string().nullable().exactOptional(),
         alias: z.string().nullable().exactOptional(),
       }),
-    ),
+    )
+    .output(APIEntitiesMlMlflowGetModelVersionSchema),
   postApiV4ProjectsIdMlMlflowApi20MlflowRunsCreate: oc
     .route({
       method: 'POST',
@@ -14207,7 +14210,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema),
+    .output(APIEntitiesMlMlflowGetModelVersionSchema),
   getApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsGetDownloadUri: oc
     .route({
       method: 'GET',
@@ -14263,7 +14266,7 @@ export const contract = {
         version: z.string().nullable(),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema),
+    .output(APIEntitiesMlMlflowGetModelVersionSchema),
   patchApiV4ProjectsIdMlMlflowApi20MlflowModelVersionsUpdate: oc
     .route({
       method: 'PATCH',
@@ -14294,7 +14297,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesMlMlflowModelVersionSchema),
+    .output(APIEntitiesMlMlflowGetModelVersionSchema),
   getApiV4ProjectsIdMlMlflowApi20MlflowMetricsGetHistory: oc
     .route({
       method: 'GET',
@@ -16581,7 +16584,7 @@ export const contract = {
       tags: ['Avatars'],
       summary: 'Upload an avatar',
       description:
-        'Uploads an avatar for the currently authenticated user. The file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels. Supported file types are `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, and `.webp`. This feature was introduced in GitLab 17.0.',
+        'Uploads an avatar for the currently authenticated user. The file must be 200 KB or smaller. The ideal image size is 192 x 192 pixels. Supported file types are `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, and `.webp`. This feature was introduced in GitLab 17.0.',
     })
     .output(APIEntitiesAvatarSchema),
   postApiV4UserPersonalAccessTokens: oc
@@ -16596,6 +16599,24 @@ export const contract = {
     })
     .input(PostApiV4UserPersonalAccessTokensRequestSchema)
     .output(APIEntitiesPersonalAccessTokenWithTokenSchema),
+  deleteApiV4UsersIdPhoneNumber: oc
+    .route({
+      method: 'DELETE',
+      path: '/api/v4/users/{id}/phone_number',
+      tags: ['Users'],
+      summary: 'Delete the phone number of a user',
+      description:
+        'Deletes the phone number a user provided for identity verification. Administrators only.',
+      successStatus: 204,
+    })
+    .input(
+      z.object({
+        id: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int(),
+        ),
+      }),
+    ),
   getApiV4UserApplications: oc
     .route({
       method: 'GET',
@@ -19335,7 +19356,7 @@ export const contract = {
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesNoteSchema),
+    .output(APIEntitiesIssueNoteWithCommandSummarySchema),
   getApiV4ProjectsIdIssuesNoteableIdNotesNoteId: oc
     .route({
       method: 'GET',
@@ -25168,7 +25189,7 @@ export const contract = {
         module_system: z.string(),
       }),
     )
-    .output(z.array(APIEntitiesTerraformModuleVersionsSchema)),
+    .output(APIEntitiesTerraformModuleVersionsSchema),
   getApiV4PackagesTerraformModulesV1ModuleNamespaceModuleNameModuleSystemDownload: oc
     .route({
       method: 'GET',
@@ -25721,6 +25742,28 @@ export const contract = {
       }),
     )
     .output(APIEntitiesHookSchema),
+  getApiV4ProjectsIdPackagesSwiftPackageScopePackageName: oc
+    .route({
+      method: 'GET',
+      path: '/api/v4/projects/{id}/packages/swift/{package_scope}/{package_name}',
+      tags: ['Packages: Swift'],
+      summary: 'List all releases for a Swift package',
+      description: 'Lists all releases available for a package identifier, highest version first.',
+    })
+    .input(
+      z.object({
+        id: z.union([
+          z.string(),
+          z.preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int(),
+          ),
+        ]),
+        package_scope: z.string(),
+        package_name: z.string(),
+      }),
+    ),
   getApiV4ProjectsIdAttestationsSigningCertificates: oc
     .route({
       method: 'GET',
@@ -25857,7 +25900,7 @@ export const contract = {
         'Applies multiple suggested patches in a merge request. You must have the Developer, Maintainer, or Owner role.',
     })
     .input(PutApiV4SuggestionsBatchApplyRequestSchema)
-    .output(APIEntitiesSuggestionSchema),
+    .output(z.array(APIEntitiesSuggestionSchema)),
   putApiV4ProjectsIdRepositorySubmodulesSubmodule: oc
     .route({
       method: 'PUT',
@@ -26351,6 +26394,23 @@ export const contract = {
           )
           .exactOptional(),
       }),
+    )
+    .output(
+      z.array(
+        z.union([
+          APIEntitiesBlobSchema,
+          APIEntitiesCommitDetailSchema,
+          APIEntitiesNoteSchema,
+          APIEntitiesBasicProjectDetailsSchema,
+          APIEntitiesBasicGroupDetailsSchema,
+          APIEntitiesIssueBasicSchema,
+          APIEntitiesWorkItemSchema,
+          APIEntitiesMergeRequestBasicSchema,
+          APIEntitiesMilestoneSchema,
+          APIEntitiesSnippetSchema,
+          APIEntitiesUserBasicSchema,
+        ]),
+      ),
     ),
   getApiV4GroupsIdSearch: oc
     .route({
@@ -26503,6 +26563,22 @@ export const contract = {
           )
           .exactOptional(),
       }),
+    )
+    .output(
+      z.array(
+        z.union([
+          APIEntitiesBlobSchema,
+          APIEntitiesCommitDetailSchema,
+          APIEntitiesNoteSchema,
+          APIEntitiesBasicProjectDetailsSchema,
+          APIEntitiesBasicGroupDetailsSchema,
+          APIEntitiesIssueBasicSchema,
+          APIEntitiesWorkItemSchema,
+          APIEntitiesMergeRequestBasicSchema,
+          APIEntitiesMilestoneSchema,
+          APIEntitiesUserBasicSchema,
+        ]),
+      ),
     ),
   getApiV4ProjectsIdSearch: oc
     .route({
@@ -26645,6 +26721,20 @@ export const contract = {
           )
           .exactOptional(),
       }),
+    )
+    .output(
+      z.array(
+        z.union([
+          APIEntitiesIssueBasicSchema,
+          APIEntitiesWorkItemSchema,
+          APIEntitiesMergeRequestBasicSchema,
+          APIEntitiesMilestoneSchema,
+          APIEntitiesNoteSchema,
+          APIEntitiesBlobSchema,
+          APIEntitiesCommitDetailSchema,
+          APIEntitiesUserBasicSchema,
+        ]),
+      ),
     ),
   getApiV4ProjectsIdPackagesRubygemsFileName: oc
     .route({
@@ -33934,7 +34024,7 @@ export const contract = {
       tags: ['Project import'],
       summary: 'Retrieve the status of an relations export for a project',
       description:
-        'Retrieves the status of a relations export for a project. The `status` is one of `-2` (pending), `0` (started), `1` (finished), or `-1` (failed). The instance must meet the direct transfer prerequisites, including the `bulk_import_enabled` application setting. If the setting is disabled, a `404` is returned. This endpoint cannot be used with the file-based group import and export API.',
+        'Retrieves the status of a relations export for a project. The `status` is one of `-2` (pending), `0` (started), `1` (finished), or `-1` (failed). The instance must meet the direct transfer prerequisites, including the `bulk_import_enabled` application setting. If the setting is disabled, a `404` is returned. This endpoint cannot be used with the file-based group import and export API. Without `relation`, returns a list with the status of each relation. With `relation`, returns the status of that relation as a single object.',
     })
     .input(
       z.object({
@@ -33949,7 +34039,12 @@ export const contract = {
         relation: z.string().nullable().exactOptional(),
       }),
     )
-    .output(z.array(APIEntitiesBulkImportsExportStatusSchema)),
+    .output(
+      z.union([
+        z.array(APIEntitiesBulkImportsExportStatusSchema),
+        APIEntitiesBulkImportsExportStatusSchema,
+      ]),
+    ),
   getApiV4ProjectsIdEvents: oc
     .route({
       method: 'GET',
@@ -45936,6 +46031,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -46291,6 +46394,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -46439,6 +46550,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -47000,6 +47119,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -47329,6 +47456,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -47745,6 +47880,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -47848,6 +47991,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -48071,6 +48222,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -48265,6 +48424,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -48370,6 +48537,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -48473,6 +48648,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -49810,6 +49993,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -50165,6 +50356,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -50313,6 +50512,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -50874,6 +51081,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -51203,6 +51418,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -51619,6 +51842,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -51722,6 +51953,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -51945,6 +52184,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -52139,6 +52386,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -52244,6 +52499,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -52347,6 +52610,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -53684,6 +53955,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -54039,6 +54318,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -54187,6 +54474,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -54748,6 +55043,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -55077,6 +55380,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -55493,6 +55804,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -55596,6 +55915,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -55819,6 +56146,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -56013,6 +56348,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -56118,6 +56461,14 @@ export const contract = {
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
           })
           .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+          })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesIntegrationBasicSchema),
@@ -56221,6 +56572,14 @@ export const contract = {
           .nullable()
           .meta({
             description: 'Indicates whether to inherit the default settings. Defaults to `false`.',
+          })
+          .exactOptional(),
+        filter: z
+          .object({})
+          .nullable()
+          .meta({
+            description:
+              'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
           })
           .exactOptional(),
       }),
@@ -57383,10 +57742,15 @@ export const contract = {
       tags: ['Group import and export'],
       summary: 'Retrieve the status of an relations export for a group',
       description:
-        'Retrieves the status of a relations export for a group. The status is one of `0` (started), `1` (finished), or `-1` (failed).',
+        'Retrieves the status of a relations export for a group. The status is one of `0` (started), `1` (finished), or `-1` (failed). Without `relation`, returns a list with the status of each relation. With `relation`, returns the status of that relation as a single object.',
     })
     .input(z.object({ id: z.string(), relation: z.string().nullable().exactOptional() }))
-    .output(z.array(APIEntitiesBulkImportsExportStatusSchema)),
+    .output(
+      z.union([
+        z.array(APIEntitiesBulkImportsExportStatusSchema),
+        APIEntitiesBulkImportsExportStatusSchema,
+      ]),
+    ),
   getApiV4GroupsIdDebianDistributions: oc
     .route({
       method: 'GET',
@@ -58406,7 +58770,7 @@ export const contract = {
         'Lists all pipeline refs for a project. Secondary runners use them to check the site is up to date.',
     })
     .input(z.object({ gl_repository: z.string() }))
-    .output(z.array(APIEntitiesGeoPipelineRefsSchema)),
+    .output(APIEntitiesGeoPipelineRefsSchema),
   postApiV4GeoStatus: oc
     .route({
       method: 'POST',
@@ -58430,44 +58794,6 @@ export const contract = {
       successDescription: 'Accepted',
     })
     .input(PostApiV4GeoFailuresRequestSchema),
-  postApiV4GeoProxyGitSshInfoRefsUploadPack: oc
-    .route({
-      method: 'POST',
-      path: '/api/v4/geo/proxy_git_ssh/info_refs_upload_pack',
-      tags: ['Geo'],
-      summary: 'Proxy a git-upload-pack info/refs request to the primary site',
-      description:
-        'Proxies a git-upload-pack info/refs request from a secondary site to the primary site.',
-    })
-    .input(PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema),
-  postApiV4GeoProxyGitSshUploadPack: oc
-    .route({
-      method: 'POST',
-      path: '/api/v4/geo/proxy_git_ssh/upload_pack',
-      tags: ['Geo'],
-      summary: 'Proxy a git-upload-pack request to the primary site',
-      description: 'Proxies a git-upload-pack request from a secondary site to the primary site.',
-    })
-    .input(PostApiV4GeoProxyGitSshUploadPackRequestSchema),
-  postApiV4GeoProxyGitSshInfoRefsReceivePack: oc
-    .route({
-      method: 'POST',
-      path: '/api/v4/geo/proxy_git_ssh/info_refs_receive_pack',
-      tags: ['Geo'],
-      summary: 'Proxy a git-receive-pack info/refs request to the primary site',
-      description:
-        'Proxies a git-receive-pack info/refs request from a secondary site to the primary site.',
-    })
-    .input(PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema),
-  postApiV4GeoProxyGitSshReceivePack: oc
-    .route({
-      method: 'POST',
-      path: '/api/v4/geo/proxy_git_ssh/receive_pack',
-      tags: ['Geo'],
-      summary: 'Proxy a git-receive-pack request to the primary site',
-      description: 'Proxies a git-receive-pack request from a secondary site to the primary site.',
-    })
-    .input(PostApiV4GeoProxyGitSshReceivePackRequestSchema),
   postApiV4GeoNodeProxyIdGraphql: oc
     .route({
       method: 'POST',
@@ -62324,7 +62650,7 @@ export const contract = {
     })
     .input(
       z.object({
-        database_name: z.enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo']),
+        database_name: z.enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo']),
         table_size: z.enum(['small', 'medium', 'large', 'over_limit']).nullable().exactOptional(),
       }),
     )
@@ -68513,7 +68839,7 @@ export const contract = {
       description:
         'Retrieves the job that generated the specified `CI_JOB_TOKEN`, along with a list of the GitLab agents for Kubernetes the job is allowed to access.',
     })
-    .output(APIEntitiesCiJobSchema),
+    .output(APIEntitiesCiAllowedAgentsSchema),
   getApiV4GroupsIdCustomAttributes: oc
     .route({
       method: 'GET',
@@ -72550,7 +72876,7 @@ export const contract = {
     .input(
       z.object({
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -72574,7 +72900,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .meta({ description: 'Database name for which the migration is skipped.' })
@@ -73059,7 +73385,7 @@ export const contract = {
     .input(
       z.object({
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73082,7 +73408,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73104,7 +73430,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })
@@ -73127,7 +73453,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })
@@ -73151,7 +73477,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73170,7 +73496,7 @@ export const contract = {
     .input(
       z.object({
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .exactOptional(),
@@ -73193,7 +73519,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })
@@ -73216,7 +73542,7 @@ export const contract = {
           z.number().int(),
         ),
         database: z
-          .enum(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])
+          .enum(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])
           .nullable()
           .default('main')
           .meta({ description: 'Name of the database.' })

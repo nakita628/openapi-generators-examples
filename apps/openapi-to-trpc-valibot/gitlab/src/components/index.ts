@@ -1957,7 +1957,7 @@ export const APIEntitiesGroupSchema = v.partial(
     duo_code_review_decisions_enabled: v.string(),
     web_based_commit_signing_enabled: v.string(),
     allow_personal_snippets: v.string(),
-    duo_namespace_access_rules: v.string(),
+    duo_namespace_access_rules: v.array(v.object({})),
     built_in_project_templates_enabled: v.boolean(),
     lock_built_in_project_templates_enabled: v.boolean(),
   }),
@@ -2304,7 +2304,7 @@ export const APIEntitiesProjectIdentitySchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -2979,8 +2979,8 @@ export const VulnerabilitiesFindingEntitySchema = v.partial(
     request: VulnerabilitiesRequestEntitySchema,
     response: VulnerabilitiesResponseEntitySchema,
     evidence_source: v.string(),
-    supporting_messages: v.string(),
-    assets: v.string(),
+    supporting_messages: v.nullable(v.array(v.object({}))),
+    assets: v.array(v.object({})),
     details: v.string(),
     state: v.string(),
     scan: v.string(),
@@ -5504,17 +5504,21 @@ export const APIEntitiesGeoSiteStatusSchema = v.partial(
     vulnerability_export_uploads_verified_in_percentage: v.string(),
     vulnerability_remediation_uploads_synced_in_percentage: v.string(),
     vulnerability_remediation_uploads_verified_in_percentage: v.string(),
-    ai_vectorizable_file_uploads_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_checksum_total_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_checksummed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_checksum_failed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_synced_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_failed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_registry_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_verification_total_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_verified_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_verification_failed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_oldest_unsynced_time: v.pipe(v.number(), v.integer()),
+    ai_vectorizable_file_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    ai_vectorizable_file_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    ai_vectorizable_file_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
     ai_vectorizable_file_uploads_synced_in_percentage: v.pipe(
       v.string(),
       v.metadata({ examples: ['0.00%'] }),
@@ -6161,17 +6165,21 @@ export const APIEntitiesGeoNodeStatusSchema = v.partial(
     vulnerability_export_uploads_verified_in_percentage: v.string(),
     vulnerability_remediation_uploads_synced_in_percentage: v.string(),
     vulnerability_remediation_uploads_verified_in_percentage: v.string(),
-    ai_vectorizable_file_uploads_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_checksum_total_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_checksummed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_checksum_failed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_synced_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_failed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_registry_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_verification_total_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_verified_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_verification_failed_count: v.pipe(v.number(), v.integer()),
-    ai_vectorizable_file_uploads_oldest_unsynced_time: v.pipe(v.number(), v.integer()),
+    ai_vectorizable_file_uploads_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_checksum_total_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_checksummed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_checksum_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_synced_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_failed_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_registry_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_verification_total_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    ai_vectorizable_file_uploads_verified_count: v.nullable(v.pipe(v.number(), v.integer())),
+    ai_vectorizable_file_uploads_verification_failed_count: v.nullable(
+      v.pipe(v.number(), v.integer()),
+    ),
+    ai_vectorizable_file_uploads_oldest_unsynced_time: v.nullable(v.pipe(v.number(), v.integer())),
     ai_vectorizable_file_uploads_synced_in_percentage: v.pipe(
       v.string(),
       v.metadata({ examples: ['0.00%'] }),
@@ -7047,15 +7055,17 @@ export type APIEntitiesEpicIssueLinkSchema = v.InferOutput<typeof APIEntitiesEpi
 export const APIEntitiesDoraMetricSchema = v.partial(
   v.object({
     date: v.pipe(
-      v.pipe(
-        v.string(),
-        v.regex(
-          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      v.nullable(
+        v.pipe(
+          v.string(),
+          v.regex(
+            /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+          ),
         ),
       ),
       v.metadata({ examples: ['2021-03-01'] }),
     ),
-    value: v.pipe(v.number(), v.metadata({ examples: [3] })),
+    value: v.pipe(v.nullable(v.number()), v.metadata({ examples: [3] })),
   }),
 )
 
@@ -8812,7 +8822,7 @@ export const APIEntitiesBasicProjectDetailsSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -9141,6 +9151,22 @@ export type APIEntitiesMlMlflowRegisteredModelSchema = v.InferOutput<
   typeof APIEntitiesMlMlflowRegisteredModelSchema
 >
 
+export const APIEntitiesMlMlflowGetRegisteredModelSchema = v.partial(
+  v.object({ registered_model: APIEntitiesMlMlflowRegisteredModelSchema }),
+)
+
+export type APIEntitiesMlMlflowGetRegisteredModelSchema = v.InferOutput<
+  typeof APIEntitiesMlMlflowGetRegisteredModelSchema
+>
+
+export const APIEntitiesMlMlflowGetLatestVersionsSchema = v.partial(
+  v.object({ model_versions: v.array(APIEntitiesMlMlflowModelVersionSchema) }),
+)
+
+export type APIEntitiesMlMlflowGetLatestVersionsSchema = v.InferOutput<
+  typeof APIEntitiesMlMlflowGetLatestVersionsSchema
+>
+
 export const APIEntitiesMlMlflowListRegisteredModelsSchema = v.partial(
   v.object({
     registered_models: v.array(APIEntitiesMlMlflowRegisteredModelSchema),
@@ -9150,6 +9176,14 @@ export const APIEntitiesMlMlflowListRegisteredModelsSchema = v.partial(
 
 export type APIEntitiesMlMlflowListRegisteredModelsSchema = v.InferOutput<
   typeof APIEntitiesMlMlflowListRegisteredModelsSchema
+>
+
+export const APIEntitiesMlMlflowGetModelVersionSchema = v.partial(
+  v.object({ model_version: APIEntitiesMlMlflowModelVersionSchema }),
+)
+
+export type APIEntitiesMlMlflowGetModelVersionSchema = v.InferOutput<
+  typeof APIEntitiesMlMlflowGetModelVersionSchema
 >
 
 export const APIEntitiesMlMlflowRunInfoSchema = v.partial(
@@ -11195,6 +11229,7 @@ export const APIEntitiesApplicationSettingSchema = v.partial(
     gitlab_product_usage_data_enabled: v.string(),
     push_event_hooks_limit: v.string(),
     push_event_activities_limit: v.string(),
+    max_refs_per_push: v.string(),
     custom_http_clone_url_root: v.string(),
     snippet_size_limit: v.string(),
     description_and_note_max_size: v.string(),
@@ -11214,6 +11249,7 @@ export const APIEntitiesApplicationSettingSchema = v.partial(
     merge_requests_merge_ref_limit: v.string(),
     merge_requests_rebase_limit: v.string(),
     draft_notes_create_limit: v.string(),
+    notes_update_limit: v.string(),
     markdown_upload_limit_megabytes_per_day: v.string(),
     pages_domain_create_limit: v.string(),
     pages_domain_verify_limit: v.string(),
@@ -11547,6 +11583,7 @@ export const APIEntitiesApplicationSettingSchema = v.partial(
     orbit_auto_index_root_namespace: v.string(),
     orbit_dap_enabled_by_default: v.string(),
     epic_move_list_limit: v.string(),
+    preview_billable_user_change_limit: v.string(),
     insights_query_limit: v.string(),
     issues_analytics_limit: v.string(),
     dast_configuration_show_limit: v.string(),
@@ -11701,6 +11738,10 @@ export const APIEntitiesApplicationSettingSchema = v.partial(
     ),
     built_in_project_templates_enabled: v.boolean(),
     lock_built_in_project_templates_enabled: v.boolean(),
+    ai_governance_enabled: v.boolean(),
+    lock_ai_governance_enabled: v.boolean(),
+    ai_audit_events_storage_enabled: v.boolean(),
+    lock_ai_audit_events_storage_enabled: v.boolean(),
   }),
 )
 
@@ -11918,7 +11959,7 @@ export const APIEntitiesBurndownEventSchema = v.partial(
       ),
       v.metadata({ examples: ['2021-03-01T10:00:00.000Z'] }),
     ),
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    weight: v.pipe(v.nullable(v.pipe(v.number(), v.integer())), v.metadata({ examples: [2] })),
     action: v.pipe(v.string(), v.metadata({ examples: ['created'] })),
   }),
 )
@@ -12146,6 +12187,148 @@ export const APIEntitiesNoteSchema = v.partial(
 )
 
 export type APIEntitiesNoteSchema = v.InferOutput<typeof APIEntitiesNoteSchema>
+
+export const APIEntitiesIssueNoteWithCommandSummarySchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the note.'),
+      v.metadata({ examples: [1] }),
+    ),
+    type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the note, such as `DiscussionNote` or `DiffNote`. `null` for a plain note.',
+      ),
+      v.metadata({ examples: ['DiscussionNote'] }),
+    ),
+    body: v.pipe(
+      v.string(),
+      v.description('Content of the note.'),
+      v.metadata({ examples: ['Note body.'] }),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('Author of the note.')),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time when the note was created.'),
+      v.metadata({ examples: ['2022-01-31T15:10:44.988Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time when the note was last updated.'),
+      v.metadata({ examples: ['2022-01-31T15:10:44.988Z'] }),
+    ),
+    system: v.pipe(
+      v.boolean(),
+      v.description('If `true`, the note is a system note.'),
+      v.metadata({ examples: [false] }),
+    ),
+    noteable_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the object the note belongs to, such as an issue or merge request.'),
+      v.metadata({ examples: [1] }),
+    ),
+    noteable_type: v.pipe(
+      v.string(),
+      v.description('Type of the object the note belongs to, such as `Issue` or `MergeRequest`.'),
+      v.metadata({ examples: ['Issue'] }),
+    ),
+    project_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the project the note belongs to.'),
+      v.metadata({ examples: [1] }),
+    ),
+    commit_id: v.pipe(
+      v.string(),
+      v.metadata({ examples: ['7b09ce7e6f80347baf0316c8c94cdba9a0a7e91d'] }),
+    ),
+    position: v.pipe(
+      v.object({}),
+      v.description('Position of the note in the diff. Returned only for diff notes.'),
+    ),
+    resolvable: v.pipe(
+      v.boolean(),
+      v.description('If `true`, the note can be resolved.'),
+      v.metadata({ examples: [false] }),
+    ),
+    resolved: v.pipe(
+      v.boolean(),
+      v.description('If `true`, the note is resolved. Returned only for resolvable notes.'),
+      v.metadata({ examples: [false] }),
+    ),
+    resolved_by: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('User who resolved the note. Returned only for resolvable notes.'),
+    ),
+    resolved_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description(
+        'Date and time when the note was resolved. Returned only for resolvable notes.',
+      ),
+      v.metadata({ examples: ['2022-01-31T15:10:44.988Z'] }),
+    ),
+    suggestions: v.pipe(
+      v.array(APIEntitiesSuggestionSchema),
+      v.description('Suggestions in the note. Returned only for diff notes on merge requests.'),
+    ),
+    confidential: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    internal: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
+    noteable_iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [1] })),
+    commands_changes: v.object({}),
+    summary: v.pipe(
+      v.array(v.string()),
+      v.description('Response messages from quick actions in the note.'),
+    ),
+  }),
+)
+
+export type APIEntitiesIssueNoteWithCommandSummarySchema = v.InferOutput<
+  typeof APIEntitiesIssueNoteWithCommandSummarySchema
+>
 
 export const APIEntitiesDiscussionSchema = v.partial(
   v.object({
@@ -13395,6 +13578,214 @@ export type APIEntitiesUserAgentDetailSchema = v.InferOutput<
   typeof APIEntitiesUserAgentDetailSchema
 >
 
+export const APIEntitiesBlobSchema = v.partial(
+  v.object({
+    basename: v.pipe(v.string(), v.metadata({ examples: ['README'] })),
+    data: v.pipe(v.string(), v.metadata({ examples: ['---\ntitle: Page\n---'] })),
+    path: v.pipe(v.string(), v.metadata({ examples: ['README.md'] })),
+    filename: v.pipe(v.string(), v.metadata({ examples: ['README.md'] })),
+    id: v.pipe(v.string(), v.metadata({ examples: ['2695effb5807a22ff3d138d593fd856244e155e7'] })),
+    ref: v.pipe(v.string(), v.metadata({ examples: ['main'] })),
+    startline: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [1] })),
+    project_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    group_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+  }),
+)
+
+export type APIEntitiesBlobSchema = v.InferOutput<typeof APIEntitiesBlobSchema>
+
+export const APIEntitiesWorkItemSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [84] }),
+    ),
+    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    project_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [4] }),
+    ),
+    title: v.pipe(
+      v.string(),
+      v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
+    ),
+    description: v.pipe(
+      v.string(),
+      v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
+    ),
+    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
+    ),
+    closed_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
+    ),
+    closed_by: APIEntitiesUserBasicSchema,
+    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
+    milestone: APIEntitiesMilestoneSchema,
+    assignees: v.array(APIEntitiesUserBasicSchema),
+    author: APIEntitiesUserBasicSchema,
+    type: v.pipe(
+      v.string(),
+      v.description(
+        'One of ["ISSUE", "INCIDENT", "TEST_CASE", "REQUIREMENT", "TASK", "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]',
+      ),
+      v.metadata({ examples: ['TASK'] }),
+    ),
+    assignee: APIEntitiesUserBasicSchema,
+    user_notes_count: v.pipe(v.number(), v.integer()),
+    merge_requests_count: v.pipe(v.number(), v.integer()),
+    upvotes: v.pipe(v.number(), v.integer()),
+    downvotes: v.pipe(v.number(), v.integer()),
+    start_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-18'] }),
+    ),
+    due_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-20'] }),
+    ),
+    confidential: v.boolean(),
+    discussion_locked: v.boolean(),
+    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    web_url: v.pipe(
+      v.string(),
+      v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
+    ),
+    time_stats: APIEntitiesIssuableTimeStatsSchema,
+    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
+    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
+    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    has_tasks: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
+    task_status: v.pipe(v.string(), v.metadata({ examples: ['2 of 4 tasks completed'] })),
+    _links: v.partial(
+      v.object({
+        self: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/2'] }),
+        ),
+        notes: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/2/notes'] }),
+        ),
+        award_emoji: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/2/award_emoji'] }),
+        ),
+        project: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1'] }),
+        ),
+        closed_as_duplicate_of: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/75'] }),
+        ),
+      }),
+    ),
+    references: APIEntitiesIssuableReferencesSchema,
+    severity: v.pipe(
+      v.picklist(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL']),
+      v.description('The severity of the issue.'),
+    ),
+    subscribed: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    moved_to_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
+    service_desk_reply_to: v.pipe(v.string(), v.metadata({ examples: ['user@example.com'] })),
+    epic_iid: v.string(),
+    epic: EpicBaseEntitySchema,
+    iteration: APIEntitiesIterationSchema,
+    health_status: v.string(),
+  }),
+)
+
+export type APIEntitiesWorkItemSchema = v.InferOutput<typeof APIEntitiesWorkItemSchema>
+
 export const APIEntitiesResourceMilestoneEventSchema = v.partial(
   v.object({
     id: v.pipe(
@@ -14365,7 +14756,7 @@ export const APIEntitiesProjectWithAccessSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -15385,7 +15776,7 @@ export const APIEntitiesProjectSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -16435,7 +16826,7 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -17437,6 +17828,12 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = v.partial(
         'Whether the project is published to the CI/CD Catalog. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/463043) in GitLab 19.3.',
       ),
     ),
+    ai_governance_enabled: v.pipe(
+      v.boolean(),
+      v.description(
+        'If `true`, AI Governance is turned on for the project. Returned only for users with the Developer, Maintainer, or Owner role, and for auditor users. Returned only when getting a single project. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/275185) in GitLab 19.7.',
+      ),
+    ),
   }),
 )
 
@@ -17461,7 +17858,7 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -19084,7 +19481,7 @@ export const APIEntitiesProjectImportStatusSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -19308,7 +19705,7 @@ export const APIEntitiesProjectExportStatusSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -19905,7 +20302,7 @@ export const APIEntitiesProjectAssociationDetailsSchema = v.partial(
       v.metadata({ examples: [1] }),
     ),
     description: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description('Description of the project.'),
       v.metadata({ examples: ['desc'] }),
     ),
@@ -21066,7 +21463,7 @@ export const APIEntitiesMetadataSchema = v.partial(
       v.description('If `true`, the instance runs GitLab Enterprise Edition.'),
     ),
     plan: v.pipe(
-      v.string(),
+      v.nullable(v.string()),
       v.description(
         'Plan of the license the instance runs under. An active trial license reports its plan the same way as a paid license. `free` on an instance with no license or with an expired trial. An expired paid license still reports its plan, because its licensed features remain available. `null` where subscriptions are scoped for each namespace rather than for an instance, such as GitLab.com.',
       ),
@@ -23057,6 +23454,16 @@ export const APIEntitiesIntegrationSchema = v.partial(
     inherited: v.boolean(),
     vulnerability_events: v.boolean(),
     properties: v.pipe(v.object({}), v.metadata({ examples: [{ token: 'secr3t' }] })),
+    filter: v.pipe(
+      v.object({}),
+      v.metadata({
+        examples: [
+          {
+            merge_request: { rules: [{ field: 'user.username', operator: 'eq', value: 'alice' }] },
+          },
+        ],
+      }),
+    ),
   }),
 )
 
@@ -25848,8 +26255,8 @@ export const APIEntitiesCiRunnerDetailsSchema = v.partial(
       ),
       v.metadata({ examples: ['01966aa0-f383-7a6b-b694-cd4f2f96cca1'] }),
     ),
-    tag_list: v.string(),
-    run_untagged: v.string(),
+    tag_list: v.pipe(v.array(v.string()), v.metadata({ examples: [['docker', 'ruby']] })),
+    run_untagged: v.boolean(),
     locked: v.string(),
     maximum_timeout: v.string(),
     access_level: v.string(),
@@ -26019,25 +26426,101 @@ export type APIEntitiesCiJobRouterDiscoveryInformationSchema = v.InferOutput<
 
 export const APIEntitiesCiJobRequestJobInfoSchema = v.partial(
   v.object({
-    id: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     name: v.string(),
     stage: v.string(),
     tag_list: v.pipe(v.array(v.string()), v.metadata({ examples: [['docker', 'ruby']] })),
-    pipeline_id: v.string(),
-    project_id: v.string(),
+    pipeline_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    project_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     project_name: v.string(),
     project_full_path: v.string(),
-    namespace_id: v.string(),
-    root_namespace_id: v.string(),
-    organization_id: v.string(),
+    namespace_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    root_namespace_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    organization_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     instance_id: v.string(),
     instance_uuid: v.string(),
-    user_id: v.string(),
-    scoped_user_id: v.string(),
-    time_in_queue_seconds: v.string(),
+    user_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
+    scoped_user_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
+    time_in_queue_seconds: v.nullable(v.pipe(v.number(), v.integer())),
     project_jobs_running_on_instance_runners_count: v.string(),
-    queue_size: v.string(),
-    queue_depth: v.string(),
+    queue_size: v.pipe(v.number(), v.integer()),
+    queue_depth: v.pipe(v.number(), v.integer()),
   }),
 )
 
@@ -26052,10 +26535,10 @@ export const APIEntitiesCiJobRequestGitInfoSchema = v.partial(
     sha: v.string(),
     before_sha: v.string(),
     ref_type: v.string(),
-    refspecs: v.string(),
+    refspecs: v.array(v.string()),
     depth: v.string(),
     repo_object_format: v.string(),
-    protected: v.string(),
+    protected: v.boolean(),
   }),
 )
 
@@ -26104,10 +26587,10 @@ export type APIEntitiesCiJobRequestPortSchema = v.InferOutput<
 export const APIEntitiesCiJobRequestImageSchema = v.partial(
   v.object({
     name: v.string(),
-    entrypoint: v.string(),
+    entrypoint: v.nullable(v.array(v.string())),
     ports: v.array(APIEntitiesCiJobRequestPortSchema),
     executor_opts: v.string(),
-    pull_policy: v.string(),
+    pull_policy: v.nullable(v.array(v.string())),
   }),
 )
 
@@ -26118,13 +26601,13 @@ export type APIEntitiesCiJobRequestImageSchema = v.InferOutput<
 export const APIEntitiesCiJobRequestServiceSchema = v.partial(
   v.object({
     name: v.string(),
-    entrypoint: v.string(),
+    entrypoint: v.nullable(v.array(v.string())),
     ports: v.array(APIEntitiesCiJobRequestPortSchema),
     executor_opts: v.string(),
-    pull_policy: v.string(),
+    pull_policy: v.nullable(v.array(v.string())),
     alias: v.string(),
-    command: v.string(),
-    variables: v.string(),
+    command: v.nullable(v.array(v.string())),
+    variables: v.nullable(v.array(v.object({}))),
   }),
 )
 
@@ -26172,16 +26655,59 @@ export type APIEntitiesCiJobRequestCredentialsSchema = v.InferOutput<
   typeof APIEntitiesCiJobRequestCredentialsSchema
 >
 
+export const APIEntitiesCiJobRequestDependencySchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the job.'),
+      v.metadata({ examples: [1] }),
+    ),
+    name: v.pipe(
+      v.string(),
+      v.description('Name of the job.'),
+      v.metadata({ examples: ['build'] }),
+    ),
+    token: v.pipe(
+      v.string(),
+      v.description('Token of the running job, to download the artifacts.'),
+      v.metadata({ examples: ['glcbt-64_abc'] }),
+    ),
+    artifacts_file: APIEntitiesCiJobArtifactFileSchema,
+  }),
+)
+
+export type APIEntitiesCiJobRequestDependencySchema = v.InferOutput<
+  typeof APIEntitiesCiJobRequestDependencySchema
+>
+
 export const APIEntitiesCiJobRequestResponseSchema = v.partial(
   v.object({
-    id: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     token: v.string(),
-    allow_git_fetch: v.string(),
+    allow_git_fetch: v.boolean(),
     job_info: APIEntitiesCiJobRequestJobInfoSchema,
     git_info: APIEntitiesCiJobRequestGitInfoSchema,
     runner_info: APIEntitiesCiJobRequestRunnerInfoSchema,
-    inputs: v.string(),
-    variables: v.string(),
+    inputs: v.array(v.object({})),
+    variables: v.array(v.object({})),
     steps: v.array(APIEntitiesCiJobRequestStepSchema),
     hooks: v.array(APIEntitiesCiJobRequestHookSchema),
     image: APIEntitiesCiJobRequestImageSchema,
@@ -26190,7 +26716,7 @@ export const APIEntitiesCiJobRequestResponseSchema = v.partial(
     cache: v.array(APIEntitiesCiJobRequestCacheSchema),
     credentials: v.array(APIEntitiesCiJobRequestCredentialsSchema),
     features: v.string(),
-    dependencies: v.string(),
+    dependencies: v.array(APIEntitiesCiJobRequestDependencySchema),
     run: v.string(),
     suspend_options: v.string(),
     secrets: v.string(),
@@ -26339,6 +26865,138 @@ export const APIEntitiesCiJobBasicSchema = v.partial(
 )
 
 export type APIEntitiesCiJobBasicSchema = v.InferOutput<typeof APIEntitiesCiJobBasicSchema>
+
+export const APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    config_project: APIEntitiesProjectIdentitySchema,
+    configuration: v.object({}),
+  }),
+)
+
+export type APIEntitiesClustersAgentsAuthorizationsCiAccessSchema = v.InferOutput<
+  typeof APIEntitiesClustersAgentsAuthorizationsCiAccessSchema
+>
+
+export const APIEntitiesCiAllowedAgentsSchema = v.partial(
+  v.object({
+    allowed_agents: v.array(APIEntitiesClustersAgentsAuthorizationsCiAccessSchema),
+    job: v.partial(
+      v.object({
+        id: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+      }),
+    ),
+    pipeline: v.partial(
+      v.object({
+        id: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+      }),
+    ),
+    project: v.partial(
+      v.object({
+        id: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+        groups: v.array(
+          v.partial(
+            v.object({
+              id: v.pipe(
+                v.pipe(
+                  v.union([
+                    v.bigint(),
+                    v.pipe(v.number(), v.integer()),
+                    v.pipe(v.string(), v.regex(/^-?\d+$/)),
+                  ]),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                ),
+                v.metadata({ examples: [1] }),
+              ),
+            }),
+          ),
+        ),
+      }),
+    ),
+    user: v.partial(
+      v.object({
+        id: v.pipe(
+          v.pipe(
+            v.union([
+              v.bigint(),
+              v.pipe(v.number(), v.integer()),
+              v.pipe(v.string(), v.regex(/^-?\d+$/)),
+            ]),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
+          v.metadata({ examples: [1] }),
+        ),
+        username: v.pipe(v.string(), v.metadata({ examples: ['root'] })),
+        roles_in_project: v.pipe(
+          v.array(v.string()),
+          v.metadata({ examples: [['guest', 'developer']] }),
+        ),
+      }),
+    ),
+    environment: v.partial(
+      v.object({
+        tier: v.pipe(v.string(), v.metadata({ examples: ['production'] })),
+        slug: v.pipe(v.string(), v.metadata({ examples: ['production'] })),
+      }),
+    ),
+  }),
+)
+
+export type APIEntitiesCiAllowedAgentsSchema = v.InferOutput<
+  typeof APIEntitiesCiAllowedAgentsSchema
+>
 
 export const APIEntitiesAiSettingsSchema = v.partial(
   v.object({
@@ -26596,7 +27254,7 @@ export const APIEntitiesGroupDetailSchema = v.partial(
     duo_code_review_decisions_enabled: v.string(),
     web_based_commit_signing_enabled: v.string(),
     allow_personal_snippets: v.string(),
-    duo_namespace_access_rules: v.string(),
+    duo_namespace_access_rules: v.array(v.object({})),
     built_in_project_templates_enabled: v.boolean(),
     lock_built_in_project_templates_enabled: v.boolean(),
     require_sha_for_merge: v.boolean(),
@@ -28180,44 +28838,32 @@ export const PostApiV4AiDuoWorkflowsToolsRiskAssessmentResultsRequestSchema = v.
     v.nullable(v.pipe(v.number(), v.integer())),
     v.description('The IID of the merge request'),
   ),
-  diff_sha: v.pipe(
-    v.nullable(v.pipe(v.string(), v.regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/))),
-    v.description('The full SHA of the diff revision the claims were assessed against'),
-  ),
   workflow_id: v.pipe(
     v.nullable(v.pipe(v.number(), v.integer())),
-    v.description('ID of the Duo workflow session that produced these claims'),
+    v.description('ID of the Duo workflow session that produced the assessment'),
   ),
-  claims: v.pipe(
-    v.nullable(
-      v.array(
-        v.object({
-          name: v.pipe(
-            v.pipe(v.string(), v.regex(/^[a-z0-9_]+$/), v.minCodePoints(1), v.maxCodePoints(64)),
-            v.description('Name of the claim, for example authorization'),
-          ),
-          value: v.pipe(
-            v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
-            v.description(
-              'Categorical answer, for example true, false, or behavioral. Never a score.',
-            ),
-          ),
-          evidence: v.optional(
-            v.pipe(
-              v.nullable(v.pipe(v.string(), v.maxCodePoints(256))),
-              v.description('Where the claim was observed, as a path:line reference'),
-            ),
-          ),
-        }),
-      ),
-    ),
-    v.description('Categorical claims about the merge request'),
+  diff_sha: v.pipe(
+    v.pipe(v.string(), v.regex(/^[0-9a-f]{40}(?:[0-9a-f]{24})?$/), v.minCodePoints(1)),
+    v.description('The full SHA of the diff revision the areas were assessed against'),
   ),
-  summary: v.optional(
-    v.pipe(
-      v.nullable(v.pipe(v.string(), v.maxCodePoints(2048))),
-      v.description('Plain-language explanation of the change and where its risk lies'),
+  areas: v.pipe(
+    v.array(
+      v.object({
+        name: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255)),
+          v.description('Name of the area, as the area definition spells it'),
+        ),
+        level: v.pipe(
+          v.picklist(['low', 'medium', 'high', 'critical']),
+          v.description('Risk level of the change in this area'),
+        ),
+        reason: v.pipe(
+          v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(1024)),
+          v.description('The file or the change that decided the risk level'),
+        ),
+      }),
     ),
+    v.description('The risk level and reason for each area the merge request touches'),
   ),
 })
 
@@ -28686,6 +29332,7 @@ export const PostApiV4AiDuoWorkflowsWorkflowsRequestSchema = v.partial(
           'web_chat',
           'vulnerability_leaked_token_rotation',
           'mobile_chat',
+          'work_item_update_implementation',
         ]),
       ),
       v.description(
@@ -35251,7 +35898,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
     ),
     iframe_rendering_enabled: v.pipe(
       v.nullable(v.boolean()),
-      v.description('If `true`, allows rendering of iframes in Markdown. Default is `false`.'),
+      v.description('If `true`, allows rendering of iframes. Default is `false`.'),
     ),
     iframe_rendering_allowlist: v.pipe(
       v.nullable(v.array(v.string())),
@@ -35466,6 +36113,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description('Maximum number of GitLab Pages custom domains per project'),
     ),
+    max_refs_per_push: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Maximum number of refs (branches or tags) a single Git push can update. Set to `0` for unlimited.',
+      ),
+    ),
     max_terraform_state_size_bytes: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
@@ -35506,6 +36159,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
         'Method call is only tracked if it takes longer than this threshold, in milliseconds.',
+      ),
+    ),
+    notes_update_limit: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Maximum number of note edit requests per minute for each user. Default: `300`. Set to `0` to disable the rate limit. Introduced in GitLab 19.7.',
       ),
     ),
     o11y_provisioner_api_key: v.pipe(
@@ -36977,7 +37636,7 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
     notes_create_limit_allowlist_raw: v.pipe(
       v.nullable(v.string()),
       v.description(
-        'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit` rate limit. Maximum: 100 usernames.',
+        'Raw newline-, comma-, or whitespace-separated list of usernames excluded from the `notes_create_limit`, `draft_notes_create_limit`, and `notes_update_limit` rate limits. Maximum: 100 usernames.',
       ),
     ),
     notify_on_unknown_sign_in: v.pipe(
@@ -37968,6 +38627,12 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
         'Maximum number of issue analytics chart requests a user can make every minute in a group or project. For unauthenticated requests, the limit applies to each IP address. Default: `60`. Set to `0` to disable the rate limit.',
       ),
     ),
+    preview_billable_user_change_limit: v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description(
+        'Maximum number of `gitlabSubscriptionsPreviewBillableUserChange` GraphQL requests per minute per user. Default: `0`, which disables the rate limit. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/271586) in GitLab 19.7.',
+      ),
+    ),
     merge_train_removal_limit_per_user: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
@@ -38294,6 +38959,30 @@ export const PutApiV4ApplicationSettingsRequestSchema = v.partial(
       v.nullable(v.boolean()),
       v.description(
         'If `true`, enforces the Code Suggestions enabled setting for all groups. Always `true` when `duo_code_suggestions_enabled` is `false`. Becomes `false` when `duo_code_suggestions_enabled` changes to `true`, unless the same request sets this attribute. GitLab Self-Managed, Premium and Ultimate only.',
+      ),
+    ),
+    ai_governance_enabled: v.pipe(
+      v.nullable(v.boolean()),
+      v.description(
+        'If `true`, turns on AI Governance for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+      ),
+    ),
+    lock_ai_governance_enabled: v.pipe(
+      v.nullable(v.boolean()),
+      v.description(
+        'If `true`, enforces the `ai_governance_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+      ),
+    ),
+    ai_audit_events_storage_enabled: v.pipe(
+      v.nullable(v.boolean()),
+      v.description(
+        'If `true`, stores AI audit events for all groups and projects. Default: `false`. Changing the value updates all groups and projects. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
+      ),
+    ),
+    lock_ai_audit_events_storage_enabled: v.pipe(
+      v.nullable(v.boolean()),
+      v.description(
+        'If `true`, enforces the `ai_audit_events_storage_enabled` setting for all groups and projects. Default: `false`. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/635618) in GitLab 19.7.',
       ),
     ),
     duo_workflows_default_image_registry: v.pipe(
@@ -43150,7 +43839,7 @@ export const PostApiV4ProjectsRequestSchema = v.partial(
     avatar: v.pipe(
       v.nullable(v.file()),
       v.description(
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       ),
     ),
     printing_merge_request_link_enabled: v.pipe(
@@ -43736,7 +44425,7 @@ export const PostApiV4ProjectsUserUserIdRequestSchema = v.object({
     v.pipe(
       v.nullable(v.file()),
       v.description(
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       ),
     ),
   ),
@@ -44300,7 +44989,7 @@ export const PutApiV4ProjectsIdRequestSchema = v.partial(
     avatar: v.pipe(
       v.nullable(v.file()),
       v.description(
-        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+        'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
       ),
     ),
     printing_merge_request_link_enabled: v.pipe(
@@ -44428,13 +45117,13 @@ export const PutApiV4ProjectsIdRequestSchema = v.partial(
     duo_sast_fp_detection_enabled: v.pipe(
       v.nullable(v.boolean()),
       v.description(
-        'Enable GitLab Duo SAST false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+        'Enable GitLab Duo SAST false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
       ),
     ),
     duo_secret_detection_fp_enabled: v.pipe(
       v.nullable(v.boolean()),
       v.description(
-        'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Maintainer or Owner role, or the Security Manager role behind a feature flag named `update_false_positive_detection_setting_permission`, disabled by default.',
+        'Enable GitLab Duo Secret Detection false positive detection for this project. Requires the Security Manager, Maintainer, or Owner role.',
       ),
     ),
     duo_dependency_bump_breaking_changes_enabled: v.pipe(
@@ -45357,7 +46046,7 @@ export const PostApiV4ProjectsImportRequestSchema = v.object({
             avatar: v.pipe(
               v.nullable(v.file()),
               v.description(
-                'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+                'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
               ),
             ),
             printing_merge_request_link_enabled: v.pipe(
@@ -45947,7 +46636,7 @@ export const PostApiV4ProjectsRemoteImportRequestSchema = v.object({
             avatar: v.pipe(
               v.nullable(v.file()),
               v.description(
-                'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+                'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
               ),
             ),
             printing_merge_request_link_enabled: v.pipe(
@@ -46540,7 +47229,7 @@ export const PostApiV4ProjectsRemoteImportS3RequestSchema = v.object({
             avatar: v.pipe(
               v.nullable(v.file()),
               v.description(
-                'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
+                'Avatar image for project. The file must be 200 KB or smaller, and one of these types: `.avif`, `.bmp`, `.gif`, `.ico`, `.jpeg`, `.jpg`, `.png`, `.tiff`, or `.webp`.',
               ),
             ),
             printing_merge_request_link_enabled: v.pipe(
@@ -50224,6 +50913,14 @@ export const PutApiV4ProjectsIdServicesDiscordRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesDiscordRequestSchema = v.InferOutput<
@@ -50454,6 +51151,12 @@ export const PutApiV4ProjectsIdServicesGitlabSlackApplicationRequestSchema = v.p
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
+    filter: v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
   }),
 )
 
@@ -50567,6 +51270,14 @@ export const PutApiV4ProjectsIdServicesHangoutsChatRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -50988,6 +51699,14 @@ export const PutApiV4ProjectsIdServicesMatrixRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesMatrixRequestSchema = v.InferOutput<
@@ -51203,6 +51922,14 @@ export const PutApiV4ProjectsIdServicesPumbleRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -51506,6 +52233,14 @@ export const PutApiV4ProjectsIdServicesSlackRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesSlackRequestSchema = v.InferOutput<
@@ -51587,6 +52322,14 @@ export const PutApiV4ProjectsIdServicesMicrosoftTeamsRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -51785,6 +52528,14 @@ export const PutApiV4ProjectsIdServicesMattermostRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesMattermostRequestSchema = v.InferOutput<
@@ -51935,6 +52686,14 @@ export const PutApiV4ProjectsIdServicesTelegramRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesTelegramRequestSchema = v.InferOutput<
@@ -52018,6 +52777,14 @@ export const PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdServicesUnifyCircuitRequestSchema = v.InferOutput<
@@ -52099,6 +52866,14 @@ export const PutApiV4ProjectsIdServicesWebexTeamsRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -52871,6 +53646,14 @@ export const PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsDiscordRequestSchema = v.InferOutput<
@@ -53101,6 +53884,12 @@ export const PutApiV4ProjectsIdIntegrationsGitlabSlackApplicationRequestSchema =
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
+    filter: v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
   }),
 )
 
@@ -53214,6 +54003,14 @@ export const PutApiV4ProjectsIdIntegrationsHangoutsChatRequestSchema = v.object(
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -53635,6 +54432,14 @@ export const PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMatrixRequestSchema = v.InferOutput<
@@ -53850,6 +54655,14 @@ export const PutApiV4ProjectsIdIntegrationsPumbleRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -54153,6 +54966,14 @@ export const PutApiV4ProjectsIdIntegrationsSlackRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsSlackRequestSchema = v.InferOutput<
@@ -54234,6 +55055,14 @@ export const PutApiV4ProjectsIdIntegrationsMicrosoftTeamsRequestSchema = v.objec
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -54432,6 +55261,14 @@ export const PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsMattermostRequestSchema = v.InferOutput<
@@ -54582,6 +55419,14 @@ export const PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsTelegramRequestSchema = v.InferOutput<
@@ -54665,6 +55510,14 @@ export const PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = v.object(
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4ProjectsIdIntegrationsUnifyCircuitRequestSchema = v.InferOutput<
@@ -54746,6 +55599,14 @@ export const PutApiV4ProjectsIdIntegrationsWebexTeamsRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -55520,6 +56381,14 @@ export const PutApiV4GroupsIdIntegrationsDiscordRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsDiscordRequestSchema = v.InferOutput<
@@ -55750,6 +56619,12 @@ export const PutApiV4GroupsIdIntegrationsGitlabSlackApplicationRequestSchema = v
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
+    filter: v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
   }),
 )
 
@@ -55863,6 +56738,14 @@ export const PutApiV4GroupsIdIntegrationsHangoutsChatRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -56284,6 +57167,14 @@ export const PutApiV4GroupsIdIntegrationsMatrixRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMatrixRequestSchema = v.InferOutput<
@@ -56499,6 +57390,14 @@ export const PutApiV4GroupsIdIntegrationsPumbleRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -56802,6 +57701,14 @@ export const PutApiV4GroupsIdIntegrationsSlackRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsSlackRequestSchema = v.InferOutput<
@@ -56883,6 +57790,14 @@ export const PutApiV4GroupsIdIntegrationsMicrosoftTeamsRequestSchema = v.object(
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -57081,6 +57996,14 @@ export const PutApiV4GroupsIdIntegrationsMattermostRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsMattermostRequestSchema = v.InferOutput<
@@ -57231,6 +58154,14 @@ export const PutApiV4GroupsIdIntegrationsTelegramRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsTelegramRequestSchema = v.InferOutput<
@@ -57314,6 +58245,14 @@ export const PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = v.object({
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
     ),
   ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
+    ),
+  ),
 })
 
 export type PutApiV4GroupsIdIntegrationsUnifyCircuitRequestSchema = v.InferOutput<
@@ -57395,6 +58334,14 @@ export const PutApiV4GroupsIdIntegrationsWebexTeamsRequestSchema = v.object({
     v.pipe(
       v.nullable(v.boolean()),
       v.description('Indicates whether to inherit the default settings. Defaults to `false`.'),
+    ),
+  ),
+  filter: v.optional(
+    v.pipe(
+      v.nullable(v.object({})),
+      v.description(
+        'Event filter rules, keyed by event scope. Requires the `finer_filters_for_integrations` feature flag',
+      ),
     ),
   ),
 })
@@ -59083,118 +60030,6 @@ export const PostApiV4GeoFailuresRequestSchema = v.object({
 
 export type PostApiV4GeoFailuresRequestSchema = v.InferOutput<
   typeof PostApiV4GeoFailuresRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = v.object({
-  secret_token: v.pipe(
-    v.nullable(v.string()),
-    v.description('Secret token used to authenticate requests from GitLab Shell.'),
-  ),
-  data: v.pipe(
-    v.nullable(
-      v.object({
-        gl_id: v.pipe(
-          v.nullable(v.string()),
-          v.description('ID of the user performing the operation.'),
-        ),
-        primary_repo: v.pipe(
-          v.nullable(v.string()),
-          v.description('Primary repository to clone or pull from.'),
-        ),
-      }),
-    ),
-    v.description('Object that contains the payload data for the Geo operation.'),
-  ),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema = v.InferOutput<
-  typeof PostApiV4GeoProxyGitSshInfoRefsUploadPackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshUploadPackRequestSchema = v.object({
-  secret_token: v.pipe(
-    v.nullable(v.string()),
-    v.description(
-      'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    ),
-  ),
-  data: v.pipe(
-    v.nullable(
-      v.object({
-        gl_id: v.pipe(
-          v.nullable(v.string()),
-          v.description('ID of the user performing the operation.'),
-        ),
-        primary_repo: v.pipe(
-          v.nullable(v.string()),
-          v.description('Primary repository to clone or pull from.'),
-        ),
-      }),
-    ),
-    v.description('Object that contains the payload data for the Geo operation.'),
-  ),
-  output: v.pipe(v.nullable(v.string()), v.description('Output from `git-upload-pack`.')),
-})
-
-export type PostApiV4GeoProxyGitSshUploadPackRequestSchema = v.InferOutput<
-  typeof PostApiV4GeoProxyGitSshUploadPackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = v.object({
-  secret_token: v.pipe(
-    v.nullable(v.string()),
-    v.description(
-      'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    ),
-  ),
-  data: v.pipe(
-    v.nullable(
-      v.object({
-        gl_id: v.pipe(
-          v.nullable(v.string()),
-          v.description('ID of the user performing the operation.'),
-        ),
-        primary_repo: v.pipe(
-          v.nullable(v.string()),
-          v.description('Primary repository to push to.'),
-        ),
-      }),
-    ),
-    v.description('Object that contains the payload data for the Geo operation.'),
-  ),
-})
-
-export type PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema = v.InferOutput<
-  typeof PostApiV4GeoProxyGitSshInfoRefsReceivePackRequestSchema
->
-
-export const PostApiV4GeoProxyGitSshReceivePackRequestSchema = v.object({
-  secret_token: v.pipe(
-    v.nullable(v.string()),
-    v.description(
-      'Secret token used to authenticate requests from GitLab Shell to Geo proxy endpoints.',
-    ),
-  ),
-  data: v.pipe(
-    v.nullable(
-      v.object({
-        gl_id: v.pipe(
-          v.nullable(v.string()),
-          v.description('ID of the user performing the operation.'),
-        ),
-        primary_repo: v.pipe(
-          v.nullable(v.string()),
-          v.description('Primary repository to push to.'),
-        ),
-      }),
-    ),
-    v.description('Object that contains the payload data for the Geo operation.'),
-  ),
-  output: v.pipe(v.nullable(v.string()), v.description('Output from `git-receive-pack`.')),
-})
-
-export type PostApiV4GeoProxyGitSshReceivePackRequestSchema = v.InferOutput<
-  typeof PostApiV4GeoProxyGitSshReceivePackRequestSchema
 >
 
 export const PutApiV4ProjectsIdPackagesGenericPackageNamePackageVersionFileNameAuthorizeRequestSchema =
@@ -63512,7 +64347,7 @@ export type PutApiV4ApplicationPlanLimitsRequestSchema = v.InferOutput<
 export const PostApiV4AdminMigrationsTimestampMarkRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
       'main',
     ),
     v.description('Database name for which the migration is skipped.'),
@@ -63951,7 +64786,7 @@ export type PutApiV4BroadcastMessagesIdRequestSchema = v.InferOutput<
 export const PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -63965,7 +64800,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdStopRequestSchema = v.Infe
 export const PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -63979,7 +64814,7 @@ export type PutApiV4AdminBatchedBackgroundOperationsIdRestartRequestSchema = v.I
 export const PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
       'main',
     ),
     v.description('Name of the database.'),
@@ -63993,7 +64828,7 @@ export type PutApiV4AdminBatchedBackgroundMigrationsIdResumeRequestSchema = v.In
 export const PutApiV4AdminBatchedBackgroundMigrationsIdPauseRequestSchema = v.object({
   database: v.pipe(
     v.optional(
-      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'embedding', 'geo'])),
+      v.nullable(v.picklist(['main', 'ci', 'sec', 'mr_diff', 'pm', 'embedding', 'geo'])),
       'main',
     ),
     v.description('Name of the database.'),

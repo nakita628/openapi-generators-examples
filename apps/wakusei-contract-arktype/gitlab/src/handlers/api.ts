@@ -1001,6 +1001,9 @@ export const putApiV4UserAvatar = os.putApiV4UserAvatar.handler(async ({ input }
 export const postApiV4UserPersonalAccessTokens = os.postApiV4UserPersonalAccessTokens.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )
+export const deleteApiV4UsersIdPhoneNumber = os.deleteApiV4UsersIdPhoneNumber.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
 export const getApiV4UserApplications = os.getApiV4UserApplications.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const postApiV4UserApplications = os.postApiV4UserApplications.handler(
   async ({ input }) => { throw new Error('Not implemented') },
@@ -1698,6 +1701,8 @@ export const getApiV4HooksHookId = os.getApiV4HooksHookId.handler(async ({ input
 export const postApiV4HooksHookId = os.postApiV4HooksHookId.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const putApiV4HooksHookId = os.putApiV4HooksHookId.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const deleteApiV4HooksHookId = os.deleteApiV4HooksHookId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4ProjectsIdPackagesSwiftPackageScopePackageName =
+  os.getApiV4ProjectsIdPackagesSwiftPackageScopePackageName.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const getApiV4ProjectsIdAttestationsSigningCertificates =
   os.getApiV4ProjectsIdAttestationsSigningCertificates.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const getApiV4ProjectsIdAttestationsSubjectDigest =
@@ -3309,16 +3314,6 @@ export const getApiV4GeoRepositoriesGlRepositoryPipelineRefs =
   os.getApiV4GeoRepositoriesGlRepositoryPipelineRefs.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const postApiV4GeoStatus = os.postApiV4GeoStatus.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const postApiV4GeoFailures = os.postApiV4GeoFailures.handler(async ({ input }) => { throw new Error('Not implemented') })
-export const postApiV4GeoProxyGitSshInfoRefsUploadPack =
-  os.postApiV4GeoProxyGitSshInfoRefsUploadPack.handler(async ({ input }) => { throw new Error('Not implemented') })
-export const postApiV4GeoProxyGitSshUploadPack = os.postApiV4GeoProxyGitSshUploadPack.handler(
-  async ({ input }) => { throw new Error('Not implemented') },
-)
-export const postApiV4GeoProxyGitSshInfoRefsReceivePack =
-  os.postApiV4GeoProxyGitSshInfoRefsReceivePack.handler(async ({ input }) => { throw new Error('Not implemented') })
-export const postApiV4GeoProxyGitSshReceivePack = os.postApiV4GeoProxyGitSshReceivePack.handler(
-  async ({ input }) => { throw new Error('Not implemented') },
-)
 export const postApiV4GeoNodeProxyIdGraphql = os.postApiV4GeoNodeProxyIdGraphql.handler(
   async ({ input }) => { throw new Error('Not implemented') },
 )

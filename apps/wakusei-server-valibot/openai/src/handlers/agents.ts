@@ -1,6 +1,7 @@
 import { os } from '@orpc/server'
 import * as v from 'valibot'
 import {
+  AccessProgramsUpdateParamSchema,
   AgentEnvironmentListResourceSchema,
   AgentListResourceSchema,
   AgentResourceSchema,
@@ -1106,6 +1107,14 @@ export const postAgentsSessionsSessionId = os
   .input(
     v.object({
       session_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+      access_programs: v.optional(
+        v.pipe(
+          v.union([AccessProgramsUpdateParamSchema, v.null()]),
+          v.description(
+            'Cyber program for subsequent turns. Send null to restore the model default.',
+          ),
+        ),
+      ),
       prompt_cache_options: v.optional(
         v.pipe(
           v.union([PromptCacheOptionsParam2Schema, v.null()]),

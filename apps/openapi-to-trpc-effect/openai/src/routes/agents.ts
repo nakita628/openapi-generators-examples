@@ -1,6 +1,7 @@
 import { initTRPC, TRPCError } from '@trpc/server'
 import { Effect, Schema, SchemaTransformation } from 'effect'
 import {
+  AccessProgramsUpdateParamSchema,
   AgentEnvironmentListResourceSchema,
   AgentListResourceSchema,
   AgentResourceSchema,
@@ -1551,6 +1552,12 @@ export const agentsRouter = t.router({
             }),
             Schema.makeFilter((input) => [...input].length <= 1048576, {
               expected: 'a string of at most 1048576 characters',
+            }),
+          ),
+          access_programs: Schema.optionalKey(
+            Schema.Union([AccessProgramsUpdateParamSchema, Schema.Null]).annotate({
+              description:
+                'Cyber program for subsequent turns. Send null to restore the model default.',
             }),
           ),
           prompt_cache_options: Schema.optionalKey(

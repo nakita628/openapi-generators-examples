@@ -51985,6 +51985,79 @@ export function usePostApiV4UserPersonalAccessTokens<
   )
 }
 
+export function getDeleteApiV4UsersIdPhoneNumberMutationKey() {
+  return ['api', '/api/v4/users/{id}/phone_number', 'DELETE'] as const
+}
+
+export function getDeleteApiV4UsersIdPhoneNumberMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: Parameters<typeof client.api.v4.users>[0]) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>[0]
+      options?: Parameters<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteApiV4UsersIdPhoneNumberMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.api.v4.users(params).phone_number.delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteApiV4UsersIdPhoneNumber<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: Parameters<typeof client.api.v4.users>[0],
+  options?: {
+    mutation?: Omit<
+      UseMutationOptions<
+        Extract<
+          Awaited<ReturnType<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>>,
+          { error: null }
+        >['data'],
+        TError,
+        {
+          body?: Parameters<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>[0]
+          options?: Parameters<ReturnType<typeof client.api.v4.users>['phone_number']['delete']>[1]
+        },
+        TOnMutateResult
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteApiV4UsersIdPhoneNumberMutationOptions<TError, TOnMutateResult>(
+    params,
+  )
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getApiV4UserApplicationsQueryKey() {
   return ['api', '/api/v4/user/applications'] as const
 }
@@ -90111,6 +90184,218 @@ export function useDeleteApiV4HooksHookId<
       ...mutation,
       ...mutationDefaults,
       mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryKey(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['packages']['swift']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+  >[0],
+) {
+  return [
+    'api',
+    '/api/v4/projects/{id}/packages/swift/{package_scope}/{package_name}',
+    params,
+    params2,
+    params3,
+  ] as const
+}
+
+export function getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryOptions<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['packages']['swift']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+  >[0],
+  options?: Parameters<
+    ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>>['get']
+  >[0],
+) {
+  return queryOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+          >['get']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryKey>
+  >({
+    queryKey: getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryKey(
+      params,
+      params2,
+      params3,
+    ),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v4
+        .projects(params)
+        .packages.swift(params2)(params3)
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useApiV4ProjectsIdPackagesSwiftPackageScopePackageName<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['packages']['swift']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+  >[0],
+  options?: {
+    query?: Omit<
+      UseQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryOptions<TData, TError>(
+        params,
+        params2,
+        params3,
+        clientOptions,
+      ),
+      ...queryOptions,
+    },
+    queryClient,
+  )
+}
+
+export function useSuspenseApiV4ProjectsIdPackagesSwiftPackageScopePackageName<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+        >['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+        >['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.api.v4.projects>[0],
+  params2: Parameters<ReturnType<typeof client.api.v4.projects>['packages']['swift']>[0],
+  params3: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+  >[0],
+  options?: {
+    query?: Omit<
+      UseSuspenseQueryOptions<
+        Extract<
+          Awaited<
+            ReturnType<
+              ReturnType<
+                ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>
+              >['get']
+            >
+          >,
+          { error: null }
+        >['data'],
+        TError,
+        TData,
+        ReturnType<typeof getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryKey>
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<ReturnType<typeof client.api.v4.projects>['packages']['swift']>>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useSuspenseQuery(
+    {
+      ...getApiV4ProjectsIdPackagesSwiftPackageScopePackageNameQueryOptions<TData, TError>(
+        params,
+        params2,
+        params3,
+        clientOptions,
+      ),
+      ...queryOptions,
     },
     queryClient,
   )
@@ -168728,310 +169013,6 @@ export function usePostApiV4GeoFailures<
 ) {
   const { mutation } = options ?? {}
   const mutationDefaults = getPostApiV4GeoFailuresMutationOptions<TError, TOnMutateResult>()
-  return useMutation(
-    {
-      ...mutation,
-      ...mutationDefaults,
-      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPostApiV4GeoProxyGitSshInfoRefsUploadPackMutationKey() {
-  return ['api', '/api/v4/geo/proxy_git_ssh/info_refs_upload_pack', 'POST'] as const
-}
-
-export function getPostApiV4GeoProxyGitSshInfoRefsUploadPackMutationOptions<
-  TError = Exclude<
-    Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>>['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->() {
-  return mutationOptions<
-    Extract<
-      Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>>,
-      { error: null }
-    >['data'],
-    TError,
-    {
-      body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>[0]
-      options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>[1]
-    },
-    TOnMutateResult
-  >({
-    mutationKey: getPostApiV4GeoProxyGitSshInfoRefsUploadPackMutationKey(),
-    mutationFn: async ({ body, options }) => {
-      const { data, error } = await client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post(
-        body,
-        options,
-      )
-      if (error) throw error
-      return data
-    },
-  })
-}
-
-export function usePostApiV4GeoProxyGitSshInfoRefsUploadPack<
-  TError = Exclude<
-    Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>>['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Extract<
-          Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>>,
-          { error: null }
-        >['data'],
-        TError,
-        {
-          body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>[0]
-          options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_upload_pack.post>[1]
-        },
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation } = options ?? {}
-  const mutationDefaults = getPostApiV4GeoProxyGitSshInfoRefsUploadPackMutationOptions<
-    TError,
-    TOnMutateResult
-  >()
-  return useMutation(
-    {
-      ...mutation,
-      ...mutationDefaults,
-      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPostApiV4GeoProxyGitSshUploadPackMutationKey() {
-  return ['api', '/api/v4/geo/proxy_git_ssh/upload_pack', 'POST'] as const
-}
-
-export function getPostApiV4GeoProxyGitSshUploadPackMutationOptions<
-  TError = Exclude<
-    Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>>['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->() {
-  return mutationOptions<
-    Extract<
-      Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>>,
-      { error: null }
-    >['data'],
-    TError,
-    {
-      body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>[0]
-      options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>[1]
-    },
-    TOnMutateResult
-  >({
-    mutationKey: getPostApiV4GeoProxyGitSshUploadPackMutationKey(),
-    mutationFn: async ({ body, options }) => {
-      const { data, error } = await client.api.v4.geo.proxy_git_ssh.upload_pack.post(body, options)
-      if (error) throw error
-      return data
-    },
-  })
-}
-
-export function usePostApiV4GeoProxyGitSshUploadPack<
-  TError = Exclude<
-    Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>>['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Extract<
-          Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>>,
-          { error: null }
-        >['data'],
-        TError,
-        {
-          body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>[0]
-          options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.upload_pack.post>[1]
-        },
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation } = options ?? {}
-  const mutationDefaults = getPostApiV4GeoProxyGitSshUploadPackMutationOptions<
-    TError,
-    TOnMutateResult
-  >()
-  return useMutation(
-    {
-      ...mutation,
-      ...mutationDefaults,
-      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPostApiV4GeoProxyGitSshInfoRefsReceivePackMutationKey() {
-  return ['api', '/api/v4/geo/proxy_git_ssh/info_refs_receive_pack', 'POST'] as const
-}
-
-export function getPostApiV4GeoProxyGitSshInfoRefsReceivePackMutationOptions<
-  TError = Exclude<
-    Awaited<
-      ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>
-    >['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->() {
-  return mutationOptions<
-    Extract<
-      Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>>,
-      { error: null }
-    >['data'],
-    TError,
-    {
-      body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>[0]
-      options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>[1]
-    },
-    TOnMutateResult
-  >({
-    mutationKey: getPostApiV4GeoProxyGitSshInfoRefsReceivePackMutationKey(),
-    mutationFn: async ({ body, options }) => {
-      const { data, error } = await client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post(
-        body,
-        options,
-      )
-      if (error) throw error
-      return data
-    },
-  })
-}
-
-export function usePostApiV4GeoProxyGitSshInfoRefsReceivePack<
-  TError = Exclude<
-    Awaited<
-      ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>
-    >['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Extract<
-          Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>>,
-          { error: null }
-        >['data'],
-        TError,
-        {
-          body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post>[0]
-          options?: Parameters<
-            typeof client.api.v4.geo.proxy_git_ssh.info_refs_receive_pack.post
-          >[1]
-        },
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation } = options ?? {}
-  const mutationDefaults = getPostApiV4GeoProxyGitSshInfoRefsReceivePackMutationOptions<
-    TError,
-    TOnMutateResult
-  >()
-  return useMutation(
-    {
-      ...mutation,
-      ...mutationDefaults,
-      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
-    },
-    queryClient,
-  )
-}
-
-export function getPostApiV4GeoProxyGitSshReceivePackMutationKey() {
-  return ['api', '/api/v4/geo/proxy_git_ssh/receive_pack', 'POST'] as const
-}
-
-export function getPostApiV4GeoProxyGitSshReceivePackMutationOptions<
-  TError = Exclude<
-    Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>>['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->() {
-  return mutationOptions<
-    Extract<
-      Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>>,
-      { error: null }
-    >['data'],
-    TError,
-    {
-      body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>[0]
-      options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>[1]
-    },
-    TOnMutateResult
-  >({
-    mutationKey: getPostApiV4GeoProxyGitSshReceivePackMutationKey(),
-    mutationFn: async ({ body, options }) => {
-      const { data, error } = await client.api.v4.geo.proxy_git_ssh.receive_pack.post(body, options)
-      if (error) throw error
-      return data
-    },
-  })
-}
-
-export function usePostApiV4GeoProxyGitSshReceivePack<
-  TError = Exclude<
-    Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>>['error'],
-    null
-  >,
-  TOnMutateResult = unknown,
->(
-  options?: {
-    mutation?: Omit<
-      UseMutationOptions<
-        Extract<
-          Awaited<ReturnType<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>>,
-          { error: null }
-        >['data'],
-        TError,
-        {
-          body: Parameters<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>[0]
-          options?: Parameters<typeof client.api.v4.geo.proxy_git_ssh.receive_pack.post>[1]
-        },
-        TOnMutateResult
-      >,
-      'mutationFn'
-    >
-  },
-  queryClient?: QueryClient,
-) {
-  const { mutation } = options ?? {}
-  const mutationDefaults = getPostApiV4GeoProxyGitSshReceivePackMutationOptions<
-    TError,
-    TOnMutateResult
-  >()
   return useMutation(
     {
       ...mutation,

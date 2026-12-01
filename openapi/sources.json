@@ -15,15 +15,16 @@
   },
   "gitlab": {
     "url": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml",
-    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/eb1ffe94adde55d1a7cbe8d0ddb4957c176c5cc5/doc/api/openapi/openapi_v3.yaml",
+    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/6cc0ab480131ae31e34f16352f1a9aab14fc58ae/doc/api/openapi/openapi_v3.yaml",
     "file": "gitlab.yaml",
     "title": "GitLab REST API",
     "version": "19.7",
     "openapi": "3.0.0",
-    "operations": 1874,
+    "operations": 1872,
     "added": "2026-11-26",
-    "etag": "\"c23e7b06afad637127f04e0ef97491a7\"",
-    "sha256": "8c382800da902b2159261a2dab53d54e84b170fee632cea7487792fcc792eb71"
+    "sha256": "bced3f8a19ac2d80b23207b68daadf29770b338bf7eb0f21a3963face41c7c4d",
+    "updated": "2026-12-01",
+    "etag": "\"c97ed14c557f307b3a9cb659deb3e46e\""
   },
   "line-channel-access-token": {
     "url": "https://raw.githubusercontent.com/line/line-openapi/main/channel-access-token.yml",
@@ -97,6 +98,42 @@
     "etag": "W/\"fc5829238f25f2afdb934ecd05dd5720a90bcc3e0101bab021b8adca5339ca35\"",
     "sha256": "31d9580396bb6e781bb42e5ea513e1884c3998b783cf6d7b30d65c87d32fa498"
   },
+  "line-module-attach": {
+    "url": "https://raw.githubusercontent.com/line/line-openapi/main/module-attach.yml",
+    "pinned": "https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/module-attach.yml",
+    "file": "line-module-attach.yaml",
+    "title": "LINE Messaging API",
+    "version": "0.0.1",
+    "openapi": "3.0.0",
+    "operations": 1,
+    "added": "2026-12-01",
+    "etag": "W/\"8ec0197314e5d8c39c92c77cb43a41fa7a7ded957411e54da66d3b0b3168820e\"",
+    "sha256": "1cd753812d51339008fd42c7fccee28d90cfda659f13b2d97dcc1116331298ac"
+  },
+  "line-shop": {
+    "url": "https://raw.githubusercontent.com/line/line-openapi/main/shop.yml",
+    "pinned": "https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/shop.yml",
+    "file": "line-shop.yaml",
+    "title": "Mission Stickers API",
+    "version": "0.0.1",
+    "openapi": "3.0.0",
+    "operations": 1,
+    "added": "2026-12-01",
+    "etag": "W/\"c1e50c08dc7217e580bd4f49228062910b406b44f854f130e3279706ef5c0533\"",
+    "sha256": "460b804a4c4d20617380ab982c9c41f5682b988c7c04aef9c57bca51c0025333"
+  },
+  "line-webhook": {
+    "url": "https://raw.githubusercontent.com/line/line-openapi/main/webhook.yml",
+    "pinned": "https://github.com/line/line-openapi/blob/967498a4e192914679ad0571d5845b29aa9755de/webhook.yml",
+    "file": "line-webhook.yaml",
+    "title": "Webhook Type Definition",
+    "version": "1.0.0",
+    "openapi": "3.0.3",
+    "operations": 1,
+    "added": "2026-12-01",
+    "etag": "W/\"845f9efcf3179ebe511ca007659481004a5b208b42795f23080093738c79aa3b\"",
+    "sha256": "0faebd7722139abe9fb2abee610ea9d46a648f20b9305bb17555e038100a6fc1"
+  },
   "openai": {
     "url": "https://raw.githubusercontent.com/openai/openai-openapi/main/openapi.yaml",
     "file": "openai.yaml",
@@ -105,10 +142,10 @@
     "openapi": "3.1.0",
     "operations": 388,
     "added": "2026-11-21",
-    "sha256": "ae4c0ef3af8be217680eea63e6d66da71fba17a51c29b96330e7018f54166396",
-    "updated": "2026-11-26",
-    "pinned": "https://github.com/openai/openai-openapi/blob/abe304d1e5f1264fd3a11499ab57c0d17f5c1df3/openapi.yaml",
-    "etag": "W/\"cd8b2aab9ab2b0f0b16f1050e5010181de1d0ed4b78b098327a355b2d3e13e53\""
+    "sha256": "dafa58d27d20c67c4c479a463599929a386cbf11bb2a04ec91f073a10abab944",
+    "updated": "2026-12-01",
+    "pinned": "https://github.com/openai/openai-openapi/blob/0cc09a0ab769c7ba9fdf81b75240df3f39976913/openapi.yaml",
+    "etag": "W/\"fbf71fea3bd558eb86f045c889563f209370895a0559c2e2c0b1c1d1473b9c50\""
   },
   "petstore": {
     "url": "https://petstore3.swagger.io/api/v3/openapi.json",

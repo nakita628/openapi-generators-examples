@@ -8522,7 +8522,7 @@ export const PromptSchema = type(
     ),
     'variables?': ResponsePromptVariablesSchema,
   }).describe(
-    'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+    'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
   ),
 )
   .or('null')
@@ -16197,6 +16197,22 @@ export const LiveSIPTrunkAuthSchema = type({
 
 export type LiveSIPTrunkAuth = typeof LiveSIPTrunkAuthSchema.infer
 
+export const LiveSIPAudioCodecPreferencesSchema = type(
+  type(
+    type('string').and(
+      /^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$/,
+    ),
+  ).array(),
+)
+  .and(type('unknown[] >= 1'))
+  .narrow((data: unknown[], ctx) => new Set(data).size === data.length)
+  .describe(
+    'Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.\n\n- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).\n- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).\n- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).\n- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.',
+  )
+  .configure({ ref: 'LiveSIPAudioCodecPreferences' })
+
+export type LiveSIPAudioCodecPreferences = typeof LiveSIPAudioCodecPreferencesSchema.infer
+
 export const LiveSIPTrunkSchema = type({
   provider_url: type('string').describe(
     'Provider endpoint in the form `sips:host[:port][;transport=tcp]`. The default port is 5061. IPv6 addresses must be bracketed. TLS signaling is required; plaintext SIP is not supported. Do not include userinfo, a path, URI headers, or other URI parameters. Local hostnames and literal private, loopback, link-local, unspecified, multicast, and broadcast IP addresses are rejected.',
@@ -16205,6 +16221,7 @@ export const LiveSIPTrunkSchema = type({
   caller_number: type('string')
     .and(/^\+[1-9][0-9]{1,14}$/)
     .describe('Caller phone number in E.164 format to use in the SIP From header.'),
+  'audio_codec_preferences?': LiveSIPAudioCodecPreferencesSchema,
   '+': 'reject',
 })
   .describe(
@@ -27947,6 +27964,17 @@ export const CreateVideoRemixBodySchema = type({
 
 export type CreateVideoRemixBody = typeof CreateVideoRemixBodySchema.infer
 
+export const TokenCountAccessProgramsParamSchema = type({
+  'cyber?': CyberAccessProgramEnumSchema.describe(
+    'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+  ),
+  '+': 'reject',
+})
+  .describe('Access-program settings to use when counting input tokens.')
+  .configure({ ref: 'TokenCountAccessProgramsParam' })
+
+export type TokenCountAccessProgramsParam = typeof TokenCountAccessProgramsParamSchema.infer
+
 export const TruncationEnumSchema = type("'auto' | 'disabled'").configure({ ref: 'TruncationEnum' })
 
 export type TruncationEnum = typeof TruncationEnumSchema.infer
@@ -27963,6 +27991,9 @@ export const TokenCountsBodySchema = type({
       'Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.',
     ),
   ).or('null'),
+  'access_programs?': TokenCountAccessProgramsParamSchema.describe(
+    'Access-program settings to use when counting input tokens.',
+  ),
   'input?': type(
     type(
       type('string')
@@ -28219,7 +28250,7 @@ export const CompactResourceSchema = type({
   'image?': ResolvedImageOptionsSchema,
   id: type('string').describe('The unique identifier for the compacted response.'),
   object: type("'response.compaction'").describe('The object type. Always `response.compaction`.'),
-  'safety_identifier?': type(
+  safety_identifier: type(
     type('string').describe(
       'A stable identifier that was used for safety monitoring and abuse detection.',
     ),
@@ -34387,6 +34418,23 @@ export const DeletedEnvironmentTemplateResourceSchema = type({
 export type DeletedEnvironmentTemplateResource =
   typeof DeletedEnvironmentTemplateResourceSchema.infer
 
+export const CyberAccessProgramResourceSchema = type(
+  "'standard' | 'daybreak_blue' | 'daybreak_red'",
+)
+  .describe('Cyber access program selected for a session.')
+  .configure({ ref: 'CyberAccessProgramResource' })
+
+export type CyberAccessProgramResource = typeof CyberAccessProgramResourceSchema.infer
+
+export const AccessProgramsResourceSchema = type({
+  cyber: CyberAccessProgramResourceSchema.describe(
+    'The cyber access program explicitly selected for this session.',
+  ),
+  '+': 'reject',
+}).configure({ ref: 'AccessProgramsResource' })
+
+export type AccessProgramsResource = typeof AccessProgramsResourceSchema.infer
+
 export const SessionReviewResourceSchema = type("'none' | 'auto_review'")
   .describe('The configured action review mode.')
   .configure({ ref: 'SessionReviewResource' })
@@ -34760,6 +34808,9 @@ export const EnvironmentResourceSchema = type(
 export type EnvironmentResource = typeof EnvironmentResourceSchema.infer
 
 export const SessionResourceSchema = type({
+  'access_programs?': AccessProgramsResourceSchema.describe(
+    'Access programs explicitly selected for this session. Omitted when the session uses the model default.',
+  ),
   'prompt_cache_options?': type(PromptCacheOptionsResourceSchema)
     .or('null')
     .describe('Default prompt cache lifetime for turns in this session, when configured.'),
@@ -34897,6 +34948,21 @@ export const CreateSessionInputParamSchema = type(
 
 export type CreateSessionInputParam = typeof CreateSessionInputParamSchema.infer
 
+export const CyberAccessProgramParamSchema = type("'standard' | 'daybreak_blue' | 'daybreak_red'")
+  .describe('Cyber access program selected for a session.')
+  .configure({ ref: 'CyberAccessProgramParam' })
+
+export type CyberAccessProgramParam = typeof CyberAccessProgramParamSchema.infer
+
+export const AccessProgramsParam2Schema = type({
+  'cyber?': CyberAccessProgramParamSchema.describe(
+    'Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to use the model default.',
+  ),
+  '+': 'reject',
+}).configure({ ref: 'AccessProgramsParam-2' })
+
+export type AccessProgramsParam2 = typeof AccessProgramsParam2Schema.infer
+
 export const PromptCacheTtlParamSchema = type("'30m' | '12h'")
   .describe('Minimum lifetime for prompt cache entries written during the turn.')
   .configure({ ref: 'PromptCacheTtlParam' })
@@ -34969,6 +35035,9 @@ export const CreateAgentSessionParamsSchema = type({
     .describe(
       'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
     ),
+  'access_programs?': AccessProgramsParam2Schema.describe(
+    'Cyber access program for all turns in this session. Omit to use the model default.',
+  ),
   'prompt_cache_options?': type(PromptCacheOptionsParam2Schema)
     .or('null')
     .describe(
@@ -36461,6 +36530,17 @@ export const SessionEventSchema = type(
 
 export type SessionEvent = typeof SessionEventSchema.infer
 
+export const AccessProgramsUpdateParamSchema = type({
+  'cyber?': type(CyberAccessProgramParamSchema)
+    .or('null')
+    .describe(
+      'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+    ),
+  '+': 'reject',
+}).configure({ ref: 'AccessProgramsUpdateParam' })
+
+export type AccessProgramsUpdateParam = typeof AccessProgramsUpdateParamSchema.infer
+
 export const UpdateSessionReasoningParamSchema = type({
   'effort?': type(ReasoningEffortParamSchema)
     .or('null')
@@ -36498,6 +36578,9 @@ export const UpdateSessionAgentParamSchema = type({
 export type UpdateSessionAgentParam = typeof UpdateSessionAgentParamSchema.infer
 
 export const UpdateAgentSessionParamsSchema = type({
+  'access_programs?': type(AccessProgramsUpdateParamSchema)
+    .or('null')
+    .describe('Cyber program for subsequent turns. Send null to restore the model default.'),
   'prompt_cache_options?': type(PromptCacheOptionsParam2Schema)
     .or('null')
     .describe(
@@ -38063,6 +38146,23 @@ export const BetaTokenCountsResourceSchema = type({
 }).configure({ ref: 'BetaTokenCountsResource' })
 
 export type BetaTokenCountsResource = typeof BetaTokenCountsResourceSchema.infer
+
+export const BetaCyberAccessProgramEnumSchema = type(
+  "'standard' | 'daybreak_blue' | 'daybreak_red'",
+).configure({ ref: 'BetaCyberAccessProgramEnum' })
+
+export type BetaCyberAccessProgramEnum = typeof BetaCyberAccessProgramEnumSchema.infer
+
+export const BetaTokenCountAccessProgramsParamSchema = type({
+  'cyber?': BetaCyberAccessProgramEnumSchema.describe(
+    'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+  ),
+  '+': 'reject',
+})
+  .describe('Access-program settings to use when counting input tokens.')
+  .configure({ ref: 'BetaTokenCountAccessProgramsParam' })
+
+export type BetaTokenCountAccessProgramsParam = typeof BetaTokenCountAccessProgramsParamSchema.infer
 
 export const BetaPromptCacheBreakpointConfigSchema = type({
   mode: type("'explicit'").describe('The breakpoint mode. Always `explicit`.'),
@@ -41495,6 +41595,9 @@ export const BetaTokenCountsBodySchema = type({
       'Model ID used to generate the response, like `gpt-4o` or `o3`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.',
     ),
   ).or('null'),
+  'access_programs?': BetaTokenCountAccessProgramsParamSchema.describe(
+    'Access-program settings to use when counting input tokens.',
+  ),
   'input?': type(
     type(
       type('string')
@@ -43010,7 +43113,7 @@ export const BetaCompactResourceSchema = type({
   'image?': BetaResolvedImageOptionsSchema,
   id: type('string').describe('The unique identifier for the compacted response.'),
   object: type("'response.compaction'").describe('The object type. Always `response.compaction`.'),
-  'safety_identifier?': type(
+  safety_identifier: type(
     type('string').describe(
       'A stable identifier that was used for safety monitoring and abuse detection.',
     ),
@@ -43145,7 +43248,7 @@ export const BetaPromptSchema = type(
     ),
     'variables?': BetaResponsePromptVariablesSchema,
   }).describe(
-    'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+    'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
   ),
 )
   .or('null')
@@ -43189,12 +43292,6 @@ export const BetaServiceTierResponsesSchema = type(
   .configure({ ref: 'BetaServiceTierResponses' })
 
 export type BetaServiceTierResponses = typeof BetaServiceTierResponsesSchema.infer
-
-export const BetaCyberAccessProgramEnumSchema = type(
-  "'standard' | 'daybreak_blue' | 'daybreak_red'",
-).configure({ ref: 'BetaCyberAccessProgramEnum' })
-
-export type BetaCyberAccessProgramEnum = typeof BetaCyberAccessProgramEnumSchema.infer
 
 export const BetaAccessProgramsBodySchema = type({
   cyber: BetaCyberAccessProgramEnumSchema.describe(

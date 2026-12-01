@@ -13107,7 +13107,7 @@ export const PromptSchema = Type.Union([
     },
     {
       description:
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
     },
   ),
   Type.Null(),
@@ -23461,6 +23461,22 @@ export const LiveSIPTrunkAuthSchema = Type.Object(
 
 export type LiveSIPTrunkAuth = Static<typeof LiveSIPTrunkAuthSchema>
 
+// FIXME: JSON Schema `not` is not enforced by this generator; TypeBox v1 has no runtime `Type.Not` and `Value.Check` ignores the keyword (the schema is generated without it)
+export const LiveSIPAudioCodecPreferencesSchema = Type.Array(
+  Type.String({
+    pattern: '^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$',
+  }),
+  {
+    minItems: 1,
+    uniqueItems: true,
+    description:
+      'Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.\n\n- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).\n- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).\n- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).\n- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.',
+    examples: [['PCMU']],
+  },
+)
+
+export type LiveSIPAudioCodecPreferences = Static<typeof LiveSIPAudioCodecPreferencesSchema>
+
 export const LiveSIPTrunkSchema = Type.Object(
   {
     provider_url: Type.String({
@@ -23474,6 +23490,7 @@ export const LiveSIPTrunkSchema = Type.Object(
       description: 'Caller phone number in E.164 format to use in the SIP From header.',
       examples: ['+14155550100'],
     }),
+    audio_codec_preferences: Type.Optional(LiveSIPAudioCodecPreferencesSchema),
   },
   {
     additionalProperties: false,
@@ -27382,7 +27399,7 @@ export const RealtimeSessionSchema = Type.Object(
         description: 'Expiration timestamp for the session, in seconds since epoch.',
       }),
     ),
-    prompt: Type.Optional(Type.Union([PromptSchema, Type.Null()])),
+    prompt: Type.Optional(Type.Union([PromptSchema, Type.Null()], { deprecated: true })),
     include: Type.Optional(
       Type.Union([
         Type.Array(Type.Literal('item.input_audio_transcription.logprobs'), {
@@ -38281,6 +38298,16 @@ export const CreateVideoRemixBodySchema = Type.Object(
 
 export type CreateVideoRemixBody = Static<typeof CreateVideoRemixBodySchema>
 
+export const TokenCountAccessProgramsParamSchema = Type.Object(
+  { cyber: Type.Optional(CyberAccessProgramEnumSchema) },
+  {
+    additionalProperties: false,
+    description: 'Access-program settings to use when counting input tokens.',
+  },
+)
+
+export type TokenCountAccessProgramsParam = Static<typeof TokenCountAccessProgramsParamSchema>
+
 export const TruncationEnumSchema = Type.Union([Type.Literal('auto'), Type.Literal('disabled')])
 
 export type TruncationEnum = Static<typeof TruncationEnumSchema>
@@ -38302,6 +38329,7 @@ export const TokenCountsBodySchema = Type.Object({
       Type.Null(),
     ]),
   ),
+  access_programs: Type.Optional(TokenCountAccessProgramsParamSchema),
   input: Type.Optional(
     Type.Union([
       Type.Union(
@@ -38566,15 +38594,12 @@ export const CompactResourceSchema = Type.Object(
         default: 'response.compaction',
       }),
     ),
-    safety_identifier: Type.Optional(
-      Type.Union([
-        Type.String({
-          description:
-            'A stable identifier that was used for safety monitoring and abuse detection.',
-        }),
-        Type.Null(),
-      ]),
-    ),
+    safety_identifier: Type.Union([
+      Type.String({
+        description: 'A stable identifier that was used for safety monitoring and abuse detection.',
+      }),
+      Type.Null(),
+    ]),
     output: Type.Array(ItemFieldSchema, { description: 'The compacted list of output items.' }),
     created_at: Type.Integer({
       description: 'Unix timestamp (in seconds) when the compacted conversation was created.',
@@ -46211,6 +46236,20 @@ export type DeletedEnvironmentTemplateResource = Static<
   typeof DeletedEnvironmentTemplateResourceSchema
 >
 
+export const CyberAccessProgramResourceSchema = Type.Union(
+  [Type.Literal('standard'), Type.Literal('daybreak_blue'), Type.Literal('daybreak_red')],
+  { description: 'Cyber access program selected for a session.' },
+)
+
+export type CyberAccessProgramResource = Static<typeof CyberAccessProgramResourceSchema>
+
+export const AccessProgramsResourceSchema = Type.Object(
+  { cyber: CyberAccessProgramResourceSchema },
+  { additionalProperties: false },
+)
+
+export type AccessProgramsResource = Static<typeof AccessProgramsResourceSchema>
+
 export const SessionReviewResourceSchema = Type.Union(
   [Type.Literal('none'), Type.Literal('auto_review')],
   { description: 'The configured action review mode.' },
@@ -46645,6 +46684,7 @@ export type EnvironmentResource = Static<typeof EnvironmentResourceSchema>
 
 export const SessionResourceSchema = Type.Object(
   {
+    access_programs: Type.Optional(AccessProgramsResourceSchema),
     prompt_cache_options: Type.Optional(
       Type.Union([PromptCacheOptionsResourceSchema, Type.Null()], {
         description: 'Default prompt cache lifetime for turns in this session, when configured.',
@@ -46776,6 +46816,20 @@ export const CreateSessionInputParamSchema = Type.Union(
 
 export type CreateSessionInputParam = Static<typeof CreateSessionInputParamSchema>
 
+export const CyberAccessProgramParamSchema = Type.Union(
+  [Type.Literal('standard'), Type.Literal('daybreak_blue'), Type.Literal('daybreak_red')],
+  { description: 'Cyber access program selected for a session.' },
+)
+
+export type CyberAccessProgramParam = Static<typeof CyberAccessProgramParamSchema>
+
+export const AccessProgramsParam2Schema = Type.Object(
+  { cyber: Type.Optional(CyberAccessProgramParamSchema) },
+  { additionalProperties: false },
+)
+
+export type AccessProgramsParam2 = Static<typeof AccessProgramsParam2Schema>
+
 export const PromptCacheTtlParamSchema = Type.Union([Type.Literal('30m'), Type.Literal('12h')], {
   description: 'Minimum lifetime for prompt cache entries written during the turn.',
 })
@@ -46854,6 +46908,7 @@ export const CreateAgentSessionParamsSchema = Type.Object(
           'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
       }),
     ),
+    access_programs: Type.Optional(AccessProgramsParam2Schema),
     prompt_cache_options: Type.Optional(
       Type.Union([PromptCacheOptionsParam2Schema, Type.Null()], {
         description:
@@ -48418,6 +48473,20 @@ export const SessionEventSchema = Type.Union(
 
 export type SessionEvent = Static<typeof SessionEventSchema>
 
+export const AccessProgramsUpdateParamSchema = Type.Object(
+  {
+    cyber: Type.Optional(
+      Type.Union([CyberAccessProgramParamSchema, Type.Null()], {
+        description:
+          'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+      }),
+    ),
+  },
+  { additionalProperties: false },
+)
+
+export type AccessProgramsUpdateParam = Static<typeof AccessProgramsUpdateParamSchema>
+
 export const UpdateSessionReasoningParamSchema = Type.Object(
   {
     effort: Type.Optional(
@@ -48471,6 +48540,11 @@ export type UpdateSessionAgentParam = Static<typeof UpdateSessionAgentParamSchem
 
 export const UpdateAgentSessionParamsSchema = Type.Object(
   {
+    access_programs: Type.Optional(
+      Type.Union([AccessProgramsUpdateParamSchema, Type.Null()], {
+        description: 'Cyber program for subsequent turns. Send null to restore the model default.',
+      }),
+    ),
     prompt_cache_options: Type.Optional(
       Type.Union([PromptCacheOptionsParam2Schema, Type.Null()], {
         description:
@@ -50434,6 +50508,26 @@ export const BetaTokenCountsResourceSchema = Type.Object(
 )
 
 export type BetaTokenCountsResource = Static<typeof BetaTokenCountsResourceSchema>
+
+export const BetaCyberAccessProgramEnumSchema = Type.Union([
+  Type.Literal('standard'),
+  Type.Literal('daybreak_blue'),
+  Type.Literal('daybreak_red'),
+])
+
+export type BetaCyberAccessProgramEnum = Static<typeof BetaCyberAccessProgramEnumSchema>
+
+export const BetaTokenCountAccessProgramsParamSchema = Type.Object(
+  { cyber: Type.Optional(BetaCyberAccessProgramEnumSchema) },
+  {
+    additionalProperties: false,
+    description: 'Access-program settings to use when counting input tokens.',
+  },
+)
+
+export type BetaTokenCountAccessProgramsParam = Static<
+  typeof BetaTokenCountAccessProgramsParamSchema
+>
 
 export const BetaPromptCacheBreakpointConfigSchema = Type.Object(
   {
@@ -55494,6 +55588,7 @@ export const BetaTokenCountsBodySchema = Type.Object({
       Type.Null(),
     ]),
   ),
+  access_programs: Type.Optional(BetaTokenCountAccessProgramsParamSchema),
   input: Type.Optional(
     Type.Union([
       Type.Union(
@@ -57252,15 +57347,12 @@ export const BetaCompactResourceSchema = Type.Object(
         default: 'response.compaction',
       }),
     ),
-    safety_identifier: Type.Optional(
-      Type.Union([
-        Type.String({
-          description:
-            'A stable identifier that was used for safety monitoring and abuse detection.',
-        }),
-        Type.Null(),
-      ]),
-    ),
+    safety_identifier: Type.Union([
+      Type.String({
+        description: 'A stable identifier that was used for safety monitoring and abuse detection.',
+      }),
+      Type.Null(),
+    ]),
     output: Type.Array(BetaItemFieldSchema, { description: 'The compacted list of output items.' }),
     created_at: Type.Integer({
       description: 'Unix timestamp (in seconds) when the compacted conversation was created.',
@@ -57507,7 +57599,7 @@ export const BetaPromptSchema = Type.Union([
     },
     {
       description:
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
     },
   ),
   Type.Null(),
@@ -57578,14 +57670,6 @@ export const BetaServiceTierResponsesSchema = Type.Union([
 ])
 
 export type BetaServiceTierResponses = Static<typeof BetaServiceTierResponsesSchema>
-
-export const BetaCyberAccessProgramEnumSchema = Type.Union([
-  Type.Literal('standard'),
-  Type.Literal('daybreak_blue'),
-  Type.Literal('daybreak_red'),
-])
-
-export type BetaCyberAccessProgramEnum = Static<typeof BetaCyberAccessProgramEnumSchema>
 
 export const BetaAccessProgramsBodySchema = Type.Object({ cyber: BetaCyberAccessProgramEnumSchema })
 

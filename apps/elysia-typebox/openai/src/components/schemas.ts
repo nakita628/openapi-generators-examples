@@ -11682,7 +11682,7 @@ export const PromptSchema = t.Union([
     },
     {
       description:
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
     },
   ),
   t.Null(),
@@ -20051,6 +20051,15 @@ export const LiveSIPTrunkAuthSchema = t.Object(
   },
 )
 
+export const LiveSIPAudioCodecPreferencesSchema = t.Not(
+  t.Union([t.Unknown(), t.Unknown(), t.Unknown(), t.Unknown()]),
+  {
+    example: ['PCMU'],
+    description:
+      'Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.\n\n- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).\n- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).\n- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).\n- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.',
+  },
+)
+
 export const LiveSIPTrunkSchema = t.Object(
   {
     provider_url: t.String({
@@ -20064,6 +20073,7 @@ export const LiveSIPTrunkSchema = t.Object(
       example: '+14155550100',
       description: 'Caller phone number in E.164 format to use in the SIP From header.',
     }),
+    audio_codec_preferences: t.Optional(LiveSIPAudioCodecPreferencesSchema),
   },
   {
     additionalProperties: false,
@@ -23487,7 +23497,7 @@ export const RealtimeSessionSchema = t.Object(
         description: 'Expiration timestamp for the session, in seconds since epoch.',
       }),
     ),
-    prompt: t.Optional(t.Union([PromptSchema, t.Null()])),
+    prompt: t.Optional(t.Union([PromptSchema, t.Null()], { deprecated: true })),
     include: t.Optional(
       t.Union([
         t.Array(t.Literal('item.input_audio_transcription.logprobs'), {
@@ -33836,6 +33846,14 @@ export const CreateVideoRemixBodySchema = t.Object(
   },
 )
 
+export const TokenCountAccessProgramsParamSchema = t.Object(
+  { cyber: t.Optional(CyberAccessProgramEnumSchema) },
+  {
+    additionalProperties: false,
+    description: 'Access-program settings to use when counting input tokens.',
+  },
+)
+
 export const TruncationEnumSchema = t.UnionEnum(['auto', 'disabled'], { default: undefined })
 
 export const PersonalityEnumSchema = t.Union([
@@ -33853,6 +33871,7 @@ export const TokenCountsBodySchema = t.Object({
       t.Null(),
     ]),
   ),
+  access_programs: t.Optional(TokenCountAccessProgramsParamSchema),
   input: t.Optional(
     t.Union([
       t.Union(
@@ -34042,15 +34061,12 @@ export const CompactResourceSchema = t.Object(
       description: 'The object type. Always `response.compaction`.',
       default: 'response.compaction',
     }),
-    safety_identifier: t.Optional(
-      t.Union([
-        t.String({
-          description:
-            'A stable identifier that was used for safety monitoring and abuse detection.',
-        }),
-        t.Null(),
-      ]),
-    ),
+    safety_identifier: t.Union([
+      t.String({
+        description: 'A stable identifier that was used for safety monitoring and abuse detection.',
+      }),
+      t.Null(),
+    ]),
     output: t.Array(ItemFieldSchema, { description: 'The compacted list of output items.' }),
     created_at: t.Integer({
       format: 'unixtime',
@@ -40030,6 +40046,16 @@ export const DeletedEnvironmentTemplateResourceSchema = t.Object(
   { additionalProperties: false, description: 'A deleted reusable environment template.' },
 )
 
+export const CyberAccessProgramResourceSchema = t.UnionEnum(
+  ['standard', 'daybreak_blue', 'daybreak_red'],
+  { description: 'Cyber access program selected for a session.', default: undefined },
+)
+
+export const AccessProgramsResourceSchema = t.Object(
+  { cyber: CyberAccessProgramResourceSchema },
+  { additionalProperties: false },
+)
+
 export const SessionReviewResourceSchema = t.UnionEnum(['none', 'auto_review'], {
   description: 'The configured action review mode.',
   default: undefined,
@@ -40356,6 +40382,7 @@ export const EnvironmentResourceSchema = t.Union(
 
 export const SessionResourceSchema = t.Object(
   {
+    access_programs: t.Optional(AccessProgramsResourceSchema),
     prompt_cache_options: t.Optional(
       t.Union([PromptCacheOptionsResourceSchema, t.Null()], {
         description: 'Default prompt cache lifetime for turns in this session, when configured.',
@@ -40474,6 +40501,16 @@ export const CreateSessionInputParamSchema = t.Union(
   { description: 'Initial input submitted when creating a session.' },
 )
 
+export const CyberAccessProgramParamSchema = t.UnionEnum(
+  ['standard', 'daybreak_blue', 'daybreak_red'],
+  { description: 'Cyber access program selected for a session.', default: undefined },
+)
+
+export const AccessProgramsParam2Schema = t.Object(
+  { cyber: t.Optional(CyberAccessProgramParamSchema) },
+  { additionalProperties: false },
+)
+
 export const PromptCacheTtlParamSchema = t.UnionEnum(['30m', '12h'], {
   description: 'Minimum lifetime for prompt cache entries written during the turn.',
   default: undefined,
@@ -40546,6 +40583,7 @@ export const CreateAgentSessionParamsSchema = t.Object(
           'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
       }),
     ),
+    access_programs: t.Optional(AccessProgramsParam2Schema),
     prompt_cache_options: t.Optional(
       t.Union([PromptCacheOptionsParam2Schema, t.Null()], {
         description:
@@ -41765,6 +41803,18 @@ export const SessionEventSchema = t.Union(
   { description: 'An event emitted by a Managed Agents session.' },
 )
 
+export const AccessProgramsUpdateParamSchema = t.Object(
+  {
+    cyber: t.Optional(
+      t.Union([CyberAccessProgramParamSchema, t.Null()], {
+        description:
+          'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+      }),
+    ),
+  },
+  { additionalProperties: false },
+)
+
 export const UpdateSessionReasoningParamSchema = t.Object(
   {
     effort: t.Optional(
@@ -41814,6 +41864,11 @@ export const UpdateSessionAgentParamSchema = t.Object(
 
 export const UpdateAgentSessionParamsSchema = t.Object(
   {
+    access_programs: t.Optional(
+      t.Union([AccessProgramsUpdateParamSchema, t.Null()], {
+        description: 'Cyber program for subsequent turns. Send null to restore the model default.',
+      }),
+    ),
     prompt_cache_options: t.Optional(
       t.Union([PromptCacheOptionsParam2Schema, t.Null()], {
         description:
@@ -43355,6 +43410,19 @@ export const BetaTokenCountsResourceSchema = t.Object(
     input_tokens: t.Integer({ maximum: 9007199254740991 }),
   },
   { example: { object: 'response.input_tokens', input_tokens: 123 }, title: 'Token counts' },
+)
+
+export const BetaCyberAccessProgramEnumSchema = t.UnionEnum(
+  ['standard', 'daybreak_blue', 'daybreak_red'],
+  { default: undefined },
+)
+
+export const BetaTokenCountAccessProgramsParamSchema = t.Object(
+  { cyber: t.Optional(BetaCyberAccessProgramEnumSchema) },
+  {
+    additionalProperties: false,
+    description: 'Access-program settings to use when counting input tokens.',
+  },
 )
 
 export const BetaPromptCacheBreakpointConfigSchema = t.Object(
@@ -47307,6 +47375,7 @@ export const BetaTokenCountsBodySchema = t.Object({
       t.Null(),
     ]),
   ),
+  access_programs: t.Optional(BetaTokenCountAccessProgramsParamSchema),
   input: t.Optional(
     t.Union([
       t.Union(
@@ -48601,15 +48670,12 @@ export const BetaCompactResourceSchema = t.Object(
       description: 'The object type. Always `response.compaction`.',
       default: 'response.compaction',
     }),
-    safety_identifier: t.Optional(
-      t.Union([
-        t.String({
-          description:
-            'A stable identifier that was used for safety monitoring and abuse detection.',
-        }),
-        t.Null(),
-      ]),
-    ),
+    safety_identifier: t.Union([
+      t.String({
+        description: 'A stable identifier that was used for safety monitoring and abuse detection.',
+      }),
+      t.Null(),
+    ]),
     output: t.Array(BetaItemFieldSchema, { description: 'The compacted list of output items.' }),
     created_at: t.Integer({
       format: 'unixtime',
@@ -48848,7 +48914,7 @@ export const BetaPromptSchema = t.Union([
     },
     {
       description:
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
     },
   ),
   t.Null(),
@@ -48899,11 +48965,6 @@ export const BetaServiceTierResponsesSchema = t.Union([
   }),
   t.Null(),
 ])
-
-export const BetaCyberAccessProgramEnumSchema = t.UnionEnum(
-  ['standard', 'daybreak_blue', 'daybreak_red'],
-  { default: undefined },
-)
 
 export const BetaAccessProgramsBodySchema = t.Object({ cyber: BetaCyberAccessProgramEnumSchema })
 

@@ -1,6 +1,7 @@
 import { initTRPC, TRPCError } from '@trpc/server'
 import * as z from 'zod'
 import {
+  AccessProgramsUpdateParamSchema,
   AgentEnvironmentListResourceSchema,
   AgentListResourceSchema,
   AgentResourceSchema,
@@ -734,6 +735,13 @@ export const agentsRouter = t.router({
     .input(
       z.object({
         session_id: z.string().min(0).max(1048576),
+        access_programs: z
+          .union([AccessProgramsUpdateParamSchema, z.null()])
+          .meta({
+            description:
+              'Cyber program for subsequent turns. Send null to restore the model default.',
+          })
+          .exactOptional(),
         prompt_cache_options: z
           .union([PromptCacheOptionsParam2Schema, z.null()])
           .meta({

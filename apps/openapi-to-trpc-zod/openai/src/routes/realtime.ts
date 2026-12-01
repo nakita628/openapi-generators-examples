@@ -214,7 +214,7 @@ export const realtimeRouter = t.router({
           })
           .exactOptional(),
         truncation: RealtimeTruncationSchema.exactOptional(),
-        prompt: PromptSchema.exactOptional(),
+        prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
       }),
     )
     .mutation(() => {

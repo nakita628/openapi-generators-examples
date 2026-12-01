@@ -12807,7 +12807,7 @@ export const PromptSchema = z.union([
     })
     .meta({
       description:
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
     }),
   z.null(),
 ])
@@ -12856,7 +12856,7 @@ export const ResponsePropertiesSchema = z.object({
   text: ResponseTextParamSchema.exactOptional(),
   tools: ToolsArraySchema.exactOptional(),
   tool_choice: ToolChoiceParamSchema.exactOptional(),
-  prompt: PromptSchema.exactOptional(),
+  prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
 })
 
 export type ResponseProperties = z.infer<typeof ResponsePropertiesSchema>
@@ -23183,6 +23183,23 @@ export const LiveSIPTrunkAuthSchema = z
 
 export type LiveSIPTrunkAuth = z.infer<typeof LiveSIPTrunkAuthSchema>
 
+export const LiveSIPAudioCodecPreferencesSchema = z
+  .array(
+    z
+      .string()
+      .regex(/^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$/),
+  )
+  .min(1)
+  .refine((val) => new Set(val).size === val.length)
+  .meta({
+    description:
+      'Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.\n\n- `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels).\n- `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel).\n- `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel).\n- `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.',
+    examples: [['PCMU']],
+  })
+  .refine((val) => !z.union([z.any(), z.any(), z.any(), z.any()]).safeParse(val).success)
+
+export type LiveSIPAudioCodecPreferences = z.infer<typeof LiveSIPAudioCodecPreferencesSchema>
+
 export const LiveSIPTrunkSchema = z
   .strictObject({
     provider_url: z
@@ -23200,6 +23217,7 @@ export const LiveSIPTrunkSchema = z
         description: 'Caller phone number in E.164 format to use in the SIP From header.',
         examples: ['+14155550100'],
       }),
+    audio_codec_preferences: LiveSIPAudioCodecPreferencesSchema.exactOptional(),
   })
   .meta({
     description:
@@ -25373,7 +25391,7 @@ export const RealtimeBetaResponseCreateParamsSchema = z
       })
       .exactOptional(),
     metadata: MetadataSchema.exactOptional(),
-    prompt: PromptSchema.exactOptional(),
+    prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
     input: z
       .array(RealtimeConversationItemSchema)
       .meta({
@@ -25645,7 +25663,7 @@ export const RealtimeSessionCreateRequestSchema = z
       })
       .exactOptional(),
     truncation: RealtimeTruncationSchema.exactOptional(),
-    prompt: PromptSchema.exactOptional(),
+    prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
   })
   .meta({
     description:
@@ -27135,7 +27153,7 @@ export const RealtimeSessionSchema = z
       .int()
       .meta({ description: 'Expiration timestamp for the session, in seconds since epoch.' })
       .exactOptional(),
-    prompt: z.union([PromptSchema, z.null()]).exactOptional(),
+    prompt: z.union([PromptSchema, z.null()]).meta({ deprecated: true }).exactOptional(),
     include: z
       .union([
         z
@@ -27513,7 +27531,7 @@ export const RealtimeSessionCreateRequestGASchema = z
       })
       .exactOptional(),
     truncation: RealtimeTruncationSchema.exactOptional(),
-    prompt: PromptSchema.exactOptional(),
+    prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
   })
   .meta({ description: 'Realtime session object configuration.' })
 
@@ -28079,7 +28097,7 @@ export const RealtimeResponseCreateParamsSchema = z
       })
       .exactOptional(),
     metadata: MetadataSchema.exactOptional(),
-    prompt: PromptSchema.exactOptional(),
+    prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
     input: z
       .array(RealtimeResponseInputItemSchema)
       .meta({
@@ -28600,7 +28618,7 @@ export const RealtimeSessionCreateResponseGASchema = z
       })
       .exactOptional(),
     truncation: RealtimeTruncationSchema.exactOptional(),
-    prompt: PromptSchema.exactOptional(),
+    prompt: PromptSchema.meta({ deprecated: true }).exactOptional(),
   })
   .meta({ description: 'A Realtime session configuration object.\n' })
 
@@ -38151,6 +38169,17 @@ export const CreateVideoRemixBodySchema = z
 
 export type CreateVideoRemixBody = z.infer<typeof CreateVideoRemixBodySchema>
 
+export const TokenCountAccessProgramsParamSchema = z
+  .strictObject({
+    cyber: CyberAccessProgramEnumSchema.meta({
+      description:
+        'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+    }).exactOptional(),
+  })
+  .meta({ description: 'Access-program settings to use when counting input tokens.' })
+
+export type TokenCountAccessProgramsParam = z.infer<typeof TokenCountAccessProgramsParamSchema>
+
 export const TruncationEnumSchema = z.enum(['auto', 'disabled'])
 
 export type TruncationEnum = z.infer<typeof TruncationEnumSchema>
@@ -38171,6 +38200,9 @@ export const TokenCountsBodySchema = z.object({
       z.null(),
     ])
     .exactOptional(),
+  access_programs: TokenCountAccessProgramsParamSchema.meta({
+    description: 'Access-program settings to use when counting input tokens.',
+  }).exactOptional(),
   input: z
     .union([
       z
@@ -38457,17 +38489,15 @@ export const CompactResourceSchema = z
       .literal('response.compaction')
       .default('response.compaction')
       .meta({ description: 'The object type. Always `response.compaction`.' }),
-    safety_identifier: z
-      .union([
-        z
-          .string()
-          .meta({
-            description:
-              'A stable identifier that was used for safety monitoring and abuse detection.',
-          }),
-        z.null(),
-      ])
-      .exactOptional(),
+    safety_identifier: z.union([
+      z
+        .string()
+        .meta({
+          description:
+            'A stable identifier that was used for safety monitoring and abuse detection.',
+        }),
+      z.null(),
+    ]),
     output: z.array(ItemFieldSchema).meta({ description: 'The compacted list of output items.' }),
     created_at: z
       .int()
@@ -45103,6 +45133,20 @@ export type DeletedEnvironmentTemplateResource = z.infer<
   typeof DeletedEnvironmentTemplateResourceSchema
 >
 
+export const CyberAccessProgramResourceSchema = z
+  .enum(['standard', 'daybreak_blue', 'daybreak_red'])
+  .meta({ description: 'Cyber access program selected for a session.' })
+
+export type CyberAccessProgramResource = z.infer<typeof CyberAccessProgramResourceSchema>
+
+export const AccessProgramsResourceSchema = z.strictObject({
+  cyber: CyberAccessProgramResourceSchema.meta({
+    description: 'The cyber access program explicitly selected for this session.',
+  }),
+})
+
+export type AccessProgramsResource = z.infer<typeof AccessProgramsResourceSchema>
+
 export const SessionReviewResourceSchema = z
   .enum(['none', 'auto_review'])
   .meta({ description: 'The configured action review mode.' })
@@ -45506,6 +45550,10 @@ export type EnvironmentResource = z.infer<typeof EnvironmentResourceSchema>
 
 export const SessionResourceSchema = z
   .strictObject({
+    access_programs: AccessProgramsResourceSchema.meta({
+      description:
+        'Access programs explicitly selected for this session. Omitted when the session uses the model default.',
+    }).exactOptional(),
     prompt_cache_options: z
       .union([PromptCacheOptionsResourceSchema, z.null()])
       .meta({
@@ -45630,6 +45678,21 @@ export const CreateSessionInputParamSchema = z
 
 export type CreateSessionInputParam = z.infer<typeof CreateSessionInputParamSchema>
 
+export const CyberAccessProgramParamSchema = z
+  .enum(['standard', 'daybreak_blue', 'daybreak_red'])
+  .meta({ description: 'Cyber access program selected for a session.' })
+
+export type CyberAccessProgramParam = z.infer<typeof CyberAccessProgramParamSchema>
+
+export const AccessProgramsParam2Schema = z.strictObject({
+  cyber: CyberAccessProgramParamSchema.meta({
+    description:
+      'Selects a cyber access program compatible with the model. Daybreak requires access to the selected tier. Omit to use the model default.',
+  }).exactOptional(),
+})
+
+export type AccessProgramsParam2 = z.infer<typeof AccessProgramsParam2Schema>
+
 export const PromptCacheTtlParamSchema = z
   .enum(['30m', '12h'])
   .meta({ description: 'Minimum lifetime for prompt cache entries written during the turn.' })
@@ -45709,6 +45772,10 @@ export const CreateAgentSessionParamsSchema = z
           'Initial input to submit when the session is created. A string is shorthand for a single user message. Required when `environment.type` is `none`, or when `stream` is `true` for an environment that is not `self_hosted`; optional for self-hosted and non-streaming execution environments.',
       })
       .exactOptional(),
+    access_programs: AccessProgramsParam2Schema.meta({
+      description:
+        'Cyber access program for all turns in this session. Omit to use the model default.',
+    }).exactOptional(),
     prompt_cache_options: z
       .union([PromptCacheOptionsParam2Schema, z.null()])
       .meta({
@@ -47140,6 +47207,18 @@ export const SessionEventSchema = z
 
 export type SessionEvent = z.infer<typeof SessionEventSchema>
 
+export const AccessProgramsUpdateParamSchema = z.strictObject({
+  cyber: z
+    .union([CyberAccessProgramParamSchema, z.null()])
+    .meta({
+      description:
+        'Cyber access program for subsequent turns. Omit to keep the current selection or send null to restore the model default.',
+    })
+    .exactOptional(),
+})
+
+export type AccessProgramsUpdateParam = z.infer<typeof AccessProgramsUpdateParamSchema>
+
 export const UpdateSessionReasoningParamSchema = z
   .strictObject({
     effort: z
@@ -47187,6 +47266,12 @@ export type UpdateSessionAgentParam = z.infer<typeof UpdateSessionAgentParamSche
 
 export const UpdateAgentSessionParamsSchema = z
   .strictObject({
+    access_programs: z
+      .union([AccessProgramsUpdateParamSchema, z.null()])
+      .meta({
+        description: 'Cyber program for subsequent turns. Send null to restore the model default.',
+      })
+      .exactOptional(),
     prompt_cache_options: z
       .union([PromptCacheOptionsParam2Schema, z.null()])
       .meta({
@@ -48965,6 +49050,27 @@ export const BetaTokenCountsResourceSchema = z
   .meta({ examples: [{ object: 'response.input_tokens', input_tokens: 123 }] })
 
 export type BetaTokenCountsResource = z.infer<typeof BetaTokenCountsResourceSchema>
+
+export const BetaCyberAccessProgramEnumSchema = z.enum([
+  'standard',
+  'daybreak_blue',
+  'daybreak_red',
+])
+
+export type BetaCyberAccessProgramEnum = z.infer<typeof BetaCyberAccessProgramEnumSchema>
+
+export const BetaTokenCountAccessProgramsParamSchema = z
+  .strictObject({
+    cyber: BetaCyberAccessProgramEnumSchema.meta({
+      description:
+        'The Cyber mode to use when counting input tokens. Use the same mode as your generation request. Supported values are `standard`, `daybreak_blue`, and `daybreak_red`. If omitted, counting uses Standard and does not automatically select a Daybreak mode from the model or workspace access. Selecting a mode for counting does not authorize generation or grant access to that mode. A generation request independently applies its model and access requirements.',
+    }).exactOptional(),
+  })
+  .meta({ description: 'Access-program settings to use when counting input tokens.' })
+
+export type BetaTokenCountAccessProgramsParam = z.infer<
+  typeof BetaTokenCountAccessProgramsParamSchema
+>
 
 export const BetaPromptCacheBreakpointConfigSchema = z
   .object({
@@ -53930,6 +54036,9 @@ export const BetaTokenCountsBodySchema = z.object({
       z.null(),
     ])
     .exactOptional(),
+  access_programs: BetaTokenCountAccessProgramsParamSchema.meta({
+    description: 'Access-program settings to use when counting input tokens.',
+  }).exactOptional(),
   input: z
     .union([
       z
@@ -55740,17 +55849,15 @@ export const BetaCompactResourceSchema = z
       .literal('response.compaction')
       .default('response.compaction')
       .meta({ description: 'The object type. Always `response.compaction`.' }),
-    safety_identifier: z
-      .union([
-        z
-          .string()
-          .meta({
-            description:
-              'A stable identifier that was used for safety monitoring and abuse detection.',
-          }),
-        z.null(),
-      ])
-      .exactOptional(),
+    safety_identifier: z.union([
+      z
+        .string()
+        .meta({
+          description:
+            'A stable identifier that was used for safety monitoring and abuse detection.',
+        }),
+      z.null(),
+    ]),
     output: z
       .array(BetaItemFieldSchema)
       .meta({ description: 'The compacted list of output items.' }),
@@ -56010,7 +56117,7 @@ export const BetaPromptSchema = z.union([
     })
     .meta({
       description:
-        'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+        'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
     }),
   z.null(),
 ])
@@ -56059,7 +56166,7 @@ export const BetaResponsePropertiesSchema = z.object({
   text: BetaResponseTextParamSchema.exactOptional(),
   tools: BetaToolsArraySchema.exactOptional(),
   tool_choice: BetaToolChoiceParamSchema.exactOptional(),
-  prompt: BetaPromptSchema.exactOptional(),
+  prompt: BetaPromptSchema.meta({ deprecated: true }).exactOptional(),
 })
 
 export type BetaResponseProperties = z.infer<typeof BetaResponsePropertiesSchema>
@@ -56076,14 +56183,6 @@ export const BetaServiceTierResponsesSchema = z.union([
 ])
 
 export type BetaServiceTierResponses = z.infer<typeof BetaServiceTierResponsesSchema>
-
-export const BetaCyberAccessProgramEnumSchema = z.enum([
-  'standard',
-  'daybreak_blue',
-  'daybreak_red',
-])
-
-export type BetaCyberAccessProgramEnum = z.infer<typeof BetaCyberAccessProgramEnumSchema>
 
 export const BetaAccessProgramsBodySchema = z.object({
   cyber: BetaCyberAccessProgramEnumSchema.meta({

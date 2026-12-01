@@ -220,7 +220,7 @@ export const realtimeRouter = t.router({
           ),
         ),
         truncation: v.optional(RealtimeTruncationSchema),
-        prompt: v.optional(PromptSchema),
+        prompt: v.optional(v.pipe(PromptSchema, v.metadata({ deprecated: true }))),
       }),
     )
     .mutation(() => {

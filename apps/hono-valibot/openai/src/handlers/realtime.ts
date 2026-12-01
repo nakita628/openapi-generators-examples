@@ -1069,192 +1069,198 @@ export const realtimeHandler = new Hono()
                   ),
                   prompt: v.optional(
                     v.pipe(
-                      v.unknown(),
-                      v.transform((input) => (input === 'null' ? null : input)),
-                      v.nullable(
-                        v.union([
-                          v.pipe(
-                            v.object({
-                              id: v.pipe(
-                                v.string(),
-                                v.description(
-                                  'The unique identifier of the prompt template to use.',
-                                ),
-                              ),
-                              version: v.optional(
-                                v.union([
-                                  v.pipe(
-                                    v.string(),
-                                    v.description('Optional version of the prompt template.'),
+                      v.pipe(
+                        v.unknown(),
+                        v.transform((input) => (input === 'null' ? null : input)),
+                        v.nullable(
+                          v.union([
+                            v.pipe(
+                              v.object({
+                                id: v.pipe(
+                                  v.string(),
+                                  v.description(
+                                    'The unique identifier of the prompt template to use.',
                                   ),
+                                ),
+                                version: v.optional(
+                                  v.union([
+                                    v.pipe(
+                                      v.string(),
+                                      v.description('Optional version of the prompt template.'),
+                                    ),
+                                    v.pipe(
+                                      v.unknown(),
+                                      v.transform((input) => (input === 'null' ? null : input)),
+                                      v.null(),
+                                    ),
+                                  ]),
+                                ),
+                                variables: v.optional(
                                   v.pipe(
                                     v.unknown(),
                                     v.transform((input) => (input === 'null' ? null : input)),
-                                    v.null(),
-                                  ),
-                                ]),
-                              ),
-                              variables: v.optional(
-                                v.pipe(
-                                  v.unknown(),
-                                  v.transform((input) => (input === 'null' ? null : input)),
-                                  v.nullable(
-                                    v.union([
-                                      v.pipe(
-                                        v.record(
-                                          v.string(),
-                                          v.union([
+                                    v.nullable(
+                                      v.union([
+                                        v.pipe(
+                                          v.record(
                                             v.string(),
-                                            InputTextContentSchema,
-                                            v.pipe(
-                                              v.object({
-                                                type: v.pipe(
-                                                  v.optional(
-                                                    v.literal('input_image'),
-                                                    'input_image',
+                                            v.union([
+                                              v.string(),
+                                              InputTextContentSchema,
+                                              v.pipe(
+                                                v.object({
+                                                  type: v.pipe(
+                                                    v.optional(
+                                                      v.literal('input_image'),
+                                                      'input_image',
+                                                    ),
+                                                    v.description(
+                                                      'The type of the input item. Always `input_image`.',
+                                                    ),
                                                   ),
-                                                  v.description(
-                                                    'The type of the input item. Always `input_image`.',
+                                                  image_url: v.optional(
+                                                    v.union([
+                                                      v.pipe(
+                                                        v.pipe(v.string(), v.url()),
+                                                        v.description(
+                                                          'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                        ),
+                                                      ),
+                                                      v.pipe(
+                                                        v.unknown(),
+                                                        v.transform((input) =>
+                                                          input === 'null' ? null : input,
+                                                        ),
+                                                        v.null(),
+                                                      ),
+                                                    ]),
                                                   ),
+                                                  file_id: v.optional(
+                                                    v.union([
+                                                      v.pipe(
+                                                        v.string(),
+                                                        v.description(
+                                                          'The ID of the file to be sent to the model.',
+                                                        ),
+                                                      ),
+                                                      v.pipe(
+                                                        v.unknown(),
+                                                        v.transform((input) =>
+                                                          input === 'null' ? null : input,
+                                                        ),
+                                                        v.null(),
+                                                      ),
+                                                    ]),
+                                                  ),
+                                                  detail: v.pipe(
+                                                    ImageDetailSchema,
+                                                    v.description(
+                                                      'The detail level of the image to be sent to the model. One of `high`, `low`, `auto`, or `original`. Defaults to `auto`.',
+                                                    ),
+                                                  ),
+                                                  prompt_cache_breakpoint: v.optional(
+                                                    PromptCacheBreakpointConfigSchema,
+                                                  ),
+                                                }),
+                                                v.description(
+                                                  'An image input to the model. Learn about [image inputs](https://developers.openai.com/api/docs/guides/images-vision).',
                                                 ),
-                                                image_url: v.optional(
-                                                  v.union([
+                                              ),
+                                              v.pipe(
+                                                v.object({
+                                                  type: v.pipe(
+                                                    v.optional(
+                                                      v.literal('input_file'),
+                                                      'input_file',
+                                                    ),
+                                                    v.description(
+                                                      'The type of the input item. Always `input_file`.',
+                                                    ),
+                                                  ),
+                                                  file_id: v.optional(
+                                                    v.union([
+                                                      v.pipe(
+                                                        v.string(),
+                                                        v.description(
+                                                          'The ID of the file to be sent to the model.',
+                                                        ),
+                                                      ),
+                                                      v.pipe(
+                                                        v.unknown(),
+                                                        v.transform((input) =>
+                                                          input === 'null' ? null : input,
+                                                        ),
+                                                        v.null(),
+                                                      ),
+                                                    ]),
+                                                  ),
+                                                  filename: v.optional(
+                                                    v.pipe(
+                                                      v.string(),
+                                                      v.description(
+                                                        'The name of the file to be sent to the model.',
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  file_data: v.optional(
+                                                    v.pipe(
+                                                      v.string(),
+                                                      v.description(
+                                                        'The content of the file to be sent to the model.\n',
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  prompt_cache_breakpoint: v.optional(
+                                                    PromptCacheBreakpointConfigSchema,
+                                                  ),
+                                                  file_url: v.optional(
                                                     v.pipe(
                                                       v.pipe(v.string(), v.url()),
                                                       v.description(
-                                                        'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                        'The URL of the file to be sent to the model.',
                                                       ),
                                                     ),
-                                                    v.pipe(
-                                                      v.unknown(),
-                                                      v.transform((input) =>
-                                                        input === 'null' ? null : input,
-                                                      ),
-                                                      v.null(),
-                                                    ),
-                                                  ]),
-                                                ),
-                                                file_id: v.optional(
-                                                  v.union([
-                                                    v.pipe(
-                                                      v.string(),
-                                                      v.description(
-                                                        'The ID of the file to be sent to the model.',
-                                                      ),
-                                                    ),
-                                                    v.pipe(
-                                                      v.unknown(),
-                                                      v.transform((input) =>
-                                                        input === 'null' ? null : input,
-                                                      ),
-                                                      v.null(),
-                                                    ),
-                                                  ]),
-                                                ),
-                                                detail: v.pipe(
-                                                  ImageDetailSchema,
-                                                  v.description(
-                                                    'The detail level of the image to be sent to the model. One of `high`, `low`, `auto`, or `original`. Defaults to `auto`.',
                                                   ),
-                                                ),
-                                                prompt_cache_breakpoint: v.optional(
-                                                  PromptCacheBreakpointConfigSchema,
-                                                ),
-                                              }),
-                                              v.description(
-                                                'An image input to the model. Learn about [image inputs](https://developers.openai.com/api/docs/guides/images-vision).',
+                                                  detail: v.optional(
+                                                    v.pipe(
+                                                      FileInputDetailSchema,
+                                                      v.description(
+                                                        'The detail level of the file to be sent to the model. Use `auto` to let the system select the detail level; for GPT-5.6 and later models, `auto` uses high-quality rendering, which may increase input token usage. Use `low` for lower-cost rendering, or `high` to render the file at higher quality. Defaults to `auto`.',
+                                                      ),
+                                                    ),
+                                                  ),
+                                                }),
+                                                v.description('A file input to the model.'),
                                               ),
-                                            ),
-                                            v.pipe(
-                                              v.object({
-                                                type: v.pipe(
-                                                  v.optional(v.literal('input_file'), 'input_file'),
-                                                  v.description(
-                                                    'The type of the input item. Always `input_file`.',
-                                                  ),
-                                                ),
-                                                file_id: v.optional(
-                                                  v.union([
-                                                    v.pipe(
-                                                      v.string(),
-                                                      v.description(
-                                                        'The ID of the file to be sent to the model.',
-                                                      ),
-                                                    ),
-                                                    v.pipe(
-                                                      v.unknown(),
-                                                      v.transform((input) =>
-                                                        input === 'null' ? null : input,
-                                                      ),
-                                                      v.null(),
-                                                    ),
-                                                  ]),
-                                                ),
-                                                filename: v.optional(
-                                                  v.pipe(
-                                                    v.string(),
-                                                    v.description(
-                                                      'The name of the file to be sent to the model.',
-                                                    ),
-                                                  ),
-                                                ),
-                                                file_data: v.optional(
-                                                  v.pipe(
-                                                    v.string(),
-                                                    v.description(
-                                                      'The content of the file to be sent to the model.\n',
-                                                    ),
-                                                  ),
-                                                ),
-                                                prompt_cache_breakpoint: v.optional(
-                                                  PromptCacheBreakpointConfigSchema,
-                                                ),
-                                                file_url: v.optional(
-                                                  v.pipe(
-                                                    v.pipe(v.string(), v.url()),
-                                                    v.description(
-                                                      'The URL of the file to be sent to the model.',
-                                                    ),
-                                                  ),
-                                                ),
-                                                detail: v.optional(
-                                                  v.pipe(
-                                                    FileInputDetailSchema,
-                                                    v.description(
-                                                      'The detail level of the file to be sent to the model. Use `auto` to let the system select the detail level; for GPT-5.6 and later models, `auto` uses high-quality rendering, which may increase input token usage. Use `low` for lower-cost rendering, or `high` to render the file at higher quality. Defaults to `auto`.',
-                                                    ),
-                                                  ),
-                                                ),
-                                              }),
-                                              v.description('A file input to the model.'),
-                                            ),
-                                          ]),
+                                            ]),
+                                          ),
+                                          v.description(
+                                            'Optional map of values to substitute in for variables in your\nprompt. The substitution values can either be strings, or other\nResponse input types like images or files.\n',
+                                          ),
                                         ),
-                                        v.description(
-                                          'Optional map of values to substitute in for variables in your\nprompt. The substitution values can either be strings, or other\nResponse input types like images or files.\n',
+                                        v.pipe(
+                                          v.unknown(),
+                                          v.transform((input) => (input === 'null' ? null : input)),
+                                          v.null(),
                                         ),
-                                      ),
-                                      v.pipe(
-                                        v.unknown(),
-                                        v.transform((input) => (input === 'null' ? null : input)),
-                                        v.null(),
-                                      ),
-                                    ]),
+                                      ]),
+                                    ),
                                   ),
                                 ),
+                              }),
+                              v.description(
+                                'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
                               ),
-                            }),
-                            v.description(
-                              'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
                             ),
-                          ),
-                          v.pipe(
-                            v.unknown(),
-                            v.transform((input) => (input === 'null' ? null : input)),
-                            v.null(),
-                          ),
-                        ]),
+                            v.pipe(
+                              v.unknown(),
+                              v.transform((input) => (input === 'null' ? null : input)),
+                              v.null(),
+                            ),
+                          ]),
+                        ),
                       ),
+                      v.metadata({ deprecated: true }),
                     ),
                   ),
                 }),

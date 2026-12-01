@@ -1,5 +1,8 @@
 import { Elysia, t } from 'elysia'
 import {
+  AccessProgramsParam2Schema,
+  AccessProgramsResourceSchema,
+  AccessProgramsUpdateParamSchema,
   AgentContentResourceSchema,
   AgentEnvironmentListResourceSchema,
   AgentListResourceSchema,
@@ -82,6 +85,8 @@ import {
   CreateSessionEventsParamsSchema,
   CreateSessionInputParamSchema,
   CreateSubagentCallItemResourceSchema,
+  CyberAccessProgramParamSchema,
+  CyberAccessProgramResourceSchema,
   DeletedAgentResourceSchema,
   DeletedAutomationResourceSchema,
   DeletedEnvironmentTemplateResourceSchema,
@@ -294,6 +299,9 @@ import { AgentsModel } from './model'
 
 export const agents = new Elysia()
   .model({
+    AccessProgramsParam2: AccessProgramsParam2Schema,
+    AccessProgramsResource: AccessProgramsResourceSchema,
+    AccessProgramsUpdateParam: AccessProgramsUpdateParamSchema,
     AgentContentResource: AgentContentResourceSchema,
     AgentEnvironmentListResource: AgentEnvironmentListResourceSchema,
     AgentListResource: AgentListResourceSchema,
@@ -388,6 +396,8 @@ export const agents = new Elysia()
     CreateSessionEventsParams: CreateSessionEventsParamsSchema,
     CreateSessionInputParam: CreateSessionInputParamSchema,
     CreateSubagentCallItemResource: CreateSubagentCallItemResourceSchema,
+    CyberAccessProgramParam: CyberAccessProgramParamSchema,
+    CyberAccessProgramResource: CyberAccessProgramResourceSchema,
     DeletedAgentResource: DeletedAgentResourceSchema,
     DeletedAutomationResource: DeletedAutomationResourceSchema,
     DeletedEnvironmentTemplateResource: DeletedEnvironmentTemplateResourceSchema,

@@ -830,7 +830,7 @@ export const realtimeHandler = new Hono()
                       ).or('null'),
                     ),
                   }).describe(
-                    'Reference to a prompt template and its variables.\n[Learn more](https://developers.openai.com/api/docs/guides/text?api-mode=responses#version-prompts-in-code).\n',
+                    'Reference to a prompt template and its variables.\n\nThis field is deprecated in favor of\n[prompts in application code](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object).\nOpenAI scheduled the shutdown of saved prompts for November 30, 2026.\n',
                   ),
                   type('unknown')
                     .pipe((data) => (data === 'null' ? null : data))
