@@ -183,10 +183,14 @@ export const putPetHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [10] }),
       ),
@@ -198,10 +202,14 @@ export const putPetHandler = defineHandler({
           id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [1] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [1] }),
           ),
@@ -211,22 +219,34 @@ export const putPetHandler = defineHandler({
     ),
     photoUrls: v.pipe(
       v.unknown(),
+      v.metadata({ type: 'array', items: { type: 'string' } }),
       v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
       v.array(v.string()),
     ),
     tags: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: { id: { type: 'integer', format: 'int64' }, name: { type: 'string' } },
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.partial(
             v.object({
               id: v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
+                v.metadata({ type: 'integer', format: 'int64' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                ),
               ),
               name: v.string(),
             }),
@@ -251,10 +271,14 @@ export const postPetHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [10] }),
       ),
@@ -266,10 +290,14 @@ export const postPetHandler = defineHandler({
           id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [1] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [1] }),
           ),
@@ -279,22 +307,34 @@ export const postPetHandler = defineHandler({
     ),
     photoUrls: v.pipe(
       v.unknown(),
+      v.metadata({ type: 'array', items: { type: 'string' } }),
       v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
       v.array(v.string()),
     ),
     tags: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: { id: { type: 'integer', format: 'int64' }, name: { type: 'string' } },
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.partial(
             v.object({
               id: v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
+                v.metadata({ type: 'integer', format: 'int64' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                ),
               ),
               name: v.string(),
             }),
@@ -324,6 +364,7 @@ export const getPetFindByTagsHandler = defineHandler({
   query: v.object({
     tags: v.pipe(
       v.unknown(),
+      v.metadata({ type: 'array', items: { type: 'string' } }),
       v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
       v.array(v.string()),
     ),
@@ -335,10 +376,14 @@ export const getPetPetIdHandler = defineHandler({
   param: v.object({
     petId: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
   response: PetSchema,
@@ -348,10 +393,14 @@ export const postPetPetIdHandler = defineHandler({
   param: v.object({
     petId: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
   query: v.partial(v.object({ name: v.string(), status: v.string() })),
@@ -362,10 +411,14 @@ export const deletePetPetIdHandler = defineHandler({
   param: v.object({
     petId: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
   header: v.partial(v.object({ api_key: v.string() })),
@@ -375,10 +428,14 @@ export const postPetPetIdUploadImageHandler = defineHandler({
   param: v.object({
     petId: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
   query: v.partial(v.object({ additionalMetadata: v.string() })),
@@ -398,20 +455,28 @@ export const postStoreOrderHandler = defineHandler({
       id: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [10] }),
       ),
       petId: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [198772] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [198772] }),
       ),
@@ -419,6 +484,13 @@ export const postStoreOrderHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            examples: [7],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -440,8 +512,12 @@ export const postStoreOrderHandler = defineHandler({
       ),
       complete: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     }),
   ),
@@ -453,10 +529,14 @@ export const getStoreOrderOrderIdHandler = defineHandler({
   param: v.object({
     orderId: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
   response: OrderSchema,
@@ -466,10 +546,14 @@ export const deleteStoreOrderOrderIdHandler = defineHandler({
   param: v.object({
     orderId: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.metadata({ type: 'integer', format: 'int64' }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
     ),
   }),
 })
@@ -480,10 +564,14 @@ export const postUserHandler = defineHandler({
       id: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [10] }),
       ),
@@ -497,6 +585,14 @@ export const postUserHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            description: 'User Status',
+            examples: [1],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -536,10 +632,14 @@ export const putUserUsernameHandler = defineHandler({
       id: v.pipe(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         v.metadata({ examples: [10] }),
       ),
@@ -553,6 +653,14 @@ export const putUserUsernameHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            format: 'int32',
+            minimum: -2147483648,
+            maximum: 2147483647,
+            description: 'User Status',
+            examples: [1],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

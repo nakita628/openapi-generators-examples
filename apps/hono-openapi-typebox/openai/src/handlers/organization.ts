@@ -218,7 +218,11 @@ export const organizationHandler = new Hono()
           limit: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                Type.String({
+                  description: 'Maximum number of keys to return.',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '20',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -420,7 +424,11 @@ export const organizationHandler = new Hono()
               gt: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.String({
+                      description:
+                        'Return only events whose `effective_at` (Unix seconds) is greater than this value.',
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -431,7 +439,11 @@ export const organizationHandler = new Hono()
               gte: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.String({
+                      description:
+                        'Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.',
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -442,7 +454,11 @@ export const organizationHandler = new Hono()
               lt: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.String({
+                      description:
+                        'Return only events whose `effective_at` (Unix seconds) is less than this value.',
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -453,7 +469,11 @@ export const organizationHandler = new Hono()
               lte: Type.Optional(
                 Codec(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.String({
+                      description:
+                        'Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.',
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),

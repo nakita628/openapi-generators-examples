@@ -94,7 +94,11 @@ export const channelsHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 1,
                     () => 'must be >= 1',
                   ),
@@ -114,7 +118,11 @@ export const channelsHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 0,
                     () => 'must be >= 0',
                   ),
@@ -131,7 +139,8 @@ export const channelsHandler = new Hono()
             Type.Union([
               Codec(
                 Type.String({
-                  pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                  pattern:
+                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
               )
                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -144,7 +153,11 @@ export const channelsHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 0,
                     () => 'must be >= 0',
                   ),
@@ -161,7 +174,8 @@ export const channelsHandler = new Hono()
             Type.Union([
               Codec(
                 Type.String({
-                  pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                  pattern:
+                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
               )
                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -207,7 +221,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -244,7 +262,11 @@ export const channelsHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            (value) => Number.isSafeInteger(Number(value)),
+                            () => 'must be a safe integer',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -273,7 +295,13 @@ export const channelsHandler = new Hono()
                       ),
                       width: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -281,7 +309,13 @@ export const channelsHandler = new Hono()
                       ),
                       height: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -295,7 +329,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -312,7 +350,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -335,7 +374,13 @@ export const channelsHandler = new Hono()
                       ),
                       width: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -343,7 +388,13 @@ export const channelsHandler = new Hono()
                       ),
                       height: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -357,7 +408,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -374,7 +429,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -399,7 +455,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -423,7 +480,13 @@ export const channelsHandler = new Hono()
                       ),
                       width: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -431,7 +494,13 @@ export const channelsHandler = new Hono()
                       ),
                       height: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -445,7 +514,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -462,7 +535,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -518,7 +592,8 @@ export const channelsHandler = new Hono()
                 Type.Union([
                   Codec(
                     Type.String({
-                      pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                      pattern:
+                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
                   )
                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -542,7 +617,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -560,7 +643,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -581,7 +672,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -603,7 +695,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -622,7 +722,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -640,7 +744,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -657,7 +765,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -669,7 +778,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -696,7 +806,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -715,7 +833,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -733,7 +855,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -750,7 +876,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -762,7 +889,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -789,7 +917,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -808,7 +944,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -826,7 +966,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -843,7 +987,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -855,7 +1000,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -876,7 +1022,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -895,7 +1049,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -913,7 +1071,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -930,7 +1092,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -942,7 +1105,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -962,7 +1126,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -983,7 +1147,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1002,7 +1174,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -1020,7 +1196,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -1037,7 +1217,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1049,7 +1230,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1074,7 +1256,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -1089,7 +1279,11 @@ export const channelsHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
                           ),
@@ -1110,7 +1304,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1128,7 +1330,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -1153,7 +1363,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1178,7 +1388,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -1197,7 +1415,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1215,7 +1437,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -1233,7 +1459,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1246,7 +1472,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1273,7 +1499,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -1292,7 +1526,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1310,7 +1548,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -1328,7 +1570,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1341,7 +1583,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1368,7 +1610,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -1387,7 +1637,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1405,7 +1659,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -1423,7 +1681,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1436,7 +1694,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1457,7 +1715,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -1476,7 +1742,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1494,7 +1764,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -1512,7 +1786,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1525,7 +1799,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1545,7 +1819,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -1568,7 +1842,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -1587,7 +1869,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -1605,7 +1891,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -1623,7 +1913,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1636,7 +1926,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1661,7 +1951,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1675,7 +1973,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1691,7 +1990,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1714,7 +2021,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1733,7 +2040,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1750,7 +2065,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -1771,7 +2094,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -1796,7 +2127,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1821,7 +2152,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -1842,7 +2181,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1860,7 +2199,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1877,7 +2224,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1892,7 +2240,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -1911,7 +2267,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1926,7 +2283,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -1940,7 +2305,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1956,7 +2322,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -1975,7 +2349,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -1994,7 +2369,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2011,7 +2394,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2032,7 +2423,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2053,7 +2452,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2075,7 +2475,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -2092,7 +2500,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2110,7 +2519,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2127,7 +2544,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2142,7 +2560,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2162,7 +2588,13 @@ export const channelsHandler = new Hono()
         ),
         flags: Type.Optional(
           Type.Union([
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
             Type.Null(),
@@ -2184,9 +2616,13 @@ export const channelsHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({
-                            pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
-                          }),
+                          Type.Refine(
+                            Type.String({
+                              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                            }),
+                            (value) => Number.isFinite(Number(value)),
+                            () => 'must be a finite number',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2205,7 +2641,8 @@ export const channelsHandler = new Hono()
                   Type.Union([
                     Codec(
                       Type.String({
-                        pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                        pattern:
+                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                       }),
                     )
                       .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2259,8 +2696,9 @@ export const channelsHandler = new Hono()
                             Type.Union([
                               Codec(
                                 Type.String({
+                                  description: 'Whether the emoji is animated',
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2314,8 +2752,9 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.String({
+                                      description: 'Whether the emoji is animated',
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2342,7 +2781,9 @@ export const channelsHandler = new Hono()
                 Type.Union([
                   Codec(
                     Type.String({
-                      pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                      description: 'Whether a user can select multiple answers',
+                      pattern:
+                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
                   )
                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2360,7 +2801,15 @@ export const channelsHandler = new Hono()
                   Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        Type.Refine(
+                          Type.String({
+                            description:
+                              'Number of hours the poll should be open for, up to 32 days. Defaults to 24',
+                            pattern: '^-?(?:0|[1-9]\\d*)$',
+                          }),
+                          (value) => Number.isSafeInteger(Number(value)),
+                          () => 'must be a safe integer',
+                        ),
                         (value) => Number(value) >= 1,
                         () => 'must be >= 1',
                       ),
@@ -2387,7 +2836,11 @@ export const channelsHandler = new Hono()
               gradient_angle: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 0,
                     () => 'must be >= 0',
                   ),
@@ -2400,7 +2853,11 @@ export const channelsHandler = new Hono()
               base_mix: Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 0,
                     () => 'must be >= 0',
                   ),
@@ -2427,7 +2884,8 @@ export const channelsHandler = new Hono()
                 Type.Union([
                   Codec(
                     Type.String({
-                      pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                      pattern:
+                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
                   )
                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2444,15 +2902,19 @@ export const channelsHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                  (value) => Number(value) >= -9223372036854776000,
-                  () => 'must be >= -9223372036854776000',
+                  Type.Refine(
+                    Type.String({ pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
+                  ),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
                 ),
-                (value) => Number(value) <= 9223372036854776000,
-                () => 'must be <= 9223372036854776000',
+                (value) => BigInt(value) <= 9223372036854775808n,
+                () => 'must be <= 9223372036854775808',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
             Type.String({ maxLength: 25 }),
             Type.Null(),
@@ -2461,7 +2923,10 @@ export const channelsHandler = new Hono()
         enforce_nonce: Type.Optional(
           Type.Union([
             Codec(
-              Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+              Type.String({
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
             )
               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
               .Encode((value) => (value ? 'true' : 'false')),
@@ -2471,7 +2936,10 @@ export const channelsHandler = new Hono()
         tts: Type.Optional(
           Type.Union([
             Codec(
-              Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+              Type.String({
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
             )
               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
               .Encode((value) => (value ? 'true' : 'false')),
@@ -2508,7 +2976,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -2580,7 +3052,11 @@ export const channelsHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            (value) => Number.isSafeInteger(Number(value)),
+                            () => 'must be a safe integer',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2609,7 +3085,13 @@ export const channelsHandler = new Hono()
                       ),
                       width: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -2617,7 +3099,13 @@ export const channelsHandler = new Hono()
                       ),
                       height: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -2631,7 +3119,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2648,7 +3140,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2671,7 +3164,13 @@ export const channelsHandler = new Hono()
                       ),
                       width: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -2679,7 +3178,13 @@ export const channelsHandler = new Hono()
                       ),
                       height: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -2693,7 +3198,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2710,7 +3219,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2735,7 +3245,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2759,7 +3270,13 @@ export const channelsHandler = new Hono()
                       ),
                       width: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -2767,7 +3284,13 @@ export const channelsHandler = new Hono()
                       ),
                       height: Type.Optional(
                         Type.Union([
-                          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                          Codec(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                          )
                             .Decode((value) => Number(value))
                             .Encode((value) => String(value)),
                           Type.Null(),
@@ -2781,7 +3304,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2798,7 +3325,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2821,7 +3349,13 @@ export const channelsHandler = new Hono()
         ),
         flags: Type.Optional(
           Type.Union([
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+            Codec(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
             Type.Null(),
@@ -2862,7 +3396,8 @@ export const channelsHandler = new Hono()
                 Type.Union([
                   Codec(
                     Type.String({
-                      pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                      pattern:
+                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     }),
                   )
                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2886,7 +3421,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -2904,7 +3447,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2925,7 +3476,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -2947,7 +3499,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -2966,7 +3526,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -2984,7 +3548,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -3001,7 +3569,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3013,7 +3582,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3040,7 +3610,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3059,7 +3637,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -3077,7 +3659,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -3094,7 +3680,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3106,7 +3693,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3133,7 +3721,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3152,7 +3748,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -3170,7 +3770,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -3187,7 +3791,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3199,7 +3804,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3220,7 +3826,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3239,7 +3853,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -3257,7 +3875,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -3274,7 +3896,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3286,7 +3909,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3306,7 +3930,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3327,7 +3951,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3346,7 +3978,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -3364,7 +4000,11 @@ export const channelsHandler = new Hono()
                             Codec(
                               Type.Refine(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
                                   (value) => Number(value) >= 1,
                                   () => 'must be >= 1',
                                 ),
@@ -3381,7 +4021,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3393,7 +4034,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3418,7 +4060,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -3433,7 +4083,11 @@ export const channelsHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
                             (value) => Number(value) >= 0,
                             () => 'must be >= 0',
                           ),
@@ -3454,7 +4108,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -3472,7 +4134,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -3497,7 +4167,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3522,7 +4192,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -3541,7 +4219,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3559,7 +4241,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -3577,7 +4263,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3590,7 +4276,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3617,7 +4303,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -3636,7 +4330,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3654,7 +4352,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -3672,7 +4374,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3685,7 +4387,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3712,7 +4414,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -3731,7 +4441,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3749,7 +4463,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -3767,7 +4485,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3780,7 +4498,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3801,7 +4519,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -3820,7 +4546,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3838,7 +4568,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -3856,7 +4590,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3869,7 +4603,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3889,7 +4623,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -3912,7 +4646,15 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
+                                        (value) => Number(value) <= 2147483647,
+                                        () => 'must be <= 2147483647',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -3931,7 +4673,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -3949,7 +4695,11 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.Refine(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          (value) => Number.isSafeInteger(Number(value)),
+                                          () => 'must be a safe integer',
+                                        ),
                                         (value) => Number(value) >= 1,
                                         () => 'must be >= 1',
                                       ),
@@ -3967,7 +4717,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -3980,7 +4730,7 @@ export const channelsHandler = new Hono()
                                   Codec(
                                     Type.String({
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4005,7 +4755,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -4019,7 +4777,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4035,7 +4794,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -4058,7 +4825,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4077,7 +4844,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -4094,7 +4869,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -4115,7 +4898,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -4140,7 +4931,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4165,7 +4956,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -4186,7 +4985,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4204,7 +5003,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -4221,7 +5028,8 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.String({
-                                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                pattern:
+                                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                               }),
                             )
                               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4236,7 +5044,15 @@ export const channelsHandler = new Hono()
                           Type.Union([
                             Codec(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.Refine(
+                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    (value) => Number.isSafeInteger(Number(value)),
+                                    () => 'must be a safe integer',
+                                  ),
+                                  (value) => Number(value) <= 2147483647,
+                                  () => 'must be <= 2147483647',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -4255,7 +5071,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4270,7 +5087,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -4284,7 +5109,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4300,7 +5126,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -4319,7 +5153,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4338,7 +5173,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -4355,7 +5198,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -4376,7 +5227,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -4397,7 +5256,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4419,7 +5279,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -4436,7 +5304,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4454,7 +5323,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -4471,7 +5348,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4486,7 +5364,15 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.Refine(
-                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          Type.Refine(
+                            Type.Refine(
+                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
+                            (value) => Number(value) <= 2147483647,
+                            () => 'must be <= 2147483647',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -4520,9 +5406,13 @@ export const channelsHandler = new Hono()
                     Codec(
                       Type.Refine(
                         Type.Refine(
-                          Type.String({
-                            pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
-                          }),
+                          Type.Refine(
+                            Type.String({
+                              pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                            }),
+                            (value) => Number.isFinite(Number(value)),
+                            () => 'must be a finite number',
+                          ),
                           (value) => Number(value) >= 0,
                           () => 'must be >= 0',
                         ),
@@ -4541,7 +5431,8 @@ export const channelsHandler = new Hono()
                   Type.Union([
                     Codec(
                       Type.String({
-                        pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                        pattern:
+                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                       }),
                     )
                       .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -4593,7 +5484,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -4678,7 +5573,10 @@ export const channelsHandler = new Hono()
       Type.Object({
         implicit: Type.Optional(
           Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -4698,7 +5596,10 @@ export const channelsHandler = new Hono()
       Type.Object({
         implicit: Type.Optional(
           Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -4762,7 +5663,11 @@ export const channelsHandler = new Hono()
         answer_id: Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
               (value) => Number(value) >= 1,
               () => 'must be >= 1',
             ),
@@ -4782,7 +5687,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -4842,7 +5751,10 @@ export const channelsHandler = new Hono()
       Type.Object({
         with_member: Type.Optional(
           Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -4851,7 +5763,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -4888,7 +5804,10 @@ export const channelsHandler = new Hono()
       Type.Object({
         with_member: Type.Optional(
           Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -4933,7 +5852,11 @@ export const channelsHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 0,
                     () => 'must be >= 0',
                   ),
@@ -4969,7 +5892,11 @@ export const channelsHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                (value) => Number.isSafeInteger(Number(value)),
+                                () => 'must be a safe integer',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -5001,7 +5928,13 @@ export const channelsHandler = new Hono()
                           ),
                           width: Type.Optional(
                             Type.Union([
-                              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                              Codec(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                              )
                                 .Decode((value) => Number(value))
                                 .Encode((value) => String(value)),
                               Type.Null(),
@@ -5009,7 +5942,13 @@ export const channelsHandler = new Hono()
                           ),
                           height: Type.Optional(
                             Type.Union([
-                              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                              Codec(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                              )
                                 .Decode((value) => Number(value))
                                 .Encode((value) => String(value)),
                               Type.Null(),
@@ -5023,7 +5962,11 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5041,7 +5984,7 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5067,7 +6010,13 @@ export const channelsHandler = new Hono()
                           ),
                           width: Type.Optional(
                             Type.Union([
-                              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                              Codec(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                              )
                                 .Decode((value) => Number(value))
                                 .Encode((value) => String(value)),
                               Type.Null(),
@@ -5075,7 +6024,13 @@ export const channelsHandler = new Hono()
                           ),
                           height: Type.Optional(
                             Type.Union([
-                              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                              Codec(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                              )
                                 .Decode((value) => Number(value))
                                 .Encode((value) => String(value)),
                               Type.Null(),
@@ -5089,7 +6044,11 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5107,7 +6066,7 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5133,7 +6092,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5160,7 +6119,13 @@ export const channelsHandler = new Hono()
                           ),
                           width: Type.Optional(
                             Type.Union([
-                              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                              Codec(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                              )
                                 .Decode((value) => Number(value))
                                 .Encode((value) => String(value)),
                               Type.Null(),
@@ -5168,7 +6133,13 @@ export const channelsHandler = new Hono()
                           ),
                           height: Type.Optional(
                             Type.Union([
-                              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                              Codec(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                              )
                                 .Decode((value) => Number(value))
                                 .Encode((value) => String(value)),
                               Type.Null(),
@@ -5182,7 +6153,11 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.Refine(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5200,7 +6175,7 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5256,7 +6231,8 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5280,7 +6256,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -5298,7 +6282,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5323,7 +6315,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5348,7 +6340,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5367,7 +6367,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5385,7 +6389,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 1,
                                       () => 'must be >= 1',
                                     ),
@@ -5403,7 +6411,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5416,7 +6424,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5443,7 +6451,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5462,7 +6478,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5480,7 +6500,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 1,
                                       () => 'must be >= 1',
                                     ),
@@ -5498,7 +6522,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5511,7 +6535,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5538,7 +6562,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5557,7 +6589,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5575,7 +6611,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 1,
                                       () => 'must be >= 1',
                                     ),
@@ -5593,7 +6633,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5606,7 +6646,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5627,7 +6667,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5646,7 +6694,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5664,7 +6716,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 1,
                                       () => 'must be >= 1',
                                     ),
@@ -5682,7 +6738,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5695,7 +6751,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5715,7 +6771,7 @@ export const channelsHandler = new Hono()
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -5738,7 +6794,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5757,7 +6821,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 0,
                                       () => 'must be >= 0',
                                     ),
@@ -5775,7 +6843,11 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.Refine(
                                     Type.Refine(
-                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
                                       (value) => Number(value) >= 1,
                                       () => 'must be >= 1',
                                     ),
@@ -5793,7 +6865,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5806,7 +6878,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -5831,7 +6903,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -5846,7 +6926,11 @@ export const channelsHandler = new Hono()
                           Codec(
                             Type.Refine(
                               Type.Refine(
-                                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
                                 (value) => Number(value) >= 0,
                                 () => 'must be >= 0',
                               ),
@@ -5867,7 +6951,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -5885,7 +6977,15 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
+                                            (value) => Number(value) <= 2147483647,
+                                            () => 'must be <= 2147483647',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -5910,7 +7010,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -5939,7 +7039,15 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
+                                            (value) => Number(value) <= 2147483647,
+                                            () => 'must be <= 2147483647',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -5958,7 +7066,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -5976,7 +7088,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 1,
                                             () => 'must be >= 1',
                                           ),
@@ -5994,7 +7110,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6009,7 +7125,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6038,7 +7154,15 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
+                                            (value) => Number(value) <= 2147483647,
+                                            () => 'must be <= 2147483647',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -6057,7 +7181,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -6075,7 +7203,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 1,
                                             () => 'must be >= 1',
                                           ),
@@ -6093,7 +7225,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6108,7 +7240,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6137,7 +7269,15 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
+                                            (value) => Number(value) <= 2147483647,
+                                            () => 'must be <= 2147483647',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -6156,7 +7296,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -6174,7 +7318,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 1,
                                             () => 'must be >= 1',
                                           ),
@@ -6192,7 +7340,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6207,7 +7355,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6230,7 +7378,15 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
+                                            (value) => Number(value) <= 2147483647,
+                                            () => 'must be <= 2147483647',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -6249,7 +7405,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -6267,7 +7427,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 1,
                                             () => 'must be >= 1',
                                           ),
@@ -6285,7 +7449,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6300,7 +7464,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6322,7 +7486,7 @@ export const channelsHandler = new Hono()
                                           Codec(
                                             Type.String({
                                               pattern:
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                             }),
                                           )
                                             .Decode((value) =>
@@ -6345,7 +7509,15 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.Refine(
-                                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
+                                            (value) => Number(value) <= 2147483647,
+                                            () => 'must be <= 2147483647',
+                                          ),
                                           (value) => Number(value) >= 0,
                                           () => 'must be >= 0',
                                         ),
@@ -6364,7 +7536,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 0,
                                             () => 'must be >= 0',
                                           ),
@@ -6382,7 +7558,11 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.Refine(
                                           Type.Refine(
-                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            Type.Refine(
+                                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                              (value) => Number.isSafeInteger(Number(value)),
+                                              () => 'must be a safe integer',
+                                            ),
                                             (value) => Number(value) >= 1,
                                             () => 'must be >= 1',
                                           ),
@@ -6400,7 +7580,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6415,7 +7595,7 @@ export const channelsHandler = new Hono()
                                       Codec(
                                         Type.String({
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -6442,7 +7622,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -6457,7 +7645,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6473,7 +7661,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -6496,7 +7692,7 @@ export const channelsHandler = new Hono()
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -6517,7 +7713,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -6534,7 +7738,15 @@ export const channelsHandler = new Hono()
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -6555,7 +7767,15 @@ export const channelsHandler = new Hono()
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -6580,7 +7800,7 @@ export const channelsHandler = new Hono()
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -6609,7 +7829,15 @@ export const channelsHandler = new Hono()
                                   Type.Union([
                                     Codec(
                                       Type.Refine(
-                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        Type.Refine(
+                                          Type.Refine(
+                                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                            (value) => Number.isSafeInteger(Number(value)),
+                                            () => 'must be a safe integer',
+                                          ),
+                                          (value) => Number(value) <= 2147483647,
+                                          () => 'must be <= 2147483647',
+                                        ),
                                         (value) => Number(value) >= 0,
                                         () => 'must be >= 0',
                                       ),
@@ -6630,7 +7858,7 @@ export const channelsHandler = new Hono()
                                     Codec(
                                       Type.String({
                                         pattern:
-                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                          '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                       }),
                                     )
                                       .Decode((value) =>
@@ -6650,7 +7878,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -6668,7 +7904,7 @@ export const channelsHandler = new Hono()
                                 Codec(
                                   Type.String({
                                     pattern:
-                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                      '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                   }),
                                 )
                                   .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6683,7 +7919,15 @@ export const channelsHandler = new Hono()
                               Type.Union([
                                 Codec(
                                   Type.Refine(
-                                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                    Type.Refine(
+                                      Type.Refine(
+                                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                        (value) => Number.isSafeInteger(Number(value)),
+                                        () => 'must be a safe integer',
+                                      ),
+                                      (value) => Number(value) <= 2147483647,
+                                      () => 'must be <= 2147483647',
+                                    ),
                                     (value) => Number(value) >= 0,
                                     () => 'must be >= 0',
                                   ),
@@ -6702,7 +7946,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6717,7 +7962,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -6731,7 +7984,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6747,7 +8001,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -6770,7 +8032,7 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6789,7 +8051,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -6806,7 +8076,15 @@ export const channelsHandler = new Hono()
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -6827,7 +8105,15 @@ export const channelsHandler = new Hono()
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -6852,7 +8138,7 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6877,7 +8163,15 @@ export const channelsHandler = new Hono()
                             Type.Union([
                               Codec(
                                 Type.Refine(
-                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  Type.Refine(
+                                    Type.Refine(
+                                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                      (value) => Number.isSafeInteger(Number(value)),
+                                      () => 'must be a safe integer',
+                                    ),
+                                    (value) => Number(value) <= 2147483647,
+                                    () => 'must be <= 2147483647',
+                                  ),
                                   (value) => Number(value) >= 0,
                                   () => 'must be >= 0',
                                 ),
@@ -6898,7 +8192,7 @@ export const channelsHandler = new Hono()
                               Codec(
                                 Type.String({
                                   pattern:
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                 }),
                               )
                                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6916,7 +8210,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -6933,7 +8235,8 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.String({
-                              pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                              pattern:
+                                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                             }),
                           )
                             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -6948,7 +8251,15 @@ export const channelsHandler = new Hono()
                         Type.Union([
                           Codec(
                             Type.Refine(
-                              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                              Type.Refine(
+                                Type.Refine(
+                                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                                  (value) => Number.isSafeInteger(Number(value)),
+                                  () => 'must be a safe integer',
+                                ),
+                                (value) => Number(value) <= 2147483647,
+                                () => 'must be <= 2147483647',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -6968,7 +8279,13 @@ export const channelsHandler = new Hono()
             ),
             flags: Type.Optional(
               Type.Union([
-                Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+                Codec(
+                  Type.Refine(
+                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                )
                   .Decode((value) => Number(value))
                   .Encode((value) => String(value)),
                 Type.Null(),
@@ -6990,9 +8307,13 @@ export const channelsHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.Refine(
-                              Type.String({
-                                pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
-                              }),
+                              Type.Refine(
+                                Type.String({
+                                  pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                                }),
+                                (value) => Number.isFinite(Number(value)),
+                                () => 'must be a finite number',
+                              ),
                               (value) => Number(value) >= 0,
                               () => 'must be >= 0',
                             ),
@@ -7015,7 +8336,8 @@ export const channelsHandler = new Hono()
                       Type.Union([
                         Codec(
                           Type.String({
-                            pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                            pattern:
+                              '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                           }),
                         )
                           .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -7069,8 +8391,9 @@ export const channelsHandler = new Hono()
                                 Type.Union([
                                   Codec(
                                     Type.String({
+                                      description: 'Whether the emoji is animated',
                                       pattern:
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                     }),
                                   )
                                     .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -7124,8 +8447,9 @@ export const channelsHandler = new Hono()
                                     Type.Union([
                                       Codec(
                                         Type.String({
+                                          description: 'Whether the emoji is animated',
                                           pattern:
-                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                                         }),
                                       )
                                         .Decode((value) =>
@@ -7154,7 +8478,9 @@ export const channelsHandler = new Hono()
                     Type.Union([
                       Codec(
                         Type.String({
-                          pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                          description: 'Whether a user can select multiple answers',
+                          pattern:
+                            '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                         }),
                       )
                         .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -7172,7 +8498,15 @@ export const channelsHandler = new Hono()
                       Codec(
                         Type.Refine(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                            Type.Refine(
+                              Type.String({
+                                description:
+                                  'Number of hours the poll should be open for, up to 32 days. Defaults to 24',
+                                pattern: '^-?(?:0|[1-9]\\d*)$',
+                              }),
+                              (value) => Number.isSafeInteger(Number(value)),
+                              () => 'must be a safe integer',
+                            ),
                             (value) => Number(value) >= 1,
                             () => 'must be >= 1',
                           ),
@@ -7199,7 +8533,11 @@ export const channelsHandler = new Hono()
                   gradient_angle: Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        Type.Refine(
+                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          (value) => Number.isSafeInteger(Number(value)),
+                          () => 'must be a safe integer',
+                        ),
                         (value) => Number(value) >= 0,
                         () => 'must be >= 0',
                       ),
@@ -7212,7 +8550,11 @@ export const channelsHandler = new Hono()
                   base_mix: Codec(
                     Type.Refine(
                       Type.Refine(
-                        Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                        Type.Refine(
+                          Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                          (value) => Number.isSafeInteger(Number(value)),
+                          () => 'must be a safe integer',
+                        ),
                         (value) => Number(value) >= 0,
                         () => 'must be >= 0',
                       ),
@@ -7240,7 +8582,11 @@ export const channelsHandler = new Hono()
               Codec(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.Refine(
+                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                      (value) => Number.isSafeInteger(Number(value)),
+                      () => 'must be a safe integer',
+                    ),
                     (value) => Number(value) >= 0,
                     () => 'must be >= 0',
                   ),
@@ -7258,7 +8604,8 @@ export const channelsHandler = new Hono()
             Type.Union([
               Codec(
                 Type.String({
-                  pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                  pattern:
+                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
               )
                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -7282,7 +8629,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 2,
                 () => 'must be >= 2',
               ),
@@ -7308,7 +8659,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 2,
                 () => 'must be >= 2',
               ),
@@ -7334,7 +8689,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -7356,7 +8715,10 @@ export const channelsHandler = new Hono()
         tag_setting: Type.Optional(ThreadSearchTagSettingSchema),
         archived: Type.Optional(
           Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -7367,7 +8729,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 1,
                 () => 'must be >= 1',
               ),
@@ -7382,7 +8748,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 0,
                 () => 'must be >= 0',
               ),
@@ -7413,7 +8783,11 @@ export const channelsHandler = new Hono()
           Codec(
             Type.Refine(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
                 (value) => Number(value) >= 2,
                 () => 'must be >= 2',
               ),

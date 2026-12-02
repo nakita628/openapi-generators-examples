@@ -53,6 +53,7 @@ export const getUsersMeApplicationsApplicationIdEntitlements = os
                   v.union([
                     v.pipe(
                       v.unknown(),
+                      v.metadata({ type: 'null' }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.null(),
                     ),
@@ -69,8 +70,12 @@ export const getUsersMeApplicationsApplicationIdEntitlements = os
       exclude_consumed: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -101,7 +106,17 @@ export const putUsersMeApplicationsApplicationIdRoleConnection = os
       platform_username: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
       metadata: v.optional(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length <= 5),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       ),
     }),
@@ -152,6 +167,7 @@ export const getUsersMeGuilds = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 200 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -163,6 +179,7 @@ export const getUsersMeGuilds = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -172,8 +189,12 @@ export const getUsersMeGuilds = os
       with_counts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),

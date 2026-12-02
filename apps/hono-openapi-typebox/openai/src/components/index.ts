@@ -2678,19 +2678,19 @@ export const ProviderSchema = Type.Union(
   [
     Type.Intersect([
       AwsExternalStorageProviderResponseSchema,
-      Type.Object({ type: Type.Literal('AwsExternalStorageProviderResponse') }),
+      Type.Object({ type: Type.Literal('aws') }),
     ]),
     Type.Intersect([
       AzureExternalStorageProviderResponseSchema,
-      Type.Object({ type: Type.Literal('AzureExternalStorageProviderResponse') }),
+      Type.Object({ type: Type.Literal('azure') }),
     ]),
     Type.Intersect([
       GcpExternalStorageProviderResponseSchema,
-      Type.Object({ type: Type.Literal('GcpExternalStorageProviderResponse') }),
+      Type.Object({ type: Type.Literal('gcp') }),
     ]),
     Type.Intersect([
       OciExternalStorageProviderResponseSchema,
-      Type.Object({ type: Type.Literal('OciExternalStorageProviderResponse') }),
+      Type.Object({ type: Type.Literal('oci') }),
     ]),
   ],
   { ref: 'provider' },
@@ -4113,11 +4113,11 @@ export const ChatCompletionMessageToolCallsSchema = Type.Array(
   Type.Union([
     Type.Intersect([
       ChatCompletionMessageToolCallSchema,
-      Type.Object({ type: Type.Literal('ChatCompletionMessageToolCall') }),
+      Type.Object({ type: Type.Literal('function') }),
     ]),
     Type.Intersect([
       ChatCompletionMessageCustomToolCallSchema,
-      Type.Object({ type: Type.Literal('ChatCompletionMessageCustomToolCall') }),
+      Type.Object({ type: Type.Literal('custom') }),
     ]),
   ]),
   {
@@ -4448,11 +4448,11 @@ export const ChatCompletionModerationSchema = Type.Object(
       [
         Type.Intersect([
           ChatCompletionModerationResultsSchema,
-          Type.Object({ type: Type.Literal('ChatCompletionModerationResults') }),
+          Type.Object({ type: Type.Literal('moderation_results') }),
         ]),
         Type.Intersect([
           ChatCompletionModerationErrorSchema,
-          Type.Object({ type: Type.Literal('ChatCompletionModerationError') }),
+          Type.Object({ type: Type.Literal('error') }),
         ]),
       ],
       { description: 'Moderation for the request input.' },
@@ -4461,11 +4461,11 @@ export const ChatCompletionModerationSchema = Type.Object(
       [
         Type.Intersect([
           ChatCompletionModerationResultsSchema,
-          Type.Object({ type: Type.Literal('ChatCompletionModerationResults') }),
+          Type.Object({ type: Type.Literal('moderation_results') }),
         ]),
         Type.Intersect([
           ChatCompletionModerationErrorSchema,
-          Type.Object({ type: Type.Literal('ChatCompletionModerationError') }),
+          Type.Object({ type: Type.Literal('error') }),
         ]),
       ],
       { description: 'Moderation for the generated output.' },
@@ -4803,11 +4803,11 @@ export const ChatCompletionRequestAssistantMessageContentPartSchema = Type.Union
   [
     Type.Intersect([
       ChatCompletionRequestMessageContentPartTextSchema,
-      Type.Object({ type: Type.Literal('ChatCompletionRequestMessageContentPartText') }),
+      Type.Object({ type: Type.Literal('text') }),
     ]),
     Type.Intersect([
       ChatCompletionRequestMessageContentPartRefusalSchema,
-      Type.Object({ type: Type.Literal('ChatCompletionRequestMessageContentPartRefusal') }),
+      Type.Object({ type: Type.Literal('refusal') }),
     ]),
   ],
   { ref: 'ChatCompletionRequestAssistantMessageContentPart' },
@@ -5171,27 +5171,27 @@ export const ChatCompletionRequestMessageSchema = Type.Union(
   [
     Type.Intersect([
       ChatCompletionRequestDeveloperMessageSchema,
-      Type.Object({ role: Type.Literal('ChatCompletionRequestDeveloperMessage') }),
+      Type.Object({ role: Type.Literal('developer') }),
     ]),
     Type.Intersect([
       ChatCompletionRequestSystemMessageSchema,
-      Type.Object({ role: Type.Literal('ChatCompletionRequestSystemMessage') }),
+      Type.Object({ role: Type.Literal('system') }),
     ]),
     Type.Intersect([
       ChatCompletionRequestUserMessageSchema,
-      Type.Object({ role: Type.Literal('ChatCompletionRequestUserMessage') }),
+      Type.Object({ role: Type.Literal('user') }),
     ]),
     Type.Intersect([
       ChatCompletionRequestAssistantMessageSchema,
-      Type.Object({ role: Type.Literal('ChatCompletionRequestAssistantMessage') }),
+      Type.Object({ role: Type.Literal('assistant') }),
     ]),
     Type.Intersect([
       ChatCompletionRequestToolMessageSchema,
-      Type.Object({ role: Type.Literal('ChatCompletionRequestToolMessage') }),
+      Type.Object({ role: Type.Literal('tool') }),
     ]),
     Type.Intersect([
       ChatCompletionRequestFunctionMessageSchema,
-      Type.Object({ role: Type.Literal('ChatCompletionRequestFunctionMessage') }),
+      Type.Object({ role: Type.Literal('function') }),
     ]),
   ],
   { ref: 'ChatCompletionRequestMessage' },
@@ -5395,11 +5395,11 @@ export const ChunkingStrategyRequestParamSchema = Type.Union(
   [
     Type.Intersect([
       AutoChunkingStrategyRequestParamSchema,
-      Type.Object({ type: Type.Literal('AutoChunkingStrategyRequestParam') }),
+      Type.Object({ type: Type.Literal('auto') }),
     ]),
     Type.Intersect([
       StaticChunkingStrategyRequestParamSchema,
-      Type.Object({ type: Type.Literal('StaticChunkingStrategyRequestParam') }),
+      Type.Object({ type: Type.Literal('static') }),
     ]),
   ],
   {
@@ -5530,11 +5530,11 @@ export const AutoCodeInterpreterToolParamSchema = Type.Object(
         [
           Type.Intersect([
             ContainerNetworkPolicyDisabledParamSchema,
-            Type.Object({ type: Type.Literal('ContainerNetworkPolicyDisabledParam') }),
+            Type.Object({ type: Type.Literal('disabled') }),
           ]),
           Type.Intersect([
             ContainerNetworkPolicyAllowlistParamSchema,
-            Type.Object({ type: Type.Literal('ContainerNetworkPolicyAllowlistParam') }),
+            Type.Object({ type: Type.Literal('allowlist') }),
           ]),
         ],
         { description: 'Network access policy for the container.' },
@@ -5653,11 +5653,11 @@ export const CodeInterpreterToolCallSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             CodeInterpreterOutputLogsSchema,
-            Type.Object({ type: Type.Literal('CodeInterpreterOutputLogs') }),
+            Type.Object({ type: Type.Literal('logs') }),
           ]),
           Type.Intersect([
             CodeInterpreterOutputImageSchema,
-            Type.Object({ type: Type.Literal('CodeInterpreterOutputImage') }),
+            Type.Object({ type: Type.Literal('image') }),
           ]),
         ]),
         {
@@ -5744,11 +5744,22 @@ export const CompoundFilterSchema = Type.Cyclic(
           Type.Union([
             Type.Intersect([
               ComparisonFilterSchema,
-              Type.Object({ type: Type.Literal('ComparisonFilter') }),
+              Type.Object({
+                type: Type.Union([
+                  Type.Literal('eq'),
+                  Type.Literal('ne'),
+                  Type.Literal('gt'),
+                  Type.Literal('gte'),
+                  Type.Literal('lt'),
+                  Type.Literal('lte'),
+                  Type.Literal('in'),
+                  Type.Literal('nin'),
+                ]),
+              }),
             ]),
             Type.Intersect([
               Type.Ref('CompoundFilterSchema'),
-              Type.Object({ type: Type.Literal('CompoundFilter') }),
+              Type.Object({ type: Type.Union([Type.Literal('and'), Type.Literal('or')]) }),
             ]),
           ]),
           {
@@ -5980,18 +5991,15 @@ export type WaitParam = Static<typeof WaitParamSchema>
 
 export const ComputerActionSchema = Type.Union(
   [
-    Type.Intersect([ClickParamSchema, Type.Object({ type: Type.Literal('ClickParam') })]),
-    Type.Intersect([
-      DoubleClickActionSchema,
-      Type.Object({ type: Type.Literal('DoubleClickAction') }),
-    ]),
-    Type.Intersect([DragParamSchema, Type.Object({ type: Type.Literal('DragParam') })]),
-    Type.Intersect([KeyPressActionSchema, Type.Object({ type: Type.Literal('KeyPressAction') })]),
-    Type.Intersect([MoveParamSchema, Type.Object({ type: Type.Literal('MoveParam') })]),
-    Type.Intersect([ScreenshotParamSchema, Type.Object({ type: Type.Literal('ScreenshotParam') })]),
-    Type.Intersect([ScrollParamSchema, Type.Object({ type: Type.Literal('ScrollParam') })]),
-    Type.Intersect([TypeParamSchema, Type.Object({ type: Type.Literal('TypeParam') })]),
-    Type.Intersect([WaitParamSchema, Type.Object({ type: Type.Literal('WaitParam') })]),
+    Type.Intersect([ClickParamSchema, Type.Object({ type: Type.Literal('click') })]),
+    Type.Intersect([DoubleClickActionSchema, Type.Object({ type: Type.Literal('double_click') })]),
+    Type.Intersect([DragParamSchema, Type.Object({ type: Type.Literal('drag') })]),
+    Type.Intersect([KeyPressActionSchema, Type.Object({ type: Type.Literal('keypress') })]),
+    Type.Intersect([MoveParamSchema, Type.Object({ type: Type.Literal('move') })]),
+    Type.Intersect([ScreenshotParamSchema, Type.Object({ type: Type.Literal('screenshot') })]),
+    Type.Intersect([ScrollParamSchema, Type.Object({ type: Type.Literal('scroll') })]),
+    Type.Intersect([TypeParamSchema, Type.Object({ type: Type.Literal('type') })]),
+    Type.Intersect([WaitParamSchema, Type.Object({ type: Type.Literal('wait') })]),
   ],
   { ref: 'ComputerAction' },
 )
@@ -6373,18 +6381,9 @@ export type InputFileContent = Static<typeof InputFileContentSchema>
 
 export const InputContentSchema = Type.Union(
   [
-    Type.Intersect([
-      InputTextContentSchema,
-      Type.Object({ type: Type.Literal('InputTextContent') }),
-    ]),
-    Type.Intersect([
-      InputImageContentSchema,
-      Type.Object({ type: Type.Literal('InputImageContent') }),
-    ]),
-    Type.Intersect([
-      InputFileContentSchema,
-      Type.Object({ type: Type.Literal('InputFileContent') }),
-    ]),
+    Type.Intersect([InputTextContentSchema, Type.Object({ type: Type.Literal('input_text') })]),
+    Type.Intersect([InputImageContentSchema, Type.Object({ type: Type.Literal('input_image') })]),
+    Type.Intersect([InputFileContentSchema, Type.Object({ type: Type.Literal('input_file') })]),
   ],
   { ref: 'InputContent' },
 )
@@ -6477,16 +6476,13 @@ export type FilePath = Static<typeof FilePathSchema>
 
 export const AnnotationSchema = Type.Union(
   [
-    Type.Intersect([
-      FileCitationBodySchema,
-      Type.Object({ type: Type.Literal('FileCitationBody') }),
-    ]),
-    Type.Intersect([UrlCitationBodySchema, Type.Object({ type: Type.Literal('UrlCitationBody') })]),
+    Type.Intersect([FileCitationBodySchema, Type.Object({ type: Type.Literal('file_citation') })]),
+    Type.Intersect([UrlCitationBodySchema, Type.Object({ type: Type.Literal('url_citation') })]),
     Type.Intersect([
       ContainerFileCitationBodySchema,
-      Type.Object({ type: Type.Literal('ContainerFileCitationBody') }),
+      Type.Object({ type: Type.Literal('container_file_citation') }),
     ]),
-    Type.Intersect([FilePathSchema, Type.Object({ type: Type.Literal('FilePath') })]),
+    Type.Intersect([FilePathSchema, Type.Object({ type: Type.Literal('file_path') })]),
   ],
   { ref: 'Annotation', description: 'An annotation that applies to a span of output text.' },
 )
@@ -6563,14 +6559,11 @@ export type ReasoningTextContent = Static<typeof ReasoningTextContentSchema>
 
 export const OutputContentSchema = Type.Union(
   [
-    Type.Intersect([
-      OutputTextContentSchema,
-      Type.Object({ type: Type.Literal('OutputTextContent') }),
-    ]),
-    Type.Intersect([RefusalContentSchema, Type.Object({ type: Type.Literal('RefusalContent') })]),
+    Type.Intersect([OutputTextContentSchema, Type.Object({ type: Type.Literal('output_text') })]),
+    Type.Intersect([RefusalContentSchema, Type.Object({ type: Type.Literal('refusal') })]),
     Type.Intersect([
       ReasoningTextContentSchema,
-      Type.Object({ type: Type.Literal('ReasoningTextContent') }),
+      Type.Object({ type: Type.Literal('reasoning_text') }),
     ]),
   ],
   { ref: 'OutputContent' },
@@ -6680,36 +6673,33 @@ export const MessageSchema = Type.Object(
         [
           Type.Intersect([
             InputTextContentSchema,
-            Type.Object({ type: Type.Literal('InputTextContent') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             OutputTextContentSchema,
-            Type.Object({ type: Type.Literal('OutputTextContent') }),
+            Type.Object({ type: Type.Literal('output_text') }),
           ]),
-          Type.Intersect([TextContentSchema, Type.Object({ type: Type.Literal('TextContent') })]),
+          Type.Intersect([TextContentSchema, Type.Object({ type: Type.Literal('text') })]),
           Type.Intersect([
             SummaryTextContentSchema,
-            Type.Object({ type: Type.Literal('SummaryTextContent') }),
+            Type.Object({ type: Type.Literal('summary_text') }),
           ]),
           Type.Intersect([
             ReasoningTextContentSchema,
-            Type.Object({ type: Type.Literal('ReasoningTextContent') }),
+            Type.Object({ type: Type.Literal('reasoning_text') }),
           ]),
-          Type.Intersect([
-            RefusalContentSchema,
-            Type.Object({ type: Type.Literal('RefusalContent') }),
-          ]),
+          Type.Intersect([RefusalContentSchema, Type.Object({ type: Type.Literal('refusal') })]),
           Type.Intersect([
             InputImageContentSchema,
-            Type.Object({ type: Type.Literal('InputImageContent') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             ComputerScreenshotContentSchema,
-            Type.Object({ type: Type.Literal('ComputerScreenshotContent') }),
+            Type.Object({ type: Type.Literal('computer_screenshot') }),
           ]),
           Type.Intersect([
             InputFileContentSchema,
-            Type.Object({ type: Type.Literal('InputFileContent') }),
+            Type.Object({ type: Type.Literal('input_file') }),
           ]),
         ],
         { description: 'A content part that makes up an input or output item.' },
@@ -6744,14 +6734,8 @@ export type ProgramToolCallCaller = Static<typeof ProgramToolCallCallerSchema>
 
 export const ToolCallCallerSchema = Type.Union(
   [
-    Type.Intersect([
-      DirectToolCallCallerSchema,
-      Type.Object({ type: Type.Literal('DirectToolCallCaller') }),
-    ]),
-    Type.Intersect([
-      ProgramToolCallCallerSchema,
-      Type.Object({ type: Type.Literal('ProgramToolCallCaller') }),
-    ]),
+    Type.Intersect([DirectToolCallCallerSchema, Type.Object({ type: Type.Literal('direct') })]),
+    Type.Intersect([ProgramToolCallCallerSchema, Type.Object({ type: Type.Literal('program') })]),
   ],
   { ref: 'ToolCallCaller', description: 'The execution context that produced this tool call.' },
 )
@@ -6857,11 +6841,11 @@ export const ToolCallCallerParamSchema = Type.Union(
   [
     Type.Intersect([
       DirectToolCallCallerParamSchema,
-      Type.Object({ type: Type.Literal('DirectToolCallCallerParam') }),
+      Type.Object({ type: Type.Literal('direct') }),
     ]),
     Type.Intersect([
       ProgramToolCallCallerParamSchema,
-      Type.Object({ type: Type.Literal('ProgramToolCallCallerParam') }),
+      Type.Object({ type: Type.Literal('program') }),
     ]),
   ],
   {
@@ -6874,18 +6858,9 @@ export type ToolCallCallerParam = Static<typeof ToolCallCallerParamSchema>
 
 export const FunctionAndCustomToolCallOutputSchema = Type.Union(
   [
-    Type.Intersect([
-      InputTextContentSchema,
-      Type.Object({ type: Type.Literal('InputTextContent') }),
-    ]),
-    Type.Intersect([
-      InputImageContentSchema,
-      Type.Object({ type: Type.Literal('InputImageContent') }),
-    ]),
-    Type.Intersect([
-      InputFileContentSchema,
-      Type.Object({ type: Type.Literal('InputFileContent') }),
-    ]),
+    Type.Intersect([InputTextContentSchema, Type.Object({ type: Type.Literal('input_text') })]),
+    Type.Intersect([InputImageContentSchema, Type.Object({ type: Type.Literal('input_image') })]),
+    Type.Intersect([InputFileContentSchema, Type.Object({ type: Type.Literal('input_file') })]),
   ],
   { ref: 'FunctionAndCustomToolCallOutput' },
 )
@@ -7016,6 +6991,8 @@ export const FileSearchToolCallSchema = Type.Object(
             attributes: Type.Optional(VectorStoreFileAttributesSchema),
             score: Type.Optional(
               Type.Number({
+                minimum: -3.4028234663852886e38,
+                maximum: 3.4028234663852886e38,
                 description: 'The relevance score of the file - a value between 0 and 1.\n',
               }),
             ),
@@ -7125,15 +7102,15 @@ export const WebSearchToolCallSchema = Type.Object(
         [
           Type.Intersect([
             WebSearchActionSearchSchema,
-            Type.Object({ type: Type.Literal('WebSearchActionSearch') }),
+            Type.Object({ type: Type.Literal('search') }),
           ]),
           Type.Intersect([
             WebSearchActionOpenPageSchema,
-            Type.Object({ type: Type.Literal('WebSearchActionOpenPage') }),
+            Type.Object({ type: Type.Literal('open_page') }),
           ]),
           Type.Intersect([
             WebSearchActionFindSchema,
-            Type.Object({ type: Type.Literal('WebSearchActionFind') }),
+            Type.Object({ type: Type.Literal('find_in_page') }),
           ]),
         ],
         {
@@ -8097,11 +8074,11 @@ export const ContainerAutoParamSchema = Type.Object(
         [
           Type.Intersect([
             ContainerNetworkPolicyDisabledParamSchema,
-            Type.Object({ type: Type.Literal('ContainerNetworkPolicyDisabledParam') }),
+            Type.Object({ type: Type.Literal('disabled') }),
           ]),
           Type.Intersect([
             ContainerNetworkPolicyAllowlistParamSchema,
-            Type.Object({ type: Type.Literal('ContainerNetworkPolicyAllowlistParam') }),
+            Type.Object({ type: Type.Literal('allowlist') }),
           ]),
         ],
         { description: 'Network access policy for the container.' },
@@ -8112,12 +8089,9 @@ export const ContainerAutoParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             SkillReferenceParamSchema,
-            Type.Object({ type: Type.Literal('SkillReferenceParam') }),
+            Type.Object({ type: Type.Literal('skill_reference') }),
           ]),
-          Type.Intersect([
-            InlineSkillParamSchema,
-            Type.Object({ type: Type.Literal('InlineSkillParam') }),
-          ]),
+          Type.Intersect([InlineSkillParamSchema, Type.Object({ type: Type.Literal('inline') })]),
         ]),
         {
           maxItems: 200,
@@ -8191,15 +8165,15 @@ export const FunctionShellToolParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             ContainerAutoParamSchema,
-            Type.Object({ type: Type.Literal('ContainerAutoParam') }),
+            Type.Object({ type: Type.Literal('container_auto') }),
           ]),
           Type.Intersect([
             LocalEnvironmentParamSchema,
-            Type.Object({ type: Type.Literal('LocalEnvironmentParam') }),
+            Type.Object({ type: Type.Literal('local') }),
           ]),
           Type.Intersect([
             ContainerReferenceParamSchema,
-            Type.Object({ type: Type.Literal('ContainerReferenceParam') }),
+            Type.Object({ type: Type.Literal('container_reference') }),
           ]),
         ]),
         Type.Null(),
@@ -8286,11 +8260,11 @@ export const CustomToolParamSchema = Type.Object(
         [
           Type.Intersect([
             CustomTextFormatParamSchema,
-            Type.Object({ type: Type.Literal('CustomTextFormatParam') }),
+            Type.Object({ type: Type.Literal('text') }),
           ]),
           Type.Intersect([
             CustomGrammarFormatParamSchema,
-            Type.Object({ type: Type.Literal('CustomGrammarFormatParam') }),
+            Type.Object({ type: Type.Literal('grammar') }),
           ]),
         ],
         { description: 'The input format for the custom tool. Default is unconstrained text.' },
@@ -8392,12 +8366,9 @@ export const NamespaceToolParamSchema = Type.Object(
         [
           Type.Intersect([
             FunctionToolParamSchema,
-            Type.Object({ type: Type.Literal('FunctionToolParam') }),
+            Type.Object({ type: Type.Literal('function') }),
           ]),
-          Type.Intersect([
-            CustomToolParamSchema,
-            Type.Object({ type: Type.Literal('CustomToolParam') }),
-          ]),
+          Type.Intersect([CustomToolParamSchema, Type.Object({ type: Type.Literal('custom') })]),
         ],
         { description: 'A function or custom tool that belongs to a namespace.' },
       ),
@@ -8553,49 +8524,44 @@ export type ApplyPatchToolParam = Static<typeof ApplyPatchToolParamSchema>
 
 export const ToolSchema = Type.Union(
   [
-    Type.Intersect([FunctionToolSchema, Type.Object({ type: Type.Literal('FunctionTool') })]),
-    Type.Intersect([FileSearchToolSchema, Type.Object({ type: Type.Literal('FileSearchTool') })]),
-    Type.Intersect([ComputerToolSchema, Type.Object({ type: Type.Literal('ComputerTool') })]),
+    Type.Intersect([FunctionToolSchema, Type.Object({ type: Type.Literal('function') })]),
+    Type.Intersect([FileSearchToolSchema, Type.Object({ type: Type.Literal('file_search') })]),
+    Type.Intersect([ComputerToolSchema, Type.Object({ type: Type.Literal('computer') })]),
     Type.Intersect([
       ComputerUsePreviewToolSchema,
-      Type.Object({ type: Type.Literal('ComputerUsePreviewTool') }),
+      Type.Object({ type: Type.Literal('computer_use_preview') }),
     ]),
-    Type.Intersect([WebSearchToolSchema, Type.Object({ type: Type.Literal('WebSearchTool') })]),
-    Type.Intersect([MCPToolSchema, Type.Object({ type: Type.Literal('MCPTool') })]),
+    Type.Intersect([
+      WebSearchToolSchema,
+      Type.Object({
+        type: Type.Union([Type.Literal('web_search'), Type.Literal('web_search_2025_08_26')]),
+      }),
+    ]),
+    Type.Intersect([MCPToolSchema, Type.Object({ type: Type.Literal('mcp') })]),
     Type.Intersect([
       CodeInterpreterToolSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterTool') }),
+      Type.Object({ type: Type.Literal('code_interpreter') }),
     ]),
     Type.Intersect([
       ProgrammaticToolCallingParamSchema,
-      Type.Object({ type: Type.Literal('ProgrammaticToolCallingParam') }),
+      Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
     ]),
-    Type.Intersect([ImageGenToolSchema, Type.Object({ type: Type.Literal('ImageGenTool') })]),
-    Type.Intersect([
-      LocalShellToolParamSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolParam') }),
-    ]),
-    Type.Intersect([
-      FunctionShellToolParamSchema,
-      Type.Object({ type: Type.Literal('FunctionShellToolParam') }),
-    ]),
-    Type.Intersect([CustomToolParamSchema, Type.Object({ type: Type.Literal('CustomToolParam') })]),
-    Type.Intersect([
-      NamespaceToolParamSchema,
-      Type.Object({ type: Type.Literal('NamespaceToolParam') }),
-    ]),
-    Type.Intersect([
-      ToolSearchToolParamSchema,
-      Type.Object({ type: Type.Literal('ToolSearchToolParam') }),
-    ]),
+    Type.Intersect([ImageGenToolSchema, Type.Object({ type: Type.Literal('image_generation') })]),
+    Type.Intersect([LocalShellToolParamSchema, Type.Object({ type: Type.Literal('local_shell') })]),
+    Type.Intersect([FunctionShellToolParamSchema, Type.Object({ type: Type.Literal('shell') })]),
+    Type.Intersect([CustomToolParamSchema, Type.Object({ type: Type.Literal('custom') })]),
+    Type.Intersect([NamespaceToolParamSchema, Type.Object({ type: Type.Literal('namespace') })]),
+    Type.Intersect([ToolSearchToolParamSchema, Type.Object({ type: Type.Literal('tool_search') })]),
     Type.Intersect([
       WebSearchPreviewToolSchema,
-      Type.Object({ type: Type.Literal('WebSearchPreviewTool') }),
+      Type.Object({
+        type: Type.Union([
+          Type.Literal('web_search_preview'),
+          Type.Literal('web_search_preview_2025_03_11'),
+        ]),
+      }),
     ]),
-    Type.Intersect([
-      ApplyPatchToolParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolParam') }),
-    ]),
+    Type.Intersect([ApplyPatchToolParamSchema, Type.Object({ type: Type.Literal('apply_patch') })]),
   ],
   { ref: 'Tool', description: 'A tool that can be used to generate a response.\n' },
 )
@@ -8738,11 +8704,11 @@ export const ResponseConfigurationUpdateSchema = Type.Object(
             [
               Type.Intersect([
                 ResponseFormatTextSchema,
-                Type.Object({ type: Type.Literal('ResponseFormatText') }),
+                Type.Object({ type: Type.Literal('text') }),
               ]),
               Type.Intersect([
                 TextResponseFormatJsonSchemaSchema,
-                Type.Object({ type: Type.Literal('TextResponseFormatJsonSchema') }),
+                Type.Object({ type: Type.Literal('json_schema') }),
               ]),
             ],
             {
@@ -9044,11 +9010,11 @@ export const FunctionShellCallSchema = Type.Object(
       Type.Union([
         Type.Intersect([
           LocalEnvironmentResourceSchema,
-          Type.Object({ type: Type.Literal('LocalEnvironmentResource') }),
+          Type.Object({ type: Type.Literal('local') }),
         ]),
         Type.Intersect([
           ContainerReferenceResourceSchema,
-          Type.Object({ type: Type.Literal('ContainerReferenceResource') }),
+          Type.Object({ type: Type.Literal('container_reference') }),
         ]),
       ]),
       Type.Null(),
@@ -9118,11 +9084,11 @@ export const FunctionShellCallOutputContentSchema = Type.Object(
       [
         Type.Intersect([
           FunctionShellCallOutputTimeoutOutcomeSchema,
-          Type.Object({ type: Type.Literal('FunctionShellCallOutputTimeoutOutcome') }),
+          Type.Object({ type: Type.Literal('timeout') }),
         ]),
         Type.Intersect([
           FunctionShellCallOutputExitOutcomeSchema,
-          Type.Object({ type: Type.Literal('FunctionShellCallOutputExitOutcome') }),
+          Type.Object({ type: Type.Literal('exit') }),
         ]),
       ],
       {
@@ -9265,15 +9231,15 @@ export const ApplyPatchToolCallSchema = Type.Object(
       [
         Type.Intersect([
           ApplyPatchCreateFileOperationSchema,
-          Type.Object({ type: Type.Literal('ApplyPatchCreateFileOperation') }),
+          Type.Object({ type: Type.Literal('create_file') }),
         ]),
         Type.Intersect([
           ApplyPatchDeleteFileOperationSchema,
-          Type.Object({ type: Type.Literal('ApplyPatchDeleteFileOperation') }),
+          Type.Object({ type: Type.Literal('delete_file') }),
         ]),
         Type.Intersect([
           ApplyPatchUpdateFileOperationSchema,
-          Type.Object({ type: Type.Literal('ApplyPatchUpdateFileOperation') }),
+          Type.Object({ type: Type.Literal('update_file') }),
         ]),
       ],
       {
@@ -9458,13 +9424,13 @@ export const MCPToolCallErrorSchema = Type.Union(
   [
     Type.Intersect([
       MCPProtocolErrorSchema,
-      Type.Object({ type: Type.Literal('MCPProtocolError') }),
+      Type.Object({ type: Type.Literal('mcp_protocol_error') }),
     ]),
     Type.Intersect([
       MCPToolExecutionErrorSchema,
-      Type.Object({ type: Type.Literal('MCPToolExecutionError') }),
+      Type.Object({ type: Type.Literal('mcp_tool_execution_error') }),
     ]),
-    Type.Intersect([HTTPErrorSchema, Type.Object({ type: Type.Literal('HTTPError') })]),
+    Type.Intersect([HTTPErrorSchema, Type.Object({ type: Type.Literal('http_error') })]),
   ],
   { ref: 'MCPToolCallError' },
 )
@@ -9582,7 +9548,7 @@ export type CustomToolCallOutput = Static<typeof CustomToolCallOutputSchema>
 
 export const ConversationItemSchema = Type.Union(
   [
-    Type.Intersect([MessageSchema, Type.Object({ type: Type.Literal('Message') })]),
+    Type.Intersect([MessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([
       FunctionToolCallResourceSchema,
       Type.Object({ type: Type.Literal('FunctionToolCallResource') }),
@@ -9593,80 +9559,77 @@ export const ConversationItemSchema = Type.Union(
     ]),
     Type.Intersect([
       FileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('FileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
     Type.Intersect([
       WebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('WebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       ImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('ImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
-    Type.Intersect([
-      ComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('ComputerToolCall') }),
-    ]),
+    Type.Intersect([ComputerToolCallSchema, Type.Object({ type: Type.Literal('computer_call') })]),
     Type.Intersect([
       ComputerToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('ComputerToolCallOutputResource') }),
     ]),
-    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('ToolSearchCall') })]),
+    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('tool_search_call') })]),
     Type.Intersect([
       ToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('ToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
-    Type.Intersect([AdditionalToolsSchema, Type.Object({ type: Type.Literal('AdditionalTools') })]),
+    Type.Intersect([
+      AdditionalToolsSchema,
+      Type.Object({ type: Type.Literal('additional_tools') }),
+    ]),
     Type.Intersect([
       ResponseConfigurationUpdateSchema,
-      Type.Object({ type: Type.Literal('ResponseConfigurationUpdate') }),
+      Type.Object({ type: Type.Literal('configuration_update') }),
     ]),
-    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('ReasoningItem') })]),
-    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('Program') })]),
-    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('ProgramOutput') })]),
-    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('CompactionBody') })]),
+    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('program') })]),
+    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('program_output') })]),
+    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       CodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
-    Type.Intersect([
-      FunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCall') }),
-    ]),
+    Type.Intersect([FunctionShellCallSchema, Type.Object({ type: Type.Literal('shell_call') })]),
     Type.Intersect([
       FunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('MCPListTools') })]),
+    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       MCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       MCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('MCPToolCall') })]),
-    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('CustomToolCall') })]),
+    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
+    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('custom_tool_call') })]),
     Type.Intersect([
       CustomToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('CustomToolCallOutput') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
   ],
   {
@@ -10548,17 +10511,14 @@ export const CreateChatCompletionRequestSchema = Type.Intersect(
       response_format: Type.Optional(
         Type.Union(
           [
-            Type.Intersect([
-              ResponseFormatTextSchema,
-              Type.Object({ type: Type.Literal('ResponseFormatText') }),
-            ]),
+            Type.Intersect([ResponseFormatTextSchema, Type.Object({ type: Type.Literal('text') })]),
             Type.Intersect([
               ResponseFormatJsonSchemaSchema,
-              Type.Object({ type: Type.Literal('ResponseFormatJsonSchema') }),
+              Type.Object({ type: Type.Literal('json_schema') }),
             ]),
             Type.Intersect([
               ResponseFormatJsonObjectSchema,
-              Type.Object({ type: Type.Literal('ResponseFormatJsonObject') }),
+              Type.Object({ type: Type.Literal('json_object') }),
             ]),
           ],
           {
@@ -11115,12 +11075,9 @@ export const CreateContainerBodySchema = Type.Object(
         Type.Union([
           Type.Intersect([
             SkillReferenceParamSchema,
-            Type.Object({ type: Type.Literal('SkillReferenceParam') }),
+            Type.Object({ type: Type.Literal('skill_reference') }),
           ]),
-          Type.Intersect([
-            InlineSkillParamSchema,
-            Type.Object({ type: Type.Literal('InlineSkillParam') }),
-          ]),
+          Type.Intersect([InlineSkillParamSchema, Type.Object({ type: Type.Literal('inline') })]),
         ]),
         { description: 'An optional list of skills referenced by id or inline data.' },
       ),
@@ -11136,11 +11093,11 @@ export const CreateContainerBodySchema = Type.Object(
         [
           Type.Intersect([
             ContainerNetworkPolicyDisabledParamSchema,
-            Type.Object({ type: Type.Literal('ContainerNetworkPolicyDisabledParam') }),
+            Type.Object({ type: Type.Literal('disabled') }),
           ]),
           Type.Intersect([
             ContainerNetworkPolicyAllowlistParamSchema,
-            Type.Object({ type: Type.Literal('ContainerNetworkPolicyAllowlistParam') }),
+            Type.Object({ type: Type.Literal('allowlist') }),
           ]),
         ],
         { description: 'Network access policy for the container.' },
@@ -11246,10 +11203,18 @@ export type CreateEmbeddingRequest = Static<typeof CreateEmbeddingRequestSchema>
 export const EmbeddingSchema = Type.Object(
   {
     index: Type.Integer({ description: 'The index of the embedding in the list of embeddings.' }),
-    embedding: Type.Union([Type.Array(Type.Number()), Type.String()], {
-      description:
-        'The embedding vector, returned as a list of floats when `encoding_format` is `float` (the default), or as a base64-encoded string when `encoding_format` is `base64`. The length of the vector depends on the model as listed in the [embedding guide](https://developers.openai.com/api/docs/guides/embeddings).\n',
-    }),
+    embedding: Type.Union(
+      [
+        Type.Array(
+          Type.Number({ minimum: -3.4028234663852886e38, maximum: 3.4028234663852886e38 }),
+        ),
+        Type.String(),
+      ],
+      {
+        description:
+          'The embedding vector, returned as a list of floats when `encoding_format` is `float` (the default), or as a base64-encoded string when `encoding_format` is `base64`. The length of the vector depends on the model as listed in the [embedding guide](https://developers.openai.com/api/docs/guides/embeddings).\n',
+      },
+    ),
     object: Type.Literal('embedding', {
       description: 'The object type, which is always "embedding".',
     }),
@@ -12029,17 +11994,14 @@ export type CreateEvalRequest = Static<typeof CreateEvalRequestSchema>
 
 export const TextResponseFormatConfigurationSchema = Type.Union(
   [
-    Type.Intersect([
-      ResponseFormatTextSchema,
-      Type.Object({ type: Type.Literal('ResponseFormatText') }),
-    ]),
+    Type.Intersect([ResponseFormatTextSchema, Type.Object({ type: Type.Literal('text') })]),
     Type.Intersect([
       TextResponseFormatJsonSchemaSchema,
-      Type.Object({ type: Type.Literal('TextResponseFormatJsonSchema') }),
+      Type.Object({ type: Type.Literal('json_schema') }),
     ]),
     Type.Intersect([
       ResponseFormatJsonObjectSchema,
-      Type.Object({ type: Type.Literal('ResponseFormatJsonObject') }),
+      Type.Object({ type: Type.Literal('json_object') }),
     ]),
   ],
   {
@@ -14153,11 +14115,8 @@ export type InputMessage = Static<typeof InputMessageSchema>
 
 export const OutputMessageContentSchema = Type.Union(
   [
-    Type.Intersect([
-      OutputTextContentSchema,
-      Type.Object({ type: Type.Literal('OutputTextContent') }),
-    ]),
-    Type.Intersect([RefusalContentSchema, Type.Object({ type: Type.Literal('RefusalContent') })]),
+    Type.Intersect([OutputTextContentSchema, Type.Object({ type: Type.Literal('output_text') })]),
+    Type.Intersect([RefusalContentSchema, Type.Object({ type: Type.Literal('refusal') })]),
   ],
   { ref: 'OutputMessageContent' },
 )
@@ -14397,15 +14356,15 @@ export const FunctionCallOutputItemParamSchema = Type.Object(
             [
               Type.Intersect([
                 InputTextContentParamSchema,
-                Type.Object({ type: Type.Literal('InputTextContentParam') }),
+                Type.Object({ type: Type.Literal('input_text') }),
               ]),
               Type.Intersect([
                 InputImageContentParamAutoParamSchema,
-                Type.Object({ type: Type.Literal('InputImageContentParamAutoParam') }),
+                Type.Object({ type: Type.Literal('input_image') }),
               ]),
               Type.Intersect([
                 InputFileContentParamSchema,
-                Type.Object({ type: Type.Literal('InputFileContentParam') }),
+                Type.Object({ type: Type.Literal('input_file') }),
               ]),
             ],
             { description: 'A piece of message content, such as text, an image, or a file.' },
@@ -14558,12 +14517,9 @@ export const ToolSearchOutputNamespaceToolParamSchema = Type.Object(
         [
           Type.Intersect([
             ToolSearchOutputFunctionToolParamSchema,
-            Type.Object({ type: Type.Literal('ToolSearchOutputFunctionToolParam') }),
+            Type.Object({ type: Type.Literal('function') }),
           ]),
-          Type.Intersect([
-            CustomToolParamSchema,
-            Type.Object({ type: Type.Literal('CustomToolParam') }),
-          ]),
+          Type.Intersect([CustomToolParamSchema, Type.Object({ type: Type.Literal('custom') })]),
         ],
         { description: 'A function or custom tool loaded into a namespace by tool search.' },
       ),
@@ -14582,49 +14538,47 @@ export type ToolSearchOutputNamespaceToolParam = Static<
 
 export const ToolSearchOutputToolSchema = Type.Union(
   [
-    Type.Intersect([FunctionToolSchema, Type.Object({ type: Type.Literal('FunctionTool') })]),
-    Type.Intersect([FileSearchToolSchema, Type.Object({ type: Type.Literal('FileSearchTool') })]),
-    Type.Intersect([ComputerToolSchema, Type.Object({ type: Type.Literal('ComputerTool') })]),
+    Type.Intersect([FunctionToolSchema, Type.Object({ type: Type.Literal('function') })]),
+    Type.Intersect([FileSearchToolSchema, Type.Object({ type: Type.Literal('file_search') })]),
+    Type.Intersect([ComputerToolSchema, Type.Object({ type: Type.Literal('computer') })]),
     Type.Intersect([
       ComputerUsePreviewToolSchema,
-      Type.Object({ type: Type.Literal('ComputerUsePreviewTool') }),
+      Type.Object({ type: Type.Literal('computer_use_preview') }),
     ]),
-    Type.Intersect([WebSearchToolSchema, Type.Object({ type: Type.Literal('WebSearchTool') })]),
-    Type.Intersect([MCPToolSchema, Type.Object({ type: Type.Literal('MCPTool') })]),
+    Type.Intersect([
+      WebSearchToolSchema,
+      Type.Object({
+        type: Type.Union([Type.Literal('web_search'), Type.Literal('web_search_2025_08_26')]),
+      }),
+    ]),
+    Type.Intersect([MCPToolSchema, Type.Object({ type: Type.Literal('mcp') })]),
     Type.Intersect([
       CodeInterpreterToolSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterTool') }),
+      Type.Object({ type: Type.Literal('code_interpreter') }),
     ]),
     Type.Intersect([
       ProgrammaticToolCallingParamSchema,
-      Type.Object({ type: Type.Literal('ProgrammaticToolCallingParam') }),
+      Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
     ]),
-    Type.Intersect([ImageGenToolSchema, Type.Object({ type: Type.Literal('ImageGenTool') })]),
-    Type.Intersect([
-      LocalShellToolParamSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolParam') }),
-    ]),
-    Type.Intersect([
-      FunctionShellToolParamSchema,
-      Type.Object({ type: Type.Literal('FunctionShellToolParam') }),
-    ]),
-    Type.Intersect([CustomToolParamSchema, Type.Object({ type: Type.Literal('CustomToolParam') })]),
+    Type.Intersect([ImageGenToolSchema, Type.Object({ type: Type.Literal('image_generation') })]),
+    Type.Intersect([LocalShellToolParamSchema, Type.Object({ type: Type.Literal('local_shell') })]),
+    Type.Intersect([FunctionShellToolParamSchema, Type.Object({ type: Type.Literal('shell') })]),
+    Type.Intersect([CustomToolParamSchema, Type.Object({ type: Type.Literal('custom') })]),
     Type.Intersect([
       ToolSearchOutputNamespaceToolParamSchema,
-      Type.Object({ type: Type.Literal('ToolSearchOutputNamespaceToolParam') }),
+      Type.Object({ type: Type.Literal('namespace') }),
     ]),
-    Type.Intersect([
-      ToolSearchToolParamSchema,
-      Type.Object({ type: Type.Literal('ToolSearchToolParam') }),
-    ]),
+    Type.Intersect([ToolSearchToolParamSchema, Type.Object({ type: Type.Literal('tool_search') })]),
     Type.Intersect([
       WebSearchPreviewToolSchema,
-      Type.Object({ type: Type.Literal('WebSearchPreviewTool') }),
+      Type.Object({
+        type: Type.Union([
+          Type.Literal('web_search_preview'),
+          Type.Literal('web_search_preview_2025_03_11'),
+        ]),
+      }),
     ]),
-    Type.Intersect([
-      ApplyPatchToolParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolParam') }),
-    ]),
+    Type.Intersect([ApplyPatchToolParamSchema, Type.Object({ type: Type.Literal('apply_patch') })]),
   ],
   {
     ref: 'ToolSearchOutputTool',
@@ -14734,11 +14688,11 @@ export const ResponseConfigurationUpdateItemParamSchema = Type.Object(
             [
               Type.Intersect([
                 ResponseFormatTextSchema,
-                Type.Object({ type: Type.Literal('ResponseFormatText') }),
+                Type.Object({ type: Type.Literal('text') }),
               ]),
               Type.Intersect([
                 TextResponseFormatJsonSchemaSchema,
-                Type.Object({ type: Type.Literal('TextResponseFormatJsonSchema') }),
+                Type.Object({ type: Type.Literal('json_schema') }),
               ]),
             ],
             {
@@ -14864,11 +14818,11 @@ export const FunctionShellCallItemParamSchema = Type.Object(
           [
             Type.Intersect([
               LocalEnvironmentParamSchema,
-              Type.Object({ type: Type.Literal('LocalEnvironmentParam') }),
+              Type.Object({ type: Type.Literal('local') }),
             ]),
             Type.Intersect([
               ContainerReferenceParamSchema,
-              Type.Object({ type: Type.Literal('ContainerReferenceParam') }),
+              Type.Object({ type: Type.Literal('container_reference') }),
             ]),
           ],
           { description: 'The environment to execute the shell commands in.' },
@@ -14925,11 +14879,11 @@ export const FunctionShellCallOutputOutcomeParamSchema = Type.Union(
   [
     Type.Intersect([
       FunctionShellCallOutputTimeoutOutcomeParamSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutputTimeoutOutcomeParam') }),
+      Type.Object({ type: Type.Literal('timeout') }),
     ]),
     Type.Intersect([
       FunctionShellCallOutputExitOutcomeParamSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutputExitOutcomeParam') }),
+      Type.Object({ type: Type.Literal('exit') }),
     ]),
   ],
   {
@@ -15102,15 +15056,15 @@ export const ApplyPatchOperationParamSchema = Type.Union(
   [
     Type.Intersect([
       ApplyPatchCreateFileOperationParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchCreateFileOperationParam') }),
+      Type.Object({ type: Type.Literal('create_file') }),
     ]),
     Type.Intersect([
       ApplyPatchDeleteFileOperationParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchDeleteFileOperationParam') }),
+      Type.Object({ type: Type.Literal('delete_file') }),
     ]),
     Type.Intersect([
       ApplyPatchUpdateFileOperationParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchUpdateFileOperationParam') }),
+      Type.Object({ type: Type.Literal('update_file') }),
     ]),
   ],
   {
@@ -15248,96 +15202,90 @@ export const ItemSchema = Type.Union(
     Type.Intersect([OutputMessageSchema, Type.Object({ type: Type.Literal('OutputMessage') })]),
     Type.Intersect([
       FileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('FileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
-    Type.Intersect([
-      ComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('ComputerToolCall') }),
-    ]),
+    Type.Intersect([ComputerToolCallSchema, Type.Object({ type: Type.Literal('computer_call') })]),
     Type.Intersect([
       ComputerCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('ComputerCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('computer_call_output') }),
     ]),
     Type.Intersect([
       WebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('WebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
-    Type.Intersect([
-      FunctionToolCallSchema,
-      Type.Object({ type: Type.Literal('FunctionToolCall') }),
-    ]),
+    Type.Intersect([FunctionToolCallSchema, Type.Object({ type: Type.Literal('function_call') })]),
     Type.Intersect([
       FunctionCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('FunctionCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('function_call_output') }),
     ]),
     Type.Intersect([
       ToolSearchCallItemParamSchema,
-      Type.Object({ type: Type.Literal('ToolSearchCallItemParam') }),
+      Type.Object({ type: Type.Literal('tool_search_call') }),
     ]),
     Type.Intersect([
       ToolSearchOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('ToolSearchOutputItemParam') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
     Type.Intersect([
       AdditionalToolsItemParamSchema,
-      Type.Object({ type: Type.Literal('AdditionalToolsItemParam') }),
+      Type.Object({ type: Type.Literal('additional_tools') }),
     ]),
     Type.Intersect([
       ResponseConfigurationUpdateItemParamSchema,
-      Type.Object({ type: Type.Literal('ResponseConfigurationUpdateItemParam') }),
+      Type.Object({ type: Type.Literal('configuration_update') }),
     ]),
-    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('ReasoningItem') })]),
+    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
     Type.Intersect([
       CompactionSummaryItemParamSchema,
-      Type.Object({ type: Type.Literal('CompactionSummaryItemParam') }),
+      Type.Object({ type: Type.Literal('compaction') }),
     ]),
     Type.Intersect([
       ImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('ImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       CodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
     Type.Intersect([
       FunctionShellCallItemParamSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallItemParam') }),
+      Type.Object({ type: Type.Literal('shell_call') }),
     ]),
     Type.Intersect([
       FunctionShellCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallItemParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCallItemParam') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('MCPListTools') })]),
+    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       MCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       MCPApprovalResponseSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalResponse') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('MCPToolCall') })]),
+    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
     Type.Intersect([
       CustomToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('CustomToolCallOutput') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
-    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('CustomToolCall') })]),
+    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('custom_tool_call') })]),
   ],
   { ref: 'Item', description: 'Content item used to generate a response.\n' },
 )
@@ -15455,26 +15403,20 @@ export type ProgramOutputItemParam = Static<typeof ProgramOutputItemParamSchema>
 
 export const InputItemSchema = Type.Union(
   [
-    Type.Intersect([
-      EasyInputMessageSchema,
-      Type.Object({ type: Type.Literal('EasyInputMessage') }),
-    ]),
+    Type.Intersect([EasyInputMessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([ItemSchema, Type.Object({ type: Type.Literal('Item') })]),
     Type.Intersect([
       CompactionTriggerItemParamSchema,
-      Type.Object({ type: Type.Literal('CompactionTriggerItemParam') }),
+      Type.Object({ type: Type.Literal('compaction_trigger') }),
     ]),
     Type.Intersect([
       ItemReferenceParamSchema,
       Type.Object({ type: Type.Literal('ItemReferenceParam') }),
     ]),
-    Type.Intersect([
-      ProgramItemParamSchema,
-      Type.Object({ type: Type.Literal('ProgramItemParam') }),
-    ]),
+    Type.Intersect([ProgramItemParamSchema, Type.Object({ type: Type.Literal('program') })]),
     Type.Intersect([
       ProgramOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('ProgramOutputItemParam') }),
+      Type.Object({ type: Type.Literal('program_output') }),
     ]),
   ],
   { ref: 'InputItem' },
@@ -16476,11 +16418,11 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = Type.Object(
         [
           Type.Intersect([
             TranscriptTextUsageTokensSchema,
-            Type.Object({ type: Type.Literal('TranscriptTextUsageTokens') }),
+            Type.Object({ type: Type.Literal('tokens') }),
           ]),
           Type.Intersect([
             TranscriptTextUsageDurationSchema,
-            Type.Object({ type: Type.Literal('TranscriptTextUsageDuration') }),
+            Type.Object({ type: Type.Literal('duration') }),
           ]),
         ],
         { description: 'Token or duration usage statistics for the request.' },
@@ -16684,17 +16626,25 @@ export const TranscriptionSegmentSchema = Type.Object(
     text: Type.String({ description: 'Text content of the segment.' }),
     tokens: Type.Array(Type.Integer(), { description: 'Array of token IDs for the text content.' }),
     temperature: Type.Number({
+      minimum: -3.4028234663852886e38,
+      maximum: 3.4028234663852886e38,
       description: 'Temperature parameter used for generating the segment.',
     }),
     avg_logprob: Type.Number({
+      minimum: -3.4028234663852886e38,
+      maximum: 3.4028234663852886e38,
       description:
         'Average logprob of the segment. If the value is lower than -1, consider the logprobs failed.',
     }),
     compression_ratio: Type.Number({
+      minimum: -3.4028234663852886e38,
+      maximum: 3.4028234663852886e38,
       description:
         'Compression ratio of the segment. If the value is greater than 2.4, consider the compression failed.',
     }),
     no_speech_prob: Type.Number({
+      minimum: -3.4028234663852886e38,
+      maximum: 3.4028234663852886e38,
       description:
         'Probability of no speech in the segment. If the value is higher than 1.0 and the `avg_logprob` is below -1, consider this segment silent.',
     }),
@@ -18803,22 +18753,19 @@ export const ItemResourceSchema = Type.Union(
       InputMessageResourceSchema,
       Type.Object({ type: Type.Literal('InputMessageResource') }),
     ]),
-    Type.Intersect([OutputMessageSchema, Type.Object({ type: Type.Literal('OutputMessage') })]),
+    Type.Intersect([OutputMessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([
       FileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('FileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
-    Type.Intersect([
-      ComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('ComputerToolCall') }),
-    ]),
+    Type.Intersect([ComputerToolCallSchema, Type.Object({ type: Type.Literal('computer_call') })]),
     Type.Intersect([
       ComputerToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('ComputerToolCallOutputResource') }),
     ]),
     Type.Intersect([
       WebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('WebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       FunctionToolCallResourceSchema,
@@ -18828,62 +18775,62 @@ export const ItemResourceSchema = Type.Union(
       FunctionToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('FunctionToolCallOutputResource') }),
     ]),
-    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('ToolSearchCall') })]),
+    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('tool_search_call') })]),
     Type.Intersect([
       ToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('ToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
-    Type.Intersect([AdditionalToolsSchema, Type.Object({ type: Type.Literal('AdditionalTools') })]),
+    Type.Intersect([
+      AdditionalToolsSchema,
+      Type.Object({ type: Type.Literal('additional_tools') }),
+    ]),
     Type.Intersect([
       ResponseConfigurationUpdateSchema,
-      Type.Object({ type: Type.Literal('ResponseConfigurationUpdate') }),
+      Type.Object({ type: Type.Literal('configuration_update') }),
     ]),
-    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('ReasoningItem') })]),
-    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('Program') })]),
-    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('ProgramOutput') })]),
-    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('CompactionBody') })]),
+    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('program') })]),
+    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('program_output') })]),
+    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       ImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('ImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       CodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
-    Type.Intersect([
-      FunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCall') }),
-    ]),
+    Type.Intersect([FunctionShellCallSchema, Type.Object({ type: Type.Literal('shell_call') })]),
     Type.Intersect([
       FunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('MCPListTools') })]),
+    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       MCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       MCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('MCPToolCall') })]),
+    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
     Type.Intersect([
       CustomToolCallResourceSchema,
       Type.Object({ type: Type.Literal('CustomToolCallResource') }),
@@ -19841,11 +19788,11 @@ export const LiveHostedShellContainerAutoParamSchema = Type.Object(
           [
             Type.Intersect([
               LiveContainerNetworkPolicyDisabledParamSchema,
-              Type.Object({ type: Type.Literal('LiveContainerNetworkPolicyDisabledParam') }),
+              Type.Object({ type: Type.Literal('disabled') }),
             ]),
             Type.Intersect([
               LiveHostedShellNetworkPolicyAllowlistParamSchema,
-              Type.Object({ type: Type.Literal('LiveHostedShellNetworkPolicyAllowlistParam') }),
+              Type.Object({ type: Type.Literal('allowlist') }),
             ]),
           ],
           { description: 'Network access policy for the container.' },
@@ -19859,11 +19806,11 @@ export const LiveHostedShellContainerAutoParamSchema = Type.Object(
           Type.Union([
             Type.Intersect([
               LiveSkillReferenceParamSchema,
-              Type.Object({ type: Type.Literal('LiveSkillReferenceParam') }),
+              Type.Object({ type: Type.Literal('skill_reference') }),
             ]),
             Type.Intersect([
               LiveInlineSkillParamSchema,
-              Type.Object({ type: Type.Literal('LiveInlineSkillParam') }),
+              Type.Object({ type: Type.Literal('inline') }),
             ]),
           ]),
           {
@@ -19937,15 +19884,15 @@ export const LiveHostedShellToolInputParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveHostedShellContainerAutoParamSchema,
-            Type.Object({ type: Type.Literal('LiveHostedShellContainerAutoParam') }),
+            Type.Object({ type: Type.Literal('container_auto') }),
           ]),
           Type.Intersect([
             LiveContainerReferenceParamSchema,
-            Type.Object({ type: Type.Literal('LiveContainerReferenceParam') }),
+            Type.Object({ type: Type.Literal('container_reference') }),
           ]),
           Type.Intersect([
             LiveLocalEnvironmentParamSchema,
-            Type.Object({ type: Type.Literal('LiveLocalEnvironmentParam') }),
+            Type.Object({ type: Type.Literal('local') }),
           ]),
         ]),
         Type.Null(),
@@ -20377,51 +20324,48 @@ export const LiveAllowedToolsChoiceParamSchema = Type.Object(
       Type.Union([
         Type.Intersect([
           LiveFunctionToolChoiceParamSchema,
-          Type.Object({ type: Type.Literal('LiveFunctionToolChoiceParam') }),
+          Type.Object({ type: Type.Literal('function') }),
         ]),
-        Type.Intersect([
-          LiveMCPToolChoiceParamSchema,
-          Type.Object({ type: Type.Literal('LiveMCPToolChoiceParam') }),
-        ]),
+        Type.Intersect([LiveMCPToolChoiceParamSchema, Type.Object({ type: Type.Literal('mcp') })]),
         Type.Intersect([
           LiveSpecificFileSearchParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificFileSearchParam') }),
+          Type.Object({ type: Type.Literal('file_search') }),
         ]),
         Type.Intersect([
           LiveSpecificWebSearchParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificWebSearchParam') }),
+          Type.Object({ type: Type.Literal('web_search') }),
         ]),
         Type.Intersect([
           LiveSpecificWebSearchPreviewParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificWebSearchPreviewParam') }),
+          Type.Object({ type: Type.Literal('web_search_preview') }),
         ]),
         Type.Intersect([
           LiveSpecificImageGenParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificImageGenParam') }),
+          Type.Object({ type: Type.Literal('image_generation') }),
         ]),
         Type.Intersect([
           LiveSpecificComputerParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificComputerParam') }),
+          Type.Object({ type: Type.Literal('computer') }),
         ]),
         Type.Intersect([
           LiveSpecificCodeInterpreterParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificCodeInterpreterParam') }),
+          Type.Object({ type: Type.Literal('code_interpreter') }),
         ]),
         Type.Intersect([
           LiveSpecificProgrammaticToolCallingParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificProgrammaticToolCallingParam') }),
+          Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
         ]),
         Type.Intersect([
           LiveSpecificFunctionShellParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificFunctionShellParam') }),
+          Type.Object({ type: Type.Literal('shell') }),
         ]),
         Type.Intersect([
           LiveSpecificCustomToolParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificCustomToolParam') }),
+          Type.Object({ type: Type.Literal('custom') }),
         ]),
         Type.Intersect([
           LiveSpecificApplyPatchParamSchema,
-          Type.Object({ type: Type.Literal('LiveSpecificApplyPatchParam') }),
+          Type.Object({ type: Type.Literal('apply_patch') }),
         ]),
       ]),
       {
@@ -20466,55 +20410,52 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveFunctionToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveFunctionToolInputParam') }),
+            Type.Object({ type: Type.Literal('function') }),
           ]),
           Type.Intersect([
             LiveWebSearchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveWebSearchToolInputParam') }),
+            Type.Object({ type: Type.Literal('web_search') }),
           ]),
           Type.Intersect([
             LiveFileSearchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveFileSearchToolInputParam') }),
+            Type.Object({ type: Type.Literal('file_search') }),
           ]),
           Type.Intersect([
             LiveCodeInterpreterToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveCodeInterpreterToolInputParam') }),
+            Type.Object({ type: Type.Literal('code_interpreter') }),
           ]),
           Type.Intersect([
             LiveHostedShellToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveHostedShellToolInputParam') }),
+            Type.Object({ type: Type.Literal('shell') }),
           ]),
           Type.Intersect([
             LiveImageGenerationToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveImageGenerationToolInputParam') }),
+            Type.Object({ type: Type.Literal('image_generation') }),
           ]),
-          Type.Intersect([
-            LiveMCPToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveMCPToolInputParam') }),
-          ]),
+          Type.Intersect([LiveMCPToolInputParamSchema, Type.Object({ type: Type.Literal('mcp') })]),
           Type.Intersect([
             LiveCustomToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveCustomToolInputParam') }),
+            Type.Object({ type: Type.Literal('custom') }),
           ]),
           Type.Intersect([
             LiveNamespaceToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveNamespaceToolInputParam') }),
+            Type.Object({ type: Type.Literal('namespace') }),
           ]),
           Type.Intersect([
             LiveToolSearchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveToolSearchToolInputParam') }),
+            Type.Object({ type: Type.Literal('tool_search') }),
           ]),
           Type.Intersect([
             LiveProgrammaticToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveProgrammaticToolInputParam') }),
+            Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
           ]),
           Type.Intersect([
             LiveComputerToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveComputerToolInputParam') }),
+            Type.Object({ type: Type.Literal('computer') }),
           ]),
           Type.Intersect([
             LiveApplyPatchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveApplyPatchToolInputParam') }),
+            Type.Object({ type: Type.Literal('apply_patch') }),
           ]),
         ]),
         {
@@ -20530,51 +20471,51 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Type.Object(
           Type.Union([
             Type.Intersect([
               LiveFunctionToolChoiceParamSchema,
-              Type.Object({ type: Type.Literal('LiveFunctionToolChoiceParam') }),
+              Type.Object({ type: Type.Literal('function') }),
             ]),
             Type.Intersect([
               LiveMCPToolChoiceParamSchema,
-              Type.Object({ type: Type.Literal('LiveMCPToolChoiceParam') }),
+              Type.Object({ type: Type.Literal('mcp') }),
             ]),
             Type.Intersect([
               LiveSpecificFileSearchParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificFileSearchParam') }),
+              Type.Object({ type: Type.Literal('file_search') }),
             ]),
             Type.Intersect([
               LiveSpecificWebSearchParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificWebSearchParam') }),
+              Type.Object({ type: Type.Literal('web_search') }),
             ]),
             Type.Intersect([
               LiveSpecificWebSearchPreviewParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificWebSearchPreviewParam') }),
+              Type.Object({ type: Type.Literal('web_search_preview') }),
             ]),
             Type.Intersect([
               LiveSpecificImageGenParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificImageGenParam') }),
+              Type.Object({ type: Type.Literal('image_generation') }),
             ]),
             Type.Intersect([
               LiveSpecificComputerParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificComputerParam') }),
+              Type.Object({ type: Type.Literal('computer') }),
             ]),
             Type.Intersect([
               LiveSpecificCodeInterpreterParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificCodeInterpreterParam') }),
+              Type.Object({ type: Type.Literal('code_interpreter') }),
             ]),
             Type.Intersect([
               LiveSpecificProgrammaticToolCallingParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificProgrammaticToolCallingParam') }),
+              Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
             ]),
             Type.Intersect([
               LiveSpecificFunctionShellParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificFunctionShellParam') }),
+              Type.Object({ type: Type.Literal('shell') }),
             ]),
             Type.Intersect([
               LiveSpecificCustomToolParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificCustomToolParam') }),
+              Type.Object({ type: Type.Literal('custom') }),
             ]),
             Type.Intersect([
               LiveSpecificApplyPatchParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificApplyPatchParam') }),
+              Type.Object({ type: Type.Literal('apply_patch') }),
             ]),
           ]),
           LiveAllowedToolsChoiceParamSchema,
@@ -20696,15 +20637,15 @@ export const LiveDecisionChoiceQuestionParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             LiveDecisionInputJsonParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputJsonParam') }),
+            Type.Object({ type: Type.Literal('input_json') }),
           ]),
         ]),
         { minItems: 1 },
@@ -20727,15 +20668,15 @@ export const LiveDecisionPredicateQuestionParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             LiveDecisionInputJsonParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputJsonParam') }),
+            Type.Object({ type: Type.Literal('input_json') }),
           ]),
         ]),
         { minItems: 1 },
@@ -20766,15 +20707,15 @@ export const LiveDecisionScoreQuestionParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             LiveDecisionInputJsonParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputJsonParam') }),
+            Type.Object({ type: Type.Literal('input_json') }),
           ]),
         ]),
         { minItems: 1 },
@@ -20791,15 +20732,15 @@ export const LiveDecisionQuestionSchema = Type.Union(
   [
     Type.Intersect([
       LiveDecisionChoiceQuestionParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionChoiceQuestionParam') }),
+      Type.Object({ type: Type.Literal('choice') }),
     ]),
     Type.Intersect([
       LiveDecisionPredicateQuestionParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionPredicateQuestionParam') }),
+      Type.Object({ type: Type.Literal('predicate') }),
     ]),
     Type.Intersect([
       LiveDecisionScoreQuestionParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionScoreQuestionParam') }),
+      Type.Object({ type: Type.Literal('score') }),
     ]),
   ],
   { ref: 'LiveDecisionQuestion' },
@@ -20845,15 +20786,15 @@ export const DelegationSchema = Type.Union(
       [
         Type.Intersect([
           LiveClientDelegationParamSchema,
-          Type.Object({ type: Type.Literal('LiveClientDelegationParam') }),
+          Type.Object({ type: Type.Literal('client') }),
         ]),
         Type.Intersect([
           LiveResponsesDelegationParamSchema,
-          Type.Object({ type: Type.Literal('LiveResponsesDelegationParam') }),
+          Type.Object({ type: Type.Literal('responses') }),
         ]),
         Type.Intersect([
           LiveDecisionsDelegationParamSchema,
-          Type.Object({ type: Type.Literal('LiveDecisionsDelegationParam') }),
+          Type.Object({ type: Type.Literal('decisions') }),
         ]),
       ],
       {
@@ -21099,11 +21040,11 @@ export const LiveInitialAssistantMessageItemParamSchema = Type.Object(
       Type.Union([
         Type.Intersect([
           LiveInitialTextContentPartParamSchema,
-          Type.Object({ type: Type.Literal('LiveInitialTextContentPartParam') }),
+          Type.Object({ type: Type.Literal('text') }),
         ]),
         Type.Intersect([
           LiveInitialOutputTextContentPartParamSchema,
-          Type.Object({ type: Type.Literal('LiveInitialOutputTextContentPartParam') }),
+          Type.Object({ type: Type.Literal('output_text') }),
         ]),
       ]),
       {
@@ -21128,15 +21069,15 @@ export const LiveInitialItemSchema = Type.Union(
   [
     Type.Intersect([
       LiveInitialDeveloperMessageItemParamSchema,
-      Type.Object({ role: Type.Literal('LiveInitialDeveloperMessageItemParam') }),
+      Type.Object({ role: Type.Literal('developer') }),
     ]),
     Type.Intersect([
       LiveInitialUserMessageItemParamSchema,
-      Type.Object({ role: Type.Literal('LiveInitialUserMessageItemParam') }),
+      Type.Object({ role: Type.Literal('user') }),
     ]),
     Type.Intersect([
       LiveInitialAssistantMessageItemParamSchema,
-      Type.Object({ role: Type.Literal('LiveInitialAssistantMessageItemParam') }),
+      Type.Object({ role: Type.Literal('assistant') }),
     ]),
   ],
   {
@@ -21299,15 +21240,15 @@ export const LiveAudioFormatSchema = Type.Union(
   [
     Type.Intersect([
       LiveSessionAudioFormatPCMParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionAudioFormatPCMParam') }),
+      Type.Object({ type: Type.Literal('audio/pcm') }),
     ]),
     Type.Intersect([
       LiveSessionAudioFormatPCMUParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionAudioFormatPCMUParam') }),
+      Type.Object({ type: Type.Literal('audio/pcmu') }),
     ]),
     Type.Intersect([
       LiveSessionAudioFormatPCMAParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionAudioFormatPCMAParam') }),
+      Type.Object({ type: Type.Literal('audio/pcma') }),
     ]),
   ],
   {
@@ -21451,15 +21392,15 @@ export const LiveSessionCreateParamsSchema = Type.Object(
           [
             Type.Intersect([
               LiveClientDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveClientDelegationParam') }),
+              Type.Object({ type: Type.Literal('client') }),
             ]),
             Type.Intersect([
               LiveResponsesDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveResponsesDelegationParam') }),
+              Type.Object({ type: Type.Literal('responses') }),
             ]),
             Type.Intersect([
               LiveDecisionsDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveDecisionsDelegationParam') }),
+              Type.Object({ type: Type.Literal('decisions') }),
             ]),
           ],
           {
@@ -21570,55 +21511,52 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Type.Object
         Type.Union([
           Type.Intersect([
             LiveFunctionToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveFunctionToolInputParam') }),
+            Type.Object({ type: Type.Literal('function') }),
           ]),
           Type.Intersect([
             LiveWebSearchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveWebSearchToolInputParam') }),
+            Type.Object({ type: Type.Literal('web_search') }),
           ]),
           Type.Intersect([
             LiveFileSearchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveFileSearchToolInputParam') }),
+            Type.Object({ type: Type.Literal('file_search') }),
           ]),
           Type.Intersect([
             LiveCodeInterpreterToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveCodeInterpreterToolInputParam') }),
+            Type.Object({ type: Type.Literal('code_interpreter') }),
           ]),
           Type.Intersect([
             LiveHostedShellToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveHostedShellToolInputParam') }),
+            Type.Object({ type: Type.Literal('shell') }),
           ]),
           Type.Intersect([
             LiveImageGenerationToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveImageGenerationToolInputParam') }),
+            Type.Object({ type: Type.Literal('image_generation') }),
           ]),
-          Type.Intersect([
-            LiveMCPToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveMCPToolInputParam') }),
-          ]),
+          Type.Intersect([LiveMCPToolInputParamSchema, Type.Object({ type: Type.Literal('mcp') })]),
           Type.Intersect([
             LiveCustomToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveCustomToolInputParam') }),
+            Type.Object({ type: Type.Literal('custom') }),
           ]),
           Type.Intersect([
             LiveNamespaceToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveNamespaceToolInputParam') }),
+            Type.Object({ type: Type.Literal('namespace') }),
           ]),
           Type.Intersect([
             LiveToolSearchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveToolSearchToolInputParam') }),
+            Type.Object({ type: Type.Literal('tool_search') }),
           ]),
           Type.Intersect([
             LiveProgrammaticToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveProgrammaticToolInputParam') }),
+            Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
           ]),
           Type.Intersect([
             LiveComputerToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveComputerToolInputParam') }),
+            Type.Object({ type: Type.Literal('computer') }),
           ]),
           Type.Intersect([
             LiveApplyPatchToolInputParamSchema,
-            Type.Object({ type: Type.Literal('LiveApplyPatchToolInputParam') }),
+            Type.Object({ type: Type.Literal('apply_patch') }),
           ]),
         ]),
         {
@@ -21634,51 +21572,51 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Type.Object
           Type.Union([
             Type.Intersect([
               LiveFunctionToolChoiceParamSchema,
-              Type.Object({ type: Type.Literal('LiveFunctionToolChoiceParam') }),
+              Type.Object({ type: Type.Literal('function') }),
             ]),
             Type.Intersect([
               LiveMCPToolChoiceParamSchema,
-              Type.Object({ type: Type.Literal('LiveMCPToolChoiceParam') }),
+              Type.Object({ type: Type.Literal('mcp') }),
             ]),
             Type.Intersect([
               LiveSpecificFileSearchParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificFileSearchParam') }),
+              Type.Object({ type: Type.Literal('file_search') }),
             ]),
             Type.Intersect([
               LiveSpecificWebSearchParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificWebSearchParam') }),
+              Type.Object({ type: Type.Literal('web_search') }),
             ]),
             Type.Intersect([
               LiveSpecificWebSearchPreviewParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificWebSearchPreviewParam') }),
+              Type.Object({ type: Type.Literal('web_search_preview') }),
             ]),
             Type.Intersect([
               LiveSpecificImageGenParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificImageGenParam') }),
+              Type.Object({ type: Type.Literal('image_generation') }),
             ]),
             Type.Intersect([
               LiveSpecificComputerParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificComputerParam') }),
+              Type.Object({ type: Type.Literal('computer') }),
             ]),
             Type.Intersect([
               LiveSpecificCodeInterpreterParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificCodeInterpreterParam') }),
+              Type.Object({ type: Type.Literal('code_interpreter') }),
             ]),
             Type.Intersect([
               LiveSpecificProgrammaticToolCallingParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificProgrammaticToolCallingParam') }),
+              Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
             ]),
             Type.Intersect([
               LiveSpecificFunctionShellParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificFunctionShellParam') }),
+              Type.Object({ type: Type.Literal('shell') }),
             ]),
             Type.Intersect([
               LiveSpecificCustomToolParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificCustomToolParam') }),
+              Type.Object({ type: Type.Literal('custom') }),
             ]),
             Type.Intersect([
               LiveSpecificApplyPatchParamSchema,
-              Type.Object({ type: Type.Literal('LiveSpecificApplyPatchParam') }),
+              Type.Object({ type: Type.Literal('apply_patch') }),
             ]),
           ]),
           LiveAllowedToolsChoiceParamSchema,
@@ -21784,15 +21722,15 @@ export const LiveSessionUpdateParamsSchema = Type.Object(
           [
             Type.Intersect([
               LiveClientDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveClientDelegationParam') }),
+              Type.Object({ type: Type.Literal('client') }),
             ]),
             Type.Intersect([
               LiveResponsesDelegationUpdateParamSchema,
-              Type.Object({ type: Type.Literal('LiveResponsesDelegationUpdateParam') }),
+              Type.Object({ type: Type.Literal('responses') }),
             ]),
             Type.Intersect([
               LiveDecisionsDelegationUpdateParamSchema,
-              Type.Object({ type: Type.Literal('LiveDecisionsDelegationUpdateParam') }),
+              Type.Object({ type: Type.Literal('decisions') }),
             ]),
           ],
           {
@@ -22193,15 +22131,15 @@ export const LiveDecisionUserMessageParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionUserInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionUserInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionUserInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionUserInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             LiveDecisionInputJsonParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputJsonParam') }),
+            Type.Object({ type: Type.Literal('input_json') }),
           ]),
         ]),
       ),
@@ -22297,11 +22235,11 @@ export const LiveDecisionAssistantMessageParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionOutputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionOutputTextParam') }),
+            Type.Object({ type: Type.Literal('output_text') }),
           ]),
           Type.Intersect([
             LiveDecisionRefusalParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionRefusalParam') }),
+            Type.Object({ type: Type.Literal('refusal') }),
           ]),
         ]),
       ),
@@ -22381,11 +22319,11 @@ export const LiveDecisionFunctionCallOutputParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
         ]),
       ),
@@ -22459,11 +22397,11 @@ export const LiveDecisionCustomToolCallOutputParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
         ]),
       ),
@@ -22481,36 +22419,36 @@ export const LiveDecisionInputItemParamSchema = Type.Union(
     Type.Union([
       Type.Intersect([
         LiveDecisionUserMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionUserMessageParam') }),
+        Type.Object({ role: Type.Literal('user') }),
       ]),
       Type.Intersect([
         LiveDecisionDeveloperMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionDeveloperMessageParam') }),
+        Type.Object({ role: Type.Literal('developer') }),
       ]),
       Type.Intersect([
         LiveDecisionSystemMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionSystemMessageParam') }),
+        Type.Object({ role: Type.Literal('system') }),
       ]),
       Type.Intersect([
         LiveDecisionAssistantMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionAssistantMessageParam') }),
+        Type.Object({ role: Type.Literal('assistant') }),
       ]),
     ]),
     Type.Intersect([
       LiveDecisionFunctionCallParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionFunctionCallParam') }),
+      Type.Object({ type: Type.Literal('function_call') }),
     ]),
     Type.Intersect([
       LiveDecisionFunctionCallOutputParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionFunctionCallOutputParam') }),
+      Type.Object({ type: Type.Literal('function_call_output') }),
     ]),
     Type.Intersect([
       LiveDecisionCustomToolCallParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionCustomToolCallParam') }),
+      Type.Object({ type: Type.Literal('custom_tool_call') }),
     ]),
     Type.Intersect([
       LiveDecisionCustomToolCallOutputParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionCustomToolCallOutputParam') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
   ],
   { ref: 'LiveDecisionInputItemParam' },
@@ -22682,63 +22620,63 @@ export const LiveClientEventSchema = Type.Union(
   [
     Type.Intersect([
       LiveSessionStartEventSchema,
-      Type.Object({ type: Type.Literal('LiveSessionStartEvent') }),
+      Type.Object({ type: Type.Literal('session.start') }),
     ]),
     Type.Intersect([
       LiveSessionUpdateParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUpdateParam') }),
+      Type.Object({ type: Type.Literal('session.update') }),
     ]),
     Type.Intersect([
       LiveInputAudioAppendEventSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioAppendEvent') }),
+      Type.Object({ type: Type.Literal('session.input_audio.append') }),
     ]),
     Type.Intersect([
       LiveInputAudioMuteParamSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioMuteParam') }),
+      Type.Object({ type: Type.Literal('session.input_audio.mute') }),
     ]),
     Type.Intersect([
       LiveInputAudioUnmuteParamSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioUnmuteParam') }),
+      Type.Object({ type: Type.Literal('session.input_audio.unmute') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayParamSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlayParam') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.play') }),
     ]),
     Type.Intersect([
       LiveInstructionsAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveInstructionsAppendParam') }),
+      Type.Object({ type: Type.Literal('session.instructions.append') }),
     ]),
     Type.Intersect([
       LiveThinkingAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveThinkingAppendParam') }),
+      Type.Object({ type: Type.Literal('session.thinking.append') }),
     ]),
     Type.Intersect([
       LiveCommentaryAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveCommentaryAppendParam') }),
+      Type.Object({ type: Type.Literal('session.commentary.append') }),
     ]),
     Type.Intersect([
       LiveDecisionCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionCreateParam') }),
+      Type.Object({ type: Type.Literal('decision.create') }),
     ]),
     Type.Intersect([
       LiveDecisionItemCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemCreateParam') }),
+      Type.Object({ type: Type.Literal('decision.item.create') }),
     ]),
     Type.Intersect([
       LiveDecisionItemDeleteParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemDeleteParam') }),
+      Type.Object({ type: Type.Literal('decision.item.delete') }),
     ]),
     Type.Intersect([
       LiveResponseItemCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveResponseItemCreateParam') }),
+      Type.Object({ type: Type.Literal('response.item.create') }),
     ]),
     Type.Intersect([
       LiveResponseCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveResponseCreateParam') }),
+      Type.Object({ type: Type.Literal('response.create') }),
     ]),
     Type.Intersect([
       LiveSessionCloseParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionCloseParam') }),
+      Type.Object({ type: Type.Literal('session.close') }),
     ]),
   ],
   {
@@ -22942,63 +22880,63 @@ export const LiveForkClientEventSchema = Type.Union(
   [
     Type.Intersect([
       LiveForkSessionStartEventSchema,
-      Type.Object({ type: Type.Literal('LiveForkSessionStartEvent') }),
+      Type.Object({ type: Type.Literal('session.start') }),
     ]),
     Type.Intersect([
       LiveSessionUpdateParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUpdateParam') }),
+      Type.Object({ type: Type.Literal('session.update') }),
     ]),
     Type.Intersect([
       LiveInputAudioAppendEventSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioAppendEvent') }),
+      Type.Object({ type: Type.Literal('session.input_audio.append') }),
     ]),
     Type.Intersect([
       LiveInputAudioMuteParamSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioMuteParam') }),
+      Type.Object({ type: Type.Literal('session.input_audio.mute') }),
     ]),
     Type.Intersect([
       LiveInputAudioUnmuteParamSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioUnmuteParam') }),
+      Type.Object({ type: Type.Literal('session.input_audio.unmute') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayParamSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlayParam') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.play') }),
     ]),
     Type.Intersect([
       LiveInstructionsAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveInstructionsAppendParam') }),
+      Type.Object({ type: Type.Literal('session.instructions.append') }),
     ]),
     Type.Intersect([
       LiveThinkingAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveThinkingAppendParam') }),
+      Type.Object({ type: Type.Literal('session.thinking.append') }),
     ]),
     Type.Intersect([
       LiveCommentaryAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveCommentaryAppendParam') }),
+      Type.Object({ type: Type.Literal('session.commentary.append') }),
     ]),
     Type.Intersect([
       LiveDecisionCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionCreateParam') }),
+      Type.Object({ type: Type.Literal('decision.create') }),
     ]),
     Type.Intersect([
       LiveDecisionItemCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemCreateParam') }),
+      Type.Object({ type: Type.Literal('decision.item.create') }),
     ]),
     Type.Intersect([
       LiveDecisionItemDeleteParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemDeleteParam') }),
+      Type.Object({ type: Type.Literal('decision.item.delete') }),
     ]),
     Type.Intersect([
       LiveResponseItemCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveResponseItemCreateParam') }),
+      Type.Object({ type: Type.Literal('response.item.create') }),
     ]),
     Type.Intersect([
       LiveResponseCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveResponseCreateParam') }),
+      Type.Object({ type: Type.Literal('response.create') }),
     ]),
     Type.Intersect([
       LiveSessionCloseParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionCloseParam') }),
+      Type.Object({ type: Type.Literal('session.close') }),
     ]),
   ],
   {
@@ -23096,15 +23034,15 @@ export const LiveSessionResourceParamSchema = Type.Object(
           [
             Type.Intersect([
               LiveClientDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveClientDelegationParam') }),
+              Type.Object({ type: Type.Literal('client') }),
             ]),
             Type.Intersect([
               LiveResponsesDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveResponsesDelegationParam') }),
+              Type.Object({ type: Type.Literal('responses') }),
             ]),
             Type.Intersect([
               LiveDecisionsDelegationParamSchema,
-              Type.Object({ type: Type.Literal('LiveDecisionsDelegationParam') }),
+              Type.Object({ type: Type.Literal('decisions') }),
             ]),
           ],
           {
@@ -24030,15 +23968,15 @@ export const LiveDecisionStoredUserMessageParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionUserInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionUserInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionUserInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionUserInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             LiveDecisionInputJsonParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputJsonParam') }),
+            Type.Object({ type: Type.Literal('input_json') }),
           ]),
         ]),
       ),
@@ -24096,11 +24034,11 @@ export const LiveDecisionStoredAssistantMessageParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionOutputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionOutputTextParam') }),
+            Type.Object({ type: Type.Literal('output_text') }),
           ]),
           Type.Intersect([
             LiveDecisionRefusalParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionRefusalParam') }),
+            Type.Object({ type: Type.Literal('refusal') }),
           ]),
         ]),
       ),
@@ -24171,11 +24109,11 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
         ]),
       ),
@@ -24247,11 +24185,11 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             LiveDecisionInputTextParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputTextParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             LiveDecisionInputImageParamSchema,
-            Type.Object({ type: Type.Literal('LiveDecisionInputImageParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
         ]),
       ),
@@ -24269,36 +24207,36 @@ export const LiveDecisionStoredInputItemParamSchema = Type.Union(
     Type.Union([
       Type.Intersect([
         LiveDecisionStoredUserMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionStoredUserMessageParam') }),
+        Type.Object({ role: Type.Literal('user') }),
       ]),
       Type.Intersect([
         LiveDecisionStoredDeveloperMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionStoredDeveloperMessageParam') }),
+        Type.Object({ role: Type.Literal('developer') }),
       ]),
       Type.Intersect([
         LiveDecisionStoredSystemMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionStoredSystemMessageParam') }),
+        Type.Object({ role: Type.Literal('system') }),
       ]),
       Type.Intersect([
         LiveDecisionStoredAssistantMessageParamSchema,
-        Type.Object({ role: Type.Literal('LiveDecisionStoredAssistantMessageParam') }),
+        Type.Object({ role: Type.Literal('assistant') }),
       ]),
     ]),
     Type.Intersect([
       LiveDecisionStoredFunctionCallParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionStoredFunctionCallParam') }),
+      Type.Object({ type: Type.Literal('function_call') }),
     ]),
     Type.Intersect([
       LiveDecisionStoredFunctionCallOutputParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionStoredFunctionCallOutputParam') }),
+      Type.Object({ type: Type.Literal('function_call_output') }),
     ]),
     Type.Intersect([
       LiveDecisionStoredCustomToolCallParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionStoredCustomToolCallParam') }),
+      Type.Object({ type: Type.Literal('custom_tool_call') }),
     ]),
     Type.Intersect([
       LiveDecisionStoredCustomToolCallOutputParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionStoredCustomToolCallOutputParam') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
   ],
   { ref: 'LiveDecisionStoredInputItemParam' },
@@ -24786,113 +24724,113 @@ export const LiveServerEvent2Schema = Type.Union(
   [
     Type.Intersect([
       LiveSessionStartedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionStarted') }),
+      Type.Object({ type: Type.Literal('session.started') }),
     ]),
     Type.Intersect([
       LiveSessionUpdatedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUpdated') }),
+      Type.Object({ type: Type.Literal('session.updated') }),
     ]),
     Type.Intersect([
       LiveSessionResumedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionResumed') }),
+      Type.Object({ type: Type.Literal('session.resumed') }),
     ]),
     Type.Intersect([
       LiveSessionPausedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionPaused') }),
+      Type.Object({ type: Type.Literal('session.paused') }),
     ]),
     Type.Intersect([
       LiveInputAudioMutedSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioMuted') }),
+      Type.Object({ type: Type.Literal('session.input_audio.muted') }),
     ]),
     Type.Intersect([
       LiveInputAudioUnmutedSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioUnmuted') }),
+      Type.Object({ type: Type.Literal('session.input_audio.unmuted') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayingSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlaying') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.playing') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayedSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlayed') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.played') }),
     ]),
     Type.Intersect([
       LiveInstructionsAppendedSchema,
-      Type.Object({ type: Type.Literal('LiveInstructionsAppended') }),
+      Type.Object({ type: Type.Literal('session.instructions.appended') }),
     ]),
     Type.Intersect([
       LiveThinkingAppendedSchema,
-      Type.Object({ type: Type.Literal('LiveThinkingAppended') }),
+      Type.Object({ type: Type.Literal('session.thinking.appended') }),
     ]),
     Type.Intersect([
       LiveCommentaryAppendedSchema,
-      Type.Object({ type: Type.Literal('LiveCommentaryAppended') }),
+      Type.Object({ type: Type.Literal('session.commentary.appended') }),
     ]),
     Type.Intersect([
       LiveInputAudioAppendSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioAppend') }),
+      Type.Object({ type: Type.Literal('session.input_audio.append') }),
     ]),
     Type.Intersect([
       LiveOutputAudioDeltaSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioDelta') }),
+      Type.Object({ type: Type.Literal('session.output_audio.delta') }),
     ]),
     Type.Intersect([
       LiveInputTranscriptDeltaSchema,
-      Type.Object({ type: Type.Literal('LiveInputTranscriptDelta') }),
+      Type.Object({ type: Type.Literal('session.input_transcript.delta') }),
     ]),
     Type.Intersect([
       LiveOutputTranscriptDeltaSchema,
-      Type.Object({ type: Type.Literal('LiveOutputTranscriptDelta') }),
+      Type.Object({ type: Type.Literal('session.output_transcript.delta') }),
     ]),
     Type.Intersect([
       LiveDelegationCreatedSchema,
-      Type.Object({ type: Type.Literal('LiveDelegationCreated') }),
+      Type.Object({ type: Type.Literal('session.delegation.created') }),
     ]),
     Type.Intersect([
       LiveDecisionEventSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionEvent') }),
+      Type.Object({ type: Type.Literal('decision.event') }),
     ]),
     Type.Intersect([
       LiveDecisionItemCreatedSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemCreated') }),
+      Type.Object({ type: Type.Literal('decision.item.created') }),
     ]),
     Type.Intersect([
       LiveDecisionItemDeletedSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemDeleted') }),
+      Type.Object({ type: Type.Literal('decision.item.deleted') }),
     ]),
     Type.Intersect([
       LiveResponseEventSchema,
-      Type.Object({ type: Type.Literal('LiveResponseEvent') }),
+      Type.Object({ type: Type.Literal('response.event') }),
     ]),
     Type.Intersect([
       LiveSessionUsageUpdatedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUsageUpdated') }),
+      Type.Object({ type: Type.Literal('session.usage.updated') }),
     ]),
     Type.Intersect([
       LiveSessionClosedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionClosed') }),
+      Type.Object({ type: Type.Literal('session.closed') }),
     ]),
-    Type.Intersect([LiveErrorEventSchema, Type.Object({ type: Type.Literal('LiveErrorEvent') })]),
-    Type.Intersect([LiveInfoEventSchema, Type.Object({ type: Type.Literal('LiveInfoEvent') })]),
+    Type.Intersect([LiveErrorEventSchema, Type.Object({ type: Type.Literal('error') })]),
+    Type.Intersect([LiveInfoEventSchema, Type.Object({ type: Type.Literal('info') })]),
     Type.Intersect([
       LiveTransportDTMFReceivedSchema,
-      Type.Object({ type: Type.Literal('LiveTransportDTMFReceived') }),
+      Type.Object({ type: Type.Literal('transport.dtmf.received') }),
     ]),
     Type.Intersect([
       LiveTransportDTMFSentSchema,
-      Type.Object({ type: Type.Literal('LiveTransportDTMFSent') }),
+      Type.Object({ type: Type.Literal('transport.dtmf.sent') }),
     ]),
     Type.Intersect([
       LiveTransportRingingSchema,
-      Type.Object({ type: Type.Literal('LiveTransportRinging') }),
+      Type.Object({ type: Type.Literal('transport.ringing') }),
     ]),
     Type.Intersect([
       LiveTransportAnsweredSchema,
-      Type.Object({ type: Type.Literal('LiveTransportAnswered') }),
+      Type.Object({ type: Type.Literal('transport.answered') }),
     ]),
     Type.Intersect([
       LiveTransportFailedSchema,
-      Type.Object({ type: Type.Literal('LiveTransportFailed') }),
+      Type.Object({ type: Type.Literal('transport.failed') }),
     ]),
   ],
   {
@@ -25005,14 +24943,8 @@ export const LiveSessionCreateRequestSchema = Type.Object(
     session: LiveMediaSessionCreateParamsSchema,
     transport: Type.Union(
       [
-        Type.Intersect([
-          LiveWebRTCTransportSchema,
-          Type.Object({ type: Type.Literal('LiveWebRTCTransport') }),
-        ]),
-        Type.Intersect([
-          LiveSIPTransportSchema,
-          Type.Object({ type: Type.Literal('LiveSIPTransport') }),
-        ]),
+        Type.Intersect([LiveWebRTCTransportSchema, Type.Object({ type: Type.Literal('webrtc') })]),
+        Type.Intersect([LiveSIPTransportSchema, Type.Object({ type: Type.Literal('sip') })]),
       ],
       {
         description:
@@ -25051,10 +24983,7 @@ export const LiveSessionCreateResponseSchema = Type.Object(
     session: SessionSchema,
     transport: Type.Union(
       [
-        Type.Intersect([
-          LiveWebRTCTransportSchema,
-          Type.Object({ type: Type.Literal('LiveWebRTCTransport') }),
-        ]),
+        Type.Intersect([LiveWebRTCTransportSchema, Type.Object({ type: Type.Literal('webrtc') })]),
         Type.Object(
           {
             type: Type.Literal('sip', {
@@ -25113,59 +25042,59 @@ export const LiveSidebandClientEventSchema = Type.Union(
   [
     Type.Intersect([
       LiveSessionUpdateParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUpdateParam') }),
+      Type.Object({ type: Type.Literal('session.update') }),
     ]),
     Type.Intersect([
       LiveInputAudioMuteParamSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioMuteParam') }),
+      Type.Object({ type: Type.Literal('session.input_audio.mute') }),
     ]),
     Type.Intersect([
       LiveInputAudioUnmuteParamSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioUnmuteParam') }),
+      Type.Object({ type: Type.Literal('session.input_audio.unmute') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayParamSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlayParam') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.play') }),
     ]),
     Type.Intersect([
       LiveTransportDTMFSendParamSchema,
-      Type.Object({ type: Type.Literal('LiveTransportDTMFSendParam') }),
+      Type.Object({ type: Type.Literal('transport.dtmf.send') }),
     ]),
     Type.Intersect([
       LiveInstructionsAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveInstructionsAppendParam') }),
+      Type.Object({ type: Type.Literal('session.instructions.append') }),
     ]),
     Type.Intersect([
       LiveThinkingAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveThinkingAppendParam') }),
+      Type.Object({ type: Type.Literal('session.thinking.append') }),
     ]),
     Type.Intersect([
       LiveCommentaryAppendParamSchema,
-      Type.Object({ type: Type.Literal('LiveCommentaryAppendParam') }),
+      Type.Object({ type: Type.Literal('session.commentary.append') }),
     ]),
     Type.Intersect([
       LiveDecisionCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionCreateParam') }),
+      Type.Object({ type: Type.Literal('decision.create') }),
     ]),
     Type.Intersect([
       LiveDecisionItemCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemCreateParam') }),
+      Type.Object({ type: Type.Literal('decision.item.create') }),
     ]),
     Type.Intersect([
       LiveDecisionItemDeleteParamSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemDeleteParam') }),
+      Type.Object({ type: Type.Literal('decision.item.delete') }),
     ]),
     Type.Intersect([
       LiveResponseItemCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveResponseItemCreateParam') }),
+      Type.Object({ type: Type.Literal('response.item.create') }),
     ]),
     Type.Intersect([
       LiveResponseCreateParamSchema,
-      Type.Object({ type: Type.Literal('LiveResponseCreateParam') }),
+      Type.Object({ type: Type.Literal('response.create') }),
     ]),
     Type.Intersect([
       LiveSessionCloseParamSchema,
-      Type.Object({ type: Type.Literal('LiveSessionCloseParam') }),
+      Type.Object({ type: Type.Literal('session.close') }),
     ]),
   ],
   {
@@ -25210,106 +25139,106 @@ export const LiveSidebandServerEventSchema = Type.Union(
   [
     Type.Intersect([
       LiveTransportRingingSchema,
-      Type.Object({ type: Type.Literal('LiveTransportRinging') }),
+      Type.Object({ type: Type.Literal('transport.ringing') }),
     ]),
     Type.Intersect([
       LiveTransportAnsweredSchema,
-      Type.Object({ type: Type.Literal('LiveTransportAnswered') }),
+      Type.Object({ type: Type.Literal('transport.answered') }),
     ]),
     Type.Intersect([
       LiveTransportFailedSchema,
-      Type.Object({ type: Type.Literal('LiveTransportFailed') }),
+      Type.Object({ type: Type.Literal('transport.failed') }),
     ]),
     Type.Intersect([
       LiveTransportDTMFReceivedSchema,
-      Type.Object({ type: Type.Literal('LiveTransportDTMFReceived') }),
+      Type.Object({ type: Type.Literal('transport.dtmf.received') }),
     ]),
     Type.Intersect([
       LiveTransportDTMFSentSchema,
-      Type.Object({ type: Type.Literal('LiveTransportDTMFSent') }),
+      Type.Object({ type: Type.Literal('transport.dtmf.sent') }),
     ]),
     Type.Intersect([
       LiveSessionStartedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionStarted') }),
+      Type.Object({ type: Type.Literal('session.started') }),
     ]),
     Type.Intersect([
       LiveSessionUpdatedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUpdated') }),
+      Type.Object({ type: Type.Literal('session.updated') }),
     ]),
     Type.Intersect([
       LiveSessionResumedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionResumed') }),
+      Type.Object({ type: Type.Literal('session.resumed') }),
     ]),
     Type.Intersect([
       LiveSessionPausedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionPaused') }),
+      Type.Object({ type: Type.Literal('session.paused') }),
     ]),
     Type.Intersect([
       LiveInputAudioMutedSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioMuted') }),
+      Type.Object({ type: Type.Literal('session.input_audio.muted') }),
     ]),
     Type.Intersect([
       LiveInputAudioUnmutedSchema,
-      Type.Object({ type: Type.Literal('LiveInputAudioUnmuted') }),
+      Type.Object({ type: Type.Literal('session.input_audio.unmuted') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayingSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlaying') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.playing') }),
     ]),
     Type.Intersect([
       LiveOutputAudioFixturePlayedSchema,
-      Type.Object({ type: Type.Literal('LiveOutputAudioFixturePlayed') }),
+      Type.Object({ type: Type.Literal('session.output_audio.fixture.played') }),
     ]),
     Type.Intersect([
       LiveInstructionsAppendedSchema,
-      Type.Object({ type: Type.Literal('LiveInstructionsAppended') }),
+      Type.Object({ type: Type.Literal('session.instructions.appended') }),
     ]),
     Type.Intersect([
       LiveThinkingAppendedSchema,
-      Type.Object({ type: Type.Literal('LiveThinkingAppended') }),
+      Type.Object({ type: Type.Literal('session.thinking.appended') }),
     ]),
     Type.Intersect([
       LiveCommentaryAppendedSchema,
-      Type.Object({ type: Type.Literal('LiveCommentaryAppended') }),
+      Type.Object({ type: Type.Literal('session.commentary.appended') }),
     ]),
     Type.Intersect([
       LiveInputTranscriptDeltaSchema,
-      Type.Object({ type: Type.Literal('LiveInputTranscriptDelta') }),
+      Type.Object({ type: Type.Literal('session.input_transcript.delta') }),
     ]),
     Type.Intersect([
       LiveOutputTranscriptDeltaSchema,
-      Type.Object({ type: Type.Literal('LiveOutputTranscriptDelta') }),
+      Type.Object({ type: Type.Literal('session.output_transcript.delta') }),
     ]),
     Type.Intersect([
       LiveDelegationCreatedSchema,
-      Type.Object({ type: Type.Literal('LiveDelegationCreated') }),
+      Type.Object({ type: Type.Literal('session.delegation.created') }),
     ]),
     Type.Intersect([
       LiveDecisionEventSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionEvent') }),
+      Type.Object({ type: Type.Literal('decision.event') }),
     ]),
     Type.Intersect([
       LiveDecisionItemCreatedSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemCreated') }),
+      Type.Object({ type: Type.Literal('decision.item.created') }),
     ]),
     Type.Intersect([
       LiveDecisionItemDeletedSchema,
-      Type.Object({ type: Type.Literal('LiveDecisionItemDeleted') }),
+      Type.Object({ type: Type.Literal('decision.item.deleted') }),
     ]),
     Type.Intersect([
       LiveResponseEventSchema,
-      Type.Object({ type: Type.Literal('LiveResponseEvent') }),
+      Type.Object({ type: Type.Literal('response.event') }),
     ]),
     Type.Intersect([
       LiveSessionUsageUpdatedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionUsageUpdated') }),
+      Type.Object({ type: Type.Literal('session.usage.updated') }),
     ]),
     Type.Intersect([
       LiveSessionClosedSchema,
-      Type.Object({ type: Type.Literal('LiveSessionClosed') }),
+      Type.Object({ type: Type.Literal('session.closed') }),
     ]),
-    Type.Intersect([LiveErrorEventSchema, Type.Object({ type: Type.Literal('LiveErrorEvent') })]),
-    Type.Intersect([LiveInfoEventSchema, Type.Object({ type: Type.Literal('LiveInfoEvent') })]),
+    Type.Intersect([LiveErrorEventSchema, Type.Object({ type: Type.Literal('error') })]),
+    Type.Intersect([LiveInfoEventSchema, Type.Object({ type: Type.Literal('info') })]),
   ],
   {
     ref: 'LiveSidebandServerEvent',
@@ -25716,84 +25645,78 @@ export type OutputAudio = Static<typeof OutputAudioSchema>
 
 export const OutputItemSchema = Type.Union(
   [
-    Type.Intersect([OutputMessageSchema, Type.Object({ type: Type.Literal('OutputMessage') })]),
+    Type.Intersect([OutputMessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([
       FileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('FileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
-    Type.Intersect([
-      FunctionToolCallSchema,
-      Type.Object({ type: Type.Literal('FunctionToolCall') }),
-    ]),
+    Type.Intersect([FunctionToolCallSchema, Type.Object({ type: Type.Literal('function_call') })]),
     Type.Intersect([
       FunctionToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('FunctionToolCallOutputResource') }),
     ]),
     Type.Intersect([
       WebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('WebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
-    Type.Intersect([
-      ComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('ComputerToolCall') }),
-    ]),
+    Type.Intersect([ComputerToolCallSchema, Type.Object({ type: Type.Literal('computer_call') })]),
     Type.Intersect([
       ComputerToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('ComputerToolCallOutputResource') }),
     ]),
-    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('ReasoningItem') })]),
-    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('Program') })]),
-    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('ProgramOutput') })]),
-    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('ToolSearchCall') })]),
+    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('program') })]),
+    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('program_output') })]),
+    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('tool_search_call') })]),
     Type.Intersect([
       ToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('ToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
-    Type.Intersect([AdditionalToolsSchema, Type.Object({ type: Type.Literal('AdditionalTools') })]),
-    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('CompactionBody') })]),
+    Type.Intersect([
+      AdditionalToolsSchema,
+      Type.Object({ type: Type.Literal('additional_tools') }),
+    ]),
+    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       ImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('ImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       CodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
-    Type.Intersect([
-      FunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCall') }),
-    ]),
+    Type.Intersect([FunctionShellCallSchema, Type.Object({ type: Type.Literal('shell_call') })]),
     Type.Intersect([
       FunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('MCPToolCall') })]),
-    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('MCPListTools') })]),
+    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
+    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       MCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       MCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('CustomToolCall') })]),
+    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('custom_tool_call') })]),
     Type.Intersect([
       CustomToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('CustomToolCallOutputResource') }),
@@ -33303,19 +33226,19 @@ export const PromptCacheDiagnosticsSchema = Type.Union(
   [
     Type.Intersect([
       PromptCacheMissDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('PromptCacheMissDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('cache_miss') }),
     ]),
     Type.Intersect([
       PromptCacheHitDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('PromptCacheHitDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('cache_hit') }),
     ]),
     Type.Intersect([
       PromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('PromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('comparison_response_not_found') }),
     ]),
     Type.Intersect([
       PromptCacheUnavailableDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('PromptCacheUnavailableDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('unavailable') }),
     ]),
   ],
   {
@@ -33351,12 +33274,9 @@ export const ModerationSchema = Type.Object(
       [
         Type.Intersect([
           ModerationResultBodySchema,
-          Type.Object({ type: Type.Literal('ModerationResultBody') }),
+          Type.Object({ type: Type.Literal('moderation_result') }),
         ]),
-        Type.Intersect([
-          ModerationErrorBodySchema,
-          Type.Object({ type: Type.Literal('ModerationErrorBody') }),
-        ]),
+        Type.Intersect([ModerationErrorBodySchema, Type.Object({ type: Type.Literal('error') })]),
       ],
       { description: 'Moderation for the response input.' },
     ),
@@ -33364,12 +33284,9 @@ export const ModerationSchema = Type.Object(
       [
         Type.Intersect([
           ModerationResultBodySchema,
-          Type.Object({ type: Type.Literal('ModerationResultBody') }),
+          Type.Object({ type: Type.Literal('moderation_result') }),
         ]),
-        Type.Intersect([
-          ModerationErrorBodySchema,
-          Type.Object({ type: Type.Literal('ModerationErrorBody') }),
-        ]),
+        Type.Intersect([ModerationErrorBodySchema, Type.Object({ type: Type.Literal('error') })]),
       ],
       { description: 'Moderation for the response output.' },
     ),
@@ -34863,15 +34780,15 @@ export const UserMessageItemParamSchema = Type.Object(
             [
               Type.Intersect([
                 InputTextContentParamSchema,
-                Type.Object({ type: Type.Literal('InputTextContentParam') }),
+                Type.Object({ type: Type.Literal('input_text') }),
               ]),
               Type.Intersect([
                 InputImageContentParamAutoParamSchema,
-                Type.Object({ type: Type.Literal('InputImageContentParamAutoParam') }),
+                Type.Object({ type: Type.Literal('input_image') }),
               ]),
               Type.Intersect([
                 InputFileContentParamSchema,
-                Type.Object({ type: Type.Literal('InputFileContentParam') }),
+                Type.Object({ type: Type.Literal('input_file') }),
               ]),
             ],
             { description: 'A piece of message content, such as text, an image, or a file.' },
@@ -37432,45 +37349,50 @@ export const UsageTimeBucketSchema = Type.Object(
       Type.Union([
         Type.Intersect([
           UsageCompletionsResultSchema,
-          Type.Object({ object: Type.Literal('UsageCompletionsResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.completions.result') }),
         ]),
         Type.Intersect([
           UsageEmbeddingsResultSchema,
-          Type.Object({ object: Type.Literal('UsageEmbeddingsResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.embeddings.result') }),
         ]),
         Type.Intersect([
           UsageModerationsResultSchema,
-          Type.Object({ object: Type.Literal('UsageModerationsResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.moderations.result') }),
         ]),
         Type.Intersect([
           UsageImagesResultSchema,
-          Type.Object({ object: Type.Literal('UsageImagesResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.images.result') }),
         ]),
         Type.Intersect([
           UsageAudioSpeechesResultSchema,
-          Type.Object({ object: Type.Literal('UsageAudioSpeechesResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.audio_speeches.result') }),
         ]),
         Type.Intersect([
           UsageAudioTranscriptionsResultSchema,
-          Type.Object({ object: Type.Literal('UsageAudioTranscriptionsResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.audio_transcriptions.result') }),
         ]),
         Type.Intersect([
           UsageVectorStoresResultSchema,
-          Type.Object({ object: Type.Literal('UsageVectorStoresResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.vector_stores.result') }),
         ]),
         Type.Intersect([
           UsageCodeInterpreterSessionsResultSchema,
-          Type.Object({ object: Type.Literal('UsageCodeInterpreterSessionsResult') }),
+          Type.Object({
+            object: Type.Literal('organization.usage.code_interpreter_sessions.result'),
+          }),
         ]),
         Type.Intersect([
           UsageFileSearchCallsResultSchema,
-          Type.Object({ object: Type.Literal('UsageFileSearchCallsResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.file_searches.result') }),
         ]),
         Type.Intersect([
           UsageWebSearchCallsResultSchema,
-          Type.Object({ object: Type.Literal('UsageWebSearchCallsResult') }),
+          Type.Object({ object: Type.Literal('organization.usage.web_searches.result') }),
         ]),
-        Type.Intersect([CostsResultSchema, Type.Object({ object: Type.Literal('CostsResult') })]),
+        Type.Intersect([
+          CostsResultSchema,
+          Type.Object({ object: Type.Literal('organization.costs.result') }),
+        ]),
       ]),
     ),
   },
@@ -39325,22 +39247,10 @@ export type OciExternalKeyParams = Static<typeof OciExternalKeyParamsSchema>
 
 export const V1OrganizationExternalKeysPostRequestSchema = Type.Union(
   [
-    Type.Intersect([
-      AwsExternalKeyParamsSchema,
-      Type.Object({ type: Type.Literal('AwsExternalKeyParams') }),
-    ]),
-    Type.Intersect([
-      GcpExternalKeyParamsSchema,
-      Type.Object({ type: Type.Literal('GcpExternalKeyParams') }),
-    ]),
-    Type.Intersect([
-      AzureExternalKeyParamsSchema,
-      Type.Object({ type: Type.Literal('AzureExternalKeyParams') }),
-    ]),
-    Type.Intersect([
-      OciExternalKeyParamsSchema,
-      Type.Object({ type: Type.Literal('OciExternalKeyParams') }),
-    ]),
+    Type.Intersect([AwsExternalKeyParamsSchema, Type.Object({ type: Type.Literal('aws') })]),
+    Type.Intersect([GcpExternalKeyParamsSchema, Type.Object({ type: Type.Literal('gcp') })]),
+    Type.Intersect([AzureExternalKeyParamsSchema, Type.Object({ type: Type.Literal('azure') })]),
+    Type.Intersect([OciExternalKeyParamsSchema, Type.Object({ type: Type.Literal('oci') })]),
   ],
   { ref: 'V1OrganizationExternalKeysPostRequest' },
 )
@@ -39954,19 +39864,19 @@ export const ExternalStorageResponseSchema = Type.Object(
     provider: Type.Union([
       Type.Intersect([
         AwsExternalStorageProviderResponseSchema,
-        Type.Object({ type: Type.Literal('AwsExternalStorageProviderResponse') }),
+        Type.Object({ type: Type.Literal('aws') }),
       ]),
       Type.Intersect([
         AzureExternalStorageProviderResponseSchema,
-        Type.Object({ type: Type.Literal('AzureExternalStorageProviderResponse') }),
+        Type.Object({ type: Type.Literal('azure') }),
       ]),
       Type.Intersect([
         GcpExternalStorageProviderResponseSchema,
-        Type.Object({ type: Type.Literal('GcpExternalStorageProviderResponse') }),
+        Type.Object({ type: Type.Literal('gcp') }),
       ]),
       Type.Intersect([
         OciExternalStorageProviderResponseSchema,
-        Type.Object({ type: Type.Literal('OciExternalStorageProviderResponse') }),
+        Type.Object({ type: Type.Literal('oci') }),
       ]),
     ]),
     geography: Type.String(),
@@ -40049,19 +39959,19 @@ export const CreateExternalStorageBodySchema = Type.Object(
     provider: Type.Union([
       Type.Intersect([
         AwsExternalStorageProviderParamsSchema,
-        Type.Object({ type: Type.Literal('AwsExternalStorageProviderParams') }),
+        Type.Object({ type: Type.Literal('aws') }),
       ]),
       Type.Intersect([
         AzureExternalStorageProviderParamsSchema,
-        Type.Object({ type: Type.Literal('AzureExternalStorageProviderParams') }),
+        Type.Object({ type: Type.Literal('azure') }),
       ]),
       Type.Intersect([
         GcpExternalStorageProviderParamsSchema,
-        Type.Object({ type: Type.Literal('GcpExternalStorageProviderParams') }),
+        Type.Object({ type: Type.Literal('gcp') }),
       ]),
       Type.Intersect([
         OciExternalStorageProviderParamsSchema,
-        Type.Object({ type: Type.Literal('OciExternalStorageProviderParams') }),
+        Type.Object({ type: Type.Literal('oci') }),
       ]),
     ]),
   },
@@ -40537,19 +40447,19 @@ export const HealthAlertResourceSchema = Type.Object(
     measurement: Type.Union([
       Type.Intersect([
         ErrorRateMeasurementSchema,
-        Type.Object({ type: Type.Literal('ErrorRateMeasurement') }),
+        Type.Object({ type: Type.Literal('error_rate') }),
       ]),
       Type.Intersect([
         PromptCacheHitRateMeasurementSchema,
-        Type.Object({ type: Type.Literal('PromptCacheHitRateMeasurement') }),
+        Type.Object({ type: Type.Literal('prompt_cache_hit_rate') }),
       ]),
       Type.Intersect([
         RateLimitUtilizationMeasurementSchema,
-        Type.Object({ type: Type.Literal('RateLimitUtilizationMeasurement') }),
+        Type.Object({ type: Type.Literal('rate_limit_utilization') }),
       ]),
       Type.Intersect([
         ServiceTierFallbackRateMeasurementSchema,
-        Type.Object({ type: Type.Literal('ServiceTierFallbackRateMeasurement') }),
+        Type.Object({ type: Type.Literal('service_tier_fallback_rate') }),
       ]),
     ]),
   },
@@ -40689,21 +40599,18 @@ export const HealthAlertRuleResourceSchema = Type.Object(
     name: Type.String(),
     enabled: Type.Boolean(),
     condition: Type.Union([
-      Type.Intersect([
-        ErrorRateConditionSchema,
-        Type.Object({ type: Type.Literal('ErrorRateCondition') }),
-      ]),
+      Type.Intersect([ErrorRateConditionSchema, Type.Object({ type: Type.Literal('error_rate') })]),
       Type.Intersect([
         PromptCacheHitRateConditionSchema,
-        Type.Object({ type: Type.Literal('PromptCacheHitRateCondition') }),
+        Type.Object({ type: Type.Literal('prompt_cache_hit_rate') }),
       ]),
       Type.Intersect([
         RateLimitUtilizationConditionSchema,
-        Type.Object({ type: Type.Literal('RateLimitUtilizationCondition') }),
+        Type.Object({ type: Type.Literal('rate_limit_utilization') }),
       ]),
       Type.Intersect([
         ServiceTierFallbackConditionSchema,
-        Type.Object({ type: Type.Literal('ServiceTierFallbackCondition') }),
+        Type.Object({ type: Type.Literal('service_tier_fallback_rate') }),
       ]),
     ]),
     filters: AlertRuleFiltersSchema,
@@ -40859,19 +40766,19 @@ export const CreateHealthAlertRuleBodySchema = Type.Object(
     condition: Type.Union([
       Type.Intersect([
         ErrorRateConditionParamsSchema,
-        Type.Object({ type: Type.Literal('ErrorRateConditionParams') }),
+        Type.Object({ type: Type.Literal('error_rate') }),
       ]),
       Type.Intersect([
         PromptCacheHitRateConditionParamsSchema,
-        Type.Object({ type: Type.Literal('PromptCacheHitRateConditionParams') }),
+        Type.Object({ type: Type.Literal('prompt_cache_hit_rate') }),
       ]),
       Type.Intersect([
         RateLimitUtilizationConditionParamsSchema,
-        Type.Object({ type: Type.Literal('RateLimitUtilizationConditionParams') }),
+        Type.Object({ type: Type.Literal('rate_limit_utilization') }),
       ]),
       Type.Intersect([
         ServiceTierFallbackConditionParamsSchema,
-        Type.Object({ type: Type.Literal('ServiceTierFallbackConditionParams') }),
+        Type.Object({ type: Type.Literal('service_tier_fallback_rate') }),
       ]),
     ]),
     enabled: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
@@ -40930,19 +40837,19 @@ export const UpdateHealthAlertRuleBodySchema = Type.Object(
         [
           Type.Intersect([
             ErrorRateConditionParamsSchema,
-            Type.Object({ type: Type.Literal('ErrorRateConditionParams') }),
+            Type.Object({ type: Type.Literal('error_rate') }),
           ]),
           Type.Intersect([
             PromptCacheHitRateConditionParamsSchema,
-            Type.Object({ type: Type.Literal('PromptCacheHitRateConditionParams') }),
+            Type.Object({ type: Type.Literal('prompt_cache_hit_rate') }),
           ]),
           Type.Intersect([
             RateLimitUtilizationConditionParamsSchema,
-            Type.Object({ type: Type.Literal('RateLimitUtilizationConditionParams') }),
+            Type.Object({ type: Type.Literal('rate_limit_utilization') }),
           ]),
           Type.Intersect([
             ServiceTierFallbackConditionParamsSchema,
-            Type.Object({ type: Type.Literal('ServiceTierFallbackConditionParams') }),
+            Type.Object({ type: Type.Literal('service_tier_fallback_rate') }),
           ]),
         ],
         {
@@ -41078,13 +40985,10 @@ export const ProvenanceResourceSchema = Type.Object(
     }),
     results: Type.Array(
       Type.Union([
-        Type.Intersect([
-          C2PAProvenanceResultSchema,
-          Type.Object({ type: Type.Literal('C2PAProvenanceResult') }),
-        ]),
+        Type.Intersect([C2PAProvenanceResultSchema, Type.Object({ type: Type.Literal('c2pa') })]),
         Type.Intersect([
           SynthIDProvenanceResultSchema,
-          Type.Object({ type: Type.Literal('SynthIDProvenanceResult') }),
+          Type.Object({ type: Type.Literal('synthid') }),
         ]),
       ]),
       {
@@ -41694,87 +41598,81 @@ export type CompactResponseMethodPublicBody = Static<typeof CompactResponseMetho
 
 export const ItemFieldSchema = Type.Union(
   [
-    Type.Intersect([MessageSchema, Type.Object({ type: Type.Literal('Message') })]),
-    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('Program') })]),
-    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('ProgramOutput') })]),
-    Type.Intersect([
-      FunctionToolCallSchema,
-      Type.Object({ type: Type.Literal('FunctionToolCall') }),
-    ]),
-    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('ToolSearchCall') })]),
+    Type.Intersect([MessageSchema, Type.Object({ type: Type.Literal('message') })]),
+    Type.Intersect([ProgramSchema, Type.Object({ type: Type.Literal('program') })]),
+    Type.Intersect([ProgramOutputSchema, Type.Object({ type: Type.Literal('program_output') })]),
+    Type.Intersect([FunctionToolCallSchema, Type.Object({ type: Type.Literal('function_call') })]),
+    Type.Intersect([ToolSearchCallSchema, Type.Object({ type: Type.Literal('tool_search_call') })]),
     Type.Intersect([
       ToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('ToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
-    Type.Intersect([AdditionalToolsSchema, Type.Object({ type: Type.Literal('AdditionalTools') })]),
+    Type.Intersect([
+      AdditionalToolsSchema,
+      Type.Object({ type: Type.Literal('additional_tools') }),
+    ]),
     Type.Intersect([
       FunctionToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('FunctionToolCallOutput') }),
+      Type.Object({ type: Type.Literal('function_call_output') }),
     ]),
     Type.Intersect([
       FileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('FileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
     Type.Intersect([
       WebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('WebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       ImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('ImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
-    Type.Intersect([
-      ComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('ComputerToolCall') }),
-    ]),
+    Type.Intersect([ComputerToolCallSchema, Type.Object({ type: Type.Literal('computer_call') })]),
     Type.Intersect([
       ComputerToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('ComputerToolCallOutputResource') }),
     ]),
-    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('ReasoningItem') })]),
-    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('CompactionBody') })]),
+    Type.Intersect([ReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([CompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       CodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('CodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       LocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('LocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
-    Type.Intersect([
-      FunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCall') }),
-    ]),
+    Type.Intersect([FunctionShellCallSchema, Type.Object({ type: Type.Literal('shell_call') })]),
     Type.Intersect([
       FunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('FunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       ApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('ApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('MCPListTools') })]),
+    Type.Intersect([MCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       MCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       MCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('MCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('MCPToolCall') })]),
-    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('CustomToolCall') })]),
+    Type.Intersect([MCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
+    Type.Intersect([CustomToolCallSchema, Type.Object({ type: Type.Literal('custom_tool_call') })]),
     Type.Intersect([
       CustomToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('CustomToolCallOutput') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
   ],
   {
@@ -42478,11 +42376,11 @@ export const UserMessageItemSchema = Type.Object(
         [
           Type.Intersect([
             UserMessageInputTextSchema,
-            Type.Object({ type: Type.Literal('UserMessageInputText') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             UserMessageQuotedTextSchema,
-            Type.Object({ type: Type.Literal('UserMessageQuotedText') }),
+            Type.Object({ type: Type.Literal('quoted_text') }),
           ]),
         ],
         { description: 'Content blocks that comprise a user message.' },
@@ -42571,14 +42469,8 @@ export const ResponseOutputTextSchema = Type.Object(
     annotations: Type.Array(
       Type.Union(
         [
-          Type.Intersect([
-            FileAnnotationSchema,
-            Type.Object({ type: Type.Literal('FileAnnotation') }),
-          ]),
-          Type.Intersect([
-            UrlAnnotationSchema,
-            Type.Object({ type: Type.Literal('UrlAnnotation') }),
-          ]),
+          Type.Intersect([FileAnnotationSchema, Type.Object({ type: Type.Literal('file') })]),
+          Type.Intersect([UrlAnnotationSchema, Type.Object({ type: Type.Literal('url') })]),
         ],
         { description: 'Annotation object describing a cited source.' },
       ),
@@ -42793,21 +42685,27 @@ export type TaskGroupItem = Static<typeof TaskGroupItemSchema>
 
 export const ThreadItemSchema = Type.Union(
   [
-    Type.Intersect([UserMessageItemSchema, Type.Object({ type: Type.Literal('UserMessageItem') })]),
+    Type.Intersect([
+      UserMessageItemSchema,
+      Type.Object({ type: Type.Literal('chatkit.user_message') }),
+    ]),
     Type.Intersect([
       AssistantMessageItemSchema,
-      Type.Object({ type: Type.Literal('AssistantMessageItem') }),
+      Type.Object({ type: Type.Literal('chatkit.assistant_message') }),
     ]),
     Type.Intersect([
       WidgetMessageItemSchema,
-      Type.Object({ type: Type.Literal('WidgetMessageItem') }),
+      Type.Object({ type: Type.Literal('chatkit.widget') }),
     ]),
     Type.Intersect([
       ClientToolCallItemSchema,
-      Type.Object({ type: Type.Literal('ClientToolCallItem') }),
+      Type.Object({ type: Type.Literal('chatkit.client_tool_call') }),
     ]),
-    Type.Intersect([TaskItemSchema, Type.Object({ type: Type.Literal('TaskItem') })]),
-    Type.Intersect([TaskGroupItemSchema, Type.Object({ type: Type.Literal('TaskGroupItem') })]),
+    Type.Intersect([TaskItemSchema, Type.Object({ type: Type.Literal('chatkit.task') })]),
+    Type.Intersect([
+      TaskGroupItemSchema,
+      Type.Object({ type: Type.Literal('chatkit.task_group') }),
+    ]),
   ],
   { ref: 'ThreadItem' },
 )
@@ -42921,9 +42819,9 @@ export const ThreadResourceSchema = Type.Object(
     ]),
     status: Type.Union(
       [
-        Type.Intersect([ActiveStatusSchema, Type.Object({ type: Type.Literal('ActiveStatus') })]),
-        Type.Intersect([LockedStatusSchema, Type.Object({ type: Type.Literal('LockedStatus') })]),
-        Type.Intersect([ClosedStatusSchema, Type.Object({ type: Type.Literal('ClosedStatus') })]),
+        Type.Intersect([ActiveStatusSchema, Type.Object({ type: Type.Literal('active') })]),
+        Type.Intersect([LockedStatusSchema, Type.Object({ type: Type.Literal('locked') })]),
+        Type.Intersect([ClosedStatusSchema, Type.Object({ type: Type.Literal('closed') })]),
       ],
       {
         description:
@@ -54820,18 +54718,12 @@ export type BetaInputFileContent = Static<typeof BetaInputFileContentSchema>
 
 export const BetaInputContentSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaInputTextContentSchema,
-      Type.Object({ type: Type.Literal('BetaInputTextContent') }),
-    ]),
+    Type.Intersect([BetaInputTextContentSchema, Type.Object({ type: Type.Literal('input_text') })]),
     Type.Intersect([
       BetaInputImageContentSchema,
-      Type.Object({ type: Type.Literal('BetaInputImageContent') }),
+      Type.Object({ type: Type.Literal('input_image') }),
     ]),
-    Type.Intersect([
-      BetaInputFileContentSchema,
-      Type.Object({ type: Type.Literal('BetaInputFileContent') }),
-    ]),
+    Type.Intersect([BetaInputFileContentSchema, Type.Object({ type: Type.Literal('input_file') })]),
   ],
   { ref: 'BetaInputContent' },
 )
@@ -55031,17 +54923,17 @@ export const BetaAnnotationSchema = Type.Union(
   [
     Type.Intersect([
       BetaFileCitationBodySchema,
-      Type.Object({ type: Type.Literal('BetaFileCitationBody') }),
+      Type.Object({ type: Type.Literal('file_citation') }),
     ]),
     Type.Intersect([
       BetaUrlCitationBodySchema,
-      Type.Object({ type: Type.Literal('BetaUrlCitationBody') }),
+      Type.Object({ type: Type.Literal('url_citation') }),
     ]),
     Type.Intersect([
       BetaContainerFileCitationBodySchema,
-      Type.Object({ type: Type.Literal('BetaContainerFileCitationBody') }),
+      Type.Object({ type: Type.Literal('container_file_citation') }),
     ]),
-    Type.Intersect([BetaFilePathSchema, Type.Object({ type: Type.Literal('BetaFilePath') })]),
+    Type.Intersect([BetaFilePathSchema, Type.Object({ type: Type.Literal('file_path') })]),
   ],
   { ref: 'BetaAnnotation', description: 'An annotation that applies to a span of output text.' },
 )
@@ -55105,12 +54997,9 @@ export const BetaOutputMessageContentSchema = Type.Union(
   [
     Type.Intersect([
       BetaOutputTextContentSchema,
-      Type.Object({ type: Type.Literal('BetaOutputTextContent') }),
+      Type.Object({ type: Type.Literal('output_text') }),
     ]),
-    Type.Intersect([
-      BetaRefusalContentSchema,
-      Type.Object({ type: Type.Literal('BetaRefusalContent') }),
-    ]),
+    Type.Intersect([BetaRefusalContentSchema, Type.Object({ type: Type.Literal('refusal') })]),
   ],
   { ref: 'BetaOutputMessageContent' },
 )
@@ -55204,6 +55093,8 @@ export const BetaFileSearchToolCallSchema = Type.Object(
             attributes: Type.Optional(BetaVectorStoreFileAttributesSchema),
             score: Type.Optional(
               Type.Number({
+                minimum: -3.4028234663852886e38,
+                maximum: 3.4028234663852886e38,
                 description: 'The relevance score of the file - a value between 0 and 1.\n',
               }),
             ),
@@ -55437,24 +55328,18 @@ export type BetaWaitParam = Static<typeof BetaWaitParamSchema>
 
 export const BetaComputerActionSchema = Type.Union(
   [
-    Type.Intersect([BetaClickParamSchema, Type.Object({ type: Type.Literal('BetaClickParam') })]),
+    Type.Intersect([BetaClickParamSchema, Type.Object({ type: Type.Literal('click') })]),
     Type.Intersect([
       BetaDoubleClickActionSchema,
-      Type.Object({ type: Type.Literal('BetaDoubleClickAction') }),
+      Type.Object({ type: Type.Literal('double_click') }),
     ]),
-    Type.Intersect([BetaDragParamSchema, Type.Object({ type: Type.Literal('BetaDragParam') })]),
-    Type.Intersect([
-      BetaKeyPressActionSchema,
-      Type.Object({ type: Type.Literal('BetaKeyPressAction') }),
-    ]),
-    Type.Intersect([BetaMoveParamSchema, Type.Object({ type: Type.Literal('BetaMoveParam') })]),
-    Type.Intersect([
-      BetaScreenshotParamSchema,
-      Type.Object({ type: Type.Literal('BetaScreenshotParam') }),
-    ]),
-    Type.Intersect([BetaScrollParamSchema, Type.Object({ type: Type.Literal('BetaScrollParam') })]),
-    Type.Intersect([BetaTypeParamSchema, Type.Object({ type: Type.Literal('BetaTypeParam') })]),
-    Type.Intersect([BetaWaitParamSchema, Type.Object({ type: Type.Literal('BetaWaitParam') })]),
+    Type.Intersect([BetaDragParamSchema, Type.Object({ type: Type.Literal('drag') })]),
+    Type.Intersect([BetaKeyPressActionSchema, Type.Object({ type: Type.Literal('keypress') })]),
+    Type.Intersect([BetaMoveParamSchema, Type.Object({ type: Type.Literal('move') })]),
+    Type.Intersect([BetaScreenshotParamSchema, Type.Object({ type: Type.Literal('screenshot') })]),
+    Type.Intersect([BetaScrollParamSchema, Type.Object({ type: Type.Literal('scroll') })]),
+    Type.Intersect([BetaTypeParamSchema, Type.Object({ type: Type.Literal('type') })]),
+    Type.Intersect([BetaWaitParamSchema, Type.Object({ type: Type.Literal('wait') })]),
   ],
   { ref: 'BetaComputerAction' },
 )
@@ -55711,15 +55596,15 @@ export const BetaWebSearchToolCallSchema = Type.Object(
         [
           Type.Intersect([
             BetaWebSearchActionSearchSchema,
-            Type.Object({ type: Type.Literal('BetaWebSearchActionSearch') }),
+            Type.Object({ type: Type.Literal('search') }),
           ]),
           Type.Intersect([
             BetaWebSearchActionOpenPageSchema,
-            Type.Object({ type: Type.Literal('BetaWebSearchActionOpenPage') }),
+            Type.Object({ type: Type.Literal('open_page') }),
           ]),
           Type.Intersect([
             BetaWebSearchActionFindSchema,
-            Type.Object({ type: Type.Literal('BetaWebSearchActionFind') }),
+            Type.Object({ type: Type.Literal('find_in_page') }),
           ]),
         ],
         {
@@ -55759,13 +55644,10 @@ export type BetaProgramToolCallCaller = Static<typeof BetaProgramToolCallCallerS
 
 export const BetaToolCallCallerSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaDirectToolCallCallerSchema,
-      Type.Object({ type: Type.Literal('BetaDirectToolCallCaller') }),
-    ]),
+    Type.Intersect([BetaDirectToolCallCallerSchema, Type.Object({ type: Type.Literal('direct') })]),
     Type.Intersect([
       BetaProgramToolCallCallerSchema,
-      Type.Object({ type: Type.Literal('BetaProgramToolCallCaller') }),
+      Type.Object({ type: Type.Literal('program') }),
     ]),
   ],
   { ref: 'BetaToolCallCaller', description: 'The execution context that produced this tool call.' },
@@ -56001,11 +55883,11 @@ export const BetaToolCallCallerParamSchema = Type.Union(
   [
     Type.Intersect([
       BetaDirectToolCallCallerParamSchema,
-      Type.Object({ type: Type.Literal('BetaDirectToolCallCallerParam') }),
+      Type.Object({ type: Type.Literal('direct') }),
     ]),
     Type.Intersect([
       BetaProgramToolCallCallerParamSchema,
-      Type.Object({ type: Type.Literal('BetaProgramToolCallCallerParam') }),
+      Type.Object({ type: Type.Literal('program') }),
     ]),
   ],
   {
@@ -56056,15 +55938,15 @@ export const BetaFunctionCallOutputItemParamSchema = Type.Object(
             [
               Type.Intersect([
                 BetaInputTextContentParamSchema,
-                Type.Object({ type: Type.Literal('BetaInputTextContentParam') }),
+                Type.Object({ type: Type.Literal('input_text') }),
               ]),
               Type.Intersect([
                 BetaInputImageContentParamAutoParamSchema,
-                Type.Object({ type: Type.Literal('BetaInputImageContentParamAutoParam') }),
+                Type.Object({ type: Type.Literal('input_image') }),
               ]),
               Type.Intersect([
                 BetaInputFileContentParamSchema,
-                Type.Object({ type: Type.Literal('BetaInputFileContentParam') }),
+                Type.Object({ type: Type.Literal('input_file') }),
               ]),
             ],
             { description: 'A piece of message content, such as text, an image, or a file.' },
@@ -56153,15 +56035,15 @@ export const BetaAgentMessageItemParamSchema = Type.Object(
         [
           Type.Intersect([
             BetaInputTextContentParamSchema,
-            Type.Object({ type: Type.Literal('BetaInputTextContentParam') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             BetaInputImageContentParamAutoParamSchema,
-            Type.Object({ type: Type.Literal('BetaInputImageContentParamAutoParam') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             BetaEncryptedContentParamSchema,
-            Type.Object({ type: Type.Literal('BetaEncryptedContentParam') }),
+            Type.Object({ type: Type.Literal('encrypted_content') }),
           ]),
         ],
         { description: 'A plaintext, image, or encrypted agent message content part.' },
@@ -56299,15 +56181,15 @@ export const BetaOutputTextContentParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             BetaFileCitationParamSchema,
-            Type.Object({ type: Type.Literal('BetaFileCitationParam') }),
+            Type.Object({ type: Type.Literal('file_citation') }),
           ]),
           Type.Intersect([
             BetaUrlCitationParamSchema,
-            Type.Object({ type: Type.Literal('BetaUrlCitationParam') }),
+            Type.Object({ type: Type.Literal('url_citation') }),
           ]),
           Type.Intersect([
             BetaContainerFileCitationParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerFileCitationParam') }),
+            Type.Object({ type: Type.Literal('container_file_citation') }),
           ]),
         ]),
         { description: 'Citations associated with the text content.' },
@@ -56565,11 +56447,22 @@ export const BetaCompoundFilterSchema = Type.Cyclic(
           Type.Union([
             Type.Intersect([
               BetaComparisonFilterSchema,
-              Type.Object({ type: Type.Literal('BetaComparisonFilter') }),
+              Type.Object({
+                type: Type.Union([
+                  Type.Literal('eq'),
+                  Type.Literal('ne'),
+                  Type.Literal('gt'),
+                  Type.Literal('gte'),
+                  Type.Literal('lt'),
+                  Type.Literal('lte'),
+                  Type.Literal('in'),
+                  Type.Literal('nin'),
+                ]),
+              }),
             ]),
             Type.Intersect([
               Type.Ref('BetaCompoundFilterSchema'),
-              Type.Object({ type: Type.Literal('BetaCompoundFilter') }),
+              Type.Object({ type: Type.Union([Type.Literal('and'), Type.Literal('or')]) }),
             ]),
           ]),
           {
@@ -57015,11 +56908,11 @@ export const BetaAutoCodeInterpreterToolParamSchema = Type.Object(
         [
           Type.Intersect([
             BetaContainerNetworkPolicyDisabledParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerNetworkPolicyDisabledParam') }),
+            Type.Object({ type: Type.Literal('disabled') }),
           ]),
           Type.Intersect([
             BetaContainerNetworkPolicyAllowlistParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerNetworkPolicyAllowlistParam') }),
+            Type.Object({ type: Type.Literal('allowlist') }),
           ]),
         ],
         { description: 'Network access policy for the container.' },
@@ -57396,11 +57289,11 @@ export const BetaContainerAutoParamSchema = Type.Object(
         [
           Type.Intersect([
             BetaContainerNetworkPolicyDisabledParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerNetworkPolicyDisabledParam') }),
+            Type.Object({ type: Type.Literal('disabled') }),
           ]),
           Type.Intersect([
             BetaContainerNetworkPolicyAllowlistParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerNetworkPolicyAllowlistParam') }),
+            Type.Object({ type: Type.Literal('allowlist') }),
           ]),
         ],
         { description: 'Network access policy for the container.' },
@@ -57411,11 +57304,11 @@ export const BetaContainerAutoParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             BetaSkillReferenceParamSchema,
-            Type.Object({ type: Type.Literal('BetaSkillReferenceParam') }),
+            Type.Object({ type: Type.Literal('skill_reference') }),
           ]),
           Type.Intersect([
             BetaInlineSkillParamSchema,
-            Type.Object({ type: Type.Literal('BetaInlineSkillParam') }),
+            Type.Object({ type: Type.Literal('inline') }),
           ]),
         ]),
         {
@@ -57490,15 +57383,15 @@ export const BetaFunctionShellToolParamSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             BetaContainerAutoParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerAutoParam') }),
+            Type.Object({ type: Type.Literal('container_auto') }),
           ]),
           Type.Intersect([
             BetaLocalEnvironmentParamSchema,
-            Type.Object({ type: Type.Literal('BetaLocalEnvironmentParam') }),
+            Type.Object({ type: Type.Literal('local') }),
           ]),
           Type.Intersect([
             BetaContainerReferenceParamSchema,
-            Type.Object({ type: Type.Literal('BetaContainerReferenceParam') }),
+            Type.Object({ type: Type.Literal('container_reference') }),
           ]),
         ]),
         Type.Null(),
@@ -57585,11 +57478,11 @@ export const BetaCustomToolParamSchema = Type.Object(
         [
           Type.Intersect([
             BetaCustomTextFormatParamSchema,
-            Type.Object({ type: Type.Literal('BetaCustomTextFormatParam') }),
+            Type.Object({ type: Type.Literal('text') }),
           ]),
           Type.Intersect([
             BetaCustomGrammarFormatParamSchema,
-            Type.Object({ type: Type.Literal('BetaCustomGrammarFormatParam') }),
+            Type.Object({ type: Type.Literal('grammar') }),
           ]),
         ],
         { description: 'The input format for the custom tool. Default is unconstrained text.' },
@@ -57694,11 +57587,11 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = Type.Object(
         [
           Type.Intersect([
             BetaToolSearchOutputFunctionToolParamSchema,
-            Type.Object({ type: Type.Literal('BetaToolSearchOutputFunctionToolParam') }),
+            Type.Object({ type: Type.Literal('function') }),
           ]),
           Type.Intersect([
             BetaCustomToolParamSchema,
-            Type.Object({ type: Type.Literal('BetaCustomToolParam') }),
+            Type.Object({ type: Type.Literal('custom') }),
           ]),
         ],
         { description: 'A function or custom tool loaded into a namespace by tool search.' },
@@ -57858,66 +57751,61 @@ export type BetaApplyPatchToolParam = Static<typeof BetaApplyPatchToolParamSchem
 
 export const BetaToolSearchOutputToolSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaFunctionToolSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionTool') }),
-    ]),
-    Type.Intersect([
-      BetaFileSearchToolSchema,
-      Type.Object({ type: Type.Literal('BetaFileSearchTool') }),
-    ]),
-    Type.Intersect([
-      BetaComputerToolSchema,
-      Type.Object({ type: Type.Literal('BetaComputerTool') }),
-    ]),
+    Type.Intersect([BetaFunctionToolSchema, Type.Object({ type: Type.Literal('function') })]),
+    Type.Intersect([BetaFileSearchToolSchema, Type.Object({ type: Type.Literal('file_search') })]),
+    Type.Intersect([BetaComputerToolSchema, Type.Object({ type: Type.Literal('computer') })]),
     Type.Intersect([
       BetaComputerUsePreviewToolSchema,
-      Type.Object({ type: Type.Literal('BetaComputerUsePreviewTool') }),
+      Type.Object({ type: Type.Literal('computer_use_preview') }),
     ]),
     Type.Intersect([
       BetaWebSearchToolSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchTool') }),
+      Type.Object({
+        type: Type.Union([Type.Literal('web_search'), Type.Literal('web_search_2025_08_26')]),
+      }),
     ]),
-    Type.Intersect([BetaMCPToolSchema, Type.Object({ type: Type.Literal('BetaMCPTool') })]),
+    Type.Intersect([BetaMCPToolSchema, Type.Object({ type: Type.Literal('mcp') })]),
     Type.Intersect([
       BetaCodeInterpreterToolSchema,
-      Type.Object({ type: Type.Literal('BetaCodeInterpreterTool') }),
+      Type.Object({ type: Type.Literal('code_interpreter') }),
     ]),
     Type.Intersect([
       BetaProgrammaticToolCallingParamSchema,
-      Type.Object({ type: Type.Literal('BetaProgrammaticToolCallingParam') }),
+      Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
     ]),
     Type.Intersect([
       BetaImageGenToolSchema,
-      Type.Object({ type: Type.Literal('BetaImageGenTool') }),
+      Type.Object({ type: Type.Literal('image_generation') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolParam') }),
+      Type.Object({ type: Type.Literal('local_shell') }),
     ]),
     Type.Intersect([
       BetaFunctionShellToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellToolParam') }),
+      Type.Object({ type: Type.Literal('shell') }),
     ]),
-    Type.Intersect([
-      BetaCustomToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolParam') }),
-    ]),
+    Type.Intersect([BetaCustomToolParamSchema, Type.Object({ type: Type.Literal('custom') })]),
     Type.Intersect([
       BetaToolSearchOutputNamespaceToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchOutputNamespaceToolParam') }),
+      Type.Object({ type: Type.Literal('namespace') }),
     ]),
     Type.Intersect([
       BetaToolSearchToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchToolParam') }),
+      Type.Object({ type: Type.Literal('tool_search') }),
     ]),
     Type.Intersect([
       BetaWebSearchPreviewToolSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchPreviewTool') }),
+      Type.Object({
+        type: Type.Union([
+          Type.Literal('web_search_preview'),
+          Type.Literal('web_search_preview_2025_03_11'),
+        ]),
+      }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolParam') }),
+      Type.Object({ type: Type.Literal('apply_patch') }),
     ]),
   ],
   {
@@ -58035,11 +57923,11 @@ export const BetaNamespaceToolParamSchema = Type.Object(
         [
           Type.Intersect([
             BetaFunctionToolParamSchema,
-            Type.Object({ type: Type.Literal('BetaFunctionToolParam') }),
+            Type.Object({ type: Type.Literal('function') }),
           ]),
           Type.Intersect([
             BetaCustomToolParamSchema,
-            Type.Object({ type: Type.Literal('BetaCustomToolParam') }),
+            Type.Object({ type: Type.Literal('custom') }),
           ]),
         ],
         { description: 'A function or custom tool that belongs to a namespace.' },
@@ -58057,66 +57945,61 @@ export type BetaNamespaceToolParam = Static<typeof BetaNamespaceToolParamSchema>
 
 export const BetaToolSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaFunctionToolSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionTool') }),
-    ]),
-    Type.Intersect([
-      BetaFileSearchToolSchema,
-      Type.Object({ type: Type.Literal('BetaFileSearchTool') }),
-    ]),
-    Type.Intersect([
-      BetaComputerToolSchema,
-      Type.Object({ type: Type.Literal('BetaComputerTool') }),
-    ]),
+    Type.Intersect([BetaFunctionToolSchema, Type.Object({ type: Type.Literal('function') })]),
+    Type.Intersect([BetaFileSearchToolSchema, Type.Object({ type: Type.Literal('file_search') })]),
+    Type.Intersect([BetaComputerToolSchema, Type.Object({ type: Type.Literal('computer') })]),
     Type.Intersect([
       BetaComputerUsePreviewToolSchema,
-      Type.Object({ type: Type.Literal('BetaComputerUsePreviewTool') }),
+      Type.Object({ type: Type.Literal('computer_use_preview') }),
     ]),
     Type.Intersect([
       BetaWebSearchToolSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchTool') }),
+      Type.Object({
+        type: Type.Union([Type.Literal('web_search'), Type.Literal('web_search_2025_08_26')]),
+      }),
     ]),
-    Type.Intersect([BetaMCPToolSchema, Type.Object({ type: Type.Literal('BetaMCPTool') })]),
+    Type.Intersect([BetaMCPToolSchema, Type.Object({ type: Type.Literal('mcp') })]),
     Type.Intersect([
       BetaCodeInterpreterToolSchema,
-      Type.Object({ type: Type.Literal('BetaCodeInterpreterTool') }),
+      Type.Object({ type: Type.Literal('code_interpreter') }),
     ]),
     Type.Intersect([
       BetaProgrammaticToolCallingParamSchema,
-      Type.Object({ type: Type.Literal('BetaProgrammaticToolCallingParam') }),
+      Type.Object({ type: Type.Literal('programmatic_tool_calling') }),
     ]),
     Type.Intersect([
       BetaImageGenToolSchema,
-      Type.Object({ type: Type.Literal('BetaImageGenTool') }),
+      Type.Object({ type: Type.Literal('image_generation') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolParam') }),
+      Type.Object({ type: Type.Literal('local_shell') }),
     ]),
     Type.Intersect([
       BetaFunctionShellToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellToolParam') }),
+      Type.Object({ type: Type.Literal('shell') }),
     ]),
-    Type.Intersect([
-      BetaCustomToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolParam') }),
-    ]),
+    Type.Intersect([BetaCustomToolParamSchema, Type.Object({ type: Type.Literal('custom') })]),
     Type.Intersect([
       BetaNamespaceToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaNamespaceToolParam') }),
+      Type.Object({ type: Type.Literal('namespace') }),
     ]),
     Type.Intersect([
       BetaToolSearchToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchToolParam') }),
+      Type.Object({ type: Type.Literal('tool_search') }),
     ]),
     Type.Intersect([
       BetaWebSearchPreviewToolSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchPreviewTool') }),
+      Type.Object({
+        type: Type.Union([
+          Type.Literal('web_search_preview'),
+          Type.Literal('web_search_preview_2025_03_11'),
+        ]),
+      }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolParam') }),
+      Type.Object({ type: Type.Literal('apply_patch') }),
     ]),
   ],
   { ref: 'BetaTool', description: 'A tool that can be used to generate a response.\n' },
@@ -58277,11 +58160,11 @@ export const BetaResponseConfigurationUpdateItemParamSchema = Type.Object(
             [
               Type.Intersect([
                 BetaResponseFormatTextSchema,
-                Type.Object({ type: Type.Literal('BetaResponseFormatText') }),
+                Type.Object({ type: Type.Literal('text') }),
               ]),
               Type.Intersect([
                 BetaTextResponseFormatJsonSchemaSchema,
-                Type.Object({ type: Type.Literal('BetaTextResponseFormatJsonSchema') }),
+                Type.Object({ type: Type.Literal('json_schema') }),
               ]),
             ],
             {
@@ -58626,11 +58509,11 @@ export const BetaCodeInterpreterToolCallSchema = Type.Object(
         Type.Union([
           Type.Intersect([
             BetaCodeInterpreterOutputLogsSchema,
-            Type.Object({ type: Type.Literal('BetaCodeInterpreterOutputLogs') }),
+            Type.Object({ type: Type.Literal('logs') }),
           ]),
           Type.Intersect([
             BetaCodeInterpreterOutputImageSchema,
-            Type.Object({ type: Type.Literal('BetaCodeInterpreterOutputImage') }),
+            Type.Object({ type: Type.Literal('image') }),
           ]),
         ]),
         {
@@ -58821,11 +58704,11 @@ export const BetaFunctionShellCallItemParamSchema = Type.Object(
           [
             Type.Intersect([
               BetaLocalEnvironmentParamSchema,
-              Type.Object({ type: Type.Literal('BetaLocalEnvironmentParam') }),
+              Type.Object({ type: Type.Literal('local') }),
             ]),
             Type.Intersect([
               BetaContainerReferenceParamSchema,
-              Type.Object({ type: Type.Literal('BetaContainerReferenceParam') }),
+              Type.Object({ type: Type.Literal('container_reference') }),
             ]),
           ],
           { description: 'The environment to execute the shell commands in.' },
@@ -58882,11 +58765,11 @@ export const BetaFunctionShellCallOutputOutcomeParamSchema = Type.Union(
   [
     Type.Intersect([
       BetaFunctionShellCallOutputTimeoutOutcomeParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallOutputTimeoutOutcomeParam') }),
+      Type.Object({ type: Type.Literal('timeout') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallOutputExitOutcomeParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallOutputExitOutcomeParam') }),
+      Type.Object({ type: Type.Literal('exit') }),
     ]),
   ],
   {
@@ -59062,15 +58945,15 @@ export const BetaApplyPatchOperationParamSchema = Type.Union(
   [
     Type.Intersect([
       BetaApplyPatchCreateFileOperationParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchCreateFileOperationParam') }),
+      Type.Object({ type: Type.Literal('create_file') }),
     ]),
     Type.Intersect([
       BetaApplyPatchDeleteFileOperationParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchDeleteFileOperationParam') }),
+      Type.Object({ type: Type.Literal('delete_file') }),
     ]),
     Type.Intersect([
       BetaApplyPatchUpdateFileOperationParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchUpdateFileOperationParam') }),
+      Type.Object({ type: Type.Literal('update_file') }),
     ]),
   ],
   {
@@ -59321,13 +59204,13 @@ export const BetaMCPToolCallErrorSchema = Type.Union(
   [
     Type.Intersect([
       BetaMCPProtocolErrorSchema,
-      Type.Object({ type: Type.Literal('BetaMCPProtocolError') }),
+      Type.Object({ type: Type.Literal('mcp_protocol_error') }),
     ]),
     Type.Intersect([
       BetaMCPToolExecutionErrorSchema,
-      Type.Object({ type: Type.Literal('BetaMCPToolExecutionError') }),
+      Type.Object({ type: Type.Literal('mcp_tool_execution_error') }),
     ]),
-    Type.Intersect([BetaHTTPErrorSchema, Type.Object({ type: Type.Literal('BetaHTTPError') })]),
+    Type.Intersect([BetaHTTPErrorSchema, Type.Object({ type: Type.Literal('http_error') })]),
   ],
   { ref: 'BetaMCPToolCallError' },
 )
@@ -59385,18 +59268,12 @@ export type BetaMCPToolCall = Static<typeof BetaMCPToolCallSchema>
 
 export const BetaFunctionAndCustomToolCallOutputSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaInputTextContentSchema,
-      Type.Object({ type: Type.Literal('BetaInputTextContent') }),
-    ]),
+    Type.Intersect([BetaInputTextContentSchema, Type.Object({ type: Type.Literal('input_text') })]),
     Type.Intersect([
       BetaInputImageContentSchema,
-      Type.Object({ type: Type.Literal('BetaInputImageContent') }),
+      Type.Object({ type: Type.Literal('input_image') }),
     ]),
-    Type.Intersect([
-      BetaInputFileContentSchema,
-      Type.Object({ type: Type.Literal('BetaInputFileContent') }),
-    ]),
+    Type.Intersect([BetaInputFileContentSchema, Type.Object({ type: Type.Literal('input_file') })]),
   ],
   { ref: 'BetaFunctionAndCustomToolCallOutput' },
 )
@@ -59492,116 +59369,110 @@ export const BetaItemSchema = Type.Union(
     ]),
     Type.Intersect([
       BetaFileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaComputerToolCall') }),
+      Type.Object({ type: Type.Literal('computer_call') }),
     ]),
     Type.Intersect([
       BetaComputerCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaComputerCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('computer_call_output') }),
     ]),
     Type.Intersect([
       BetaWebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       BetaFunctionToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionToolCall') }),
+      Type.Object({ type: Type.Literal('function_call') }),
     ]),
     Type.Intersect([
       BetaFunctionCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('function_call_output') }),
     ]),
     Type.Intersect([
       BetaAgentMessageItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaAgentMessageItemParam') }),
+      Type.Object({ type: Type.Literal('agent_message') }),
     ]),
     Type.Intersect([
       BetaMultiAgentCallItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCallItemParam') }),
+      Type.Object({ type: Type.Literal('multi_agent_call') }),
     ]),
     Type.Intersect([
       BetaMultiAgentCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('multi_agent_call_output') }),
     ]),
     Type.Intersect([
       BetaToolSearchCallItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchCallItemParam') }),
+      Type.Object({ type: Type.Literal('tool_search_call') }),
     ]),
     Type.Intersect([
       BetaToolSearchOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchOutputItemParam') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
     Type.Intersect([
       BetaAdditionalToolsItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaAdditionalToolsItemParam') }),
+      Type.Object({ type: Type.Literal('additional_tools') }),
     ]),
     Type.Intersect([
       BetaResponseConfigurationUpdateItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaResponseConfigurationUpdateItemParam') }),
+      Type.Object({ type: Type.Literal('configuration_update') }),
     ]),
-    Type.Intersect([
-      BetaReasoningItemSchema,
-      Type.Object({ type: Type.Literal('BetaReasoningItem') }),
-    ]),
+    Type.Intersect([BetaReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
     Type.Intersect([
       BetaCompactionSummaryItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaCompactionSummaryItemParam') }),
+      Type.Object({ type: Type.Literal('compaction') }),
     ]),
     Type.Intersect([
       BetaImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       BetaCodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallItemParam') }),
+      Type.Object({ type: Type.Literal('shell_call') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCallItemParam') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCallOutputItemParam') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([
-      BetaMCPListToolsSchema,
-      Type.Object({ type: Type.Literal('BetaMCPListTools') }),
-    ]),
+    Type.Intersect([BetaMCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       BetaMCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       BetaMCPApprovalResponseSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalResponse') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('BetaMCPToolCall') })]),
+    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
     Type.Intersect([
       BetaCustomToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolCallOutput') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
     Type.Intersect([
       BetaCustomToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolCall') }),
+      Type.Object({ type: Type.Literal('custom_tool_call') }),
     ]),
   ],
   { ref: 'BetaItem', description: 'Content item used to generate a response.\n' },
@@ -59727,26 +59598,20 @@ export type BetaProgramOutputItemParam = Static<typeof BetaProgramOutputItemPara
 
 export const BetaInputItemSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaEasyInputMessageSchema,
-      Type.Object({ type: Type.Literal('BetaEasyInputMessage') }),
-    ]),
+    Type.Intersect([BetaEasyInputMessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([BetaItemSchema, Type.Object({ type: Type.Literal('BetaItem') })]),
     Type.Intersect([
       BetaCompactionTriggerItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaCompactionTriggerItemParam') }),
+      Type.Object({ type: Type.Literal('compaction_trigger') }),
     ]),
     Type.Intersect([
       BetaItemReferenceParamSchema,
       Type.Object({ type: Type.Literal('BetaItemReferenceParam') }),
     ]),
-    Type.Intersect([
-      BetaProgramItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaProgramItemParam') }),
-    ]),
+    Type.Intersect([BetaProgramItemParamSchema, Type.Object({ type: Type.Literal('program') })]),
     Type.Intersect([
       BetaProgramOutputItemParamSchema,
-      Type.Object({ type: Type.Literal('BetaProgramOutputItemParam') }),
+      Type.Object({ type: Type.Literal('program_output') }),
     ]),
   ],
   { ref: 'BetaInputItem' },
@@ -59771,17 +59636,14 @@ export type BetaResponseFormatJsonObject = Static<typeof BetaResponseFormatJsonO
 
 export const BetaTextResponseFormatConfigurationSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaResponseFormatTextSchema,
-      Type.Object({ type: Type.Literal('BetaResponseFormatText') }),
-    ]),
+    Type.Intersect([BetaResponseFormatTextSchema, Type.Object({ type: Type.Literal('text') })]),
     Type.Intersect([
       BetaTextResponseFormatJsonSchemaSchema,
-      Type.Object({ type: Type.Literal('BetaTextResponseFormatJsonSchema') }),
+      Type.Object({ type: Type.Literal('json_schema') }),
     ]),
     Type.Intersect([
       BetaResponseFormatJsonObjectSchema,
-      Type.Object({ type: Type.Literal('BetaResponseFormatJsonObject') }),
+      Type.Object({ type: Type.Literal('json_object') }),
     ]),
   ],
   {
@@ -60789,43 +60651,40 @@ export const BetaAgentMessageSchema = Type.Object(
         [
           Type.Intersect([
             BetaInputTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaInputTextContent') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             BetaOutputTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaOutputTextContent') }),
+            Type.Object({ type: Type.Literal('output_text') }),
           ]),
-          Type.Intersect([
-            BetaTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaTextContent') }),
-          ]),
+          Type.Intersect([BetaTextContentSchema, Type.Object({ type: Type.Literal('text') })]),
           Type.Intersect([
             BetaSummaryTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaSummaryTextContent') }),
+            Type.Object({ type: Type.Literal('summary_text') }),
           ]),
           Type.Intersect([
             BetaReasoningTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaReasoningTextContent') }),
+            Type.Object({ type: Type.Literal('reasoning_text') }),
           ]),
           Type.Intersect([
             BetaRefusalContentSchema,
-            Type.Object({ type: Type.Literal('BetaRefusalContent') }),
+            Type.Object({ type: Type.Literal('refusal') }),
           ]),
           Type.Intersect([
             BetaInputImageContentSchema,
-            Type.Object({ type: Type.Literal('BetaInputImageContent') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             BetaComputerScreenshotContentSchema,
-            Type.Object({ type: Type.Literal('BetaComputerScreenshotContent') }),
+            Type.Object({ type: Type.Literal('computer_screenshot') }),
           ]),
           Type.Intersect([
             BetaInputFileContentSchema,
-            Type.Object({ type: Type.Literal('BetaInputFileContent') }),
+            Type.Object({ type: Type.Literal('input_file') }),
           ]),
           Type.Intersect([
             BetaEncryptedContentSchema,
-            Type.Object({ type: Type.Literal('BetaEncryptedContent') }),
+            Type.Object({ type: Type.Literal('encrypted_content') }),
           ]),
         ],
         { description: 'A content part that makes up an input or output item.' },
@@ -61010,11 +60869,11 @@ export const BetaResponseConfigurationUpdateSchema = Type.Object(
             [
               Type.Intersect([
                 BetaResponseFormatTextSchema,
-                Type.Object({ type: Type.Literal('BetaResponseFormatText') }),
+                Type.Object({ type: Type.Literal('text') }),
               ]),
               Type.Intersect([
                 BetaTextResponseFormatJsonSchemaSchema,
-                Type.Object({ type: Type.Literal('BetaTextResponseFormatJsonSchema') }),
+                Type.Object({ type: Type.Literal('json_schema') }),
               ]),
             ],
             {
@@ -61195,11 +61054,11 @@ export const BetaFunctionShellCallSchema = Type.Object(
       Type.Union([
         Type.Intersect([
           BetaLocalEnvironmentResourceSchema,
-          Type.Object({ type: Type.Literal('BetaLocalEnvironmentResource') }),
+          Type.Object({ type: Type.Literal('local') }),
         ]),
         Type.Intersect([
           BetaContainerReferenceResourceSchema,
-          Type.Object({ type: Type.Literal('BetaContainerReferenceResource') }),
+          Type.Object({ type: Type.Literal('container_reference') }),
         ]),
       ]),
       Type.Null(),
@@ -61269,11 +61128,11 @@ export const BetaFunctionShellCallOutputContentSchema = Type.Object(
       [
         Type.Intersect([
           BetaFunctionShellCallOutputTimeoutOutcomeSchema,
-          Type.Object({ type: Type.Literal('BetaFunctionShellCallOutputTimeoutOutcome') }),
+          Type.Object({ type: Type.Literal('timeout') }),
         ]),
         Type.Intersect([
           BetaFunctionShellCallOutputExitOutcomeSchema,
-          Type.Object({ type: Type.Literal('BetaFunctionShellCallOutputExitOutcome') }),
+          Type.Object({ type: Type.Literal('exit') }),
         ]),
       ],
       {
@@ -61426,15 +61285,15 @@ export const BetaApplyPatchToolCallSchema = Type.Object(
       [
         Type.Intersect([
           BetaApplyPatchCreateFileOperationSchema,
-          Type.Object({ type: Type.Literal('BetaApplyPatchCreateFileOperation') }),
+          Type.Object({ type: Type.Literal('create_file') }),
         ]),
         Type.Intersect([
           BetaApplyPatchDeleteFileOperationSchema,
-          Type.Object({ type: Type.Literal('BetaApplyPatchDeleteFileOperation') }),
+          Type.Object({ type: Type.Literal('delete_file') }),
         ]),
         Type.Intersect([
           BetaApplyPatchUpdateFileOperationSchema,
-          Type.Object({ type: Type.Literal('BetaApplyPatchUpdateFileOperation') }),
+          Type.Object({ type: Type.Literal('update_file') }),
         ]),
       ],
       {
@@ -61566,17 +61425,14 @@ export const BetaItemResourceSchema = Type.Union(
       BetaInputMessageResourceSchema,
       Type.Object({ type: Type.Literal('BetaInputMessageResource') }),
     ]),
-    Type.Intersect([
-      BetaOutputMessageSchema,
-      Type.Object({ type: Type.Literal('BetaOutputMessage') }),
-    ]),
+    Type.Intersect([BetaOutputMessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([
       BetaFileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaComputerToolCall') }),
+      Type.Object({ type: Type.Literal('computer_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallOutputResourceSchema,
@@ -61584,7 +61440,7 @@ export const BetaItemResourceSchema = Type.Union(
     ]),
     Type.Intersect([
       BetaWebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       BetaFunctionToolCallResourceSchema,
@@ -61594,92 +61450,80 @@ export const BetaItemResourceSchema = Type.Union(
       BetaFunctionToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('BetaFunctionToolCallOutputResource') }),
     ]),
-    Type.Intersect([
-      BetaAgentMessageSchema,
-      Type.Object({ type: Type.Literal('BetaAgentMessage') }),
-    ]),
+    Type.Intersect([BetaAgentMessageSchema, Type.Object({ type: Type.Literal('agent_message') })]),
     Type.Intersect([
       BetaMultiAgentCallSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCall') }),
+      Type.Object({ type: Type.Literal('multi_agent_call') }),
     ]),
     Type.Intersect([
       BetaMultiAgentCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCallOutput') }),
+      Type.Object({ type: Type.Literal('multi_agent_call_output') }),
     ]),
     Type.Intersect([
       BetaToolSearchCallSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchCall') }),
+      Type.Object({ type: Type.Literal('tool_search_call') }),
     ]),
     Type.Intersect([
       BetaToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
     Type.Intersect([
       BetaAdditionalToolsSchema,
-      Type.Object({ type: Type.Literal('BetaAdditionalTools') }),
+      Type.Object({ type: Type.Literal('additional_tools') }),
     ]),
     Type.Intersect([
       BetaResponseConfigurationUpdateSchema,
-      Type.Object({ type: Type.Literal('BetaResponseConfigurationUpdate') }),
+      Type.Object({ type: Type.Literal('configuration_update') }),
     ]),
-    Type.Intersect([
-      BetaReasoningItemSchema,
-      Type.Object({ type: Type.Literal('BetaReasoningItem') }),
-    ]),
-    Type.Intersect([BetaProgramSchema, Type.Object({ type: Type.Literal('BetaProgram') })]),
+    Type.Intersect([BetaReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([BetaProgramSchema, Type.Object({ type: Type.Literal('program') })]),
     Type.Intersect([
       BetaProgramOutputSchema,
-      Type.Object({ type: Type.Literal('BetaProgramOutput') }),
+      Type.Object({ type: Type.Literal('program_output') }),
     ]),
-    Type.Intersect([
-      BetaCompactionBodySchema,
-      Type.Object({ type: Type.Literal('BetaCompactionBody') }),
-    ]),
+    Type.Intersect([BetaCompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       BetaImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       BetaCodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCall') }),
+      Type.Object({ type: Type.Literal('shell_call') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([
-      BetaMCPListToolsSchema,
-      Type.Object({ type: Type.Literal('BetaMCPListTools') }),
-    ]),
+    Type.Intersect([BetaMCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       BetaMCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       BetaMCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('BetaMCPToolCall') })]),
+    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
     Type.Intersect([
       BetaCustomToolCallResourceSchema,
       Type.Object({ type: Type.Literal('BetaCustomToolCallResource') }),
@@ -61756,43 +61600,40 @@ export const BetaMessageSchema = Type.Object(
         [
           Type.Intersect([
             BetaInputTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaInputTextContent') }),
+            Type.Object({ type: Type.Literal('input_text') }),
           ]),
           Type.Intersect([
             BetaOutputTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaOutputTextContent') }),
+            Type.Object({ type: Type.Literal('output_text') }),
           ]),
-          Type.Intersect([
-            BetaTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaTextContent') }),
-          ]),
+          Type.Intersect([BetaTextContentSchema, Type.Object({ type: Type.Literal('text') })]),
           Type.Intersect([
             BetaSummaryTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaSummaryTextContent') }),
+            Type.Object({ type: Type.Literal('summary_text') }),
           ]),
           Type.Intersect([
             BetaReasoningTextContentSchema,
-            Type.Object({ type: Type.Literal('BetaReasoningTextContent') }),
+            Type.Object({ type: Type.Literal('reasoning_text') }),
           ]),
           Type.Intersect([
             BetaRefusalContentSchema,
-            Type.Object({ type: Type.Literal('BetaRefusalContent') }),
+            Type.Object({ type: Type.Literal('refusal') }),
           ]),
           Type.Intersect([
             BetaInputImageContentSchema,
-            Type.Object({ type: Type.Literal('BetaInputImageContent') }),
+            Type.Object({ type: Type.Literal('input_image') }),
           ]),
           Type.Intersect([
             BetaComputerScreenshotContentSchema,
-            Type.Object({ type: Type.Literal('BetaComputerScreenshotContent') }),
+            Type.Object({ type: Type.Literal('computer_screenshot') }),
           ]),
           Type.Intersect([
             BetaInputFileContentSchema,
-            Type.Object({ type: Type.Literal('BetaInputFileContent') }),
+            Type.Object({ type: Type.Literal('input_file') }),
           ]),
           Type.Intersect([
             BetaEncryptedContentSchema,
-            Type.Object({ type: Type.Literal('BetaEncryptedContent') }),
+            Type.Object({ type: Type.Literal('encrypted_content') }),
           ]),
         ],
         { description: 'A content part that makes up an input or output item.' },
@@ -61808,120 +61649,108 @@ export type BetaMessage = Static<typeof BetaMessageSchema>
 
 export const BetaItemFieldSchema = Type.Union(
   [
-    Type.Intersect([BetaMessageSchema, Type.Object({ type: Type.Literal('BetaMessage') })]),
-    Type.Intersect([BetaProgramSchema, Type.Object({ type: Type.Literal('BetaProgram') })]),
+    Type.Intersect([BetaMessageSchema, Type.Object({ type: Type.Literal('message') })]),
+    Type.Intersect([BetaProgramSchema, Type.Object({ type: Type.Literal('program') })]),
     Type.Intersect([
       BetaProgramOutputSchema,
-      Type.Object({ type: Type.Literal('BetaProgramOutput') }),
+      Type.Object({ type: Type.Literal('program_output') }),
     ]),
     Type.Intersect([
       BetaFunctionToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionToolCall') }),
+      Type.Object({ type: Type.Literal('function_call') }),
     ]),
     Type.Intersect([
       BetaMultiAgentCallSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCall') }),
+      Type.Object({ type: Type.Literal('multi_agent_call') }),
     ]),
     Type.Intersect([
       BetaMultiAgentCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCallOutput') }),
+      Type.Object({ type: Type.Literal('multi_agent_call_output') }),
     ]),
     Type.Intersect([
       BetaToolSearchCallSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchCall') }),
+      Type.Object({ type: Type.Literal('tool_search_call') }),
     ]),
     Type.Intersect([
       BetaToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
     Type.Intersect([
       BetaAdditionalToolsSchema,
-      Type.Object({ type: Type.Literal('BetaAdditionalTools') }),
+      Type.Object({ type: Type.Literal('additional_tools') }),
     ]),
-    Type.Intersect([
-      BetaAgentMessageSchema,
-      Type.Object({ type: Type.Literal('BetaAgentMessage') }),
-    ]),
+    Type.Intersect([BetaAgentMessageSchema, Type.Object({ type: Type.Literal('agent_message') })]),
     Type.Intersect([
       BetaFunctionToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionToolCallOutput') }),
+      Type.Object({ type: Type.Literal('function_call_output') }),
     ]),
     Type.Intersect([
       BetaFileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
     Type.Intersect([
       BetaWebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       BetaImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaComputerToolCall') }),
+      Type.Object({ type: Type.Literal('computer_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('BetaComputerToolCallOutputResource') }),
     ]),
-    Type.Intersect([
-      BetaReasoningItemSchema,
-      Type.Object({ type: Type.Literal('BetaReasoningItem') }),
-    ]),
-    Type.Intersect([
-      BetaCompactionBodySchema,
-      Type.Object({ type: Type.Literal('BetaCompactionBody') }),
-    ]),
+    Type.Intersect([BetaReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([BetaCompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       BetaCodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCall') }),
+      Type.Object({ type: Type.Literal('shell_call') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([
-      BetaMCPListToolsSchema,
-      Type.Object({ type: Type.Literal('BetaMCPListTools') }),
-    ]),
+    Type.Intersect([BetaMCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       BetaMCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       BetaMCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
-    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('BetaMCPToolCall') })]),
+    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
     Type.Intersect([
       BetaCustomToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolCall') }),
+      Type.Object({ type: Type.Literal('custom_tool_call') }),
     ]),
     Type.Intersect([
       BetaCustomToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolCallOutput') }),
+      Type.Object({ type: Type.Literal('custom_tool_call_output') }),
     ]),
   ],
   {
@@ -62428,119 +62257,104 @@ export type BetaReasoningInputTransformation = Static<typeof BetaReasoningInputT
 
 export const BetaOutputItemSchema = Type.Union(
   [
-    Type.Intersect([
-      BetaOutputMessageSchema,
-      Type.Object({ type: Type.Literal('BetaOutputMessage') }),
-    ]),
+    Type.Intersect([BetaOutputMessageSchema, Type.Object({ type: Type.Literal('message') })]),
     Type.Intersect([
       BetaFileSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFileSearchToolCall') }),
+      Type.Object({ type: Type.Literal('file_search_call') }),
     ]),
     Type.Intersect([
       BetaFunctionToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionToolCall') }),
+      Type.Object({ type: Type.Literal('function_call') }),
     ]),
     Type.Intersect([
       BetaFunctionToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('BetaFunctionToolCallOutputResource') }),
     ]),
-    Type.Intersect([
-      BetaAgentMessageSchema,
-      Type.Object({ type: Type.Literal('BetaAgentMessage') }),
-    ]),
+    Type.Intersect([BetaAgentMessageSchema, Type.Object({ type: Type.Literal('agent_message') })]),
     Type.Intersect([
       BetaMultiAgentCallSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCall') }),
+      Type.Object({ type: Type.Literal('multi_agent_call') }),
     ]),
     Type.Intersect([
       BetaMultiAgentCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaMultiAgentCallOutput') }),
+      Type.Object({ type: Type.Literal('multi_agent_call_output') }),
     ]),
     Type.Intersect([
       BetaWebSearchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaWebSearchToolCall') }),
+      Type.Object({ type: Type.Literal('web_search_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaComputerToolCall') }),
+      Type.Object({ type: Type.Literal('computer_call') }),
     ]),
     Type.Intersect([
       BetaComputerToolCallOutputResourceSchema,
       Type.Object({ type: Type.Literal('BetaComputerToolCallOutputResource') }),
     ]),
-    Type.Intersect([
-      BetaReasoningItemSchema,
-      Type.Object({ type: Type.Literal('BetaReasoningItem') }),
-    ]),
-    Type.Intersect([BetaProgramSchema, Type.Object({ type: Type.Literal('BetaProgram') })]),
+    Type.Intersect([BetaReasoningItemSchema, Type.Object({ type: Type.Literal('reasoning') })]),
+    Type.Intersect([BetaProgramSchema, Type.Object({ type: Type.Literal('program') })]),
     Type.Intersect([
       BetaProgramOutputSchema,
-      Type.Object({ type: Type.Literal('BetaProgramOutput') }),
+      Type.Object({ type: Type.Literal('program_output') }),
     ]),
     Type.Intersect([
       BetaToolSearchCallSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchCall') }),
+      Type.Object({ type: Type.Literal('tool_search_call') }),
     ]),
     Type.Intersect([
       BetaToolSearchOutputSchema,
-      Type.Object({ type: Type.Literal('BetaToolSearchOutput') }),
+      Type.Object({ type: Type.Literal('tool_search_output') }),
     ]),
     Type.Intersect([
       BetaAdditionalToolsSchema,
-      Type.Object({ type: Type.Literal('BetaAdditionalTools') }),
+      Type.Object({ type: Type.Literal('additional_tools') }),
     ]),
-    Type.Intersect([
-      BetaCompactionBodySchema,
-      Type.Object({ type: Type.Literal('BetaCompactionBody') }),
-    ]),
+    Type.Intersect([BetaCompactionBodySchema, Type.Object({ type: Type.Literal('compaction') })]),
     Type.Intersect([
       BetaImageGenToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaImageGenToolCall') }),
+      Type.Object({ type: Type.Literal('image_generation_call') }),
     ]),
     Type.Intersect([
       BetaCodeInterpreterToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCodeInterpreterToolCall') }),
+      Type.Object({ type: Type.Literal('code_interpreter_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCall') }),
+      Type.Object({ type: Type.Literal('local_shell_call') }),
     ]),
     Type.Intersect([
       BetaLocalShellToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaLocalShellToolCallOutput') }),
+      Type.Object({ type: Type.Literal('local_shell_call_output') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCall') }),
+      Type.Object({ type: Type.Literal('shell_call') }),
     ]),
     Type.Intersect([
       BetaFunctionShellCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaFunctionShellCallOutput') }),
+      Type.Object({ type: Type.Literal('shell_call_output') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCall') }),
+      Type.Object({ type: Type.Literal('apply_patch_call') }),
     ]),
     Type.Intersect([
       BetaApplyPatchToolCallOutputSchema,
-      Type.Object({ type: Type.Literal('BetaApplyPatchToolCallOutput') }),
+      Type.Object({ type: Type.Literal('apply_patch_call_output') }),
     ]),
-    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('BetaMCPToolCall') })]),
-    Type.Intersect([
-      BetaMCPListToolsSchema,
-      Type.Object({ type: Type.Literal('BetaMCPListTools') }),
-    ]),
+    Type.Intersect([BetaMCPToolCallSchema, Type.Object({ type: Type.Literal('mcp_call') })]),
+    Type.Intersect([BetaMCPListToolsSchema, Type.Object({ type: Type.Literal('mcp_list_tools') })]),
     Type.Intersect([
       BetaMCPApprovalRequestSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalRequest') }),
+      Type.Object({ type: Type.Literal('mcp_approval_request') }),
     ]),
     Type.Intersect([
       BetaMCPApprovalResponseResourceSchema,
-      Type.Object({ type: Type.Literal('BetaMCPApprovalResponseResource') }),
+      Type.Object({ type: Type.Literal('mcp_approval_response') }),
     ]),
     Type.Intersect([
       BetaCustomToolCallSchema,
-      Type.Object({ type: Type.Literal('BetaCustomToolCall') }),
+      Type.Object({ type: Type.Literal('custom_tool_call') }),
     ]),
     Type.Intersect([
       BetaCustomToolCallOutputResourceSchema,
@@ -62735,21 +62549,19 @@ export const BetaPromptCacheDiagnosticsSchema = Type.Union(
   [
     Type.Intersect([
       BetaPromptCacheMissDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('BetaPromptCacheMissDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('cache_miss') }),
     ]),
     Type.Intersect([
       BetaPromptCacheHitDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('BetaPromptCacheHitDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('cache_hit') }),
     ]),
     Type.Intersect([
       BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-      Type.Object({
-        type: Type.Literal('BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody'),
-      }),
+      Type.Object({ type: Type.Literal('comparison_response_not_found') }),
     ]),
     Type.Intersect([
       BetaPromptCacheUnavailableDiagnosticsBodySchema,
-      Type.Object({ type: Type.Literal('BetaPromptCacheUnavailableDiagnosticsBody') }),
+      Type.Object({ type: Type.Literal('unavailable') }),
     ]),
   ],
   {
@@ -62826,11 +62638,11 @@ export const BetaModerationSchema = Type.Object(
       [
         Type.Intersect([
           BetaModerationResultBodySchema,
-          Type.Object({ type: Type.Literal('BetaModerationResultBody') }),
+          Type.Object({ type: Type.Literal('moderation_result') }),
         ]),
         Type.Intersect([
           BetaModerationErrorBodySchema,
-          Type.Object({ type: Type.Literal('BetaModerationErrorBody') }),
+          Type.Object({ type: Type.Literal('error') }),
         ]),
       ],
       { description: 'Moderation for the response input.' },
@@ -62839,11 +62651,11 @@ export const BetaModerationSchema = Type.Object(
       [
         Type.Intersect([
           BetaModerationResultBodySchema,
-          Type.Object({ type: Type.Literal('BetaModerationResultBody') }),
+          Type.Object({ type: Type.Literal('moderation_result') }),
         ]),
         Type.Intersect([
           BetaModerationErrorBodySchema,
-          Type.Object({ type: Type.Literal('BetaModerationErrorBody') }),
+          Type.Object({ type: Type.Literal('error') }),
         ]),
       ],
       { description: 'Moderation for the response output.' },
@@ -64253,15 +64065,12 @@ export const BetaOutputContentSchema = Type.Union(
   [
     Type.Intersect([
       BetaOutputTextContentSchema,
-      Type.Object({ type: Type.Literal('BetaOutputTextContent') }),
+      Type.Object({ type: Type.Literal('output_text') }),
     ]),
-    Type.Intersect([
-      BetaRefusalContentSchema,
-      Type.Object({ type: Type.Literal('BetaRefusalContent') }),
-    ]),
+    Type.Intersect([BetaRefusalContentSchema, Type.Object({ type: Type.Literal('refusal') })]),
     Type.Intersect([
       BetaReasoningTextContentSchema,
-      Type.Object({ type: Type.Literal('BetaReasoningTextContent') }),
+      Type.Object({ type: Type.Literal('reasoning_text') }),
     ]),
   ],
   { ref: 'BetaOutputContent' },
@@ -64778,15 +64587,15 @@ export const BetaUserMessageItemParamSchema = Type.Object(
             [
               Type.Intersect([
                 BetaInputTextContentParamSchema,
-                Type.Object({ type: Type.Literal('BetaInputTextContentParam') }),
+                Type.Object({ type: Type.Literal('input_text') }),
               ]),
               Type.Intersect([
                 BetaInputImageContentParamAutoParamSchema,
-                Type.Object({ type: Type.Literal('BetaInputImageContentParamAutoParam') }),
+                Type.Object({ type: Type.Literal('input_image') }),
               ]),
               Type.Intersect([
                 BetaInputFileContentParamSchema,
-                Type.Object({ type: Type.Literal('BetaInputFileContentParam') }),
+                Type.Object({ type: Type.Literal('input_file') }),
               ]),
             ],
             { description: 'A piece of message content, such as text, an image, or a file.' },

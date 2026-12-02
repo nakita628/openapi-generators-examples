@@ -214,6 +214,13 @@ export const audioHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                description:
+                  'Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`.\n',
+                type: 'array',
+                minItems: 1,
+                items: { type: 'string' },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -229,6 +236,12 @@ export const audioHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                description:
+                  'Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`.\n',
+                type: 'array',
+                items: { type: 'string' },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -253,7 +266,11 @@ export const audioHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),
@@ -283,6 +300,12 @@ export const audioHandler = new Hono()
           v.optional(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                description:
+                  'The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency.\nThis option is not available for `gpt-4o-transcribe-diarize`.\n',
+                type: 'array',
+                items: { type: 'string', enum: ['word', 'segment'] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -293,10 +316,22 @@ export const audioHandler = new Hono()
           v.description(
             'The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency.\nThis option is not available for `gpt-4o-transcribe-diarize`.\n',
           ),
+          v.metadata({ default: ['segment'] }),
         ),
         stream: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description:
+                    'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
+                  type: 'boolean',
+                  default: false,
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -304,17 +339,27 @@ export const audioHandler = new Hono()
                   v.optional(
                     v.pipe(
                       v.string(),
-                      v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                      v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                      v.metadata({
+                        description:
+                          'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
+                        type: 'boolean',
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                      ),
                     ),
                     'false',
                   ),
                   v.description(
                     'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
                   ),
+                  v.metadata({ default: false }),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -323,90 +368,209 @@ export const audioHandler = new Hono()
           ),
         ),
         chunking_strategy: v.optional(
-          v.union([
-            v.pipe(
-              v.union([
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description:
+                    'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+                  anyOf: [
+                    {
+                      type: 'string',
+                      const: 'auto',
+                      default: 'auto',
+                      description:
+                        'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
+                    },
+                    {
+                      type: 'object',
+                      additionalProperties: false,
+                      required: ['type'],
+                      properties: {
+                        type: {
+                          type: 'string',
+                          enum: ['server_vad'],
+                          description:
+                            'Must be set to `server_vad` to enable manual chunking using server side VAD.',
+                        },
+                        prefix_padding_ms: {
+                          type: 'integer',
+                          default: 300,
+                          description:
+                            'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                        },
+                        silence_duration_ms: {
+                          type: 'integer',
+                          default: 200,
+                          description:
+                            'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                        },
+                        threshold: {
+                          type: 'number',
+                          default: 0.5,
+                          description:
+                            'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                        },
+                      },
+                    },
+                  ],
+                },
+                { type: 'null' },
+              ],
+            }),
+            v.union([
+              v.pipe(
                 v.pipe(
-                  v.optional(v.literal('auto'), 'auto'),
-                  v.description(
-                    'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
-                  ),
+                  v.unknown(),
+                  v.metadata({
+                    description:
+                      'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+                    anyOf: [
+                      {
+                        type: 'string',
+                        const: 'auto',
+                        default: 'auto',
+                        description:
+                          'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
+                      },
+                      {
+                        type: 'object',
+                        additionalProperties: false,
+                        required: ['type'],
+                        properties: {
+                          type: {
+                            type: 'string',
+                            enum: ['server_vad'],
+                            description:
+                              'Must be set to `server_vad` to enable manual chunking using server side VAD.',
+                          },
+                          prefix_padding_ms: {
+                            type: 'integer',
+                            default: 300,
+                            description:
+                              'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                          },
+                          silence_duration_ms: {
+                            type: 'integer',
+                            default: 200,
+                            description:
+                              'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                          },
+                          threshold: {
+                            type: 'number',
+                            default: 0.5,
+                            description:
+                              'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                          },
+                        },
+                      },
+                    ],
+                  }),
+                  v.union([
+                    v.pipe(
+                      v.optional(v.literal('auto'), 'auto'),
+                      v.description(
+                        'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
+                      ),
+                    ),
+                    v.strictObject({
+                      type: v.pipe(
+                        v.literal('server_vad'),
+                        v.description(
+                          'Must be set to `server_vad` to enable manual chunking using server side VAD.',
+                        ),
+                      ),
+                      prefix_padding_ms: v.pipe(
+                        v.optional(
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({
+                              type: 'integer',
+                              description:
+                                'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                            }),
+                            v.transform((input) => Number(input)),
+                            v.number(),
+                            v.safeInteger(),
+                          ),
+                          '300',
+                        ),
+                        v.description(
+                          'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                        ),
+                        v.metadata({ default: 300 }),
+                      ),
+                      silence_duration_ms: v.pipe(
+                        v.optional(
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({
+                              type: 'integer',
+                              description:
+                                'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                            }),
+                            v.transform((input) => Number(input)),
+                            v.number(),
+                            v.safeInteger(),
+                          ),
+                          '200',
+                        ),
+                        v.description(
+                          'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                        ),
+                        v.metadata({ default: 200 }),
+                      ),
+                      threshold: v.pipe(
+                        v.optional(
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                            v.metadata({
+                              type: 'number',
+                              description:
+                                'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                            }),
+                            v.transform((input) => Number(input)),
+                            v.number(),
+                            v.finite(),
+                          ),
+                          '0.5',
+                        ),
+                        v.description(
+                          'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                        ),
+                        v.metadata({ default: 0.5 }),
+                      ),
+                    }),
+                  ]),
                 ),
-                v.strictObject({
-                  type: v.pipe(
-                    v.literal('server_vad'),
-                    v.description(
-                      'Must be set to `server_vad` to enable manual chunking using server side VAD.',
-                    ),
-                  ),
-                  prefix_padding_ms: v.pipe(
-                    v.optional(
-                      v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                        v.metadata({ type: 'integer' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.safeInteger(),
-                      ),
-                      '300',
-                    ),
-                    v.description(
-                      'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
-                    ),
-                    v.metadata({ default: 300 }),
-                  ),
-                  silence_duration_ms: v.pipe(
-                    v.optional(
-                      v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                        v.metadata({ type: 'integer' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.safeInteger(),
-                      ),
-                      '200',
-                    ),
-                    v.description(
-                      'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
-                    ),
-                    v.metadata({ default: 200 }),
-                  ),
-                  threshold: v.pipe(
-                    v.optional(
-                      v.pipe(
-                        v.string(),
-                        v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                        v.metadata({ type: 'number' }),
-                        v.transform((input) => Number(input)),
-                        v.number(),
-                        v.finite(),
-                      ),
-                      '0.5',
-                    ),
-                    v.description(
-                      'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
-                    ),
-                    v.metadata({ default: 0.5 }),
-                  ),
-                }),
-              ]),
-              v.description(
-                'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+                v.description(
+                  'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+                ),
               ),
-            ),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
         known_speaker_names: v.optional(
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                description:
+                  'Optional list of speaker names that correspond to the audio samples provided in `known_speaker_references[]`. Each entry should be a short identifier (for example `customer` or `agent`). Up to 4 speakers are supported.\n',
+                type: 'array',
+                maxItems: 4,
+                items: { type: 'string' },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -422,6 +586,13 @@ export const audioHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                description:
+                  'Optional list of audio samples (as [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs)) that contain known speaker references matching `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and can use any of the same input audio formats supported by `file`.\n',
+                type: 'array',
+                maxItems: 4,
+                items: { type: 'string' },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -549,7 +720,11 @@ export const audioHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-              v.metadata({ type: 'number' }),
+              v.metadata({
+                type: 'number',
+                description:
+                  'The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.\n',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.finite(),

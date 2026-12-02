@@ -642,8 +642,12 @@ export const contract = {
             return text === '' ? [] : text.split(',')
           },
           type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'album' | 'artist' | 'playlist' | 'track' | 'show' | 'episode' | 'audiobook'[]")
+            .pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                "'album' | 'artist' | 'playlist' | 'track' | 'show' | 'episode' | 'audiobook'",
+              ).array(),
+            )
             .describe(
               'A comma-separated list of item types to search across. Search results include hits\nfrom all the specified item types. For example: `q=abacab&type=album,track` returns\nboth albums and tracks matching "abacab".\n',
             ),
@@ -2558,7 +2562,7 @@ export const contract = {
         'uris?': type('string[]').describe(
           'Optional. A JSON array of the Spotify track URIs to play.\nFor example: `{"uris": ["spotify:track:4iV5W9uYEdYUVa79Axb7Rh", "spotify:track:1301WleyT98MSxVHPZCA6M"]}`\n',
         ),
-        'offset?': type('unknown').describe(
+        'offset?': type({}).describe(
           'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',
         ),
         'position_ms?': type('number.integer').describe(

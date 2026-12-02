@@ -104,6 +104,7 @@ export const fineTuningHandler = new Hono()
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: ['object', 'null'], additionalProperties: { type: 'string' } }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(v.record(v.string(), v.string())),
           ),

@@ -70,12 +70,16 @@ export const getAgentsAutomations = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -161,7 +165,23 @@ export const postAgentsAutomationsAutomationId = os
       target: v.optional(AutomationTargetParamSchema),
       metadata: v.optional(
         v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description('Replaces all metadata; omit to leave unchanged.'),
         ),
       ),
@@ -262,12 +282,16 @@ export const getAgentsAutomationsAutomationIdInvocations = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -356,12 +380,16 @@ export const getAgentsEnvironments = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -424,6 +452,7 @@ export const getAgentsEnvironmentsEnvironmentIdFiles = os
       limit: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: ['integer', 'null'], format: 'int64', minimum: 1, maximum: 100 }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.pipe(
@@ -479,12 +508,16 @@ export const getAgentsSessionsSessionIdSubagents = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -561,12 +594,16 @@ export const getAgentsSessionsSessionIdSubagentsSubagentIdItems = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -596,12 +633,16 @@ export const getAgentsSessionsSessionIdSubagentsSubagentIdTurns = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -652,12 +693,16 @@ export const getAgentsSessionsSessionIdSubagentsSubagentIdTurnsTurnIdItems = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -685,12 +730,16 @@ export const getAgents = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -794,7 +843,23 @@ export const postAgentsAgentId = os
       metadata: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -852,12 +917,16 @@ export const getAgentsEnvironmentsTemplates = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -952,7 +1021,25 @@ export const postAgentsEnvironmentsTemplatesEnvironmentTemplateId = os
       env: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 1024),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 256),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                      value,
+                    ).success,
+                ),
+              ),
+            ),
           ),
           v.description('Replacement confidential environment values.'),
         ),
@@ -1028,12 +1115,16 @@ export const getAgentsSessions = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -1044,6 +1135,13 @@ export const getAgentsSessions = os
       metadata: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'object',
+            additionalProperties: { type: 'string', minLength: 0, maxLength: 512 },
+            propertyNames: { type: 'string', minLength: 1, maxLength: 64 },
+            minProperties: 0,
+            maxProperties: 16,
+          }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -1055,7 +1153,21 @@ export const getAgentsSessions = os
             )
             return Object.keys(out).length > 0 ? out : input
           }),
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 16),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                  .success,
+            ),
+          ),
         ),
       ),
     }),
@@ -1148,7 +1260,23 @@ export const postAgentsSessionsSessionId = os
       metadata: v.optional(
         v.pipe(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
           v.description(
             'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -1191,12 +1319,16 @@ export const getAgentsSessionsSessionIdArtifacts = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -1281,13 +1413,20 @@ export const getAgentsSessionsSessionIdEvents = os
     v.object({
       session_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
       include_obfuscation: v.optional(
-        v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'true',
           ),
-          'true',
+          v.metadata({ default: true }),
         ),
       ),
     }),
@@ -1333,12 +1472,16 @@ export const getAgentsSessionsSessionIdItems = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -1367,12 +1510,16 @@ export const getAgentsSessionsSessionIdTraces = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -1401,12 +1548,16 @@ export const getAgentsSessionsSessionIdTurns = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -1455,12 +1606,16 @@ export const getAgentsSessionsSessionIdTurnsTurnIdItems = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),

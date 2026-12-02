@@ -50,6 +50,8 @@ export const IssueStatelessChannelAccessTokenResponseSchema = Type.Object(
         'A stateless channel access token.\nThe token is an opaque string which means its format is an implementation detail\nand the consumer of this token should never try to use the data parsed from the token.\n',
     }),
     expires_in: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'Duration in seconds after which the issued access token expires',
     }),
     token_type: Type.Optional(
@@ -89,6 +91,8 @@ export const IssueShortLivedChannelAccessTokenResponseSchema = Type.Object(
         'A short-lived channel access token. Valid for 30 days.\nNote: Channel access tokens cannot be refreshed.\n',
     }),
     expires_in: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'Time until channel access token expires in seconds from time the token is issued.',
     }),
@@ -113,6 +117,8 @@ export const IssueChannelAccessTokenResponseSchema = Type.Object(
   {
     access_token: Type.String({ description: 'Channel access token.\n' }),
     expires_in: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description: 'Amount of time in seconds from issue to expiration of the channel access token',
     }),
     token_type: Type.Optional(Type.String({ description: 'A token type.', default: 'Bearer' })),

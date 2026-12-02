@@ -13,6 +13,17 @@ export const chatHandler = new Hono()
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  type: 'object',
+                  description:
+                    'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat.\n\nKeys are strings with a maximum length of 64 characters. Values are strings\nwith a maximum length of 512 characters.\n',
+                  additionalProperties: { type: 'string' },
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -24,6 +35,7 @@ export const chatHandler = new Hono()
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),

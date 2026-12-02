@@ -7887,11 +7887,15 @@ export const getDeliverySlipsHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
     delivery_slip_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
     subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -7942,13 +7946,20 @@ export const getDeliverySlipsHandler = defineHandler({
         v.maxValue(2147483647),
       ),
     ),
-    sales_management_origin: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    sales_management_origin: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: DeliverySlipIndexResponseSchema,
@@ -7963,11 +7974,15 @@ export const getDeliverySlipsTemplatesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: TemplateIndexResponseSchema,
@@ -7989,11 +8004,15 @@ export const getDeliverySlipsIdHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: DeliverySlipShowResponseSchema,
@@ -8086,11 +8105,15 @@ export const getInvoicesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
     invoice_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
     subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -8161,13 +8184,20 @@ export const getInvoicesHandler = defineHandler({
         v.maxValue(2147483647),
       ),
     ),
-    sales_management_origin: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    sales_management_origin: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: InvoiceIndexResponseSchema,
@@ -8182,11 +8212,15 @@ export const getInvoicesTemplatesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: TemplateIndexResponseSchema,
@@ -8208,11 +8242,15 @@ export const getInvoicesIdHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: InvoiceShowResponseSchema,
@@ -8305,11 +8343,15 @@ export const getPaymentNoticesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
     payment_notice_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
     subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -8389,11 +8431,15 @@ export const getPaymentNoticesTemplatesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: TemplateIndexResponseSchema,
@@ -8415,11 +8461,15 @@ export const getPaymentNoticesIdHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: PaymentNoticeShowResponseSchema,
@@ -8512,11 +8562,15 @@ export const getPurchaseOrdersHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
     purchase_order_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
     subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -8598,11 +8652,15 @@ export const getPurchaseOrdersTemplatesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: TemplateIndexResponseSchema,
@@ -8624,11 +8682,15 @@ export const getPurchaseOrdersIdHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: PurchaseOrderShowResponseSchema,
@@ -8721,11 +8783,15 @@ export const getQuotationsHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
     quotation_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
     subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -8792,13 +8858,20 @@ export const getQuotationsHandler = defineHandler({
         v.maxValue(2147483647),
       ),
     ),
-    sales_management_origin: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    sales_management_origin: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: QuotationIndexResponseSchema,
@@ -8813,11 +8886,15 @@ export const getQuotationsTemplatesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: TemplateIndexResponseSchema,
@@ -8839,11 +8916,15 @@ export const getQuotationsIdHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: QuotationShowResponseSchema,
@@ -8936,11 +9017,15 @@ export const getReceiptsHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
     receipt_number: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
     subject: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(255))),
@@ -9004,11 +9089,15 @@ export const getReceiptsTemplatesHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: TemplateIndexResponseSchema,
@@ -9030,11 +9119,15 @@ export const getReceiptsIdHandler = defineHandler({
   query: v.object({
     company_id: v.pipe(
       v.string(),
-      v.regex(/^-?\d+$/),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
-      v.minValue(1n),
+      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+      v.pipe(
+        v.string(),
+        v.regex(/^-?\d+$/),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+        v.minValue(1n),
+      ),
     ),
   }),
   response: ReceiptShowResponseSchema,

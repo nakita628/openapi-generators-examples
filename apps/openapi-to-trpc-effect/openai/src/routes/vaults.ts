@@ -56,15 +56,31 @@ export const vaultsRouter = t.router({
             ),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
+            Schema.StructWithRest(Schema.Struct({}), [
+              Schema.Record(Schema.String, Schema.Unknown),
+            ]).check(
+              Schema.makeFilter((input) => Object.keys(input).length >= 0),
+              Schema.makeFilter((input) => Object.keys(input).length <= 16),
+              Schema.makeFilter(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              Schema.makeFilter((input) =>
+                Object.values(input).every((value) =>
+                  Schema.is(
+                    Schema.toEncoded(
+                      Schema.String.check(
+                        Schema.makeFilter((input) => [...input].length >= 0, {
+                          expected: 'a string of at least 0 characters',
+                        }),
+                        Schema.makeFilter((input) => [...input].length <= 512, {
+                          expected: 'a string of at most 512 characters',
+                        }),
+                      ),
+                    ),
+                  )(value),
+                ),
               ),
             ),
           ),
@@ -118,20 +134,36 @@ export const vaultsRouter = t.router({
             }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
-              ),
-            ).annotate({
-              description:
-                'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-            }),
+            Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+              .check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 16),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 512, {
+                            expected: 'a string of at most 512 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
+                ),
+              )
+              .annotate({
+                description:
+                  'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+              }),
           ),
           name: Schema.optionalKey(
             Schema.NullOr(
@@ -221,15 +253,31 @@ export const vaultsRouter = t.router({
             ),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
+            Schema.StructWithRest(Schema.Struct({}), [
+              Schema.Record(Schema.String, Schema.Unknown),
+            ]).check(
+              Schema.makeFilter((input) => Object.keys(input).length >= 0),
+              Schema.makeFilter((input) => Object.keys(input).length <= 16),
+              Schema.makeFilter(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              Schema.makeFilter((input) =>
+                Object.values(input).every((value) =>
+                  Schema.is(
+                    Schema.toEncoded(
+                      Schema.String.check(
+                        Schema.makeFilter((input) => [...input].length >= 0, {
+                          expected: 'a string of at least 0 characters',
+                        }),
+                        Schema.makeFilter((input) => [...input].length <= 512, {
+                          expected: 'a string of at most 512 characters',
+                        }),
+                      ),
+                    ),
+                  )(value),
+                ),
               ),
             ),
           ),
@@ -274,20 +322,36 @@ export const vaultsRouter = t.router({
             description: 'The authentication method and write-only secret values to store.',
           }),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
-              ),
-            ).annotate({
-              description:
-                'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
-            }),
+            Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+              .check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 16),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 512, {
+                            expected: 'a string of at most 512 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
+                ),
+              )
+              .annotate({
+                description:
+                  'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
+              }),
           ),
         }),
       ),
@@ -350,20 +414,36 @@ export const vaultsRouter = t.router({
             }),
           ),
           metadata: Schema.optionalKey(
-            Schema.Record(
-              Schema.String,
-              Schema.String.check(
-                Schema.makeFilter((input) => [...input].length >= 0, {
-                  expected: 'a string of at least 0 characters',
-                }),
-                Schema.makeFilter((input) => [...input].length <= 512, {
-                  expected: 'a string of at most 512 characters',
-                }),
-              ),
-            ).annotate({
-              description:
-                'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-            }),
+            Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+              .check(
+                Schema.makeFilter((input) => Object.keys(input).length >= 0),
+                Schema.makeFilter((input) => Object.keys(input).length <= 16),
+                Schema.makeFilter(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                Schema.makeFilter((input) =>
+                  Object.values(input).every((value) =>
+                    Schema.is(
+                      Schema.toEncoded(
+                        Schema.String.check(
+                          Schema.makeFilter((input) => [...input].length >= 0, {
+                            expected: 'a string of at least 0 characters',
+                          }),
+                          Schema.makeFilter((input) => [...input].length <= 512, {
+                            expected: 'a string of at most 512 characters',
+                          }),
+                        ),
+                      ),
+                    )(value),
+                  ),
+                ),
+              )
+              .annotate({
+                description:
+                  'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+              }),
           ),
         }),
       ),

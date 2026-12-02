@@ -154,7 +154,7 @@ export const getOrganizationAdminApiKeys = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({ type: 'integer', description: 'Maximum number of keys to return.' }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -248,7 +248,11 @@ export const getOrganizationAuditLogs = os
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'Return only events whose `effective_at` (Unix seconds) is greater than this value.',
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -261,7 +265,11 @@ export const getOrganizationAuditLogs = os
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.',
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -274,7 +282,11 @@ export const getOrganizationAuditLogs = os
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'Return only events whose `effective_at` (Unix seconds) is less than this value.',
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -287,7 +299,11 @@ export const getOrganizationAuditLogs = os
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({
+                  type: 'integer',
+                  description:
+                    'Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.',
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -302,6 +318,7 @@ export const getOrganizationAuditLogs = os
       'project_ids[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -316,6 +333,7 @@ export const getOrganizationAuditLogs = os
       'actor_ids[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -323,6 +341,7 @@ export const getOrganizationAuditLogs = os
       'actor_emails[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -330,18 +349,26 @@ export const getOrganizationAuditLogs = os
       'resource_ids[]': v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
       ),
       tenant_only: v.optional(
-        v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       ),
       limit: v.optional(
@@ -459,6 +486,7 @@ export const getOrganizationCertificatesCertificateId = os
       include: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', enum: ['content'] } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('content')),
         ),
@@ -533,6 +561,7 @@ export const getOrganizationCosts = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -540,6 +569,7 @@ export const getOrganizationCosts = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -547,6 +577,7 @@ export const getOrganizationCosts = os
       line_items: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -554,6 +585,13 @@ export const getOrganizationCosts = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'])),
         ),
@@ -959,13 +997,20 @@ export const getOrganizationProjects = os
       ),
       after: v.optional(v.string()),
       include_archived: v.optional(
-        v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       ),
     }),
@@ -2133,6 +2178,7 @@ export const getOrganizationUsageAudioSpeeches = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2140,6 +2186,7 @@ export const getOrganizationUsageAudioSpeeches = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2147,6 +2194,7 @@ export const getOrganizationUsageAudioSpeeches = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2154,6 +2202,7 @@ export const getOrganizationUsageAudioSpeeches = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2161,6 +2210,10 @@ export const getOrganizationUsageAudioSpeeches = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
         ),
@@ -2214,6 +2267,7 @@ export const getOrganizationUsageAudioTranscriptions = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2221,6 +2275,7 @@ export const getOrganizationUsageAudioTranscriptions = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2228,6 +2283,7 @@ export const getOrganizationUsageAudioTranscriptions = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2235,6 +2291,7 @@ export const getOrganizationUsageAudioTranscriptions = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2242,6 +2299,10 @@ export const getOrganizationUsageAudioTranscriptions = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
         ),
@@ -2295,6 +2356,7 @@ export const getOrganizationUsageCodeInterpreterSessions = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2302,6 +2364,7 @@ export const getOrganizationUsageCodeInterpreterSessions = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('project_id')),
         ),
@@ -2355,6 +2418,7 @@ export const getOrganizationUsageCompletions = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2362,6 +2426,7 @@ export const getOrganizationUsageCompletions = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2369,6 +2434,7 @@ export const getOrganizationUsageCompletions = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2376,6 +2442,7 @@ export const getOrganizationUsageCompletions = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2383,13 +2450,32 @@ export const getOrganizationUsageCompletions = os
       batch: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: [
+                'project_id',
+                'user_id',
+                'api_key_id',
+                'model',
+                'batch',
+                'service_tier',
+                'api_source',
+              ],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.picklist([
@@ -2453,6 +2539,7 @@ export const getOrganizationUsageEmbeddings = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2460,6 +2547,7 @@ export const getOrganizationUsageEmbeddings = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2467,6 +2555,7 @@ export const getOrganizationUsageEmbeddings = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2474,6 +2563,7 @@ export const getOrganizationUsageEmbeddings = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2481,6 +2571,10 @@ export const getOrganizationUsageEmbeddings = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
         ),
@@ -2534,6 +2628,7 @@ export const getOrganizationUsageFileSearchCalls = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2541,6 +2636,7 @@ export const getOrganizationUsageFileSearchCalls = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2548,6 +2644,7 @@ export const getOrganizationUsageFileSearchCalls = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2555,6 +2652,7 @@ export const getOrganizationUsageFileSearchCalls = os
       vector_store_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2562,6 +2660,13 @@ export const getOrganizationUsageFileSearchCalls = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['project_id', 'user_id', 'api_key_id', 'vector_store_id'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'vector_store_id'])),
         ),
@@ -2615,6 +2720,10 @@ export const getOrganizationUsageImages = os
       sources: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['image.generation', 'image.edit', 'image.variation'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['image.generation', 'image.edit', 'image.variation'])),
         ),
@@ -2622,6 +2731,13 @@ export const getOrganizationUsageImages = os
       sizes: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'])),
         ),
@@ -2629,6 +2745,7 @@ export const getOrganizationUsageImages = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2636,6 +2753,7 @@ export const getOrganizationUsageImages = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2643,6 +2761,7 @@ export const getOrganizationUsageImages = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2650,6 +2769,7 @@ export const getOrganizationUsageImages = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2657,6 +2777,13 @@ export const getOrganizationUsageImages = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'])),
         ),
@@ -2710,6 +2837,7 @@ export const getOrganizationUsageModerations = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2717,6 +2845,7 @@ export const getOrganizationUsageModerations = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2724,6 +2853,7 @@ export const getOrganizationUsageModerations = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2731,6 +2861,7 @@ export const getOrganizationUsageModerations = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2738,6 +2869,10 @@ export const getOrganizationUsageModerations = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
         ),
@@ -2791,6 +2926,7 @@ export const getOrganizationUsageVectorStores = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2798,6 +2934,7 @@ export const getOrganizationUsageVectorStores = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.literal('project_id')),
         ),
@@ -2851,6 +2988,7 @@ export const getOrganizationUsageWebSearchCalls = os
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2858,6 +2996,7 @@ export const getOrganizationUsageWebSearchCalls = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2865,6 +3004,7 @@ export const getOrganizationUsageWebSearchCalls = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2872,6 +3012,7 @@ export const getOrganizationUsageWebSearchCalls = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -2879,6 +3020,7 @@ export const getOrganizationUsageWebSearchCalls = os
       context_levels: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string', enum: ['low', 'medium', 'high'] } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['low', 'medium', 'high'])),
         ),
@@ -2886,6 +3028,13 @@ export const getOrganizationUsageWebSearchCalls = os
       group_by: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'string',
+              enum: ['project_id', 'user_id', 'api_key_id', 'model', 'context_level', 'api_source'],
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.picklist([
@@ -2946,6 +3095,7 @@ export const getOrganizationUsers = os
       emails: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -3109,14 +3259,19 @@ export const getOrganizationExternalKeys = os
       ),
       order: v.optional(OrderEnumSchema),
       after: v.optional(
-        v.union([
-          v.string(),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+        v.pipe(
+          v.unknown(),
+          v.metadata({ anyOf: [{ type: 'string' }, { type: 'null' }] }),
+          v.union([
+            v.string(),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
       ),
       purpose: v.optional(ExternalKeyPurposeSchema),
     }),
@@ -3419,6 +3574,7 @@ export const getOrganizationUsageDecisions = os
       end_time: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
@@ -3432,6 +3588,7 @@ export const getOrganizationUsageDecisions = os
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3453,6 +3610,7 @@ export const getOrganizationUsageDecisions = os
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3463,6 +3621,7 @@ export const getOrganizationUsageDecisions = os
       limit: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
@@ -3476,6 +3635,7 @@ export const getOrganizationUsageDecisions = os
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3484,40 +3644,72 @@ export const getOrganizationUsageDecisions = os
         ),
       ),
       page: v.optional(
-        v.union([
-          v.pipe(
-            v.string(),
-            v.description(
-              'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+        v.pipe(
+          v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                description:
+                  'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+                type: 'string',
+              },
+              { type: 'null' },
+            ],
+          }),
+          v.union([
+            v.pipe(
+              v.string(),
+              v.description(
+                'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+              ),
             ),
-          ),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
       ),
       project_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                description: 'Return only usage for these projects.',
+                oneOf: [{ type: 'array', items: { type: 'string' } }],
+              },
+              { type: 'null' },
+            ],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
               v.pipe(
-                v.union([
-                  v.pipe(
-                    v.unknown(),
-                    v.transform((input) =>
-                      input === undefined || Array.isArray(input) ? input : [input],
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    description: 'Return only usage for these projects.',
+                    oneOf: [{ type: 'array', items: { type: 'string' } }],
+                  }),
+                  v.union([
+                    v.pipe(
+                      v.unknown(),
+                      v.metadata({ type: 'array', items: { type: 'string' } }),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(v.string()),
                     ),
-                    v.array(v.string()),
-                  ),
-                ]),
+                  ]),
+                ),
                 v.description('Return only usage for these projects.'),
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3547,6 +3739,7 @@ export const getOrganizationUsageDecisions = os
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3557,23 +3750,41 @@ export const getOrganizationUsageDecisions = os
       user_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                description: 'Return only usage for these users.',
+                oneOf: [{ type: 'array', items: { type: 'string' } }],
+              },
+              { type: 'null' },
+            ],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
               v.pipe(
-                v.union([
-                  v.pipe(
-                    v.unknown(),
-                    v.transform((input) =>
-                      input === undefined || Array.isArray(input) ? input : [input],
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    description: 'Return only usage for these users.',
+                    oneOf: [{ type: 'array', items: { type: 'string' } }],
+                  }),
+                  v.union([
+                    v.pipe(
+                      v.unknown(),
+                      v.metadata({ type: 'array', items: { type: 'string' } }),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(v.string()),
                     ),
-                    v.array(v.string()),
-                  ),
-                ]),
+                  ]),
+                ),
                 v.description('Return only usage for these users.'),
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3584,23 +3795,41 @@ export const getOrganizationUsageDecisions = os
       api_key_ids: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                description: 'Return only usage for these API keys.',
+                oneOf: [{ type: 'array', items: { type: 'string' } }],
+              },
+              { type: 'null' },
+            ],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
               v.pipe(
-                v.union([
-                  v.pipe(
-                    v.unknown(),
-                    v.transform((input) =>
-                      input === undefined || Array.isArray(input) ? input : [input],
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    description: 'Return only usage for these API keys.',
+                    oneOf: [{ type: 'array', items: { type: 'string' } }],
+                  }),
+                  v.union([
+                    v.pipe(
+                      v.unknown(),
+                      v.metadata({ type: 'array', items: { type: 'string' } }),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(v.string()),
                     ),
-                    v.array(v.string()),
-                  ),
-                ]),
+                  ]),
+                ),
                 v.description('Return only usage for these API keys.'),
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3611,23 +3840,41 @@ export const getOrganizationUsageDecisions = os
       models: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                description: 'Return only usage for these models.',
+                oneOf: [{ type: 'array', items: { type: 'string' } }],
+              },
+              { type: 'null' },
+            ],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
               v.pipe(
-                v.union([
-                  v.pipe(
-                    v.unknown(),
-                    v.transform((input) =>
-                      input === undefined || Array.isArray(input) ? input : [input],
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({
+                    description: 'Return only usage for these models.',
+                    oneOf: [{ type: 'array', items: { type: 'string' } }],
+                  }),
+                  v.union([
+                    v.pipe(
+                      v.unknown(),
+                      v.metadata({ type: 'array', items: { type: 'string' } }),
+                      v.transform((input) =>
+                        input === undefined || Array.isArray(input) ? input : [input],
+                      ),
+                      v.array(v.string()),
                     ),
-                    v.array(v.string()),
-                  ),
-                ]),
+                  ]),
+                ),
                 v.description('Return only usage for these models.'),
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3638,16 +3885,22 @@ export const getOrganizationUsageDecisions = os
       batch: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({ anyOf: [{ type: 'boolean' }, { type: 'null' }] }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.union([
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -3671,27 +3924,45 @@ export const getOrganizationExternalStorage = os
   .input(
     v.object({
       project_id: v.optional(
-        v.union([
-          v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+        v.pipe(
+          v.unknown(),
+          v.metadata({ anyOf: [{ type: 'string', examples: ['proj_123'] }, { type: 'null' }] }),
+          v.union([
+            v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
       ),
       after: v.optional(
-        v.union([
-          v.pipe(
-            v.string(),
-            v.description('Return external storage configurations after this ID.'),
-          ),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+        v.pipe(
+          v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                description: 'Return external storage configurations after this ID.',
+                type: 'string',
+              },
+              { type: 'null' },
+            ],
+          }),
+          v.union([
+            v.pipe(
+              v.string(),
+              v.description('Return external storage configurations after this ID.'),
+            ),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
       ),
       order: v.optional(ExternalStorageOrderSchema),
       limit: v.optional(
@@ -3976,8 +4247,12 @@ export const getOrganizationHealthAlertRules = os
       enabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       limit: v.optional(
@@ -4131,8 +4406,12 @@ export const getOrganizationProjectsProjectIdHealthAlertRules = os
       enabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       limit: v.optional(

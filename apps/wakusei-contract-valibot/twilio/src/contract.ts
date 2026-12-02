@@ -101,18 +101,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -181,26 +186,35 @@ export const contract = {
         EmergencyEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         IsoCountry: v.optional(v.string()),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -295,18 +309,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -423,18 +442,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -471,18 +495,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -527,6 +556,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -536,50 +566,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -588,6 +646,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -601,25 +660,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -660,6 +728,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -669,50 +738,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -721,6 +818,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -734,25 +832,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -793,6 +900,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -802,50 +910,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -854,6 +990,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -867,25 +1004,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -926,6 +1072,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -935,50 +1082,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -987,6 +1162,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1000,25 +1176,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1059,6 +1244,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1068,50 +1254,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -1120,6 +1334,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1133,25 +1348,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1192,6 +1416,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1201,50 +1426,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -1253,6 +1506,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1266,25 +1520,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1325,6 +1588,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1334,50 +1598,78 @@ export const contract = {
         SmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         MmsEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         VoiceEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeAllAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeLocalAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         ExcludeForeignAddressRequired: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         NearNumber: v.optional(v.string()),
@@ -1386,6 +1678,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1399,25 +1692,34 @@ export const contract = {
         FaxEnabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1528,18 +1830,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1644,18 +1951,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1708,6 +2020,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1740,18 +2053,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1815,18 +2133,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2010,18 +2333,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2085,18 +2413,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2233,18 +2566,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2282,18 +2620,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2381,8 +2724,12 @@ export const contract = {
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         FriendlyName: v.optional(v.string()),
@@ -2391,18 +2738,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2490,18 +2842,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2581,18 +2938,23 @@ export const contract = {
           PageSize: v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(1000n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(1000n),
+              ),
             ),
           ),
           Page: v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer', minimum: 0 }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2631,8 +2993,12 @@ export const contract = {
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         FriendlyName: v.optional(v.string()),
@@ -2641,18 +3007,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2704,8 +3075,12 @@ export const contract = {
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         FriendlyName: v.optional(v.string()),
@@ -2714,18 +3089,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2777,8 +3157,12 @@ export const contract = {
         Beta: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         FriendlyName: v.optional(v.string()),
@@ -2787,18 +3171,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2890,18 +3279,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3011,18 +3405,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3096,18 +3495,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3172,18 +3576,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3300,18 +3709,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3382,6 +3796,7 @@ export const contract = {
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3414,18 +3829,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3514,18 +3934,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3627,39 +4052,56 @@ export const contract = {
         Muted: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Hold: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         Coaching: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3792,18 +4234,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -3891,8 +4338,12 @@ export const contract = {
         IncludeSoftDeleted: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
       }),
@@ -3957,25 +4408,34 @@ export const contract = {
         IncludeSoftDeleted: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4048,18 +4508,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4136,18 +4601,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4233,18 +4703,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4316,18 +4791,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4409,18 +4889,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4513,18 +4998,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4621,18 +5111,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4728,18 +5223,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4843,18 +5343,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4955,18 +5460,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5056,18 +5566,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5169,18 +5684,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5314,18 +5834,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5387,18 +5912,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5633,18 +6163,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5701,25 +6236,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5773,25 +6317,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5845,25 +6398,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5917,25 +6479,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5989,25 +6560,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -6061,25 +6641,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -6133,25 +6722,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -6205,25 +6803,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -6277,25 +6884,34 @@ export const contract = {
         IncludeSubaccounts: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -6383,18 +6999,23 @@ export const contract = {
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),

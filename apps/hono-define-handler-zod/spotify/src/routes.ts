@@ -714,14 +714,14 @@ export const PlaylistTrackObjectSchema = z.object({
     .exactOptional(),
   item: z
     .xor([
-      z.intersection(TrackObjectSchema, z.object({ type: z.literal('TrackObject') })),
+      z.intersection(TrackObjectSchema, z.object({ type: z.literal('track') })),
       z.intersection(EpisodeObjectSchema, z.object({ type: z.literal('EpisodeObject') })),
     ])
     .meta({ description: 'Information about the track or episode.' })
     .exactOptional(),
   track: z
     .xor([
-      z.intersection(TrackObjectSchema, z.object({ type: z.literal('TrackObject') })),
+      z.intersection(TrackObjectSchema, z.object({ type: z.literal('track') })),
       z.intersection(EpisodeObjectSchema, z.object({ type: z.literal('EpisodeObject') })),
     ])
     .meta({
@@ -736,7 +736,7 @@ export type PlaylistTrackObject = z.infer<typeof PlaylistTrackObjectSchema>
 export const QueueObjectSchema = z.object({
   currently_playing: z
     .xor([
-      z.intersection(TrackObjectSchema, z.object({ type: z.literal('TrackObject') })),
+      z.intersection(TrackObjectSchema, z.object({ type: z.literal('track') })),
       z.intersection(EpisodeObjectSchema, z.object({ type: z.literal('EpisodeObject') })),
     ])
     .meta({ description: 'The currently playing track or episode. Can be `null`.' })
@@ -744,7 +744,7 @@ export const QueueObjectSchema = z.object({
   queue: z
     .array(
       z.xor([
-        z.intersection(TrackObjectSchema, z.object({ type: z.literal('TrackObject') })),
+        z.intersection(TrackObjectSchema, z.object({ type: z.literal('track') })),
         z.intersection(EpisodeObjectSchema, z.object({ type: z.literal('EpisodeObject') })),
       ]),
     )
@@ -875,7 +875,7 @@ export const CurrentlyPlayingContextObjectSchema = z.object({
     .exactOptional(),
   item: z
     .xor([
-      z.intersection(TrackObjectSchema, z.object({ type: z.literal('TrackObject') })),
+      z.intersection(TrackObjectSchema, z.object({ type: z.literal('track') })),
       z.intersection(EpisodeObjectSchema, z.object({ type: z.literal('EpisodeObject') })),
     ])
     .meta({ description: 'The currently playing track or episode. Can be `null`.' })
@@ -1837,7 +1837,7 @@ export const PagingObjectSchema = z
       .int()
       .meta({ description: 'The total number of items available to return.\n', examples: [4] }),
   })
-  .refine((val) => ['items'].every((key) => key in val))
+  .refine((val) => ['items'].every((key) => Object.hasOwn(val, key)))
 
 export type PagingObject = z.infer<typeof PagingObjectSchema>
 
@@ -2589,7 +2589,7 @@ export const CurrentlyPlayingObjectSchema = z.object({
     .exactOptional(),
   item: z
     .xor([
-      z.intersection(TrackObjectSchema, z.object({ type: z.literal('TrackObject') })),
+      z.intersection(TrackObjectSchema, z.object({ type: z.literal('track') })),
       z.intersection(EpisodeObjectSchema, z.object({ type: z.literal('EpisodeObject') })),
     ])
     .meta({ description: 'The currently playing track or episode. Can be `null`.' })
@@ -4260,7 +4260,7 @@ export const putMePlayerPlayHandler = defineHandler({
         })
         .exactOptional(),
       offset: z
-        .any()
+        .looseObject({})
         .meta({
           description:
             'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',

@@ -778,14 +778,14 @@ export const PlaylistTrackObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('Information about the track or episode.'),
     ),
     track: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description(
@@ -802,7 +802,7 @@ export const QueueObjectSchema = v.partial(
   v.object({
     currently_playing: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -810,7 +810,7 @@ export const QueueObjectSchema = v.partial(
     queue: v.pipe(
       v.array(
         v.union([
-          v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+          v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
           v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
         ]),
       ),
@@ -932,7 +932,7 @@ export const CurrentlyPlayingContextObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -1817,7 +1817,7 @@ export const PagingObjectSchema = v.pipe(
       v.metadata({ examples: [4] }),
     ),
   }),
-  v.check((input) => ['items'].every((key) => key in input)),
+  v.check((input) => ['items'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type PagingObject = v.InferOutput<typeof PagingObjectSchema>
@@ -2636,7 +2636,7 @@ export const CurrentlyPlayingObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -2710,6 +2710,14 @@ export const QueryLimitParamsSchema = v.pipe(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({
+        type: 'integer',
+        minimum: 1,
+        maximum: 50,
+        description:
+          'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+        examples: [10],
+      }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -2719,13 +2727,19 @@ export const QueryLimitParamsSchema = v.pipe(
     '20',
   ),
   v.description('The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n'),
-  v.metadata({ examples: [10] }),
+  v.metadata({ examples: [10], default: 20 }),
 )
 export const QueryOffsetParamsSchema = v.pipe(
   v.optional(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({
+        type: 'integer',
+        description:
+          'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+        examples: [5],
+      }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -2735,7 +2749,7 @@ export const QueryOffsetParamsSchema = v.pipe(
   v.description(
     'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
   ),
-  v.metadata({ examples: [5] }),
+  v.metadata({ examples: [5], default: 0 }),
 )
 export const QueryAdditionalTypesParamsSchema = v.pipe(
   v.string(),

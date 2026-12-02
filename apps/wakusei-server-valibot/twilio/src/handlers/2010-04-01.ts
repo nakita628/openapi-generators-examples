@@ -99,18 +99,23 @@ export const get20100401AccountsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -187,26 +192,35 @@ export const get20100401AccountsAccountSidAddressesJson = os
       EmergencyEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       IsoCountry: v.optional(v.string()),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -309,18 +323,23 @@ export const get20100401AccountsAccountSidApplicationsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -447,18 +466,23 @@ export const get20100401AccountsAccountSidAuthorizedConnectAppsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -497,18 +521,23 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -557,6 +586,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -566,50 +596,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -618,6 +676,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -631,25 +690,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeLocalJ
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -692,6 +760,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -701,50 +770,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -753,6 +850,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -766,25 +864,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMachin
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -827,6 +934,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -836,50 +944,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -888,6 +1024,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -901,25 +1038,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeMobile
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -962,6 +1108,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -971,50 +1118,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -1023,6 +1198,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1036,25 +1212,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeNation
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1097,6 +1282,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1106,50 +1292,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -1158,6 +1372,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1171,25 +1386,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeShared
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1232,6 +1456,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1241,50 +1466,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -1293,6 +1546,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1306,25 +1560,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeTollFr
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1367,6 +1630,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1376,50 +1640,78 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
       SmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       MmsEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       VoiceEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeAllAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeLocalAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       ExcludeForeignAddressRequired: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       NearNumber: v.optional(v.string()),
@@ -1428,6 +1720,7 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1441,25 +1734,34 @@ export const get20100401AccountsAccountSidAvailablePhoneNumbersCountryCodeVoipJs
       FaxEnabled: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1572,18 +1874,23 @@ export const get20100401AccountsAccountSidCallsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1696,18 +2003,23 @@ export const get20100401AccountsAccountSidCallsCallSidEventsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1764,6 +2076,7 @@ export const get20100401AccountsAccountSidCallsCallSidNotificationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1796,18 +2109,23 @@ export const get20100401AccountsAccountSidCallsCallSidNotificationsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1873,18 +2191,23 @@ export const get20100401AccountsAccountSidCallsCallSidRecordingsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2081,18 +2404,23 @@ export const get20100401AccountsAccountSidConferencesJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2158,18 +2486,23 @@ export const get20100401AccountsAccountSidConferencesConferenceSidRecordingsJson
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2320,18 +2653,23 @@ export const get20100401AccountsAccountSidConnectAppsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2371,18 +2709,23 @@ export const get20100401AccountsAccountSidAddressesAddressSidDependentPhoneNumbe
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2478,8 +2821,12 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersJson = os
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       FriendlyName: v.optional(v.string()),
@@ -2488,18 +2835,23 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2594,18 +2946,23 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersResourceSidAssigne
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2691,18 +3048,23 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersResourceSidAssigne
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2743,8 +3105,12 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersLocalJson = os
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       FriendlyName: v.optional(v.string()),
@@ -2753,18 +3119,23 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersLocalJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2818,8 +3189,12 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersMobileJson = os
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       FriendlyName: v.optional(v.string()),
@@ -2828,18 +3203,23 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersMobileJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -2893,8 +3273,12 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersTollFreeJson = os
       Beta: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       FriendlyName: v.optional(v.string()),
@@ -2903,18 +3287,23 @@ export const get20100401AccountsAccountSidIncomingPhoneNumbersTollFreeJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3014,18 +3403,23 @@ export const get20100401AccountsAccountSidKeysJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3141,18 +3535,23 @@ export const get20100401AccountsAccountSidMessagesMessageSidMediaJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3232,18 +3631,23 @@ export const get20100401AccountsAccountSidQueuesQueueSidMembersJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3310,18 +3714,23 @@ export const get20100401AccountsAccountSidMessagesJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3448,18 +3857,23 @@ export const get20100401AccountsAccountSidSigningKeysJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3534,6 +3948,7 @@ export const get20100401AccountsAccountSidNotificationsJson = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3566,18 +3981,23 @@ export const get20100401AccountsAccountSidNotificationsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3674,18 +4094,23 @@ export const get20100401AccountsAccountSidOutgoingCallerIdsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3795,39 +4220,56 @@ export const get20100401AccountsAccountSidConferencesConferenceSidParticipantsJs
       Muted: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Hold: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       Coaching: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3974,18 +4416,23 @@ export const get20100401AccountsAccountSidQueuesJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4079,8 +4526,12 @@ export const get20100401AccountsAccountSidRecordingsSidJson = os
       IncludeSoftDeleted: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -4148,25 +4599,34 @@ export const get20100401AccountsAccountSidRecordingsJson = os
       IncludeSoftDeleted: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4245,18 +4705,23 @@ export const get20100401AccountsAccountSidRecordingsReferenceSidAddOnResultsJson
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4341,18 +4806,23 @@ export const get20100401AccountsAccountSidRecordingsReferenceSidAddOnResultsAddO
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4446,18 +4916,23 @@ export const get20100401AccountsAccountSidRecordingsRecordingSidTranscriptionsJs
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4534,18 +5009,23 @@ export const get20100401AccountsAccountSidSMSShortCodesJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4636,18 +5116,23 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidAuthCallsCredential
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4752,18 +5237,23 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidAuthCallsIpAccessCo
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4872,18 +5362,23 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidAuthRegistrationsCr
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -4989,18 +5484,23 @@ export const get20100401AccountsAccountSidSIPCredentialListsCredentialListSidCre
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5116,18 +5616,23 @@ export const get20100401AccountsAccountSidSIPCredentialListsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5236,18 +5741,23 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidCredentialListMappi
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5345,18 +5855,23 @@ export const get20100401AccountsAccountSidSIPDomainsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5466,18 +5981,23 @@ export const get20100401AccountsAccountSidSIPIpAccessControlListsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5624,18 +6144,23 @@ export const get20100401AccountsAccountSidSIPDomainsDomainSidIpAccessControlList
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5702,18 +6227,23 @@ export const get20100401AccountsAccountSidSIPIpAccessControlListsIpAccessControl
         PageSize: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(1000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(1000n),
+            ),
           ),
         ),
         Page: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 0 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -5972,18 +6502,23 @@ export const get20100401AccountsAccountSidTranscriptionsJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6042,25 +6577,34 @@ export const get20100401AccountsAccountSidUsageRecordsJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6116,25 +6660,34 @@ export const get20100401AccountsAccountSidUsageRecordsAllTimeJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6190,25 +6743,34 @@ export const get20100401AccountsAccountSidUsageRecordsDailyJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6264,25 +6826,34 @@ export const get20100401AccountsAccountSidUsageRecordsLastMonthJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6338,25 +6909,34 @@ export const get20100401AccountsAccountSidUsageRecordsMonthlyJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6412,25 +6992,34 @@ export const get20100401AccountsAccountSidUsageRecordsThisMonthJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6486,25 +7075,34 @@ export const get20100401AccountsAccountSidUsageRecordsTodayJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6560,25 +7158,34 @@ export const get20100401AccountsAccountSidUsageRecordsYearlyJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6634,25 +7241,34 @@ export const get20100401AccountsAccountSidUsageRecordsYesterdayJson = os
       IncludeSubaccounts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6747,18 +7363,23 @@ export const get20100401AccountsAccountSidUsageTriggersJson = os
       PageSize: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-          v.maxValue(1000n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 1000 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+            v.maxValue(1000n),
+          ),
         ),
       ),
       Page: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),

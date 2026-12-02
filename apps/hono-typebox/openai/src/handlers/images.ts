@@ -24,7 +24,11 @@ export const imagesHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    Type.String({
+                      description:
+                        "Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model.",
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -45,7 +49,11 @@ export const imagesHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  Type.String({
+                    description:
+                      'Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.',
+                    pattern: '^-?(?:0|[1-9]\\d*)$',
+                  }),
                   (value) => Number.isSafeInteger(Number(value)),
                   () => 'must be a safe integer',
                 ),
@@ -124,7 +132,12 @@ export const imagesHandler = new Hono()
               Type.Refine(
                 Type.Refine(
                   Type.Refine(
-                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '1' }),
+                    Type.String({
+                      description: 'The number of images to generate. Must be between 1 and 10.',
+                      examples: ['1'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '1',
+                    }),
                     (value) => Number.isSafeInteger(Number(value)),
                     () => 'must be a safe integer',
                   ),
@@ -190,7 +203,13 @@ export const imagesHandler = new Hono()
           Type.Union([
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '100' }),
+                Type.String({
+                  description:
+                    'The compression level (0-100%) for the generated images. This parameter\nis only supported for the GPT image models with the `webp` or `jpeg` output\nformats, and defaults to 100.\n',
+                  examples: ['100'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '100',
+                }),
                 (value) => Number.isSafeInteger(Number(value)),
                 () => 'must be a safe integer',
               ),
@@ -224,6 +243,9 @@ export const imagesHandler = new Hono()
           Type.Union([
             Codec(
               Type.String({
+                description:
+                  'Edit the image in streaming mode. Defaults to `false`. See the\n[Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.\n',
+                examples: ['false'],
                 pattern:
                   '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 default: 'false',
@@ -241,7 +263,13 @@ export const imagesHandler = new Hono()
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+                      Type.String({
+                        description:
+                          'The number of partial images to generate. This parameter is used for\nstreaming responses that return partial images. Value must be between 0 and 3.\nWhen set to 0, the response will be a single image sent in one streaming event.\n\nNote that the final image may be sent before the full number of partial images\nare generated if the full image is generated more quickly.\n',
+                        examples: ['1'],
+                        pattern: '^-?(?:0|[1-9]\\d*)$',
+                        default: '0',
+                      }),
                       (value) => Number.isSafeInteger(Number(value)),
                       () => 'must be a safe integer',
                     ),
@@ -309,7 +337,12 @@ export const imagesHandler = new Hono()
                 Type.Refine(
                   Type.Refine(
                     Type.Refine(
-                      Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '1' }),
+                      Type.String({
+                        description: 'The number of images to generate. Must be between 1 and 10.',
+                        examples: ['1'],
+                        pattern: '^-?(?:0|[1-9]\\d*)$',
+                        default: '1',
+                      }),
                       (value) => Number.isSafeInteger(Number(value)),
                       () => 'must be a safe integer',
                     ),

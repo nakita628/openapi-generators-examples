@@ -106,8 +106,12 @@ export const getGuildsGuildId = os
       with_counts: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -182,6 +186,7 @@ export const getGuildsGuildIdAuditLogs = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -294,6 +299,7 @@ export const getGuildsGuildIdBans = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -669,6 +675,7 @@ export const getGuildsGuildIdMembers = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -713,6 +720,7 @@ export const getGuildsGuildIdMembersSearch = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 1000 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -863,6 +871,7 @@ export const getGuildsGuildIdMessagesSearch = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -927,8 +936,12 @@ export const getGuildsGuildIdMessagesSearch = os
       mention_everyone: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       min_id: v.optional(SnowflakeTypeSchema),
@@ -937,6 +950,7 @@ export const getGuildsGuildIdMessagesSearch = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 25 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -948,6 +962,7 @@ export const getGuildsGuildIdMessagesSearch = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 0, maximum: 9975 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -967,6 +982,12 @@ export const getGuildsGuildIdMessagesSearch = os
       link_hostname: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', maxLength: 256 },
+            maxItems: 100,
+            uniqueItems: true,
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.maxCodePoints(256))),
           v.maxLength(100),
@@ -976,6 +997,12 @@ export const getGuildsGuildIdMessagesSearch = os
       embed_provider: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', maxLength: 256 },
+            maxItems: 100,
+            uniqueItems: true,
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.maxCodePoints(256))),
           v.maxLength(100),
@@ -994,6 +1021,12 @@ export const getGuildsGuildIdMessagesSearch = os
       attachment_extension: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', maxLength: 256 },
+            maxItems: 100,
+            uniqueItems: true,
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.maxCodePoints(256))),
           v.maxLength(100),
@@ -1003,6 +1036,12 @@ export const getGuildsGuildIdMessagesSearch = os
       attachment_filename: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: { type: 'string', maxLength: 1024 },
+            maxItems: 100,
+            uniqueItems: true,
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.pipe(v.string(), v.maxCodePoints(1024))),
           v.maxLength(100),
@@ -1012,15 +1051,23 @@ export const getGuildsGuildIdMessagesSearch = os
       pinned: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       include_nsfw: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       channel_id: v.optional(
@@ -1132,6 +1179,7 @@ export const getGuildsGuildIdPrune = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 30 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1153,6 +1201,7 @@ export const getGuildsGuildIdPrune = os
                   v.union([
                     v.pipe(
                       v.unknown(),
+                      v.metadata({ type: 'null' }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.null(),
                     ),
@@ -1223,6 +1272,7 @@ export const getGuildsGuildIdRequests = os
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1381,8 +1431,12 @@ export const getGuildsGuildIdScheduledEvents = os
       with_user_count: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -1429,8 +1483,12 @@ export const getGuildsGuildIdScheduledEventsGuildScheduledEventId = os
       with_user_count: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
     }),
@@ -1600,14 +1658,19 @@ export const getGuildsGuildIdScheduledEventsGuildScheduledEventIdUsers = os
       with_member: v.optional(
         v.pipe(
           v.string(),
-          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
         ),
       ),
       limit: v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1662,14 +1725,19 @@ export const getGuildsGuildIdScheduledEventsGuildScheduledEventIdGuildScheduledE
         with_member: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),

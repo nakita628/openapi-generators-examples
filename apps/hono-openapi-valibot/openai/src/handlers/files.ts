@@ -109,12 +109,23 @@ export const filesHandler = new Hono()
               seconds: v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(3600n),
-                  v.maxValue(2592000n),
+                  v.metadata({
+                    description:
+                      'The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days).',
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 3600,
+                    maximum: 2592000,
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(3600n),
+                    v.maxValue(2592000n),
+                  ),
                 ),
                 v.description(
                   'The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days).',

@@ -82,6 +82,12 @@ export const realtimeHandler = new Hono()
                     v.optional(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description:
+                            'The set of modalities the model can respond with. It defaults to `["audio"]`, indicating\nthat the model will respond with audio plus a transcript. `["text"]` can be used to make\nthe model respond with text only. It is not possible to request both `text` and `audio` at the same time.\n',
+                          items: { type: 'string', enum: ['text', 'audio'] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -92,6 +98,7 @@ export const realtimeHandler = new Hono()
                     v.description(
                       'The set of modalities the model can respond with. It defaults to `["audio"]`, indicating\nthat the model will respond with audio plus a transcript. `["text"]` can be used to make\nthe model respond with text only. It is not possible to request both `text` and `audio` at the same time.\n',
                     ),
+                    v.metadata({ default: ['audio'] }),
                   ),
                   model: v.optional(
                     v.pipe(
@@ -138,55 +145,111 @@ export const realtimeHandler = new Hono()
                           input: v.object({
                             format: v.optional(
                               v.pipe(
-                                v.union([
-                                  v.pipe(
-                                    v.partial(
-                                      v.object({
-                                        type: v.pipe(
-                                          v.literal('audio/pcm'),
-                                          v.description('The audio format. Always `audio/pcm`.'),
-                                        ),
-                                        rate: v.pipe(
-                                          v.pipe(
-                                            v.string(),
-                                            v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                            v.metadata({ type: 'integer', enum: [24000] }),
-                                            v.transform((input) => Number(input)),
-                                            v.literal(24000),
+                                v.pipe(
+                                  v.unknown(),
+                                  v.metadata({
+                                    anyOf: [
+                                      {
+                                        type: 'object',
+                                        title: 'PCM audio format',
+                                        description:
+                                          'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                        properties: {
+                                          type: {
+                                            type: 'string',
+                                            description: 'The audio format. Always `audio/pcm`.',
+                                            enum: ['audio/pcm'],
+                                          },
+                                          rate: {
+                                            type: 'integer',
+                                            description:
+                                              'The sample rate of the audio. Always `24000`.',
+                                            enum: [24000],
+                                          },
+                                        },
+                                      },
+                                      {
+                                        type: 'object',
+                                        title: 'PCMU audio format',
+                                        description: 'The G.711 μ-law format.',
+                                        properties: {
+                                          type: {
+                                            type: 'string',
+                                            description: 'The audio format. Always `audio/pcmu`.',
+                                            enum: ['audio/pcmu'],
+                                          },
+                                        },
+                                      },
+                                      {
+                                        type: 'object',
+                                        title: 'PCMA audio format',
+                                        description: 'The G.711 A-law format.',
+                                        properties: {
+                                          type: {
+                                            type: 'string',
+                                            description: 'The audio format. Always `audio/pcma`.',
+                                            enum: ['audio/pcma'],
+                                          },
+                                        },
+                                      },
+                                    ],
+                                    description: 'The format of the input audio.',
+                                  }),
+                                  v.union([
+                                    v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          type: v.pipe(
+                                            v.literal('audio/pcm'),
+                                            v.description('The audio format. Always `audio/pcm`.'),
                                           ),
-                                          v.description(
-                                            'The sample rate of the audio. Always `24000`.',
+                                          rate: v.pipe(
+                                            v.pipe(
+                                              v.string(),
+                                              v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                enum: [24000],
+                                                description:
+                                                  'The sample rate of the audio. Always `24000`.',
+                                              }),
+                                              v.transform((input) => Number(input)),
+                                              v.literal(24000),
+                                            ),
+                                            v.description(
+                                              'The sample rate of the audio. Always `24000`.',
+                                            ),
                                           ),
-                                        ),
-                                      }),
+                                        }),
+                                      ),
+                                      v.description(
+                                        'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                      ),
                                     ),
-                                    v.description(
-                                      'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                    v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          type: v.pipe(
+                                            v.literal('audio/pcmu'),
+                                            v.description('The audio format. Always `audio/pcmu`.'),
+                                          ),
+                                        }),
+                                      ),
+                                      v.description('The G.711 μ-law format.'),
                                     ),
-                                  ),
-                                  v.pipe(
-                                    v.partial(
-                                      v.object({
-                                        type: v.pipe(
-                                          v.literal('audio/pcmu'),
-                                          v.description('The audio format. Always `audio/pcmu`.'),
-                                        ),
-                                      }),
+                                    v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          type: v.pipe(
+                                            v.literal('audio/pcma'),
+                                            v.description('The audio format. Always `audio/pcma`.'),
+                                          ),
+                                        }),
+                                      ),
+                                      v.description('The G.711 A-law format.'),
                                     ),
-                                    v.description('The G.711 μ-law format.'),
-                                  ),
-                                  v.pipe(
-                                    v.partial(
-                                      v.object({
-                                        type: v.pipe(
-                                          v.literal('audio/pcma'),
-                                          v.description('The audio format. Always `audio/pcma`.'),
-                                        ),
-                                      }),
-                                    ),
-                                    v.description('The G.711 A-law format.'),
-                                  ),
-                                ]),
+                                  ]),
+                                ),
                                 v.description('The format of the input audio.'),
                               ),
                             ),
@@ -221,6 +284,13 @@ export const realtimeHandler = new Hono()
                                     languages: v.pipe(
                                       v.pipe(
                                         v.unknown(),
+                                        v.metadata({
+                                          type: 'array',
+                                          description:
+                                            'Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe` and `gpt-live-transcribe`.\n',
+                                          minItems: 1,
+                                          items: { type: 'string' },
+                                        }),
                                         v.transform((input) =>
                                           input === undefined || Array.isArray(input)
                                             ? input
@@ -236,6 +306,12 @@ export const realtimeHandler = new Hono()
                                     keywords: v.pipe(
                                       v.pipe(
                                         v.unknown(),
+                                        v.metadata({
+                                          type: 'array',
+                                          description:
+                                            'Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe` and `gpt-live-transcribe`.\n',
+                                          items: { type: 'string' },
+                                        }),
                                         v.transform((input) =>
                                           input === undefined || Array.isArray(input)
                                             ? input
@@ -281,7 +357,13 @@ export const realtimeHandler = new Hono()
                                             v.regex(
                                               /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/,
                                             ),
-                                            v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+                                            v.metadata({
+                                              type: 'number',
+                                              minimum: 0,
+                                              maximum: 1,
+                                              description:
+                                                'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                                            }),
                                             v.transform((input) => Number(input)),
                                             v.number(),
                                             v.finite(),
@@ -303,10 +385,111 @@ export const realtimeHandler = new Hono()
                               v.description(
                                 'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
                               ),
+                              v.metadata({ default: null }),
                             ),
                             turn_detection: v.optional(
                               v.pipe(
                                 v.unknown(),
+                                v.metadata({
+                                  anyOf: [
+                                    {
+                                      title: 'Realtime Turn Detection',
+                                      description:
+                                        'Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to `null` to turn off, in which case the client must manually trigger model response.\n\nServer VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.\n\nSemantic VAD is more advanced and uses a turn detection model (in conjunction with VAD) to semantically estimate whether the user has finished speaking, then dynamically sets a timeout based on this probability. For example, if user audio trails off with "uhhm", the model will score a low probability of turn end and wait longer for the user to continue speaking. This can be useful for more natural conversations, but may have a higher latency.\n\nFor `gpt-realtime-whisper` transcription sessions, turn detection must be\nset to `null`; VAD is not supported.\n',
+                                      oneOf: [
+                                        {
+                                          type: 'object',
+                                          title: 'Server VAD',
+                                          description:
+                                            'Server-side voice activity detection (VAD) which flips on when user speech is detected and off after a period of silence.',
+                                          properties: {
+                                            type: {
+                                              type: 'string',
+                                              default: 'server_vad',
+                                              const: 'server_vad',
+                                              description:
+                                                'Type of turn detection, `server_vad` to turn on simple Server VAD.\n',
+                                            },
+                                            threshold: {
+                                              type: 'number',
+                                              description:
+                                                'Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A\nhigher threshold will require louder audio to activate the model, and\nthus might perform better in noisy environments.\n',
+                                            },
+                                            prefix_padding_ms: {
+                                              type: 'integer',
+                                              description:
+                                                'Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in\nmilliseconds). Defaults to 300ms.\n',
+                                            },
+                                            silence_duration_ms: {
+                                              type: 'integer',
+                                              description:
+                                                'Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults\nto 500ms. With shorter values the model will respond more quickly,\nbut may jump in on short pauses from the user.\n',
+                                            },
+                                            create_response: {
+                                              type: 'boolean',
+                                              default: true,
+                                              description:
+                                                'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                            },
+                                            interrupt_response: {
+                                              type: 'boolean',
+                                              default: true,
+                                              description:
+                                                'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                            },
+                                            idle_timeout_ms: {
+                                              anyOf: [
+                                                {
+                                                  type: 'integer',
+                                                  minimum: 5000,
+                                                  maximum: 30000,
+                                                  description:
+                                                    "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
+                                                },
+                                                { type: 'null' },
+                                              ],
+                                            },
+                                          },
+                                        },
+                                        {
+                                          type: 'object',
+                                          title: 'Semantic VAD',
+                                          description:
+                                            'Server-side semantic turn detection which uses a model to determine when the user has finished speaking.',
+                                          required: ['type'],
+                                          properties: {
+                                            type: {
+                                              type: 'string',
+                                              const: 'semantic_vad',
+                                              description:
+                                                'Type of turn detection, `semantic_vad` to turn on Semantic VAD.\n',
+                                            },
+                                            eagerness: {
+                                              type: 'string',
+                                              default: 'auto',
+                                              enum: ['low', 'medium', 'high', 'auto'],
+                                              description:
+                                                'Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait longer for the user to continue speaking, `high` will respond more quickly. `auto` is the default and is equivalent to `medium`. `low`, `medium`, and `high` have max timeouts of 8s, 4s, and 2s respectively.\n',
+                                            },
+                                            create_response: {
+                                              type: 'boolean',
+                                              default: true,
+                                              description:
+                                                'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
+                                            },
+                                            interrupt_response: {
+                                              type: 'boolean',
+                                              default: true,
+                                              description:
+                                                'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
+                                            },
+                                          },
+                                        },
+                                      ],
+                                    },
+                                    { type: 'null' },
+                                  ],
+                                }),
                                 v.transform((input) => (input === 'null' ? null : input)),
                                 v.nullable(
                                   v.union([
@@ -327,7 +510,11 @@ export const realtimeHandler = new Hono()
                                                   v.regex(
                                                     /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/,
                                                   ),
-                                                  v.metadata({ type: 'number' }),
+                                                  v.metadata({
+                                                    type: 'number',
+                                                    description:
+                                                      'Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A\nhigher threshold will require louder audio to activate the model, and\nthus might perform better in noisy environments.\n',
+                                                  }),
                                                   v.transform((input) => Number(input)),
                                                   v.number(),
                                                   v.finite(),
@@ -342,7 +529,11 @@ export const realtimeHandler = new Hono()
                                                 v.pipe(
                                                   v.string(),
                                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                                  v.metadata({ type: 'integer' }),
+                                                  v.metadata({
+                                                    type: 'integer',
+                                                    description:
+                                                      'Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in\nmilliseconds). Defaults to 300ms.\n',
+                                                  }),
                                                   v.transform((input) => Number(input)),
                                                   v.number(),
                                                   v.safeInteger(),
@@ -357,7 +548,11 @@ export const realtimeHandler = new Hono()
                                                 v.pipe(
                                                   v.string(),
                                                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                                  v.metadata({ type: 'integer' }),
+                                                  v.metadata({
+                                                    type: 'integer',
+                                                    description:
+                                                      'Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults\nto 500ms. With shorter values the model will respond more quickly,\nbut may jump in on short pauses from the user.\n',
+                                                  }),
                                                   v.transform((input) => Number(input)),
                                                   v.number(),
                                                   v.safeInteger(),
@@ -371,11 +566,19 @@ export const realtimeHandler = new Hono()
                                               v.optional(
                                                 v.pipe(
                                                   v.string(),
-                                                  v.regex(
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                  ),
-                                                  v.transform((input) =>
-                                                    /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                  v.metadata({
+                                                    type: 'boolean',
+                                                    description:
+                                                      'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                                  }),
+                                                  v.pipe(
+                                                    v.string(),
+                                                    v.regex(
+                                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                    ),
+                                                    v.transform((input) =>
+                                                      /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                    ),
                                                   ),
                                                 ),
                                                 'true',
@@ -383,16 +586,25 @@ export const realtimeHandler = new Hono()
                                               v.description(
                                                 'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
                                               ),
+                                              v.metadata({ default: true }),
                                             ),
                                             interrupt_response: v.pipe(
                                               v.optional(
                                                 v.pipe(
                                                   v.string(),
-                                                  v.regex(
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                  ),
-                                                  v.transform((input) =>
-                                                    /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                  v.metadata({
+                                                    type: 'boolean',
+                                                    description:
+                                                      'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                                  }),
+                                                  v.pipe(
+                                                    v.string(),
+                                                    v.regex(
+                                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                    ),
+                                                    v.transform((input) =>
+                                                      /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                    ),
                                                   ),
                                                 ),
                                                 'true',
@@ -400,10 +612,23 @@ export const realtimeHandler = new Hono()
                                               v.description(
                                                 'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
                                               ),
+                                              v.metadata({ default: true }),
                                             ),
                                             idle_timeout_ms: v.optional(
                                               v.pipe(
                                                 v.unknown(),
+                                                v.metadata({
+                                                  anyOf: [
+                                                    {
+                                                      type: 'integer',
+                                                      minimum: 5000,
+                                                      maximum: 30000,
+                                                      description:
+                                                        "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
+                                                    },
+                                                    { type: 'null' },
+                                                  ],
+                                                }),
                                                 v.transform((input) =>
                                                   input === 'null' ? null : input,
                                                 ),
@@ -417,6 +642,8 @@ export const realtimeHandler = new Hono()
                                                           type: 'integer',
                                                           minimum: 5000,
                                                           maximum: 30000,
+                                                          description:
+                                                            "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
                                                         }),
                                                         v.transform((input) => Number(input)),
                                                         v.number(),
@@ -430,6 +657,7 @@ export const realtimeHandler = new Hono()
                                                     ),
                                                     v.pipe(
                                                       v.unknown(),
+                                                      v.metadata({ type: 'null' }),
                                                       v.transform((input) =>
                                                         input === 'null' ? null : input,
                                                       ),
@@ -465,11 +693,19 @@ export const realtimeHandler = new Hono()
                                               v.optional(
                                                 v.pipe(
                                                   v.string(),
-                                                  v.regex(
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                  ),
-                                                  v.transform((input) =>
-                                                    /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                  v.metadata({
+                                                    type: 'boolean',
+                                                    description:
+                                                      'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
+                                                  }),
+                                                  v.pipe(
+                                                    v.string(),
+                                                    v.regex(
+                                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                    ),
+                                                    v.transform((input) =>
+                                                      /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                    ),
                                                   ),
                                                 ),
                                                 'true',
@@ -477,16 +713,25 @@ export const realtimeHandler = new Hono()
                                               v.description(
                                                 'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
                                               ),
+                                              v.metadata({ default: true }),
                                             ),
                                             interrupt_response: v.pipe(
                                               v.optional(
                                                 v.pipe(
                                                   v.string(),
-                                                  v.regex(
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                  ),
-                                                  v.transform((input) =>
-                                                    /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                  v.metadata({
+                                                    type: 'boolean',
+                                                    description:
+                                                      'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
+                                                  }),
+                                                  v.pipe(
+                                                    v.string(),
+                                                    v.regex(
+                                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                    ),
+                                                    v.transform((input) =>
+                                                      /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                    ),
                                                   ),
                                                 ),
                                                 'true',
@@ -494,6 +739,7 @@ export const realtimeHandler = new Hono()
                                               v.description(
                                                 'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
                                               ),
+                                              v.metadata({ default: true }),
                                             ),
                                           }),
                                           v.description(
@@ -507,6 +753,7 @@ export const realtimeHandler = new Hono()
                                     ),
                                     v.pipe(
                                       v.unknown(),
+                                      v.metadata({ type: 'null' }),
                                       v.transform((input) => (input === 'null' ? null : input)),
                                       v.null(),
                                     ),
@@ -518,55 +765,111 @@ export const realtimeHandler = new Hono()
                           output: v.object({
                             format: v.optional(
                               v.pipe(
-                                v.union([
-                                  v.pipe(
-                                    v.partial(
-                                      v.object({
-                                        type: v.pipe(
-                                          v.literal('audio/pcm'),
-                                          v.description('The audio format. Always `audio/pcm`.'),
-                                        ),
-                                        rate: v.pipe(
-                                          v.pipe(
-                                            v.string(),
-                                            v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                            v.metadata({ type: 'integer', enum: [24000] }),
-                                            v.transform((input) => Number(input)),
-                                            v.literal(24000),
+                                v.pipe(
+                                  v.unknown(),
+                                  v.metadata({
+                                    anyOf: [
+                                      {
+                                        type: 'object',
+                                        title: 'PCM audio format',
+                                        description:
+                                          'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                        properties: {
+                                          type: {
+                                            type: 'string',
+                                            description: 'The audio format. Always `audio/pcm`.',
+                                            enum: ['audio/pcm'],
+                                          },
+                                          rate: {
+                                            type: 'integer',
+                                            description:
+                                              'The sample rate of the audio. Always `24000`.',
+                                            enum: [24000],
+                                          },
+                                        },
+                                      },
+                                      {
+                                        type: 'object',
+                                        title: 'PCMU audio format',
+                                        description: 'The G.711 μ-law format.',
+                                        properties: {
+                                          type: {
+                                            type: 'string',
+                                            description: 'The audio format. Always `audio/pcmu`.',
+                                            enum: ['audio/pcmu'],
+                                          },
+                                        },
+                                      },
+                                      {
+                                        type: 'object',
+                                        title: 'PCMA audio format',
+                                        description: 'The G.711 A-law format.',
+                                        properties: {
+                                          type: {
+                                            type: 'string',
+                                            description: 'The audio format. Always `audio/pcma`.',
+                                            enum: ['audio/pcma'],
+                                          },
+                                        },
+                                      },
+                                    ],
+                                    description: 'The format of the output audio.',
+                                  }),
+                                  v.union([
+                                    v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          type: v.pipe(
+                                            v.literal('audio/pcm'),
+                                            v.description('The audio format. Always `audio/pcm`.'),
                                           ),
-                                          v.description(
-                                            'The sample rate of the audio. Always `24000`.',
+                                          rate: v.pipe(
+                                            v.pipe(
+                                              v.string(),
+                                              v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                              v.metadata({
+                                                type: 'integer',
+                                                enum: [24000],
+                                                description:
+                                                  'The sample rate of the audio. Always `24000`.',
+                                              }),
+                                              v.transform((input) => Number(input)),
+                                              v.literal(24000),
+                                            ),
+                                            v.description(
+                                              'The sample rate of the audio. Always `24000`.',
+                                            ),
                                           ),
-                                        ),
-                                      }),
+                                        }),
+                                      ),
+                                      v.description(
+                                        'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                      ),
                                     ),
-                                    v.description(
-                                      'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                    v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          type: v.pipe(
+                                            v.literal('audio/pcmu'),
+                                            v.description('The audio format. Always `audio/pcmu`.'),
+                                          ),
+                                        }),
+                                      ),
+                                      v.description('The G.711 μ-law format.'),
                                     ),
-                                  ),
-                                  v.pipe(
-                                    v.partial(
-                                      v.object({
-                                        type: v.pipe(
-                                          v.literal('audio/pcmu'),
-                                          v.description('The audio format. Always `audio/pcmu`.'),
-                                        ),
-                                      }),
+                                    v.pipe(
+                                      v.partial(
+                                        v.object({
+                                          type: v.pipe(
+                                            v.literal('audio/pcma'),
+                                            v.description('The audio format. Always `audio/pcma`.'),
+                                          ),
+                                        }),
+                                      ),
+                                      v.description('The G.711 A-law format.'),
                                     ),
-                                    v.description('The G.711 μ-law format.'),
-                                  ),
-                                  v.pipe(
-                                    v.partial(
-                                      v.object({
-                                        type: v.pipe(
-                                          v.literal('audio/pcma'),
-                                          v.description('The audio format. Always `audio/pcma`.'),
-                                        ),
-                                      }),
-                                    ),
-                                    v.description('The G.711 A-law format.'),
-                                  ),
-                                ]),
+                                  ]),
+                                ),
                                 v.description('The format of the output audio.'),
                               ),
                             ),
@@ -581,7 +884,13 @@ export const realtimeHandler = new Hono()
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                  v.metadata({ type: 'number', minimum: 0.25, maximum: 1.5 }),
+                                  v.metadata({
+                                    type: 'number',
+                                    minimum: 0.25,
+                                    maximum: 1.5,
+                                    description:
+                                      "The speed of the model's spoken response as a multiple of the original speed.\n1.0 is the default speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can only be changed in between model turns, not while a response is in progress.\n\nThis parameter is a post-processing adjustment to the audio after it is generated, it's\nalso possible to prompt the model to speak faster or slower.\n",
+                                  }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.finite(),
@@ -605,6 +914,15 @@ export const realtimeHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          items: {
+                            type: 'string',
+                            enum: ['item.input_audio_transcription.logprobs'],
+                          },
+                          description:
+                            'Additional fields to include in server outputs.\n\n`item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.\n',
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -617,49 +935,92 @@ export const realtimeHandler = new Hono()
                   ),
                   tracing: v.pipe(
                     v.optional(
-                      v.union([
-                        v.pipe(
-                          v.optional(v.literal('auto'), 'auto'),
-                          v.description(
-                            'Enables tracing and sets default values for tracing configuration options. Always `auto`.\n',
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({
+                          title: 'Tracing Configuration',
+                          description:
+                            'Realtime API can write session traces to the [Traces Dashboard](https://platform.openai.com/logs?api=traces). Set to null to disable tracing. Once\ntracing is enabled for a session, the configuration cannot be modified.\n\n`auto` will create a trace for the session with default values for the\nworkflow name, group id, and metadata.\n',
+                          oneOf: [
+                            {
+                              type: 'string',
+                              title: 'auto',
+                              default: 'auto',
+                              description:
+                                'Enables tracing and sets default values for tracing configuration options. Always `auto`.\n',
+                              const: 'auto',
+                            },
+                            {
+                              type: 'object',
+                              title: 'Tracing Configuration',
+                              description: 'Granular configuration for tracing.\n',
+                              properties: {
+                                workflow_name: {
+                                  type: 'string',
+                                  description:
+                                    'The name of the workflow to attach to this trace. This is used to\nname the trace in the Traces Dashboard.\n',
+                                },
+                                group_id: {
+                                  type: 'string',
+                                  description:
+                                    'The group id to attach to this trace to enable filtering and\ngrouping in the Traces Dashboard.\n',
+                                },
+                                metadata: {
+                                  type: 'object',
+                                  description:
+                                    'The arbitrary metadata to attach to this trace to enable\nfiltering in the Traces Dashboard.\n',
+                                },
+                              },
+                            },
+                            { type: 'null' },
+                          ],
+                        }),
+                        v.union([
+                          v.pipe(
+                            v.optional(v.literal('auto'), 'auto'),
+                            v.description(
+                              'Enables tracing and sets default values for tracing configuration options. Always `auto`.\n',
+                            ),
                           ),
-                        ),
-                        v.pipe(
-                          v.partial(
-                            v.object({
-                              workflow_name: v.pipe(
-                                v.string(),
-                                v.description(
-                                  'The name of the workflow to attach to this trace. This is used to\nname the trace in the Traces Dashboard.\n',
+                          v.pipe(
+                            v.partial(
+                              v.object({
+                                workflow_name: v.pipe(
+                                  v.string(),
+                                  v.description(
+                                    'The name of the workflow to attach to this trace. This is used to\nname the trace in the Traces Dashboard.\n',
+                                  ),
                                 ),
-                              ),
-                              group_id: v.pipe(
-                                v.string(),
-                                v.description(
-                                  'The group id to attach to this trace to enable filtering and\ngrouping in the Traces Dashboard.\n',
+                                group_id: v.pipe(
+                                  v.string(),
+                                  v.description(
+                                    'The group id to attach to this trace to enable filtering and\ngrouping in the Traces Dashboard.\n',
+                                  ),
                                 ),
-                              ),
-                              metadata: v.pipe(
-                                v.object({}),
-                                v.description(
-                                  'The arbitrary metadata to attach to this trace to enable\nfiltering in the Traces Dashboard.\n',
+                                metadata: v.pipe(
+                                  v.object({}),
+                                  v.description(
+                                    'The arbitrary metadata to attach to this trace to enable\nfiltering in the Traces Dashboard.\n',
+                                  ),
                                 ),
-                              ),
-                            }),
+                              }),
+                            ),
+                            v.description('Granular configuration for tracing.\n'),
                           ),
-                          v.description('Granular configuration for tracing.\n'),
-                        ),
-                        v.pipe(
-                          v.unknown(),
-                          v.transform((input) => (input === 'null' ? null : input)),
-                          v.null(),
-                        ),
-                      ]),
+                          v.pipe(
+                            v.unknown(),
+                            v.metadata({ type: 'null' }),
+                            v.transform((input) => (input === 'null' ? null : input)),
+                            v.null(),
+                          ),
+                        ]),
+                      ),
                       null,
                     ),
                     v.description(
                       'Realtime API can write session traces to the [Traces Dashboard](https://platform.openai.com/logs?api=traces). Set to null to disable tracing. Once\ntracing is enabled for a session, the configuration cannot be modified.\n\n`auto` will create a trace for the session with default values for the\nworkflow name, group id, and metadata.\n',
                     ),
+                    v.metadata({ default: null }),
                   ),
                   tools: v.optional(
                     v.pipe(
@@ -736,6 +1097,17 @@ export const realtimeHandler = new Hono()
                                 headers: v.optional(
                                   v.pipe(
                                     v.unknown(),
+                                    v.metadata({
+                                      anyOf: [
+                                        {
+                                          type: 'object',
+                                          additionalProperties: { type: 'string' },
+                                          description:
+                                            'Optional HTTP headers to send to the MCP server. Use for authentication\nor other purposes.\n',
+                                        },
+                                        { type: 'null' },
+                                      ],
+                                    }),
                                     v.transform((input) => (input === 'null' ? null : input)),
                                     v.nullable(
                                       v.union([
@@ -747,6 +1119,7 @@ export const realtimeHandler = new Hono()
                                         ),
                                         v.pipe(
                                           v.unknown(),
+                                          v.metadata({ type: 'null' }),
                                           v.transform((input) => (input === 'null' ? null : input)),
                                           v.null(),
                                         ),
@@ -757,67 +1130,166 @@ export const realtimeHandler = new Hono()
                                 allowed_tools: v.optional(
                                   v.pipe(
                                     v.unknown(),
+                                    v.metadata({
+                                      anyOf: [
+                                        {
+                                          description:
+                                            'List of allowed tool names or a filter object.\n',
+                                          oneOf: [
+                                            {
+                                              type: 'array',
+                                              title: 'MCP allowed tools',
+                                              description: 'A string array of allowed tool names',
+                                              items: { type: 'string' },
+                                            },
+                                            {
+                                              type: 'object',
+                                              title: 'MCP tool filter',
+                                              description:
+                                                'A filter object to specify which tools are allowed.\n',
+                                              properties: {
+                                                tool_names: {
+                                                  type: 'array',
+                                                  title: 'MCP allowed tools',
+                                                  items: { type: 'string' },
+                                                  description: 'List of allowed tool names.',
+                                                },
+                                                read_only: {
+                                                  type: 'boolean',
+                                                  description:
+                                                    'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                },
+                                              },
+                                              additionalProperties: false,
+                                            },
+                                          ],
+                                        },
+                                        { type: 'null' },
+                                      ],
+                                    }),
                                     v.transform((input) => (input === 'null' ? null : input)),
                                     v.nullable(
                                       v.union([
                                         v.pipe(
-                                          v.union([
-                                            v.pipe(
+                                          v.pipe(
+                                            v.unknown(),
+                                            v.metadata({
+                                              description:
+                                                'List of allowed tool names or a filter object.\n',
+                                              oneOf: [
+                                                {
+                                                  type: 'array',
+                                                  title: 'MCP allowed tools',
+                                                  description:
+                                                    'A string array of allowed tool names',
+                                                  items: { type: 'string' },
+                                                },
+                                                {
+                                                  type: 'object',
+                                                  title: 'MCP tool filter',
+                                                  description:
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  properties: {
+                                                    tool_names: {
+                                                      type: 'array',
+                                                      title: 'MCP allowed tools',
+                                                      items: { type: 'string' },
+                                                      description: 'List of allowed tool names.',
+                                                    },
+                                                    read_only: {
+                                                      type: 'boolean',
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                    },
+                                                  },
+                                                  additionalProperties: false,
+                                                },
+                                              ],
+                                            }),
+                                            v.union([
                                               v.pipe(
-                                                v.unknown(),
-                                                v.transform((input) =>
-                                                  input === undefined || Array.isArray(input)
-                                                    ? input
-                                                    : [input],
-                                                ),
-                                                v.array(v.string()),
-                                              ),
-                                              v.description('A string array of allowed tool names'),
-                                            ),
-                                            v.pipe(
-                                              v.partial(
-                                                v.strictObject({
-                                                  tool_names: v.pipe(
-                                                    v.pipe(
-                                                      v.unknown(),
-                                                      v.transform((input) =>
-                                                        input === undefined || Array.isArray(input)
-                                                          ? input
-                                                          : [input],
-                                                      ),
-                                                      v.array(v.string()),
-                                                    ),
-                                                    v.description('List of allowed tool names.'),
+                                                v.pipe(
+                                                  v.unknown(),
+                                                  v.metadata({
+                                                    type: 'array',
+                                                    title: 'MCP allowed tools',
+                                                    description:
+                                                      'A string array of allowed tool names',
+                                                    items: { type: 'string' },
+                                                  }),
+                                                  v.transform((input) =>
+                                                    input === undefined || Array.isArray(input)
+                                                      ? input
+                                                      : [input],
                                                   ),
-                                                  read_only: v.pipe(
-                                                    v.pipe(
-                                                      v.string(),
-                                                      v.regex(
-                                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                  v.array(v.string()),
+                                                ),
+                                                v.description(
+                                                  'A string array of allowed tool names',
+                                                ),
+                                              ),
+                                              v.pipe(
+                                                v.partial(
+                                                  v.strictObject({
+                                                    tool_names: v.pipe(
+                                                      v.pipe(
+                                                        v.unknown(),
+                                                        v.metadata({
+                                                          type: 'array',
+                                                          title: 'MCP allowed tools',
+                                                          items: { type: 'string' },
+                                                          description:
+                                                            'List of allowed tool names.',
+                                                        }),
+                                                        v.transform((input) =>
+                                                          input === undefined ||
+                                                          Array.isArray(input)
+                                                            ? input
+                                                            : [input],
+                                                        ),
+                                                        v.array(v.string()),
                                                       ),
-                                                      v.transform((input) =>
-                                                        /^(?:true|1|yes|on|y|enabled)$/i.test(
-                                                          input,
+                                                      v.description('List of allowed tool names.'),
+                                                    ),
+                                                    read_only: v.pipe(
+                                                      v.pipe(
+                                                        v.string(),
+                                                        v.metadata({
+                                                          type: 'boolean',
+                                                          description:
+                                                            'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                        }),
+                                                        v.pipe(
+                                                          v.string(),
+                                                          v.regex(
+                                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                          ),
+                                                          v.transform((input) =>
+                                                            /^(?:true|1|yes|on|y|enabled)$/i.test(
+                                                              input,
+                                                            ),
+                                                          ),
                                                         ),
                                                       ),
+                                                      v.description(
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                      ),
                                                     ),
-                                                    v.description(
-                                                      'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
-                                                    ),
-                                                  ),
-                                                }),
+                                                  }),
+                                                ),
+                                                v.description(
+                                                  'A filter object to specify which tools are allowed.\n',
+                                                ),
                                               ),
-                                              v.description(
-                                                'A filter object to specify which tools are allowed.\n',
-                                              ),
-                                            ),
-                                          ]),
+                                            ]),
+                                          ),
                                           v.description(
                                             'List of allowed tool names or a filter object.\n',
                                           ),
                                         ),
                                         v.pipe(
                                           v.unknown(),
+                                          v.metadata({ type: 'null' }),
                                           v.transform((input) => (input === 'null' ? null : input)),
                                           v.null(),
                                         ),
@@ -846,6 +1318,7 @@ export const realtimeHandler = new Hono()
                                         ),
                                         v.pipe(
                                           v.unknown(),
+                                          v.metadata({ type: 'null' }),
                                           v.transform((input) => (input === 'null' ? null : input)),
                                           v.null(),
                                         ),
@@ -854,128 +1327,305 @@ export const realtimeHandler = new Hono()
                                   ),
                                 ),
                                 require_approval: v.optional(
-                                  v.union([
-                                    v.pipe(
-                                      v.optional(
-                                        v.union([
+                                  v.pipe(
+                                    v.unknown(),
+                                    v.metadata({
+                                      anyOf: [
+                                        {
+                                          description:
+                                            "Specify which of the MCP server's tools require approval.",
+                                          oneOf: [
+                                            {
+                                              type: 'object',
+                                              title: 'MCP tool approval filter',
+                                              description:
+                                                "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
+                                              properties: {
+                                                always: {
+                                                  type: 'object',
+                                                  title: 'MCP tool filter',
+                                                  description:
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  properties: {
+                                                    tool_names: {
+                                                      type: 'array',
+                                                      title: 'MCP allowed tools',
+                                                      items: { type: 'string' },
+                                                      description: 'List of allowed tool names.',
+                                                    },
+                                                    read_only: {
+                                                      type: 'boolean',
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                    },
+                                                  },
+                                                  additionalProperties: false,
+                                                },
+                                                never: {
+                                                  type: 'object',
+                                                  title: 'MCP tool filter',
+                                                  description:
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  properties: {
+                                                    tool_names: {
+                                                      type: 'array',
+                                                      title: 'MCP allowed tools',
+                                                      items: { type: 'string' },
+                                                      description: 'List of allowed tool names.',
+                                                    },
+                                                    read_only: {
+                                                      type: 'boolean',
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                    },
+                                                  },
+                                                  additionalProperties: false,
+                                                },
+                                              },
+                                              additionalProperties: false,
+                                            },
+                                            {
+                                              type: 'string',
+                                              title: 'MCP tool approval setting',
+                                              description:
+                                                'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
+                                              enum: ['always', 'never'],
+                                            },
+                                          ],
+                                          default: 'always',
+                                        },
+                                        { type: 'null' },
+                                      ],
+                                    }),
+                                    v.union([
+                                      v.pipe(
+                                        v.optional(
                                           v.pipe(
-                                            v.partial(
-                                              v.strictObject({
-                                                always: v.pipe(
-                                                  v.partial(
-                                                    v.strictObject({
-                                                      tool_names: v.pipe(
-                                                        v.pipe(
-                                                          v.unknown(),
-                                                          v.transform((input) =>
-                                                            input === undefined ||
-                                                            Array.isArray(input)
-                                                              ? input
-                                                              : [input],
-                                                          ),
-                                                          v.array(v.string()),
-                                                        ),
-                                                        v.description(
-                                                          'List of allowed tool names.',
-                                                        ),
-                                                      ),
-                                                      read_only: v.pipe(
-                                                        v.pipe(
-                                                          v.string(),
-                                                          v.regex(
-                                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                          ),
-                                                          v.transform((input) =>
-                                                            /^(?:true|1|yes|on|y|enabled)$/i.test(
-                                                              input,
+                                            v.unknown(),
+                                            v.metadata({
+                                              description:
+                                                "Specify which of the MCP server's tools require approval.",
+                                              oneOf: [
+                                                {
+                                                  type: 'object',
+                                                  title: 'MCP tool approval filter',
+                                                  description:
+                                                    "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
+                                                  properties: {
+                                                    always: {
+                                                      type: 'object',
+                                                      title: 'MCP tool filter',
+                                                      description:
+                                                        'A filter object to specify which tools are allowed.\n',
+                                                      properties: {
+                                                        tool_names: {
+                                                          type: 'array',
+                                                          title: 'MCP allowed tools',
+                                                          items: { type: 'string' },
+                                                          description:
+                                                            'List of allowed tool names.',
+                                                        },
+                                                        read_only: {
+                                                          type: 'boolean',
+                                                          description:
+                                                            'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                        },
+                                                      },
+                                                      additionalProperties: false,
+                                                    },
+                                                    never: {
+                                                      type: 'object',
+                                                      title: 'MCP tool filter',
+                                                      description:
+                                                        'A filter object to specify which tools are allowed.\n',
+                                                      properties: {
+                                                        tool_names: {
+                                                          type: 'array',
+                                                          title: 'MCP allowed tools',
+                                                          items: { type: 'string' },
+                                                          description:
+                                                            'List of allowed tool names.',
+                                                        },
+                                                        read_only: {
+                                                          type: 'boolean',
+                                                          description:
+                                                            'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                        },
+                                                      },
+                                                      additionalProperties: false,
+                                                    },
+                                                  },
+                                                  additionalProperties: false,
+                                                },
+                                                {
+                                                  type: 'string',
+                                                  title: 'MCP tool approval setting',
+                                                  description:
+                                                    'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
+                                                  enum: ['always', 'never'],
+                                                },
+                                              ],
+                                            }),
+                                            v.union([
+                                              v.pipe(
+                                                v.partial(
+                                                  v.strictObject({
+                                                    always: v.pipe(
+                                                      v.partial(
+                                                        v.strictObject({
+                                                          tool_names: v.pipe(
+                                                            v.pipe(
+                                                              v.unknown(),
+                                                              v.metadata({
+                                                                type: 'array',
+                                                                title: 'MCP allowed tools',
+                                                                items: { type: 'string' },
+                                                                description:
+                                                                  'List of allowed tool names.',
+                                                              }),
+                                                              v.transform((input) =>
+                                                                input === undefined ||
+                                                                Array.isArray(input)
+                                                                  ? input
+                                                                  : [input],
+                                                              ),
+                                                              v.array(v.string()),
+                                                            ),
+                                                            v.description(
+                                                              'List of allowed tool names.',
                                                             ),
                                                           ),
-                                                        ),
-                                                        v.description(
-                                                          'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
-                                                        ),
-                                                      ),
-                                                    }),
-                                                  ),
-                                                  v.description(
-                                                    'A filter object to specify which tools are allowed.\n',
-                                                  ),
-                                                ),
-                                                never: v.pipe(
-                                                  v.partial(
-                                                    v.strictObject({
-                                                      tool_names: v.pipe(
-                                                        v.pipe(
-                                                          v.unknown(),
-                                                          v.transform((input) =>
-                                                            input === undefined ||
-                                                            Array.isArray(input)
-                                                              ? input
-                                                              : [input],
-                                                          ),
-                                                          v.array(v.string()),
-                                                        ),
-                                                        v.description(
-                                                          'List of allowed tool names.',
-                                                        ),
-                                                      ),
-                                                      read_only: v.pipe(
-                                                        v.pipe(
-                                                          v.string(),
-                                                          v.regex(
-                                                            /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                          ),
-                                                          v.transform((input) =>
-                                                            /^(?:true|1|yes|on|y|enabled)$/i.test(
-                                                              input,
+                                                          read_only: v.pipe(
+                                                            v.pipe(
+                                                              v.string(),
+                                                              v.metadata({
+                                                                type: 'boolean',
+                                                                description:
+                                                                  'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                              }),
+                                                              v.pipe(
+                                                                v.string(),
+                                                                v.regex(
+                                                                  /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                                ),
+                                                                v.transform((input) =>
+                                                                  /^(?:true|1|yes|on|y|enabled)$/i.test(
+                                                                    input,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            v.description(
+                                                              'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
                                                             ),
                                                           ),
-                                                        ),
-                                                        v.description(
-                                                          'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
-                                                        ),
+                                                        }),
                                                       ),
-                                                    }),
-                                                  ),
-                                                  v.description(
-                                                    'A filter object to specify which tools are allowed.\n',
-                                                  ),
+                                                      v.description(
+                                                        'A filter object to specify which tools are allowed.\n',
+                                                      ),
+                                                    ),
+                                                    never: v.pipe(
+                                                      v.partial(
+                                                        v.strictObject({
+                                                          tool_names: v.pipe(
+                                                            v.pipe(
+                                                              v.unknown(),
+                                                              v.metadata({
+                                                                type: 'array',
+                                                                title: 'MCP allowed tools',
+                                                                items: { type: 'string' },
+                                                                description:
+                                                                  'List of allowed tool names.',
+                                                              }),
+                                                              v.transform((input) =>
+                                                                input === undefined ||
+                                                                Array.isArray(input)
+                                                                  ? input
+                                                                  : [input],
+                                                              ),
+                                                              v.array(v.string()),
+                                                            ),
+                                                            v.description(
+                                                              'List of allowed tool names.',
+                                                            ),
+                                                          ),
+                                                          read_only: v.pipe(
+                                                            v.pipe(
+                                                              v.string(),
+                                                              v.metadata({
+                                                                type: 'boolean',
+                                                                description:
+                                                                  'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                              }),
+                                                              v.pipe(
+                                                                v.string(),
+                                                                v.regex(
+                                                                  /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                                ),
+                                                                v.transform((input) =>
+                                                                  /^(?:true|1|yes|on|y|enabled)$/i.test(
+                                                                    input,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            v.description(
+                                                              'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                            ),
+                                                          ),
+                                                        }),
+                                                      ),
+                                                      v.description(
+                                                        'A filter object to specify which tools are allowed.\n',
+                                                      ),
+                                                    ),
+                                                  }),
                                                 ),
-                                              }),
-                                            ),
-                                            v.description(
-                                              "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
-                                            ),
+                                                v.description(
+                                                  "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
+                                                ),
+                                              ),
+                                              v.pipe(
+                                                v.picklist(['always', 'never']),
+                                                v.description(
+                                                  'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
+                                                ),
+                                              ),
+                                            ]),
                                           ),
-                                          v.pipe(
-                                            v.picklist(['always', 'never']),
-                                            v.description(
-                                              'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
-                                            ),
-                                          ),
-                                        ]),
-                                        'always',
+                                          'always',
+                                        ),
+                                        v.description(
+                                          "Specify which of the MCP server's tools require approval.",
+                                        ),
                                       ),
-                                      v.description(
-                                        "Specify which of the MCP server's tools require approval.",
+                                      v.pipe(
+                                        v.unknown(),
+                                        v.metadata({ type: 'null' }),
+                                        v.transform((input) => (input === 'null' ? null : input)),
+                                        v.null(),
                                       ),
-                                    ),
-                                    v.pipe(
-                                      v.unknown(),
-                                      v.transform((input) => (input === 'null' ? null : input)),
-                                      v.null(),
-                                    ),
-                                  ]),
+                                    ]),
+                                  ),
                                 ),
                                 defer_loading: v.optional(
                                   v.pipe(
                                     v.pipe(
                                       v.string(),
-                                      v.regex(
-                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                      ),
-                                      v.transform((input) =>
-                                        /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                      v.metadata({
+                                        type: 'boolean',
+                                        description:
+                                          'Whether this MCP tool is deferred and discovered via tool search.\n',
+                                      }),
+                                      v.pipe(
+                                        v.string(),
+                                        v.regex(
+                                          /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                        ),
+                                        v.transform((input) =>
+                                          /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                        ),
                                       ),
                                     ),
                                     v.description(
@@ -1010,17 +1660,30 @@ export const realtimeHandler = new Hono()
                               v.description('The label of the MCP server to use.\n'),
                             ),
                             name: v.optional(
-                              v.union([
-                                v.pipe(
-                                  v.string(),
-                                  v.description('The name of the tool to call on the server.\n'),
-                                ),
-                                v.pipe(
-                                  v.unknown(),
-                                  v.transform((input) => (input === 'null' ? null : input)),
-                                  v.null(),
-                                ),
-                              ]),
+                              v.pipe(
+                                v.unknown(),
+                                v.metadata({
+                                  anyOf: [
+                                    {
+                                      type: 'string',
+                                      description: 'The name of the tool to call on the server.\n',
+                                    },
+                                    { type: 'null' },
+                                  ],
+                                }),
+                                v.union([
+                                  v.pipe(
+                                    v.string(),
+                                    v.description('The name of the tool to call on the server.\n'),
+                                  ),
+                                  v.pipe(
+                                    v.unknown(),
+                                    v.metadata({ type: 'null' }),
+                                    v.transform((input) => (input === 'null' ? null : input)),
+                                    v.null(),
+                                  ),
+                                ]),
+                              ),
                             ),
                           }),
                           v.description(
@@ -1038,8 +1701,16 @@ export const realtimeHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                        v.metadata({
+                          type: 'boolean',
+                          description:
+                            'Whether the model may call multiple tools in parallel. Only supported by\nreasoning Realtime models such as `gpt-realtime-2`.\n',
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                        ),
                       ),
                       v.description(
                         'Whether the model may call multiple tools in parallel. Only supported by\nreasoning Realtime models such as `gpt-realtime-2`.\n',
@@ -1049,17 +1720,25 @@ export const realtimeHandler = new Hono()
                   reasoning: v.optional(RealtimeReasoningSchema),
                   max_output_tokens: v.optional(
                     v.pipe(
-                      v.union([
-                        v.pipe(
-                          v.string(),
-                          v.regex(/^-?(?:0|[1-9]\d*)$/),
-                          v.metadata({ type: 'integer' }),
-                          v.transform((input) => Number(input)),
-                          v.number(),
-                          v.safeInteger(),
-                        ),
-                        v.literal('inf'),
-                      ]),
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({
+                          oneOf: [{ type: 'integer' }, { type: 'string', const: 'inf' }],
+                          description:
+                            'Maximum number of output tokens for a single assistant response,\ninclusive of tool calls. Provide an integer between 1 and 4096 to\nlimit output tokens, or `inf` for the maximum available tokens for a\ngiven model. Defaults to `inf`.\n',
+                        }),
+                        v.union([
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?(?:0|[1-9]\d*)$/),
+                            v.metadata({ type: 'integer' }),
+                            v.transform((input) => Number(input)),
+                            v.number(),
+                            v.safeInteger(),
+                          ),
+                          v.literal('inf'),
+                        ]),
+                      ),
                       v.description(
                         'Maximum number of output tokens for a single assistant response,\ninclusive of tool calls. Provide an integer between 1 and 4096 to\nlimit output tokens, or `inf` for the maximum available tokens for a\ngiven model. Defaults to `inf`.\n',
                       ),
@@ -1067,65 +1746,126 @@ export const realtimeHandler = new Hono()
                   ),
                   truncation: v.optional(
                     v.pipe(
-                      v.union([
-                        v.pipe(
-                          v.picklist(['auto', 'disabled']),
-                          v.description(
-                            'The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable truncation and emit errors when the conversation exceeds the input token limit.',
-                          ),
-                        ),
-                        v.pipe(
-                          v.object({
-                            type: v.pipe(
-                              v.literal('retention_ratio'),
-                              v.description('Use retention ratio truncation.'),
-                            ),
-                            retention_ratio: v.pipe(
-                              v.pipe(
-                                v.string(),
-                                v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
-                                v.transform((input) => Number(input)),
-                                v.number(),
-                                v.finite(),
-                                v.minValue(0),
-                                v.maxValue(1),
-                              ),
-                              v.description(
-                                'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
-                              ),
-                            ),
-                            token_limits: v.optional(
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    post_instructions: v.pipe(
-                                      v.pipe(
-                                        v.string(),
-                                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                        v.metadata({ type: 'integer', minimum: 0 }),
-                                        v.transform((input) => Number(input)),
-                                        v.number(),
-                                        v.safeInteger(),
-                                        v.minValue(0),
-                                      ),
-                                      v.description(
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({
+                          title: 'Realtime Truncation Controls',
+                          description:
+                            "When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated, meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.\n\nClients can configure truncation behavior to truncate with a lower max token limit, which is an effective way to control token usage and cost.\n\nTruncation will reduce the number of cached tokens on the next turn (busting the cache), since messages are dropped from the beginning of the context. However, clients can also configure truncation to retain messages up to a fraction of the maximum context size, which will reduce the need for future truncations and thus improve the cache rate.\n\nTruncation can be disabled entirely, which means the server will never truncate but would instead return an error if the conversation exceeds the model's input token limit.\n",
+                          oneOf: [
+                            {
+                              type: 'string',
+                              description:
+                                'The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable truncation and emit errors when the conversation exceeds the input token limit.',
+                              enum: ['auto', 'disabled'],
+                            },
+                            {
+                              type: 'object',
+                              title: 'Retention ratio truncation',
+                              description:
+                                'Retain a fraction of the conversation tokens when the conversation exceeds the input token limit. This allows you to amortize truncations across multiple turns, which can help improve cached token usage.',
+                              properties: {
+                                type: {
+                                  type: 'string',
+                                  const: 'retention_ratio',
+                                  description: 'Use retention ratio truncation.',
+                                },
+                                retention_ratio: {
+                                  type: 'number',
+                                  description:
+                                    'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
+                                  minimum: 0,
+                                  maximum: 1,
+                                },
+                                token_limits: {
+                                  type: 'object',
+                                  description:
+                                    "Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be used.",
+                                  properties: {
+                                    post_instructions: {
+                                      type: 'integer',
+                                      description:
                                         "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
-                                      ),
-                                    ),
+                                      minimum: 0,
+                                    },
+                                  },
+                                },
+                              },
+                              required: ['type', 'retention_ratio'],
+                            },
+                          ],
+                        }),
+                        v.union([
+                          v.pipe(
+                            v.picklist(['auto', 'disabled']),
+                            v.description(
+                              'The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable truncation and emit errors when the conversation exceeds the input token limit.',
+                            ),
+                          ),
+                          v.pipe(
+                            v.object({
+                              type: v.pipe(
+                                v.literal('retention_ratio'),
+                                v.description('Use retention ratio truncation.'),
+                              ),
+                              retention_ratio: v.pipe(
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                                  v.metadata({
+                                    type: 'number',
+                                    minimum: 0,
+                                    maximum: 1,
+                                    description:
+                                      'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
                                   }),
+                                  v.transform((input) => Number(input)),
+                                  v.number(),
+                                  v.finite(),
+                                  v.minValue(0),
+                                  v.maxValue(1),
                                 ),
                                 v.description(
-                                  "Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be used.",
+                                  'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
                                 ),
                               ),
+                              token_limits: v.optional(
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      post_instructions: v.pipe(
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({
+                                            type: 'integer',
+                                            minimum: 0,
+                                            description:
+                                              "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
+                                          }),
+                                          v.transform((input) => Number(input)),
+                                          v.number(),
+                                          v.safeInteger(),
+                                          v.minValue(0),
+                                        ),
+                                        v.description(
+                                          "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
+                                        ),
+                                      ),
+                                    }),
+                                  ),
+                                  v.description(
+                                    "Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be used.",
+                                  ),
+                                ),
+                              ),
+                            }),
+                            v.description(
+                              'Retain a fraction of the conversation tokens when the conversation exceeds the input token limit. This allows you to amortize truncations across multiple turns, which can help improve cached token usage.',
                             ),
-                          }),
-                          v.description(
-                            'Retain a fraction of the conversation tokens when the conversation exceeds the input token limit. This allows you to amortize truncations across multiple turns, which can help improve cached token usage.',
                           ),
-                        ),
-                      ]),
+                        ]),
+                      ),
                       v.description(
                         "When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated, meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.\n\nClients can configure truncation behavior to truncate with a lower max token limit, which is an effective way to control token usage and cost.\n\nTruncation will reduce the number of cached tokens on the next turn (busting the cache), since messages are dropped from the beginning of the context. However, clients can also configure truncation to retain messages up to a fraction of the maximum context size, which will reduce the need for future truncations and thus improve the cache rate.\n\nTruncation can be disabled entirely, which means the server will never truncate but would instead return an error if the conversation exceeds the model's input token limit.\n",
                       ),
@@ -1147,17 +1887,30 @@ export const realtimeHandler = new Hono()
                                   ),
                                 ),
                                 version: v.optional(
-                                  v.union([
-                                    v.pipe(
-                                      v.string(),
-                                      v.description('Optional version of the prompt template.'),
-                                    ),
-                                    v.pipe(
-                                      v.unknown(),
-                                      v.transform((input) => (input === 'null' ? null : input)),
-                                      v.null(),
-                                    ),
-                                  ]),
+                                  v.pipe(
+                                    v.unknown(),
+                                    v.metadata({
+                                      anyOf: [
+                                        {
+                                          type: 'string',
+                                          description: 'Optional version of the prompt template.',
+                                        },
+                                        { type: 'null' },
+                                      ],
+                                    }),
+                                    v.union([
+                                      v.pipe(
+                                        v.string(),
+                                        v.description('Optional version of the prompt template.'),
+                                      ),
+                                      v.pipe(
+                                        v.unknown(),
+                                        v.metadata({ type: 'null' }),
+                                        v.transform((input) => (input === 'null' ? null : input)),
+                                        v.null(),
+                                      ),
+                                    ]),
+                                  ),
                                 ),
                                 variables: v.optional(
                                   v.pipe(
@@ -1183,38 +1936,67 @@ export const realtimeHandler = new Hono()
                                                     ),
                                                   ),
                                                   image_url: v.optional(
-                                                    v.union([
-                                                      v.pipe(
-                                                        v.pipe(v.string(), v.url()),
-                                                        v.description(
-                                                          'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                    v.pipe(
+                                                      v.unknown(),
+                                                      v.metadata({
+                                                        anyOf: [
+                                                          {
+                                                            type: 'string',
+                                                            format: 'uri',
+                                                            description:
+                                                              'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                          },
+                                                          { type: 'null' },
+                                                        ],
+                                                      }),
+                                                      v.union([
+                                                        v.pipe(
+                                                          v.pipe(v.string(), v.url()),
+                                                          v.description(
+                                                            'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                          ),
                                                         ),
-                                                      ),
-                                                      v.pipe(
-                                                        v.unknown(),
-                                                        v.transform((input) =>
-                                                          input === 'null' ? null : input,
+                                                        v.pipe(
+                                                          v.unknown(),
+                                                          v.metadata({ type: 'null' }),
+                                                          v.transform((input) =>
+                                                            input === 'null' ? null : input,
+                                                          ),
+                                                          v.null(),
                                                         ),
-                                                        v.null(),
-                                                      ),
-                                                    ]),
+                                                      ]),
+                                                    ),
                                                   ),
                                                   file_id: v.optional(
-                                                    v.union([
-                                                      v.pipe(
-                                                        v.string(),
-                                                        v.description(
-                                                          'The ID of the file to be sent to the model.',
+                                                    v.pipe(
+                                                      v.unknown(),
+                                                      v.metadata({
+                                                        anyOf: [
+                                                          {
+                                                            type: 'string',
+                                                            description:
+                                                              'The ID of the file to be sent to the model.',
+                                                          },
+                                                          { type: 'null' },
+                                                        ],
+                                                      }),
+                                                      v.union([
+                                                        v.pipe(
+                                                          v.string(),
+                                                          v.description(
+                                                            'The ID of the file to be sent to the model.',
+                                                          ),
                                                         ),
-                                                      ),
-                                                      v.pipe(
-                                                        v.unknown(),
-                                                        v.transform((input) =>
-                                                          input === 'null' ? null : input,
+                                                        v.pipe(
+                                                          v.unknown(),
+                                                          v.metadata({ type: 'null' }),
+                                                          v.transform((input) =>
+                                                            input === 'null' ? null : input,
+                                                          ),
+                                                          v.null(),
                                                         ),
-                                                        v.null(),
-                                                      ),
-                                                    ]),
+                                                      ]),
+                                                    ),
                                                   ),
                                                   detail: v.pipe(
                                                     ImageDetailSchema,
@@ -1242,21 +2024,35 @@ export const realtimeHandler = new Hono()
                                                     ),
                                                   ),
                                                   file_id: v.optional(
-                                                    v.union([
-                                                      v.pipe(
-                                                        v.string(),
-                                                        v.description(
-                                                          'The ID of the file to be sent to the model.',
+                                                    v.pipe(
+                                                      v.unknown(),
+                                                      v.metadata({
+                                                        anyOf: [
+                                                          {
+                                                            type: 'string',
+                                                            description:
+                                                              'The ID of the file to be sent to the model.',
+                                                          },
+                                                          { type: 'null' },
+                                                        ],
+                                                      }),
+                                                      v.union([
+                                                        v.pipe(
+                                                          v.string(),
+                                                          v.description(
+                                                            'The ID of the file to be sent to the model.',
+                                                          ),
                                                         ),
-                                                      ),
-                                                      v.pipe(
-                                                        v.unknown(),
-                                                        v.transform((input) =>
-                                                          input === 'null' ? null : input,
+                                                        v.pipe(
+                                                          v.unknown(),
+                                                          v.metadata({ type: 'null' }),
+                                                          v.transform((input) =>
+                                                            input === 'null' ? null : input,
+                                                          ),
+                                                          v.null(),
                                                         ),
-                                                        v.null(),
-                                                      ),
-                                                    ]),
+                                                      ]),
+                                                    ),
                                                   ),
                                                   filename: v.optional(
                                                     v.pipe(
@@ -1304,6 +2100,7 @@ export const realtimeHandler = new Hono()
                                         ),
                                         v.pipe(
                                           v.unknown(),
+                                          v.metadata({ type: 'null' }),
                                           v.transform((input) => (input === 'null' ? null : input)),
                                           v.null(),
                                         ),
@@ -1318,6 +2115,7 @@ export const realtimeHandler = new Hono()
                             ),
                             v.pipe(
                               v.unknown(),
+                              v.metadata({ type: 'null' }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.null(),
                             ),

@@ -149,11 +149,25 @@ export const agentsRouter = t.router({
         'target?': AutomationTargetParamSchema.describe(
           'Replaces the complete target, retaining its type and any creator session.',
         ),
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }).describe('Replaces all metadata; omit to leave unchanged.'),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          )
+          .describe('Replaces all metadata; omit to leave unchanged.'),
         'expression?': type('string')
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
@@ -718,13 +732,26 @@ export const agentsRouter = t.router({
           .or('null')
           .describe('Context compaction settings.'),
         'metadata?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         )
           .or('null')
           .describe(
@@ -847,14 +874,27 @@ export const agentsRouter = t.router({
           .or('null')
           .describe('Replacement desktop configuration, or null to disable the desktop.'),
         'env?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) =>
-                  [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 1024)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 256),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         )
           .or('null')
           .describe('Replacement confidential environment values.'),
@@ -931,11 +971,24 @@ export const agentsRouter = t.router({
           .narrow(
             (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
           ),
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       }),
     )
     .output(SessionListResourceSchema.describe('A paginated list of sessions.'))
@@ -1006,13 +1059,26 @@ export const agentsRouter = t.router({
           'Agent settings to update on this session. Omitted fields stay unchanged.',
         ),
         'metadata?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         )
           .or('null')
           .describe(

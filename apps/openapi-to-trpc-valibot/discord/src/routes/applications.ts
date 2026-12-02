@@ -111,9 +111,19 @@ export const applicationsRouter = t.router({
         ),
         integration_types_config: v.optional(
           v.nullable(
-            v.record(
-              v.string(),
-              v.union([v.null(), ApplicationIntegrationTypeConfigurationSchema]),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 1),
+              v.check((input) => Object.keys(input).length <= 2),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(
+                      v.union([v.null(), ApplicationIntegrationTypeConfigurationSchema]),
+                      value,
+                    ).success,
+                ),
+              ),
             ),
           ),
         ),
@@ -186,13 +196,33 @@ export const applicationsRouter = t.router({
         name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
         name_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
         description_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         options: v.optional(
@@ -273,13 +303,33 @@ export const applicationsRouter = t.router({
         name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
         name_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
         description_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         options: v.optional(
@@ -479,13 +529,33 @@ export const applicationsRouter = t.router({
         name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)),
         name_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
         description_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         options: v.optional(
@@ -585,13 +655,33 @@ export const applicationsRouter = t.router({
         name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
         name_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(32)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         description: v.optional(v.nullable(v.pipe(v.string(), v.maxCodePoints(100)))),
         description_localizations: v.optional(
           v.nullable(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length <= 34),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(100)), value)
+                      .success,
+                ),
+              ),
+            ),
           ),
         ),
         options: v.optional(

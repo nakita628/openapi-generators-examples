@@ -381,6 +381,7 @@ export const skillsHandler = new Hono()
             default: Type.Optional(
               Codec(
                 Type.String({
+                  description: 'Whether to set this version as the default.',
                   pattern:
                     '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),

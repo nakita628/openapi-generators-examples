@@ -1674,6 +1674,7 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: ['object', 'null'], additionalProperties: { type: 'string' } }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -2036,7 +2037,7 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer' }),
+                v.metadata({ type: 'integer', description: 'Maximum number of keys to return.' }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -2124,7 +2125,11 @@ export const contract = {
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is greater than this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -2137,7 +2142,11 @@ export const contract = {
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -2150,7 +2159,11 @@ export const contract = {
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is less than this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -2163,7 +2176,11 @@ export const contract = {
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -2178,6 +2195,7 @@ export const contract = {
         'project_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -2192,6 +2210,7 @@ export const contract = {
         'actor_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -2199,6 +2218,7 @@ export const contract = {
         'actor_emails[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -2206,18 +2226,26 @@ export const contract = {
         'resource_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
         ),
         tenant_only: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
         limit: v.optional(
@@ -2325,6 +2353,7 @@ export const contract = {
         include: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string', enum: ['content'] } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('content')),
           ),
@@ -2393,6 +2422,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -2400,6 +2430,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -2407,6 +2438,7 @@ export const contract = {
         line_items: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -2414,6 +2446,13 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'])),
           ),
@@ -2780,13 +2819,20 @@ export const contract = {
         ),
         after: v.optional(v.string()),
         include_archived: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'false',
             ),
-            'false',
+            v.metadata({ default: false }),
           ),
         ),
       }),
@@ -3866,6 +3912,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3873,6 +3920,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3880,6 +3928,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3887,6 +3936,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3894,6 +3944,10 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -3945,6 +3999,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3952,6 +4007,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3959,6 +4015,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3966,6 +4023,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -3973,6 +4031,10 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -4024,6 +4086,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4031,6 +4094,7 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('project_id')),
           ),
@@ -4082,6 +4146,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4089,6 +4154,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4096,6 +4162,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4103,6 +4170,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4110,13 +4178,32 @@ export const contract = {
         batch: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'project_id',
+                  'user_id',
+                  'api_key_id',
+                  'model',
+                  'batch',
+                  'service_tier',
+                  'api_source',
+                ],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.picklist([
@@ -4178,6 +4265,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4185,6 +4273,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4192,6 +4281,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4199,6 +4289,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4206,6 +4297,10 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -4257,6 +4352,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4264,6 +4360,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4271,6 +4368,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4278,6 +4376,7 @@ export const contract = {
         vector_store_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4285,6 +4384,13 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['project_id', 'user_id', 'api_key_id', 'vector_store_id'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'vector_store_id'])),
           ),
@@ -4336,6 +4442,13 @@ export const contract = {
         sources: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['image.generation', 'image.edit', 'image.variation'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['image.generation', 'image.edit', 'image.variation'])),
           ),
@@ -4343,6 +4456,13 @@ export const contract = {
         sizes: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'])),
           ),
@@ -4350,6 +4470,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4357,6 +4478,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4364,6 +4486,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4371,6 +4494,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4378,6 +4502,13 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'])),
           ),
@@ -4429,6 +4560,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4436,6 +4568,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4443,6 +4576,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4450,6 +4584,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4457,6 +4592,10 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
           ),
@@ -4508,6 +4647,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4515,6 +4655,7 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('project_id')),
           ),
@@ -4566,6 +4707,7 @@ export const contract = {
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4573,6 +4715,7 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4580,6 +4723,7 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4587,6 +4731,7 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -4594,6 +4739,10 @@ export const contract = {
         context_levels: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['low', 'medium', 'high'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['low', 'medium', 'high'])),
           ),
@@ -4601,6 +4750,20 @@ export const contract = {
         group_by: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'project_id',
+                  'user_id',
+                  'api_key_id',
+                  'model',
+                  'context_level',
+                  'api_source',
+                ],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.picklist([
@@ -4659,6 +4822,7 @@ export const contract = {
         emails: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'string' } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.string()),
           ),
@@ -5393,8 +5557,12 @@ export const contract = {
         stream: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         starting_after: v.optional(
@@ -5410,8 +5578,12 @@ export const contract = {
         include_obfuscation: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
       }),
@@ -5766,6 +5938,13 @@ export const contract = {
         'include[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
           ),
@@ -5943,6 +6122,13 @@ export const contract = {
         'include[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
           ),
@@ -5966,6 +6152,13 @@ export const contract = {
         'include[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
           ),
@@ -6528,14 +6721,19 @@ export const contract = {
         ),
         order: v.optional(OrderEnumSchema),
         after: v.optional(
-          v.union([
-            v.string(),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ anyOf: [{ type: 'string' }, { type: 'null' }] }),
+            v.union([
+              v.string(),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
         purpose: v.optional(ExternalKeyPurposeSchema),
       }),
@@ -6832,6 +7030,7 @@ export const contract = {
         end_time: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -6845,6 +7044,7 @@ export const contract = {
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -6866,6 +7066,7 @@ export const contract = {
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -6876,6 +7077,7 @@ export const contract = {
         limit: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -6889,6 +7091,7 @@ export const contract = {
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -6897,40 +7100,72 @@ export const contract = {
           ),
         ),
         page: v.optional(
-          v.union([
-            v.pipe(
-              v.string(),
-              v.description(
-                'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description:
+                    'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+                  type: 'string',
+                },
+                { type: 'null' },
+              ],
+            }),
+            v.union([
+              v.pipe(
+                v.string(),
+                v.description(
+                  'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+                ),
               ),
-            ),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
         project_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these projects.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these projects.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these projects.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -6960,6 +7195,7 @@ export const contract = {
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -6970,23 +7206,41 @@ export const contract = {
         user_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these users.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these users.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these users.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -6997,23 +7251,41 @@ export const contract = {
         api_key_ids: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these API keys.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these API keys.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these API keys.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -7024,23 +7296,41 @@ export const contract = {
         models: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return only usage for these models.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) =>
-                        input === undefined || Array.isArray(input) ? input : [input],
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      description: 'Return only usage for these models.',
+                      oneOf: [{ type: 'array', items: { type: 'string' } }],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'array', items: { type: 'string' } }),
+                        v.transform((input) =>
+                          input === undefined || Array.isArray(input) ? input : [input],
+                        ),
+                        v.array(v.string()),
                       ),
-                      v.array(v.string()),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description('Return only usage for these models.'),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -7051,16 +7341,22 @@ export const contract = {
         batch: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ anyOf: [{ type: 'boolean' }, { type: 'null' }] }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
                 v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({ type: 'boolean' }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -7082,27 +7378,45 @@ export const contract = {
     .input(
       v.object({
         project_id: v.optional(
-          v.union([
-            v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ anyOf: [{ type: 'string', examples: ['proj_123'] }, { type: 'null' }] }),
+            v.union([
+              v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
         after: v.optional(
-          v.union([
-            v.pipe(
-              v.string(),
-              v.description('Return external storage configurations after this ID.'),
-            ),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  description: 'Return external storage configurations after this ID.',
+                  type: 'string',
+                },
+                { type: 'null' },
+              ],
+            }),
+            v.union([
+              v.pipe(
+                v.string(),
+                v.description('Return external storage configurations after this ID.'),
+              ),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
         order: v.optional(ExternalStorageOrderSchema),
         limit: v.optional(
@@ -7362,8 +7676,12 @@ export const contract = {
         enabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -7505,8 +7823,12 @@ export const contract = {
         enabled: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -8197,12 +8519,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8284,7 +8610,23 @@ export const contract = {
         target: v.optional(AutomationTargetParamSchema),
         metadata: v.optional(
           v.pipe(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
             v.description('Replaces all metadata; omit to leave unchanged.'),
           ),
         ),
@@ -8377,12 +8719,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8467,12 +8813,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8531,6 +8881,7 @@ export const contract = {
         limit: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: ['integer', 'null'], format: 'int64', minimum: 1, maximum: 100 }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.pipe(
@@ -8584,12 +8935,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8664,12 +9019,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8697,12 +9056,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8749,12 +9112,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8780,12 +9147,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -8883,7 +9254,25 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.nullable(
-              v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+              v.pipe(
+                v.partial(v.looseObject({})),
+                v.check((input) => Object.keys(input).length >= 0),
+                v.check((input) => Object.keys(input).length <= 16),
+                v.check(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                v.check((input) =>
+                  Object.values(input).every(
+                    (value) =>
+                      v.safeParse(
+                        v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)),
+                        value,
+                      ).success,
+                  ),
+                ),
+              ),
             ),
             v.description(
               'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -8941,12 +9330,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9037,9 +9430,24 @@ export const contract = {
         env: v.optional(
           v.pipe(
             v.nullable(
-              v.record(
-                v.string(),
-                v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+              v.pipe(
+                v.partial(v.looseObject({})),
+                v.check((input) => Object.keys(input).length >= 0),
+                v.check((input) => Object.keys(input).length <= 1024),
+                v.check(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 256),
+                ),
+                v.check((input) =>
+                  Object.values(input).every(
+                    (value) =>
+                      v.safeParse(
+                        v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                        value,
+                      ).success,
+                  ),
+                ),
               ),
             ),
             v.description('Replacement confidential environment values.'),
@@ -9112,12 +9520,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9128,6 +9540,13 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'object',
+              additionalProperties: { type: 'string', minLength: 0, maxLength: 512 },
+              propertyNames: { type: 'string', minLength: 1, maxLength: 64 },
+              minProperties: 0,
+              maxProperties: 16,
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -9139,7 +9558,21 @@ export const contract = {
               )
               return Object.keys(out).length > 0 ? out : input
             }),
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
           ),
         ),
       }),
@@ -9228,7 +9661,25 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.nullable(
-              v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+              v.pipe(
+                v.partial(v.looseObject({})),
+                v.check((input) => Object.keys(input).length >= 0),
+                v.check((input) => Object.keys(input).length <= 16),
+                v.check(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                v.check((input) =>
+                  Object.values(input).every(
+                    (value) =>
+                      v.safeParse(
+                        v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)),
+                        value,
+                      ).success,
+                  ),
+                ),
+              ),
             ),
             v.description(
               'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -9269,12 +9720,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9351,13 +9806,20 @@ export const contract = {
       v.object({
         session_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
         include_obfuscation: v.optional(
-          v.optional(
-            v.pipe(
-              v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          v.pipe(
+            v.optional(
+              v.pipe(
+                v.string(),
+                v.metadata({ type: 'boolean' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
+              ),
+              'true',
             ),
-            'true',
+            v.metadata({ default: true }),
           ),
         ),
       }),
@@ -9399,12 +9861,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9431,12 +9897,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9463,12 +9933,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9513,12 +9987,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9544,12 +10022,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9559,6 +10041,13 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'object',
+              additionalProperties: { type: 'string', minLength: 0, maxLength: 512 },
+              propertyNames: { type: 'string', minLength: 1, maxLength: 64 },
+              minProperties: 0,
+              maxProperties: 16,
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -9570,7 +10059,21 @@ export const contract = {
               )
               return Object.keys(out).length > 0 ? out : input
             }),
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
           ),
         ),
         status: v.optional(VaultStatusFilterParamSchema),
@@ -9617,7 +10120,23 @@ export const contract = {
         vault_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
         metadata: v.optional(
           v.pipe(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
             v.description(
               'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
             ),
@@ -9663,12 +10182,16 @@ export const contract = {
           v.optional(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(100n),
+              v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(100n),
+              ),
             ),
             '20',
           ),
@@ -9678,6 +10201,13 @@ export const contract = {
         metadata: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'object',
+              additionalProperties: { type: 'string', minLength: 0, maxLength: 512 },
+              propertyNames: { type: 'string', minLength: 1, maxLength: 64 },
+              minProperties: 0,
+              maxProperties: 16,
+            }),
             v.transform((input) => {
               if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
               const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -9689,7 +10219,21 @@ export const contract = {
               )
               return Object.keys(out).length > 0 ? out : input
             }),
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
           ),
         ),
         status: v.optional(VaultStatusFilterParamSchema),
@@ -9719,7 +10263,23 @@ export const contract = {
         auth: CreateVaultCredentialAuthParamSchema,
         metadata: v.optional(
           v.pipe(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
             v.description(
               'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
             ),
@@ -9762,7 +10322,23 @@ export const contract = {
         auth: v.optional(RotateVaultCredentialAuthParamSchema),
         metadata: v.optional(
           v.pipe(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
             v.description(
               'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
             ),
@@ -9811,14 +10387,19 @@ export const contract = {
           ),
         ),
         after: v.optional(
-          v.union([
-            v.pipe(v.string(), v.metadata({ examples: ['whe_123'] })),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ anyOf: [{ type: 'string', examples: ['whe_123'] }, { type: 'null' }] }),
+            v.union([
+              v.pipe(v.string(), v.metadata({ examples: ['whe_123'] })),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         ),
       }),
     )
@@ -9971,8 +10552,12 @@ export const contract = {
         stream: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         starting_after: v.optional(
@@ -9988,8 +10573,12 @@ export const contract = {
         include_obfuscation: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
       }),

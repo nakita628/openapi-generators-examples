@@ -2236,11 +2236,24 @@ export const agentsHandler = new Hono()
           .narrow(
             (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
           ),
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          ),
       }),
     ),
     (c) => { throw new Error('Not implemented') },

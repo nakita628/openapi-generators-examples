@@ -238,7 +238,16 @@ export const contract = {
         install_params: z.xor([z.null(), ApplicationOAuth2InstallParamsSchema]).exactOptional(),
         role_connections_verification_url: z.url().max(2048).nullable().exactOptional(),
         integration_types_config: z
-          .record(z.string(), z.xor([z.null(), ApplicationIntegrationTypeConfigurationSchema]))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 1)
+          .refine((val) => Object.keys(val).length <= 2)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) =>
+                z.xor([z.null(), ApplicationIntegrationTypeConfigurationSchema]).safeParse(value)
+                  .success,
+            ),
+          )
           .nullable()
           .exactOptional(),
         event_webhooks_status: z
@@ -298,12 +307,22 @@ export const contract = {
         application_id: SnowflakeTypeSchema,
         name: z.string().min(1).max(32),
         name_localizations: z
-          .record(z.string(), z.string().min(1).max(32))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+          )
           .nullable()
           .exactOptional(),
         description: z.string().max(100).nullable().exactOptional(),
         description_localizations: z
-          .record(z.string(), z.string().min(1).max(100))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(1).max(100).safeParse(value).success,
+            ),
+          )
           .nullable()
           .exactOptional(),
         options: z
@@ -391,12 +410,22 @@ export const contract = {
         command_id: SnowflakeTypeSchema,
         name: z.string().min(1).max(32).exactOptional(),
         name_localizations: z
-          .record(z.string(), z.string().min(1).max(32))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+          )
           .nullable()
           .exactOptional(),
         description: z.string().max(100).nullable().exactOptional(),
         description_localizations: z
-          .record(z.string(), z.string().min(1).max(100))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(1).max(100).safeParse(value).success,
+            ),
+          )
           .nullable()
           .exactOptional(),
         options: z
@@ -613,12 +642,22 @@ export const contract = {
         guild_id: SnowflakeTypeSchema,
         name: z.string().min(1).max(32),
         name_localizations: z
-          .record(z.string(), z.string().min(1).max(32))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+          )
           .nullable()
           .exactOptional(),
         description: z.string().max(100).nullable().exactOptional(),
         description_localizations: z
-          .record(z.string(), z.string().min(1).max(100))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(1).max(100).safeParse(value).success,
+            ),
+          )
           .nullable()
           .exactOptional(),
         options: z
@@ -727,12 +766,22 @@ export const contract = {
         command_id: SnowflakeTypeSchema,
         name: z.string().min(1).max(32).exactOptional(),
         name_localizations: z
-          .record(z.string(), z.string().min(1).max(32))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+          )
           .nullable()
           .exactOptional(),
         description: z.string().max(100).nullable().exactOptional(),
         description_localizations: z
-          .record(z.string(), z.string().min(1).max(100))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 34)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(1).max(100).safeParse(value).success,
+            ),
+          )
           .nullable()
           .exactOptional(),
         options: z
@@ -3276,7 +3325,14 @@ export const contract = {
       z.object({
         idle_timeout_seconds: z.int32().min(5).max(604800).nullable().exactOptional(),
         members: z.array(LobbyMemberRequestSchema).max(25).nullable().exactOptional(),
-        metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         override_event_webhooks_url: z.url().max(512).nullable().exactOptional(),
         name: z.string().min(1).max(100).nullable().exactOptional(),
@@ -3292,8 +3348,22 @@ export const contract = {
     .input(
       z.object({
         idle_timeout_seconds: z.int32().min(5).max(604800).nullable().exactOptional(),
-        lobby_metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
-        member_metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        lobby_metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
+        member_metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         secret: z.string().max(250),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         name: z.string().min(1).max(100).nullable().exactOptional(),
@@ -3328,7 +3398,14 @@ export const contract = {
       z.object({
         lobby_id: SnowflakeTypeSchema,
         idle_timeout_seconds: z.int32().min(5).max(604800).nullable().exactOptional(),
-        metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         members: z.array(LobbyMemberRequestSchema).max(25).nullable().exactOptional(),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         override_event_webhooks_url: z.url().max(512).nullable().exactOptional(),
@@ -3383,7 +3460,14 @@ export const contract = {
       z.object({
         lobby_id: SnowflakeTypeSchema,
         user_id: SnowflakeTypeSchema,
-        metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         additional_name: z.string().min(1).max(80).nullable().exactOptional(),
       }),
@@ -3760,7 +3844,16 @@ export const contract = {
         application_id: SnowflakeTypeSchema,
         platform_name: z.string().max(50).nullable().exactOptional(),
         platform_username: z.string().max(100).nullable().exactOptional(),
-        metadata: z.record(z.string(), z.string().min(1).max(100)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 5)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(1).max(100).safeParse(value).success,
+            ),
+          )
+          .nullable()
+          .exactOptional(),
       }),
     )
     .output(ApplicationUserRoleConnectionResponseSchema),

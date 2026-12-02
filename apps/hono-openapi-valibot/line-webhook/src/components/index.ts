@@ -104,7 +104,7 @@ export const UserSourceSchema = v.pipe(
       v.looseObject({
         userId: v.optional(v.pipe(v.string(), v.description('ID of the source user'))),
       }),
-      v.check((input) => ['type'].every((key) => key in input)),
+      v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   v.metadata({ ref: 'UserSource' }),
@@ -127,7 +127,7 @@ export const GroupSourceSchema = v.pipe(
           ),
         ),
       }),
-      v.check((input) => ['type'].every((key) => key in input)),
+      v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
     ),
   ]),
   v.metadata({ ref: 'GroupSource' }),
@@ -151,7 +151,7 @@ export const RoomSourceSchema = v.pipe(
           ),
           roomId: v.pipe(v.string(), v.description('Room ID of the source multi-person chat')),
         }),
-        v.check((input) => ['type'].every((key) => key in input)),
+        v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
       ),
       v.description('Source multi-person chat'),
     ),
@@ -184,7 +184,7 @@ export const MessageEventSchema = v.pipe(
       EventSchema,
       v.pipe(
         v.looseObject({ replyToken: v.optional(v.string()), message: MessageContentSchema }),
-        v.check((input) => ['type'].every((key) => key in input)),
+        v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
       ),
     ]),
     v.description('Webhook event object which contains the sent message.'),
@@ -994,7 +994,7 @@ export const MembershipContentSchema = v.pipe(
   v.pipe(
     v.pipe(
       v.looseObject({ type: v.pipe(v.string(), v.description('Type of membership event.')) }),
-      v.check((input) => ['membershipId'].every((key) => key in input)),
+      v.check((input) => ['membershipId'].every((key) => Object.hasOwn(input, key))),
     ),
     v.description('Content of the membership event.'),
     v.metadata({
@@ -1304,7 +1304,7 @@ export const MessageEditedEventSchema = v.pipe(
       EventSchema,
       v.pipe(
         v.looseObject({ replyToken: v.optional(v.string()), message: MessageContentSchema }),
-        v.check((input) => ['type'].every((key) => key in input)),
+        v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
       ),
     ]),
     v.description(

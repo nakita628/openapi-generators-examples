@@ -77,6 +77,14 @@ export const artistsHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({
+                type: 'integer',
+                minimum: 0,
+                maximum: 10,
+                description:
+                  'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
+                examples: [5],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -88,13 +96,19 @@ export const artistsHandler = new Hono()
           v.description(
             'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 5 }),
         ),
         offset: v.pipe(
           v.optional(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                examples: [5],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -104,7 +118,7 @@ export const artistsHandler = new Hono()
           v.description(
             'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
           ),
-          v.metadata({ examples: [5] }),
+          v.metadata({ examples: [5], default: 0 }),
         ),
       }),
     ),

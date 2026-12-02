@@ -113,8 +113,18 @@ export const v2Handler = new Hono()
         Type.Object(
           {
             audienceGroupId: Type.Optional(
-              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-                .Decode((value) => Number(value))
+              Codec(
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ description: 'The audience ID.', pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
+                  ),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
+                ),
+              )
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             uploadDescription: Type.Optional(
@@ -177,7 +187,10 @@ export const v2Handler = new Hono()
             isIfaAudience: Type.Optional(
               Codec(
                 Type.String({
-                  pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                  description:
+                    'To specify recipients by IFAs: set `true`.\nTo specify recipients by user IDs: set `false` or omit isIfaAudience property.\n',
+                  pattern:
+                    '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 }),
               )
                 .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
@@ -283,8 +296,18 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-            .Decode((value) => Number(value))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -400,8 +423,18 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-            .Decode((value) => Number(value))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -423,8 +456,18 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-            .Decode((value) => Number(value))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -510,29 +553,41 @@ export const v2Handler = new Hono()
         Type.Object({
           page: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number(value) >= 1,
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
+              ),
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(Type.String()),
           status: Type.Optional(AudienceGroupStatusSchema),
           size: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number(value) <= 40,
+                Type.Refine(
+                  Type.String({ examples: ['20'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 40n,
                 () => 'must be <= 40',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           includesExternalPublicGroups: Type.Optional(
             Codec(
-              Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+              Type.String({
+                examples: ['true'],
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
             )
               .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
               .Encode((value) => (value ? 'true' : 'false')),
@@ -651,8 +706,18 @@ export const v2Handler = new Hono()
       'param',
       toStandardSchemaV1(
         Type.Object({
-          audienceGroupId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-            .Decode((value) => Number(value))
+          audienceGroupId: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         }),
       ),
@@ -739,31 +804,40 @@ export const v2Handler = new Hono()
         Type.Object({
           page: Codec(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-              (value) => Number(value) >= 1,
+              Type.Refine(
+                Type.String({ pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) <= 9223372036854775807n,
+                () => 'must be <= 9223372036854775807',
+              ),
+              (value) => BigInt(value) >= 1n,
               () => 'must be >= 1',
             ),
           )
-            .Decode((value) => Number(value))
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
           description: Type.Optional(Type.String()),
           status: Type.Optional(AudienceGroupStatusSchema),
           size: Type.Optional(
             Codec(
               Type.Refine(
-                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
-                (value) => Number(value) <= 40,
+                Type.Refine(
+                  Type.String({ examples: ['20'], pattern: '^-?\\d+$' }),
+                  (value) => BigInt(value) >= -9223372036854775808n,
+                  () => 'must be >= -9223372036854775808',
+                ),
+                (value) => BigInt(value) <= 40n,
                 () => 'must be <= 40',
               ),
             )
-              .Decode((value) => Number(value))
+              .Decode((value) => BigInt(value))
               .Encode((value) => String(value)),
           ),
           createRoute: Type.Optional(AudienceGroupCreateRouteSchema),
           includesOwnedAudienceGroups: Type.Optional(
             Codec(
               Type.String({
-                pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                 default: 'false',
               }),
             )

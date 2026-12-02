@@ -30,12 +30,16 @@ export const getVaults = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -45,6 +49,13 @@ export const getVaults = os
       metadata: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'object',
+            additionalProperties: { type: 'string', minLength: 0, maxLength: 512 },
+            propertyNames: { type: 'string', minLength: 1, maxLength: 64 },
+            minProperties: 0,
+            maxProperties: 16,
+          }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -56,7 +67,21 @@ export const getVaults = os
             )
             return Object.keys(out).length > 0 ? out : input
           }),
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 16),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                  .success,
+            ),
+          ),
         ),
       ),
       status: v.optional(VaultStatusFilterParamSchema),
@@ -109,7 +134,23 @@ export const postVaultsVaultId = os
       vault_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
       metadata: v.optional(
         v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description(
             'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
           ),
@@ -159,12 +200,16 @@ export const getVaultsVaultIdCredentials = os
         v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '20',
         ),
@@ -174,6 +219,13 @@ export const getVaultsVaultIdCredentials = os
       metadata: v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'object',
+            additionalProperties: { type: 'string', minLength: 0, maxLength: 512 },
+            propertyNames: { type: 'string', minLength: 1, maxLength: 64 },
+            minProperties: 0,
+            maxProperties: 16,
+          }),
           v.transform((input) => {
             if (typeof input !== 'object' || input === null || Array.isArray(input)) return input
             const out = Object.entries(input).reduce<{ [k: string]: unknown }>(
@@ -185,7 +237,21 @@ export const getVaultsVaultIdCredentials = os
             )
             return Object.keys(out).length > 0 ? out : input
           }),
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 16),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                  .success,
+            ),
+          ),
         ),
       ),
       status: v.optional(VaultStatusFilterParamSchema),
@@ -217,7 +283,23 @@ export const postVaultsVaultIdCredentials = os
       auth: CreateVaultCredentialAuthParamSchema,
       metadata: v.optional(
         v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description(
             'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
           ),
@@ -264,7 +346,23 @@ export const postVaultsVaultIdCredentialsCredentialId = os
       auth: v.optional(RotateVaultCredentialAuthParamSchema),
       metadata: v.optional(
         v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description(
             'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
           ),

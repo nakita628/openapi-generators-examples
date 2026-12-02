@@ -14,10 +14,14 @@ export const petHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [10] }),
           ),
@@ -29,10 +33,14 @@ export const petHandler = new Hono()
               id: v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
+                  v.metadata({ type: 'integer', format: 'int64', examples: [1] }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                  ),
                 ),
                 v.metadata({ examples: [1] }),
               ),
@@ -42,22 +50,34 @@ export const petHandler = new Hono()
         ),
         photoUrls: v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
         tags: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: { id: { type: 'integer', format: 'int64' }, name: { type: 'string' } },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.partial(
                 v.object({
                   id: v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
+                    v.metadata({ type: 'integer', format: 'int64' }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                    ),
                   ),
                   name: v.string(),
                 }),
@@ -85,10 +105,14 @@ export const petHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({ type: 'integer', format: 'int64', examples: [10] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.metadata({ examples: [10] }),
           ),
@@ -100,10 +124,14 @@ export const petHandler = new Hono()
               id: v.pipe(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
+                  v.metadata({ type: 'integer', format: 'int64', examples: [1] }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                  ),
                 ),
                 v.metadata({ examples: [1] }),
               ),
@@ -113,22 +141,34 @@ export const petHandler = new Hono()
         ),
         photoUrls: v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
         tags: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: { id: { type: 'integer', format: 'int64' }, name: { type: 'string' } },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.partial(
                 v.object({
                   id: v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
+                    v.metadata({ type: 'integer', format: 'int64' }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                    ),
                   ),
                   name: v.string(),
                 }),
@@ -161,6 +201,7 @@ export const petHandler = new Hono()
       v.object({
         tags: v.pipe(
           v.unknown(),
+          v.metadata({ type: 'array', items: { type: 'string' } }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -175,10 +216,14 @@ export const petHandler = new Hono()
       v.object({
         petId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -191,10 +236,14 @@ export const petHandler = new Hono()
       v.object({
         petId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -208,10 +257,14 @@ export const petHandler = new Hono()
       v.object({
         petId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -225,10 +278,14 @@ export const petHandler = new Hono()
       v.object({
         petId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),

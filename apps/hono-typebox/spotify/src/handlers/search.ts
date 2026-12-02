@@ -38,7 +38,16 @@ export const searchHandler = new Hono().get(
         Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '5' }),
+              Type.Refine(
+                Type.String({
+                  description: 'The maximum number of results to return in each item type.\n',
+                  examples: ['10'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '5',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
               (value) => Number(value) >= 1,
               () => 'must be >= 1',
             ),
@@ -53,7 +62,17 @@ export const searchHandler = new Hono().get(
         Codec(
           Type.Refine(
             Type.Refine(
-              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }),
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
               (value) => Number(value) >= 0,
               () => 'must be >= 0',
             ),

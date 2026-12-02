@@ -778,14 +778,14 @@ export const PlaylistTrackObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('Information about the track or episode.'),
     ),
     track: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description(
@@ -802,7 +802,7 @@ export const QueueObjectSchema = v.partial(
   v.object({
     currently_playing: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -810,7 +810,7 @@ export const QueueObjectSchema = v.partial(
     queue: v.pipe(
       v.array(
         v.union([
-          v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+          v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
           v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
         ]),
       ),
@@ -932,7 +932,7 @@ export const CurrentlyPlayingContextObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -1817,7 +1817,7 @@ export const PagingObjectSchema = v.pipe(
       v.metadata({ examples: [4] }),
     ),
   }),
-  v.check((input) => ['items'].every((key) => key in input)),
+  v.check((input) => ['items'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type PagingObjectSchema = v.InferOutput<typeof PagingObjectSchema>
@@ -2646,7 +2646,7 @@ export const CurrentlyPlayingObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),

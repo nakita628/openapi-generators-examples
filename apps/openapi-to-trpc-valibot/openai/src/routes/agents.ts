@@ -144,7 +144,23 @@ export const agentsRouter = t.router({
         ),
         metadata: v.optional(
           v.pipe(
-            v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+            v.pipe(
+              v.partial(v.looseObject({})),
+              v.check((input) => Object.keys(input).length >= 0),
+              v.check((input) => Object.keys(input).length <= 16),
+              v.check(
+                (input) =>
+                  Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(input).every((key) => Array.from(key).length <= 64),
+              ),
+              v.check((input) =>
+                Object.values(input).every(
+                  (value) =>
+                    v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                      .success,
+                ),
+              ),
+            ),
             v.description('Replaces all metadata; omit to leave unchanged.'),
           ),
         ),
@@ -640,7 +656,25 @@ export const agentsRouter = t.router({
         metadata: v.optional(
           v.pipe(
             v.nullable(
-              v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+              v.pipe(
+                v.partial(v.looseObject({})),
+                v.check((input) => Object.keys(input).length >= 0),
+                v.check((input) => Object.keys(input).length <= 16),
+                v.check(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                v.check((input) =>
+                  Object.values(input).every(
+                    (value) =>
+                      v.safeParse(
+                        v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)),
+                        value,
+                      ).success,
+                  ),
+                ),
+              ),
             ),
             v.description(
               'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -769,9 +803,24 @@ export const agentsRouter = t.router({
         env: v.optional(
           v.pipe(
             v.nullable(
-              v.record(
-                v.string(),
-                v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+              v.pipe(
+                v.partial(v.looseObject({})),
+                v.check((input) => Object.keys(input).length >= 0),
+                v.check((input) => Object.keys(input).length <= 1024),
+                v.check(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 256),
+                ),
+                v.check((input) =>
+                  Object.values(input).every(
+                    (value) =>
+                      v.safeParse(
+                        v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                        value,
+                      ).success,
+                  ),
+                ),
               ),
             ),
             v.description('Replacement confidential environment values.'),
@@ -847,7 +896,23 @@ export const agentsRouter = t.router({
         after: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
         agent_id: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
         metadata: v.optional(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
       }),
     )
@@ -930,7 +995,25 @@ export const agentsRouter = t.router({
         metadata: v.optional(
           v.pipe(
             v.nullable(
-              v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+              v.pipe(
+                v.partial(v.looseObject({})),
+                v.check((input) => Object.keys(input).length >= 0),
+                v.check((input) => Object.keys(input).length <= 16),
+                v.check(
+                  (input) =>
+                    Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                    Object.keys(input).every((key) => Array.from(key).length <= 64),
+                ),
+                v.check((input) =>
+                  Object.values(input).every(
+                    (value) =>
+                      v.safeParse(
+                        v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)),
+                        value,
+                      ).success,
+                  ),
+                ),
+              ),
             ),
             v.description(
               'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',

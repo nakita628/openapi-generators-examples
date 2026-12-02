@@ -795,11 +795,12 @@ export const v1Handler = new Hono()
           'mcc?': type('string').narrow(
             (data, ctx) => [...data].length <= 4 || ctx.mustBe('at most 4 characters'),
           ),
-          'minority_owned_business_designation?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to(
-              "'lgbtqi_owned_business' | 'minority_owned_business' | 'none_of_these_apply' | 'prefer_not_to_answer' | 'women_owned_business'[]",
-            ),
+          'minority_owned_business_designation?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              "'lgbtqi_owned_business' | 'minority_owned_business' | 'none_of_these_apply' | 'prefer_not_to_answer' | 'women_owned_business'",
+            ).array(),
+          ),
           'monthly_estimated_revenue?': type({
             amount: type('string').pipe((data, ctx) => {
               const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -1879,9 +1880,10 @@ export const v1Handler = new Hono()
               ),
               'weekly_anchor?':
                 "'friday' | 'monday' | 'saturday' | 'sunday' | 'thursday' | 'tuesday' | 'wednesday'",
-              'weekly_payout_days?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'[]"),
+              'weekly_payout_days?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'").array(),
+              ),
             }),
             'statement_descriptor?': type('string').narrow(
               (data, ctx) => [...data].length <= 22 || ctx.mustBe('at most 22 characters'),
@@ -2047,11 +2049,12 @@ export const v1Handler = new Hono()
           'mcc?': type('string').narrow(
             (data, ctx) => [...data].length <= 4 || ctx.mustBe('at most 4 characters'),
           ),
-          'minority_owned_business_designation?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to(
-              "'lgbtqi_owned_business' | 'minority_owned_business' | 'none_of_these_apply' | 'prefer_not_to_answer' | 'women_owned_business'[]",
-            ),
+          'minority_owned_business_designation?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              "'lgbtqi_owned_business' | 'minority_owned_business' | 'none_of_these_apply' | 'prefer_not_to_answer' | 'women_owned_business'",
+            ).array(),
+          ),
           'monthly_estimated_revenue?': type({
             amount: type('string').pipe((data, ctx) => {
               const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -3155,9 +3158,10 @@ export const v1Handler = new Hono()
               ),
               'weekly_anchor?':
                 "'friday' | 'monday' | 'saturday' | 'sunday' | 'thursday' | 'tuesday' | 'wednesday'",
-              'weekly_payout_days?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'[]"),
+              'weekly_payout_days?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'").array(),
+              ),
             }),
             'statement_descriptor?': type('string').narrow(
               (data, ctx) => [...data].length <= 22 || ctx.mustBe('at most 22 characters'),
@@ -4490,11 +4494,12 @@ export const v1Handler = new Hono()
         ),
         'us_cfpb_data?': type({
           'ethnicity_details?': type({
-            'ethnicity?': type('unknown')
-              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-              .to(
-                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'[]",
-              ),
+            'ethnicity?': type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'",
+              ).array(),
+            ),
             'ethnicity_other?': type('string').narrow(
               (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
             ),
@@ -4929,11 +4934,12 @@ export const v1Handler = new Hono()
         ),
         'us_cfpb_data?': type({
           'ethnicity_details?': type({
-            'ethnicity?': type('unknown')
-              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-              .to(
-                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'[]",
-              ),
+            'ethnicity?': type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'",
+              ).array(),
+            ),
             'ethnicity_other?': type('string').narrow(
               (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
             ),
@@ -5445,11 +5451,12 @@ export const v1Handler = new Hono()
         ),
         'us_cfpb_data?': type({
           'ethnicity_details?': type({
-            'ethnicity?': type('unknown')
-              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-              .to(
-                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'[]",
-              ),
+            'ethnicity?': type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'",
+              ).array(),
+            ),
             'ethnicity_other?': type('string').narrow(
               (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
             ),
@@ -5884,11 +5891,12 @@ export const v1Handler = new Hono()
         ),
         'us_cfpb_data?': type({
           'ethnicity_details?': type({
-            'ethnicity?': type('unknown')
-              .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-              .to(
-                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'[]",
-              ),
+            'ethnicity?': type('unknown').pipe(
+              (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+              type(
+                "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'",
+              ).array(),
+            ),
             'ethnicity_other?': type('string').narrow(
               (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
             ),
@@ -7492,9 +7500,10 @@ export const v1Handler = new Hono()
                   }),
                 ).array(),
               ),
-              'weekly_payout_days?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'[]"),
+              'weekly_payout_days?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'friday' | 'monday' | 'thursday' | 'tuesday' | 'wednesday'").array(),
+              ),
             }),
             'statement_descriptor?': type('string').narrow(
               (data, ctx) => [...data].length <= 22 || ctx.mustBe('at most 22 characters'),
@@ -9372,9 +9381,10 @@ export const v1Handler = new Hono()
           'customer_update?': type({
             'allowed_updates?': type('unknown').pipe((data, ctx) => {
               for (const branch of [
-                type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'address' | 'email' | 'name' | 'phone' | 'shipping' | 'tax_id'[]"),
+                type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'address' | 'email' | 'name' | 'phone' | 'shipping' | 'tax_id'").array(),
+                ),
                 type("''"),
               ]) {
                 const out = branch(data)
@@ -9426,11 +9436,12 @@ export const v1Handler = new Hono()
               }),
               options: type('unknown').pipe((data, ctx) => {
                 for (const branch of [
-                  type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to(
-                      "'customer_service' | 'low_quality' | 'missing_features' | 'other' | 'switched_service' | 'too_complex' | 'too_expensive' | 'unused'[]",
-                    ),
+                  type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(
+                      "'customer_service' | 'low_quality' | 'missing_features' | 'other' | 'switched_service' | 'too_complex' | 'too_expensive' | 'unused'",
+                    ).array(),
+                  ),
                   type("''"),
                 ]) {
                   const out = branch(data)
@@ -9449,9 +9460,10 @@ export const v1Handler = new Hono()
             'billing_cycle_anchor?': "'now' | 'unchanged'",
             'default_allowed_updates?': type('unknown').pipe((data, ctx) => {
               for (const branch of [
-                type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'price' | 'promotion_code' | 'quantity'[]"),
+                type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'price' | 'promotion_code' | 'quantity'").array(),
+                ),
                 type("''"),
               ]) {
                 const out = branch(data)
@@ -9638,9 +9650,10 @@ export const v1Handler = new Hono()
           'customer_update?': type({
             'allowed_updates?': type('unknown').pipe((data, ctx) => {
               for (const branch of [
-                type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'address' | 'email' | 'name' | 'phone' | 'shipping' | 'tax_id'[]"),
+                type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'address' | 'email' | 'name' | 'phone' | 'shipping' | 'tax_id'").array(),
+                ),
                 type("''"),
               ]) {
                 const out = branch(data)
@@ -9692,11 +9705,12 @@ export const v1Handler = new Hono()
               }),
               'options?': type('unknown').pipe((data, ctx) => {
                 for (const branch of [
-                  type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to(
-                      "'customer_service' | 'low_quality' | 'missing_features' | 'other' | 'switched_service' | 'too_complex' | 'too_expensive' | 'unused'[]",
-                    ),
+                  type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(
+                      "'customer_service' | 'low_quality' | 'missing_features' | 'other' | 'switched_service' | 'too_complex' | 'too_expensive' | 'unused'",
+                    ).array(),
+                  ),
                   type("''"),
                 ]) {
                   const out = branch(data)
@@ -9715,9 +9729,10 @@ export const v1Handler = new Hono()
             'billing_cycle_anchor?': "'now' | 'unchanged'",
             'default_allowed_updates?': type('unknown').pipe((data, ctx) => {
               for (const branch of [
-                type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'price' | 'promotion_code' | 'quantity'[]"),
+                type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'price' | 'promotion_code' | 'quantity'").array(),
+                ),
                 type("''"),
               ]) {
                 const out = branch(data)
@@ -12193,9 +12208,10 @@ export const v1Handler = new Hono()
             'currency?': "'cad' | 'usd'",
             'mandate_options?': type({
               'custom_mandate_url?': "string | ''",
-              'default_for?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'invoice' | 'subscription'[]"),
+              'default_for?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'invoice' | 'subscription'").array(),
+              ),
               'interval_description?': type('string').narrow(
                 (data, ctx) => [...data].length <= 500 || ctx.mustBe('at most 500 characters'),
               ),
@@ -12269,12 +12285,16 @@ export const v1Handler = new Hono()
             'request_overcapture?': "'if_available' | 'never'",
             'request_three_d_secure?': "'any' | 'automatic' | 'challenge'",
             'restrictions?': type({
-              'brands_blocked?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'american_express' | 'discover_global_network' | 'mastercard' | 'visa'[]"),
-              'funding_types_blocked?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'credit' | 'debit' | 'prepaid'[]"),
+              'brands_blocked?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type(
+                  "'american_express' | 'discover_global_network' | 'mastercard' | 'visa'",
+                ).array(),
+              ),
+              'funding_types_blocked?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'credit' | 'debit' | 'prepaid'").array(),
+              ),
             }),
             'setup_future_usage?': "'off_session' | 'on_session'",
             'statement_descriptor_suffix_kana?': type('string').narrow(
@@ -12296,9 +12316,10 @@ export const v1Handler = new Hono()
                   (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
                 ),
               }),
-              'requested_address_types?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'[]"),
+              'requested_address_types?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'").array(),
+              ),
               type: "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer'",
             }),
             'funding_type?': "'bank_transfer'",
@@ -12548,12 +12569,14 @@ export const v1Handler = new Hono()
           }),
           'us_bank_account?': type({
             'financial_connections?': type({
-              'permissions?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-              'prefetch?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'transactions'[]"),
+              'permissions?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+              ),
+              'prefetch?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'transactions'").array(),
+              ),
             }),
             'setup_future_usage?': "'none' | 'off_session' | 'on_session'",
             'target_date?': type('string').narrow(
@@ -12588,9 +12611,10 @@ export const v1Handler = new Hono()
           "The URL to redirect your customer back to after they authenticate or cancel their payment on the\npayment method's app or site. This parameter is required if `ui_mode` is `embedded_page` or `elements`\nand redirect-based payment methods are enabled on the session.",
         ),
         'saved_payment_method_options?': type({
-          'allow_redisplay_filters?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'always' | 'limited' | 'unspecified'[]"),
+          'allow_redisplay_filters?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'always' | 'limited' | 'unspecified'").array(),
+          ),
           'payment_method_remove?': "'disabled' | 'enabled'",
           'payment_method_save?': "'disabled' | 'enabled'",
         }).describe(
@@ -15314,9 +15338,10 @@ export const v1Handler = new Hono()
               /^(?:true|1|yes|on|y|enabled)$/i.test(data),
             ),
             'features?': type({
-              'payment_method_allow_redisplay_filters?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'always' | 'limited' | 'unspecified'[]"),
+              'payment_method_allow_redisplay_filters?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'always' | 'limited' | 'unspecified'").array(),
+              ),
               'payment_method_remove?': "'disabled' | 'enabled'",
             }),
           }),
@@ -15325,9 +15350,10 @@ export const v1Handler = new Hono()
               /^(?:true|1|yes|on|y|enabled)$/i.test(data),
             ),
             'features?': type({
-              'payment_method_allow_redisplay_filters?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'always' | 'limited' | 'unspecified'[]"),
+              'payment_method_allow_redisplay_filters?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'always' | 'limited' | 'unspecified'").array(),
+              ),
               'payment_method_redisplay?': "'disabled' | 'enabled'",
               'payment_method_remove?': "'disabled' | 'enabled'",
               'payment_method_save?': "'disabled' | 'enabled'",
@@ -15340,9 +15366,10 @@ export const v1Handler = new Hono()
               /^(?:true|1|yes|on|y|enabled)$/i.test(data),
             ),
             'features?': type({
-              'payment_method_allow_redisplay_filters?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'always' | 'limited' | 'unspecified'[]"),
+              'payment_method_allow_redisplay_filters?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'always' | 'limited' | 'unspecified'").array(),
+              ),
               'payment_method_redisplay?': "'disabled' | 'enabled'",
               'payment_method_redisplay_limit?': type('string').pipe((data, ctx) => {
                 const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
@@ -17795,9 +17822,10 @@ export const v1Handler = new Hono()
               (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
             ),
           }),
-          'requested_address_types?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'iban' | 'sort_code' | 'spei' | 'zengin'[]"),
+          'requested_address_types?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'iban' | 'sort_code' | 'spei' | 'zengin'").array(),
+          ),
           type: "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer'",
         }).describe('Additional parameters for `bank_transfer` funding types'),
         currency: type('string').describe(
@@ -19206,16 +19234,19 @@ export const v1Handler = new Hono()
                 type({
                   'financial_connections?': type({
                     'filters?': type({
-                      'account_subcategories?': type('unknown')
-                        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                        .to("'checking' | 'savings'[]"),
+                      'account_subcategories?': type('unknown').pipe(
+                        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                        type("'checking' | 'savings'").array(),
+                      ),
                     }),
-                    'permissions?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                    'prefetch?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'transactions'[]"),
+                    'permissions?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                    ),
+                    'prefetch?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'transactions'").array(),
+                    ),
                   }),
                   'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
                 }),
@@ -20108,16 +20139,19 @@ export const v1Handler = new Hono()
                 type({
                   'financial_connections?': type({
                     'filters?': type({
-                      'account_subcategories?': type('unknown')
-                        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                        .to("'checking' | 'savings'[]"),
+                      'account_subcategories?': type('unknown').pipe(
+                        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                        type("'checking' | 'savings'").array(),
+                      ),
                     }),
-                    'permissions?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                    'prefetch?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'transactions'[]"),
+                    'permissions?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                    ),
+                    'prefetch?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'transactions'").array(),
+                    ),
                   }),
                   'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
                 }),
@@ -22730,8 +22764,10 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         features: type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'balance' | 'ownership' | 'transactions'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'balance' | 'ownership' | 'transactions'").array(),
+          )
           .describe('The list of account features that you would like to refresh.'),
         '+': 'reject',
       }),
@@ -22878,9 +22914,10 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         'filters?': type({
-          'account_subcategories?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'checking' | 'credit_card' | 'line_of_credit' | 'mortgage' | 'savings'[]"),
+          'account_subcategories?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'checking' | 'credit_card' | 'line_of_credit' | 'mortgage' | 'savings'").array(),
+          ),
           'country?': type('string').narrow(
             (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
           ),
@@ -22905,14 +22942,18 @@ export const v1Handler = new Hono()
           'Customize manual entry behavior',
         ),
         permissions: type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+          )
           .describe(
             'List of data features that you would like to request access to.\n\nPossible values are `balances`, `transactions`, `ownership`, and `payment_method`.',
           ),
         'prefetch?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'balances' | 'ownership' | 'transactions'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'balances' | 'ownership' | 'transactions'").array(),
+          )
           .describe('List of data features that you would like to retrieve upon account creation.'),
         'return_url?': type('string')
           .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
@@ -23234,9 +23275,11 @@ export const v1Handler = new Hono()
             'The PaymentMethod to insert into the forwarded request. Forwarding previously consumed PaymentMethods is allowed.',
           ),
         replacements: type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to(
-            "'card_cvc' | 'card_expiry' | 'card_number' | 'cardholder_name' | 'request_signature'[]",
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              "'card_cvc' | 'card_expiry' | 'card_number' | 'cardholder_name' | 'request_signature'",
+            ).array(),
           )
           .describe('The field kinds to be replaced in the forwarded request.'),
         'request?': type({
@@ -23597,9 +23640,10 @@ export const v1Handler = new Hono()
           'document?': type('unknown').pipe((data, ctx) => {
             for (const branch of [
               type({
-                'allowed_types?': type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'driving_license' | 'id_card' | 'passport'[]"),
+                'allowed_types?': type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'driving_license' | 'id_card' | 'passport'").array(),
+                ),
                 'require_id_number?': type(
                   /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
                 ).pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data)),
@@ -23739,9 +23783,10 @@ export const v1Handler = new Hono()
           'document?': type('unknown').pipe((data, ctx) => {
             for (const branch of [
               type({
-                'allowed_types?': type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'driving_license' | 'id_card' | 'passport'[]"),
+                'allowed_types?': type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'driving_license' | 'id_card' | 'passport'").array(),
+                ),
                 'require_id_number?': type(
                   /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
                 ).pipe((data) => /^(?:true|1|yes|on|y|enabled)$/i.test(data)),
@@ -25285,16 +25330,19 @@ export const v1Handler = new Hono()
                 type({
                   'financial_connections?': type({
                     'filters?': type({
-                      'account_subcategories?': type('unknown')
-                        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                        .to("'checking' | 'savings'[]"),
+                      'account_subcategories?': type('unknown').pipe(
+                        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                        type("'checking' | 'savings'").array(),
+                      ),
                     }),
-                    'permissions?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                    'prefetch?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'transactions'[]"),
+                    'permissions?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                    ),
+                    'prefetch?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'transactions'").array(),
+                    ),
                   }),
                   'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
                 }),
@@ -27071,16 +27119,19 @@ export const v1Handler = new Hono()
                 type({
                   'financial_connections?': type({
                     'filters?': type({
-                      'account_subcategories?': type('unknown')
-                        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                        .to("'checking' | 'savings'[]"),
+                      'account_subcategories?': type('unknown').pipe(
+                        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                        type("'checking' | 'savings'").array(),
+                      ),
                     }),
-                    'permissions?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                    'prefetch?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'transactions'[]"),
+                    'permissions?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                    ),
+                    'prefetch?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'transactions'").array(),
+                    ),
                   }),
                   'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
                 }),
@@ -29091,15 +29142,18 @@ export const v1Handler = new Hono()
           "The cardholder's phone number. This will be transformed to [E.164](https://en.wikipedia.org/wiki/E.164) if it is not provided in that format already. This is required for all cardholders who will be creating EU cards. See the [3D Secure documentation](https://docs.stripe.com/issuing/3d-secure#when-is-3d-secure-applied) for more details.",
         ),
         'preferred_locales?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'de' | 'en' | 'es' | 'fr' | 'it'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'de' | 'en' | 'es' | 'fr' | 'it'").array(),
+          )
           .describe(
             'The cardholder’s preferred locales (languages), ordered by preference. Locales can be `de`, `en`, `es`, `fr`, or `it`.\n This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.',
           ),
         'spending_controls?': type({
-          'allowed_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'allowed_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'allowed_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -29410,9 +29464,10 @@ export const v1Handler = new Hono()
               ),
             ).array(),
           ),
-          'blocked_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'blocked_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'blocked_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -30210,15 +30265,18 @@ export const v1Handler = new Hono()
           "The cardholder's phone number. This is required for all cardholders who will be creating EU cards. See the [3D Secure documentation](https://docs.stripe.com/issuing/3d-secure) for more details.",
         ),
         'preferred_locales?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'de' | 'en' | 'es' | 'fr' | 'it'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'de' | 'en' | 'es' | 'fr' | 'it'").array(),
+          )
           .describe(
             'The cardholder’s preferred locales (languages), ordered by preference. Locales can be `de`, `en`, `es`, `fr`, or `it`.\n This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.',
           ),
         'spending_controls?': type({
-          'allowed_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'allowed_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'allowed_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -30529,9 +30587,10 @@ export const v1Handler = new Hono()
               ),
             ).array(),
           ),
-          'blocked_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'blocked_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'blocked_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -31415,9 +31474,10 @@ export const v1Handler = new Hono()
           'type?': "'bulk' | 'individual'",
         }).describe('The address where the card will be shipped.'),
         'spending_controls?': type({
-          'allowed_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'allowed_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'allowed_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -31728,9 +31788,10 @@ export const v1Handler = new Hono()
               ),
             ).array(),
           ),
-          'blocked_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'blocked_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'blocked_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -32509,9 +32570,10 @@ export const v1Handler = new Hono()
           'type?': "'bulk' | 'individual'",
         }).describe('Updated shipping information for the card.'),
         'spending_controls?': type({
-          'allowed_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'allowed_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'allowed_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -32822,9 +32884,10 @@ export const v1Handler = new Hono()
               ),
             ).array(),
           ),
-          'blocked_card_presences?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'not_present' | 'present'[]"),
+          'blocked_card_presences?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'not_present' | 'present'").array(),
+          ),
           'blocked_categories?': type('unknown').pipe(
             (data) => (data === undefined || Array.isArray(data) ? data : [data]),
             type(
@@ -35256,9 +35319,10 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         'filters?': type({
-          'account_subcategories?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to("'checking' | 'credit_card' | 'line_of_credit' | 'mortgage' | 'savings'[]"),
+          'account_subcategories?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'checking' | 'credit_card' | 'line_of_credit' | 'mortgage' | 'savings'").array(),
+          ),
           'country?': type('string').narrow(
             (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
           ),
@@ -35283,14 +35347,18 @@ export const v1Handler = new Hono()
           'Customize manual entry behavior',
         ),
         permissions: type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+          )
           .describe(
             'List of data features that you would like to request access to.\n\nPossible values are `balances`, `transactions`, `ownership`, and `payment_method`.',
           ),
         'prefetch?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'balances' | 'ownership' | 'transactions'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'balances' | 'ownership' | 'transactions'").array(),
+          )
           .describe('List of data features that you would like to retrieve upon account creation.'),
         'return_url?': type('string')
           .narrow((data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'))
@@ -35624,8 +35692,10 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         features: type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'balance' | 'ownership' | 'transactions'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'balance' | 'ownership' | 'transactions'").array(),
+          )
           .describe('The list of account features that you would like to refresh.'),
         '+': 'reject',
       }),
@@ -37078,9 +37148,12 @@ export const v1Handler = new Hono()
                         [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
                     ),
                   }),
-                  'requested_address_types?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'[]"),
+                  'requested_address_types?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(
+                      "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'",
+                    ).array(),
+                  ),
                   type: "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer'",
                 }),
                 'funding_type?': "'bank_transfer'",
@@ -37559,16 +37632,19 @@ export const v1Handler = new Hono()
               type({
                 'financial_connections?': type({
                   'filters?': type({
-                    'account_subcategories?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'checking' | 'savings'[]"),
+                    'account_subcategories?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'checking' | 'savings'").array(),
+                    ),
                   }),
-                  'permissions?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                  'prefetch?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'balances' | 'ownership' | 'transactions'[]"),
+                  'permissions?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                  ),
+                  'prefetch?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'balances' | 'ownership' | 'transactions'").array(),
+                  ),
                   'return_url?': type('string').narrow(
                     (data, ctx) =>
                       [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -37576,9 +37652,10 @@ export const v1Handler = new Hono()
                 }),
                 'mandate_options?': type({ 'collection_method?': "'' | 'paper'" }),
                 'networks?': type({
-                  'requested?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'ach' | 'us_domestic_wire'[]"),
+                  'requested?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'ach' | 'us_domestic_wire'").array(),
+                  ),
                 }),
                 'setup_future_usage?': "'' | 'none' | 'off_session' | 'on_session'",
                 'target_date?': type('string').narrow(
@@ -38998,9 +39075,12 @@ export const v1Handler = new Hono()
                         [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
                     ),
                   }),
-                  'requested_address_types?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'[]"),
+                  'requested_address_types?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(
+                      "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'",
+                    ).array(),
+                  ),
                   type: "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer'",
                 }),
                 'funding_type?': "'bank_transfer'",
@@ -39479,16 +39559,19 @@ export const v1Handler = new Hono()
               type({
                 'financial_connections?': type({
                   'filters?': type({
-                    'account_subcategories?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'checking' | 'savings'[]"),
+                    'account_subcategories?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'checking' | 'savings'").array(),
+                    ),
                   }),
-                  'permissions?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                  'prefetch?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'balances' | 'ownership' | 'transactions'[]"),
+                  'permissions?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                  ),
+                  'prefetch?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'balances' | 'ownership' | 'transactions'").array(),
+                  ),
                   'return_url?': type('string').narrow(
                     (data, ctx) =>
                       [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -39496,9 +39579,10 @@ export const v1Handler = new Hono()
                 }),
                 'mandate_options?': type({ 'collection_method?': "'' | 'paper'" }),
                 'networks?': type({
-                  'requested?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'ach' | 'us_domestic_wire'[]"),
+                  'requested?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'ach' | 'us_domestic_wire'").array(),
+                  ),
                 }),
                 'setup_future_usage?': "'' | 'none' | 'off_session' | 'on_session'",
                 'target_date?': type('string').narrow(
@@ -41260,9 +41344,12 @@ export const v1Handler = new Hono()
                         [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
                     ),
                   }),
-                  'requested_address_types?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'[]"),
+                  'requested_address_types?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type(
+                      "'aba' | 'iban' | 'sepa' | 'sort_code' | 'spei' | 'swift' | 'zengin'",
+                    ).array(),
+                  ),
                   type: "'eu_bank_transfer' | 'gb_bank_transfer' | 'jp_bank_transfer' | 'mx_bank_transfer' | 'us_bank_transfer'",
                 }),
                 'funding_type?': "'bank_transfer'",
@@ -41741,16 +41828,19 @@ export const v1Handler = new Hono()
               type({
                 'financial_connections?': type({
                   'filters?': type({
-                    'account_subcategories?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'checking' | 'savings'[]"),
+                    'account_subcategories?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'checking' | 'savings'").array(),
+                    ),
                   }),
-                  'permissions?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                  'prefetch?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'balances' | 'ownership' | 'transactions'[]"),
+                  'permissions?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                  ),
+                  'prefetch?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'balances' | 'ownership' | 'transactions'").array(),
+                  ),
                   'return_url?': type('string').narrow(
                     (data, ctx) =>
                       [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
@@ -41758,9 +41848,10 @@ export const v1Handler = new Hono()
                 }),
                 'mandate_options?': type({ 'collection_method?': "'' | 'paper'" }),
                 'networks?': type({
-                  'requested?': type('unknown')
-                    .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                    .to("'ach' | 'us_domestic_wire'[]"),
+                  'requested?': type('unknown').pipe(
+                    (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                    type("'ach' | 'us_domestic_wire'").array(),
+                  ),
                 }),
                 'setup_future_usage?': "'' | 'none' | 'off_session' | 'on_session'",
                 'target_date?': type('string').narrow(
@@ -42661,9 +42752,12 @@ export const v1Handler = new Hono()
         'payment_method_options?': type({
           'card?': type({
             'restrictions?': type({
-              'brands_blocked?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'american_express' | 'discover_global_network' | 'mastercard' | 'visa'[]"),
+              'brands_blocked?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type(
+                  "'american_express' | 'discover_global_network' | 'mastercard' | 'visa'",
+                ).array(),
+              ),
             }),
           }),
         }).describe('Payment-method-specific configuration.'),
@@ -43524,13 +43618,13 @@ export const v1Handler = new Hono()
                           type({
                             'brands_blocked?': type('unknown').pipe((data, ctx) => {
                               for (const branch of [
-                                type('unknown')
-                                  .pipe((data) =>
+                                type('unknown').pipe(
+                                  (data) =>
                                     data === undefined || Array.isArray(data) ? data : [data],
-                                  )
-                                  .to(
-                                    "'american_express' | 'discover_global_network' | 'mastercard' | 'visa'[]",
-                                  ),
+                                  type(
+                                    "'american_express' | 'discover_global_network' | 'mastercard' | 'visa'",
+                                  ).array(),
+                                ),
                                 type("''"),
                               ]) {
                                 const out = branch(data)
@@ -53504,8 +53598,10 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         'flow_directions?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'inbound' | 'outbound'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'inbound' | 'outbound'").array(),
+          )
           .describe(
             'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
           ),
@@ -53936,9 +54032,10 @@ export const v1Handler = new Hono()
             'currency?': "'cad' | 'usd'",
             'mandate_options?': type({
               'custom_mandate_url?': "string | ''",
-              'default_for?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'invoice' | 'subscription'[]"),
+              'default_for?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'invoice' | 'subscription'").array(),
+              ),
               'interval_description?': type('string').narrow(
                 (data, ctx) => [...data].length <= 500 || ctx.mustBe('at most 500 characters'),
               ),
@@ -54241,25 +54338,29 @@ export const v1Handler = new Hono()
           'us_bank_account?': type({
             'financial_connections?': type({
               'filters?': type({
-                'account_subcategories?': type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'checking' | 'savings'[]"),
+                'account_subcategories?': type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'checking' | 'savings'").array(),
+                ),
               }),
-              'permissions?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-              'prefetch?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'transactions'[]"),
+              'permissions?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+              ),
+              'prefetch?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'transactions'").array(),
+              ),
               'return_url?': type('string').narrow(
                 (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
               ),
             }),
             'mandate_options?': type({ 'collection_method?': "'' | 'paper'" }),
             'networks?': type({
-              'requested?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'ach' | 'us_domestic_wire'[]"),
+              'requested?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'ach' | 'us_domestic_wire'").array(),
+              ),
             }),
             'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
           }),
@@ -54585,8 +54686,10 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         'flow_directions?': type('unknown')
-          .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-          .to("'inbound' | 'outbound'[]")
+          .pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type("'inbound' | 'outbound'").array(),
+          )
           .describe(
             'Indicates the directions of money movement for which this payment method is intended to be used.\n\nInclude `inbound` if you intend to use the payment method as the origin to pull funds from. Include `outbound` if you intend to use the payment method as the destination to send funds to. You can include both if you intend to use the payment method for both purposes.',
           ),
@@ -54986,9 +55089,10 @@ export const v1Handler = new Hono()
             'currency?': "'cad' | 'usd'",
             'mandate_options?': type({
               'custom_mandate_url?': "string | ''",
-              'default_for?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'invoice' | 'subscription'[]"),
+              'default_for?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'invoice' | 'subscription'").array(),
+              ),
               'interval_description?': type('string').narrow(
                 (data, ctx) => [...data].length <= 500 || ctx.mustBe('at most 500 characters'),
               ),
@@ -55291,25 +55395,29 @@ export const v1Handler = new Hono()
           'us_bank_account?': type({
             'financial_connections?': type({
               'filters?': type({
-                'account_subcategories?': type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'checking' | 'savings'[]"),
+                'account_subcategories?': type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'checking' | 'savings'").array(),
+                ),
               }),
-              'permissions?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-              'prefetch?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'transactions'[]"),
+              'permissions?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+              ),
+              'prefetch?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'transactions'").array(),
+              ),
               'return_url?': type('string').narrow(
                 (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
               ),
             }),
             'mandate_options?': type({ 'collection_method?': "'' | 'paper'" }),
             'networks?': type({
-              'requested?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'ach' | 'us_domestic_wire'[]"),
+              'requested?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'ach' | 'us_domestic_wire'").array(),
+              ),
             }),
             'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
           }),
@@ -55949,9 +56057,10 @@ export const v1Handler = new Hono()
             'currency?': "'cad' | 'usd'",
             'mandate_options?': type({
               'custom_mandate_url?': "string | ''",
-              'default_for?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'invoice' | 'subscription'[]"),
+              'default_for?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'invoice' | 'subscription'").array(),
+              ),
               'interval_description?': type('string').narrow(
                 (data, ctx) => [...data].length <= 500 || ctx.mustBe('at most 500 characters'),
               ),
@@ -56254,25 +56363,29 @@ export const v1Handler = new Hono()
           'us_bank_account?': type({
             'financial_connections?': type({
               'filters?': type({
-                'account_subcategories?': type('unknown')
-                  .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                  .to("'checking' | 'savings'[]"),
+                'account_subcategories?': type('unknown').pipe(
+                  (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                  type("'checking' | 'savings'").array(),
+                ),
               }),
-              'permissions?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-              'prefetch?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'balances' | 'ownership' | 'transactions'[]"),
+              'permissions?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+              ),
+              'prefetch?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'balances' | 'ownership' | 'transactions'").array(),
+              ),
               'return_url?': type('string').narrow(
                 (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
               ),
             }),
             'mandate_options?': type({ 'collection_method?': "'' | 'paper'" }),
             'networks?': type({
-              'requested?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to("'ach' | 'us_domestic_wire'[]"),
+              'requested?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type("'ach' | 'us_domestic_wire'").array(),
+              ),
             }),
             'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
           }),
@@ -60510,16 +60623,19 @@ export const v1Handler = new Hono()
                 type({
                   'financial_connections?': type({
                     'filters?': type({
-                      'account_subcategories?': type('unknown')
-                        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                        .to("'checking' | 'savings'[]"),
+                      'account_subcategories?': type('unknown').pipe(
+                        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                        type("'checking' | 'savings'").array(),
+                      ),
                     }),
-                    'permissions?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                    'prefetch?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'transactions'[]"),
+                    'permissions?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                    ),
+                    'prefetch?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'transactions'").array(),
+                    ),
                   }),
                   'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
                 }),
@@ -61537,16 +61653,19 @@ export const v1Handler = new Hono()
                 type({
                   'financial_connections?': type({
                     'filters?': type({
-                      'account_subcategories?': type('unknown')
-                        .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                        .to("'checking' | 'savings'[]"),
+                      'account_subcategories?': type('unknown').pipe(
+                        (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                        type("'checking' | 'savings'").array(),
+                      ),
                     }),
-                    'permissions?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'payment_method' | 'transactions'[]"),
-                    'prefetch?': type('unknown')
-                      .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                      .to("'balances' | 'ownership' | 'transactions'[]"),
+                    'permissions?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'payment_method' | 'transactions'").array(),
+                    ),
+                    'prefetch?': type('unknown').pipe(
+                      (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                      type("'balances' | 'ownership' | 'transactions'").array(),
+                    ),
                   }),
                   'verification_method?': "'automatic' | 'instant' | 'microdeposits'",
                 }),
@@ -69091,16 +69210,18 @@ export const v1Handler = new Hono()
           )
           .describe('Specifies which fields in the response should be expanded.'),
         rejection_reasons: type({
-          'card_logo?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to(
-              "'geographic_location' | 'inappropriate' | 'network_name' | 'non_binary_image' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'[]",
-            ),
-          'carrier_text?': type('unknown')
-            .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-            .to(
-              "'geographic_location' | 'inappropriate' | 'network_name' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'[]",
-            ),
+          'card_logo?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              "'geographic_location' | 'inappropriate' | 'network_name' | 'non_binary_image' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'",
+            ).array(),
+          ),
+          'carrier_text?': type('unknown').pipe(
+            (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+            type(
+              "'geographic_location' | 'inappropriate' | 'network_name' | 'non_fiat_currency' | 'other' | 'other_entity' | 'promotional_material'",
+            ).array(),
+          ),
         }).describe('The reason(s) the personalization design was rejected.'),
         '+': 'reject',
       }),
@@ -72713,11 +72834,12 @@ export const v1Handler = new Hono()
           'ssn_last_4?': 'string',
           'us_cfpb_data?': type({
             'ethnicity_details?': type({
-              'ethnicity?': type('unknown')
-                .pipe((data) => (data === undefined || Array.isArray(data) ? data : [data]))
-                .to(
-                  "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'[]",
-                ),
+              'ethnicity?': type('unknown').pipe(
+                (data) => (data === undefined || Array.isArray(data) ? data : [data]),
+                type(
+                  "'cuban' | 'hispanic_or_latino' | 'mexican' | 'not_hispanic_or_latino' | 'other_hispanic_or_latino' | 'prefer_not_to_answer' | 'puerto_rican'",
+                ).array(),
+              ),
               'ethnicity_other?': type('string').narrow(
                 (data, ctx) => [...data].length <= 5000 || ctx.mustBe('at most 5000 characters'),
               ),

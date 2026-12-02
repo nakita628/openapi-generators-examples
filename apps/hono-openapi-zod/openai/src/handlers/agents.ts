@@ -1909,7 +1909,21 @@ export const agentsHandler = new Hono()
         order: ListOrderParamSchema.default('desc').exactOptional(),
         after: z.string().min(0).max(1048576).exactOptional(),
         agent_id: z.string().min(0).max(1048576).exactOptional(),
-        metadata: z.record(z.string(), z.string().min(0).max(512)).exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
+          .exactOptional(),
       }),
     ),
     (c) => { throw new Error('Not implemented') },

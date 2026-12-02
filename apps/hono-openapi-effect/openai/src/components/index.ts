@@ -164,10 +164,11 @@ export const AssignedRoleDetailsSchema = Schema.Struct({
   created_by: Schema.Union([Schema.String, Schema.Null]).annotate({
     description: 'Identifier of the actor who created the role.',
   }),
-  created_by_user_obj: Schema.Union([Schema.Unknown, Schema.Null]).annotate({
-    description: 'User details for the actor that created the role, when available.',
-  }),
-  metadata: Schema.Union([Schema.Unknown, Schema.Null]).annotate({
+  created_by_user_obj: Schema.Union([
+    Schema.Record(Schema.String, Schema.Unknown),
+    Schema.Null,
+  ]).annotate({ description: 'User details for the actor that created the role, when available.' }),
+  metadata: Schema.Union([Schema.Record(Schema.String, Schema.Unknown), Schema.Null]).annotate({
     description: 'Arbitrary metadata stored on the role.',
   }),
   assignment_sources: Schema.Union([
@@ -243,10 +244,12 @@ export const AssistantToolsFileSearchSchema = Schema.Struct({
 
 export type AssistantToolsFileSearch = Schema.Schema.Type<typeof AssistantToolsFileSearchSchema>
 
-export const FunctionParametersSchema = Schema.Unknown.annotate({
-  description:
-    'The parameters the functions accepts, described as a JSON Schema object. See the [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.\n\nOmitting `parameters` defines a function with an empty parameter list.',
-}).annotate({ identifier: 'FunctionParameters' })
+export const FunctionParametersSchema = Schema.Record(Schema.String, Schema.Unknown)
+  .annotate({
+    description:
+      'The parameters the functions accepts, described as a JSON Schema object. See the [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.\n\nOmitting `parameters` defines a function with an empty parameter list.',
+  })
+  .annotate({ identifier: 'FunctionParameters' })
 
 export type FunctionParameters = Schema.Schema.Type<typeof FunctionParametersSchema>
 
@@ -315,10 +318,12 @@ export const ResponseFormatJsonObjectSchema = Schema.Struct({
 
 export type ResponseFormatJsonObject = Schema.Schema.Type<typeof ResponseFormatJsonObjectSchema>
 
-export const ResponseFormatJsonSchemaSchemaSchema = Schema.Unknown.annotate({
-  description:
-    'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
-}).annotate({ identifier: 'ResponseFormatJsonSchemaSchema' })
+export const ResponseFormatJsonSchemaSchemaSchema = Schema.Record(Schema.String, Schema.Unknown)
+  .annotate({
+    description:
+      'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
+  })
+  .annotate({ identifier: 'ResponseFormatJsonSchemaSchema' })
 
 export type ResponseFormatJsonSchemaSchema = Schema.Schema.Type<
   typeof ResponseFormatJsonSchemaSchemaSchema
@@ -2416,7 +2421,7 @@ export type OciExternalStorageProviderResponse = Schema.Schema.Type<
 export const ProviderSchema = Schema.Union([
   (() => {
     const M0 = AwsExternalStorageProviderResponseSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AwsExternalStorageProviderResponse') })
+    const M1 = Schema.Struct({ type: Schema.Literal('aws') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -2445,7 +2450,7 @@ export const ProviderSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AzureExternalStorageProviderResponseSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AzureExternalStorageProviderResponse') })
+    const M1 = Schema.Struct({ type: Schema.Literal('azure') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -2474,7 +2479,7 @@ export const ProviderSchema = Schema.Union([
   })(),
   (() => {
     const M0 = GcpExternalStorageProviderResponseSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('GcpExternalStorageProviderResponse') })
+    const M1 = Schema.Struct({ type: Schema.Literal('gcp') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -2503,7 +2508,7 @@ export const ProviderSchema = Schema.Union([
   })(),
   (() => {
     const M0 = OciExternalStorageProviderResponseSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('OciExternalStorageProviderResponse') })
+    const M1 = Schema.Struct({ type: Schema.Literal('oci') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -3668,7 +3673,7 @@ export const ChatCompletionAllowedToolsSchema = Schema.Struct({
       'Constrains the tools available to the model to a pre-defined set.\n\n`auto` allows the model to pick from among the allowed tools and generate a\nmessage.\n\n`required` requires the model to call one or more of the allowed tools.\n',
   }),
   tools: Schema.Array(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description: 'A tool definition that the model should be allowed to call.\n',
     }),
   ).annotate({
@@ -3778,7 +3783,7 @@ export const ChatCompletionMessageToolCallsSchema = Schema.Array(
   Schema.Union([
     (() => {
       const M0 = ChatCompletionMessageToolCallSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ChatCompletionMessageToolCall') })
+      const M1 = Schema.Struct({ type: Schema.Literal('function') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -3807,7 +3812,7 @@ export const ChatCompletionMessageToolCallsSchema = Schema.Array(
     })(),
     (() => {
       const M0 = ChatCompletionMessageCustomToolCallSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ChatCompletionMessageCustomToolCall') })
+      const M1 = Schema.Struct({ type: Schema.Literal('custom') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -4111,7 +4116,7 @@ export const ChatCompletionModerationSchema = Schema.Struct({
   input: Schema.Union([
     (() => {
       const M0 = ChatCompletionModerationResultsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ChatCompletionModerationResults') })
+      const M1 = Schema.Struct({ type: Schema.Literal('moderation_results') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -4140,7 +4145,7 @@ export const ChatCompletionModerationSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ChatCompletionModerationErrorSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ChatCompletionModerationError') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -4171,7 +4176,7 @@ export const ChatCompletionModerationSchema = Schema.Struct({
   output: Schema.Union([
     (() => {
       const M0 = ChatCompletionModerationResultsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ChatCompletionModerationResults') })
+      const M1 = Schema.Struct({ type: Schema.Literal('moderation_results') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -4200,7 +4205,7 @@ export const ChatCompletionModerationSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ChatCompletionModerationErrorSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ChatCompletionModerationError') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -4513,9 +4518,7 @@ export type ChatCompletionRequestMessageContentPartRefusal = Schema.Schema.Type<
 export const ChatCompletionRequestAssistantMessageContentPartSchema = Schema.Union([
   (() => {
     const M0 = ChatCompletionRequestMessageContentPartTextSchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('ChatCompletionRequestMessageContentPartText'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -4544,9 +4547,7 @@ export const ChatCompletionRequestAssistantMessageContentPartSchema = Schema.Uni
   })(),
   (() => {
     const M0 = ChatCompletionRequestMessageContentPartRefusalSchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('ChatCompletionRequestMessageContentPartRefusal'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -4889,7 +4890,7 @@ export type ChatCompletionRequestToolMessage = Schema.Schema.Type<
 export const ChatCompletionRequestMessageSchema = Schema.Union([
   (() => {
     const M0 = ChatCompletionRequestDeveloperMessageSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('ChatCompletionRequestDeveloperMessage') })
+    const M1 = Schema.Struct({ role: Schema.Literal('developer') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -4918,7 +4919,7 @@ export const ChatCompletionRequestMessageSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ChatCompletionRequestSystemMessageSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('ChatCompletionRequestSystemMessage') })
+    const M1 = Schema.Struct({ role: Schema.Literal('system') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -4947,7 +4948,7 @@ export const ChatCompletionRequestMessageSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ChatCompletionRequestUserMessageSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('ChatCompletionRequestUserMessage') })
+    const M1 = Schema.Struct({ role: Schema.Literal('user') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -4976,7 +4977,7 @@ export const ChatCompletionRequestMessageSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ChatCompletionRequestAssistantMessageSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('ChatCompletionRequestAssistantMessage') })
+    const M1 = Schema.Struct({ role: Schema.Literal('assistant') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -5005,7 +5006,7 @@ export const ChatCompletionRequestMessageSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ChatCompletionRequestToolMessageSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('ChatCompletionRequestToolMessage') })
+    const M1 = Schema.Struct({ role: Schema.Literal('tool') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -5034,7 +5035,7 @@ export const ChatCompletionRequestMessageSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ChatCompletionRequestFunctionMessageSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('ChatCompletionRequestFunctionMessage') })
+    const M1 = Schema.Struct({ role: Schema.Literal('function') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -5258,7 +5259,7 @@ export type StaticChunkingStrategyRequestParam = Schema.Schema.Type<
 export const ChunkingStrategyRequestParamSchema = Schema.Union([
   (() => {
     const M0 = AutoChunkingStrategyRequestParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AutoChunkingStrategyRequestParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('auto') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -5287,7 +5288,7 @@ export const ChunkingStrategyRequestParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = StaticChunkingStrategyRequestParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('StaticChunkingStrategyRequestParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('static') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -5436,7 +5437,7 @@ export const AutoCodeInterpreterToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = ContainerNetworkPolicyDisabledParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerNetworkPolicyDisabledParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('disabled') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -5465,7 +5466,7 @@ export const AutoCodeInterpreterToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ContainerNetworkPolicyAllowlistParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerNetworkPolicyAllowlistParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('allowlist') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -5591,7 +5592,7 @@ export const CodeInterpreterToolCallSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = CodeInterpreterOutputLogsSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterOutputLogs') })
+          const M1 = Schema.Struct({ type: Schema.Literal('logs') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -5621,7 +5622,7 @@ export const CodeInterpreterToolCallSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = CodeInterpreterOutputImageSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterOutputImage') })
+          const M1 = Schema.Struct({ type: Schema.Literal('image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -5734,7 +5735,9 @@ export const CompoundFilterSchema: Schema.Codec<CompoundFilterType, unknown> =
         Schema.Union([
           (() => {
             const M0 = ComparisonFilterSchema
-            const M1 = Schema.Struct({ type: Schema.Literal('ComparisonFilter') })
+            const M1 = Schema.Struct({
+              type: Schema.Literals(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']),
+            })
             const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
               Schema.is(M0)(input) && Schema.is(M1)(input)
             return Schema.Unknown.pipe(
@@ -5764,7 +5767,7 @@ export const CompoundFilterSchema: Schema.Codec<CompoundFilterType, unknown> =
           })(),
           (() => {
             const M0 = Schema.suspend(() => CompoundFilterSchema)
-            const M1 = Schema.Struct({ type: Schema.Literal('CompoundFilter') })
+            const M1 = Schema.Struct({ type: Schema.Literals(['and', 'or']) })
             const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
               Schema.is(M0)(input) && Schema.is(M1)(input)
             return Schema.Unknown.pipe(
@@ -6025,7 +6028,7 @@ export type WaitParam = Schema.Schema.Type<typeof WaitParamSchema>
 export const ComputerActionSchema = Schema.Union([
   (() => {
     const M0 = ClickParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ClickParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('click') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6054,7 +6057,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = DoubleClickActionSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('DoubleClickAction') })
+    const M1 = Schema.Struct({ type: Schema.Literal('double_click') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6083,7 +6086,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = DragParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('DragParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('drag') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6112,7 +6115,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = KeyPressActionSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('KeyPressAction') })
+    const M1 = Schema.Struct({ type: Schema.Literal('keypress') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6141,7 +6144,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MoveParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MoveParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('move') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6170,7 +6173,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ScreenshotParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ScreenshotParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('screenshot') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6199,7 +6202,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ScrollParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ScrollParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('scroll') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6228,7 +6231,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = TypeParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('TypeParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('type') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6257,7 +6260,7 @@ export const ComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WaitParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WaitParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('wait') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6422,7 +6425,7 @@ export const ComputerToolCallOutputResourceSchema = (() => {
       ),
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['id'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['id'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -6667,7 +6670,7 @@ export type InputFileContent = Schema.Schema.Type<typeof InputFileContentSchema>
 export const InputContentSchema = Schema.Union([
   (() => {
     const M0 = InputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('InputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6696,7 +6699,7 @@ export const InputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = InputImageContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('InputImageContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6725,7 +6728,7 @@ export const InputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = InputFileContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('InputFileContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6829,7 +6832,7 @@ export type FilePath = Schema.Schema.Type<typeof FilePathSchema>
 export const AnnotationSchema = Schema.Union([
   (() => {
     const M0 = FileCitationBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileCitationBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_citation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6858,7 +6861,7 @@ export const AnnotationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = UrlCitationBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('UrlCitationBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('url_citation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6887,7 +6890,7 @@ export const AnnotationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ContainerFileCitationBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ContainerFileCitationBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('container_file_citation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -6916,7 +6919,7 @@ export const AnnotationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FilePathSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FilePath') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_path') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7010,7 +7013,7 @@ export type ReasoningTextContent = Schema.Schema.Type<typeof ReasoningTextConten
 export const OutputContentSchema = Schema.Union([
   (() => {
     const M0 = OutputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('OutputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7039,7 +7042,7 @@ export const OutputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = RefusalContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('RefusalContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7068,7 +7071,7 @@ export const OutputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ReasoningTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ReasoningTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7201,7 +7204,7 @@ export const MessageSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = InputTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('InputTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7230,7 +7233,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = OutputTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('OutputTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7259,7 +7262,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = TextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7288,7 +7291,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = SummaryTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('SummaryTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('summary_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7317,7 +7320,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ReasoningTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ReasoningTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('reasoning_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7346,7 +7349,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = RefusalContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('RefusalContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7375,7 +7378,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = InputImageContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('InputImageContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7404,7 +7407,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ComputerScreenshotContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ComputerScreenshotContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('computer_screenshot') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7433,7 +7436,7 @@ export const MessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = InputFileContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('InputFileContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -7495,7 +7498,7 @@ export type ProgramToolCallCaller = Schema.Schema.Type<typeof ProgramToolCallCal
 export const ToolCallCallerSchema = Schema.Union([
   (() => {
     const M0 = DirectToolCallCallerSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('DirectToolCallCaller') })
+    const M1 = Schema.Struct({ type: Schema.Literal('direct') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7524,7 +7527,7 @@ export const ToolCallCallerSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramToolCallCallerSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramToolCallCaller') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7673,7 +7676,7 @@ export type ProgramToolCallCallerParam = Schema.Schema.Type<typeof ProgramToolCa
 export const ToolCallCallerParamSchema = Schema.Union([
   (() => {
     const M0 = DirectToolCallCallerParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('DirectToolCallCallerParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('direct') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7702,7 +7705,7 @@ export const ToolCallCallerParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramToolCallCallerParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramToolCallCallerParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7738,7 +7741,7 @@ export type ToolCallCallerParam = Schema.Schema.Type<typeof ToolCallCallerParamS
 export const FunctionAndCustomToolCallOutputSchema = Schema.Union([
   (() => {
     const M0 = InputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('InputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7767,7 +7770,7 @@ export const FunctionAndCustomToolCallOutputSchema = Schema.Union([
   })(),
   (() => {
     const M0 = InputImageContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('InputImageContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7796,7 +7799,7 @@ export const FunctionAndCustomToolCallOutputSchema = Schema.Union([
   })(),
   (() => {
     const M0 = InputFileContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('InputFileContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -7932,21 +7935,32 @@ export type FunctionToolCallOutputResource = Schema.Schema.Type<
 >
 
 export const VectorStoreFileAttributesSchema = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Union([
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length <= 512, {
-          expected: 'a string of at most 512 characters',
-        }),
+  Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+    .check(
+      Schema.makeFilter((input) => Object.keys(input).length <= 16),
+      Schema.makeFilter((input) => Object.keys(input).every((key) => Array.from(key).length <= 64)),
+      Schema.makeFilter((input) =>
+        Object.values(input).every((value) =>
+          Schema.is(
+            Schema.toEncoded(
+              Schema.Union([
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length <= 512, {
+                    expected: 'a string of at most 512 characters',
+                  }),
+                ),
+                Schema.Number,
+                Schema.Boolean,
+              ]),
+            ),
+          )(value),
+        ),
       ),
-      Schema.Number,
-      Schema.Boolean,
-    ]),
-  ).annotate({
-    description:
-      'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
-  }),
+    )
+    .annotate({
+      description:
+        'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
+    }),
   Schema.Null,
 ]).annotate({ identifier: 'VectorStoreFileAttributes' })
 
@@ -8090,7 +8104,7 @@ export const WebSearchToolCallSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = WebSearchActionSearchSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('WebSearchActionSearch') })
+        const M1 = Schema.Struct({ type: Schema.Literal('search') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -8119,7 +8133,7 @@ export const WebSearchToolCallSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = WebSearchActionOpenPageSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('WebSearchActionOpenPage') })
+        const M1 = Schema.Struct({ type: Schema.Literal('open_page') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -8148,7 +8162,7 @@ export const WebSearchToolCallSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = WebSearchActionFindSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('WebSearchActionFind') })
+        const M1 = Schema.Struct({ type: Schema.Literal('find_in_page') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9056,7 +9070,7 @@ export const ContainerAutoParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = ContainerNetworkPolicyDisabledParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerNetworkPolicyDisabledParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('disabled') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9085,7 +9099,7 @@ export const ContainerAutoParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ContainerNetworkPolicyAllowlistParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerNetworkPolicyAllowlistParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('allowlist') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9119,7 +9133,7 @@ export const ContainerAutoParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = SkillReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('SkillReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('skill_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -9149,7 +9163,7 @@ export const ContainerAutoParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = InlineSkillParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InlineSkillParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('inline') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -9231,7 +9245,7 @@ export const FunctionShellToolParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = ContainerAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ContainerAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_auto') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -9261,7 +9275,7 @@ export const FunctionShellToolParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LocalEnvironmentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LocalEnvironmentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('local') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -9291,7 +9305,7 @@ export const FunctionShellToolParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = ContainerReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ContainerReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -9389,7 +9403,7 @@ export const CustomToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = CustomTextFormatParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('CustomTextFormatParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9418,7 +9432,7 @@ export const CustomToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = CustomGrammarFormatParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('CustomGrammarFormatParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('grammar') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9545,7 +9559,7 @@ export const NamespaceToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = FunctionToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('FunctionToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('function') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9574,7 +9588,7 @@ export const NamespaceToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = CustomToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('CustomToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('custom') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -9751,7 +9765,7 @@ export type ApplyPatchToolParam = Schema.Schema.Type<typeof ApplyPatchToolParamS
 export const ToolSchema = Schema.Union([
   (() => {
     const M0 = FunctionToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9780,7 +9794,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9809,7 +9823,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9838,7 +9852,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerUsePreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerUsePreviewTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_use_preview') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9867,7 +9881,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literals(['web_search', 'web_search_2025_08_26']) })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9896,7 +9910,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9925,7 +9939,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9954,7 +9968,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgrammaticToolCallingParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgrammaticToolCallingParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -9983,7 +9997,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10012,7 +10026,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10041,7 +10055,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10070,7 +10084,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10099,7 +10113,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = NamespaceToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('NamespaceToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('namespace') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10128,7 +10142,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10157,7 +10171,9 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchPreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchPreviewTool') })
+    const M1 = Schema.Struct({
+      type: Schema.Literals(['web_search_preview', 'web_search_preview_2025_03_11']),
+    })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10186,7 +10202,7 @@ export const ToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -10327,7 +10343,7 @@ export const ResponseConfigurationUpdateSchema = Schema.Struct({
       format: Schema.Union([
         (() => {
           const M0 = ResponseFormatTextSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatText') })
+          const M1 = Schema.Struct({ type: Schema.Literal('text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -10357,7 +10373,7 @@ export const ResponseConfigurationUpdateSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = TextResponseFormatJsonSchemaSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('TextResponseFormatJsonSchema') })
+          const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -10568,7 +10584,7 @@ export const LocalShellToolCallOutputSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['call_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['call_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'The output of a local shell tool call.\n' })
   .annotate({ identifier: 'LocalShellToolCallOutput' })
 
@@ -10653,7 +10669,7 @@ export const FunctionShellCallSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = LocalEnvironmentResourceSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LocalEnvironmentResource') })
+        const M1 = Schema.Struct({ type: Schema.Literal('local') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -10682,7 +10698,7 @@ export const FunctionShellCallSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ContainerReferenceResourceSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerReferenceResource') })
+        const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -10768,7 +10784,7 @@ export const FunctionShellCallOutputContentSchema = Schema.Struct({
   outcome: Schema.Union([
     (() => {
       const M0 = FunctionShellCallOutputTimeoutOutcomeSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutputTimeoutOutcome') })
+      const M1 = Schema.Struct({ type: Schema.Literal('timeout') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -10797,7 +10813,7 @@ export const FunctionShellCallOutputContentSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = FunctionShellCallOutputExitOutcomeSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutputExitOutcome') })
+      const M1 = Schema.Struct({ type: Schema.Literal('exit') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -10959,7 +10975,7 @@ export const ApplyPatchToolCallSchema = Schema.Struct({
   operation: Schema.Union([
     (() => {
       const M0 = ApplyPatchCreateFileOperationSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchCreateFileOperation') })
+      const M1 = Schema.Struct({ type: Schema.Literal('create_file') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -10988,7 +11004,7 @@ export const ApplyPatchToolCallSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ApplyPatchDeleteFileOperationSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchDeleteFileOperation') })
+      const M1 = Schema.Struct({ type: Schema.Literal('delete_file') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -11017,7 +11033,7 @@ export const ApplyPatchToolCallSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ApplyPatchUpdateFileOperationSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchUpdateFileOperation') })
+      const M1 = Schema.Struct({ type: Schema.Literal('update_file') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -11187,7 +11203,7 @@ export const MCPApprovalResponseResourceSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['request_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['request_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'A response to an MCP approval request.\n' })
   .annotate({ identifier: 'MCPApprovalResponseResource' })
 
@@ -11225,7 +11241,7 @@ export type HTTPError = Schema.Schema.Type<typeof HTTPErrorSchema>
 export const MCPToolCallErrorSchema = Schema.Union([
   (() => {
     const M0 = MCPProtocolErrorSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPProtocolError') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_protocol_error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11254,7 +11270,7 @@ export const MCPToolCallErrorSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolExecutionErrorSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPToolExecutionError') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_tool_execution_error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11283,7 +11299,7 @@ export const MCPToolCallErrorSchema = Schema.Union([
   })(),
   (() => {
     const M0 = HTTPErrorSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('HTTPError') })
+    const M1 = Schema.Struct({ type: Schema.Literal('http_error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11430,7 +11446,7 @@ export type CustomToolCallOutput = Schema.Schema.Type<typeof CustomToolCallOutpu
 export const ConversationItemSchema = Schema.Union([
   (() => {
     const M0 = MessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('Message') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11517,7 +11533,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11546,7 +11562,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11575,7 +11591,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11604,7 +11620,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11662,7 +11678,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11691,7 +11707,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11720,7 +11736,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11749,7 +11765,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ResponseConfigurationUpdateSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ResponseConfigurationUpdate') })
+    const M1 = Schema.Struct({ type: Schema.Literal('configuration_update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11778,7 +11794,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11807,7 +11823,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('Program') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11836,7 +11852,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11865,7 +11881,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11894,7 +11910,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11923,7 +11939,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11952,7 +11968,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -11981,7 +11997,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12010,7 +12026,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12039,7 +12055,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12068,7 +12084,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12097,7 +12113,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12126,7 +12142,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12155,7 +12171,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12184,7 +12200,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12213,7 +12229,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -12242,7 +12258,7 @@ export const ConversationItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -13156,7 +13172,7 @@ export const CreateChatCompletionRequestSchema = (() => {
       Schema.Union([
         (() => {
           const M0 = ResponseFormatTextSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatText') })
+          const M1 = Schema.Struct({ type: Schema.Literal('text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -13186,7 +13202,7 @@ export const CreateChatCompletionRequestSchema = (() => {
         })(),
         (() => {
           const M0 = ResponseFormatJsonSchemaSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatJsonSchema') })
+          const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -13216,7 +13232,7 @@ export const CreateChatCompletionRequestSchema = (() => {
         })(),
         (() => {
           const M0 = ResponseFormatJsonObjectSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatJsonObject') })
+          const M1 = Schema.Struct({ type: Schema.Literal('json_object') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -13763,7 +13779,7 @@ export const CreateContainerBodySchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = SkillReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('SkillReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('skill_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -13793,7 +13809,7 @@ export const CreateContainerBodySchema = Schema.Struct({
         })(),
         (() => {
           const M0 = InlineSkillParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InlineSkillParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('inline') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -13833,7 +13849,7 @@ export const CreateContainerBodySchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = ContainerNetworkPolicyDisabledParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerNetworkPolicyDisabledParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('disabled') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -13862,7 +13878,7 @@ export const CreateContainerBodySchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ContainerNetworkPolicyAllowlistParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ContainerNetworkPolicyAllowlistParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('allowlist') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -14190,7 +14206,10 @@ export const EvalJsonlFileContentSourceSchema = Schema.Struct({
     .pipe(Schema.withDecodingDefault(Effect.succeed('file_content')))
     .annotate({ description: 'The type of jsonl source. Always `file_content`.' }),
   content: Schema.Array(
-    Schema.Struct({ item: Schema.Unknown, sample: Schema.optionalKey(Schema.Unknown) }),
+    Schema.Struct({
+      item: Schema.Record(Schema.String, Schema.Unknown),
+      sample: Schema.optionalKey(Schema.Record(Schema.String, Schema.Unknown)),
+    }),
   ).annotate({ description: 'The content of the jsonl file.' }),
 }).annotate({ identifier: 'EvalJsonlFileContentSource' })
 
@@ -14340,7 +14359,7 @@ export const CreateEvalCustomDataSourceConfigSchema = Schema.Struct({
   type: Schema.Literal('custom')
     .pipe(Schema.withDecodingDefault(Effect.succeed('custom')))
     .annotate({ description: 'The type of data source. Always `custom`.' }),
-  item_schema: Schema.Unknown.annotate({
+  item_schema: Schema.Record(Schema.String, Schema.Unknown).annotate({
     description: 'The json schema for each row in the data source.',
     jsonSchemaExamples: [
       '{\n  "type": "object",\n  "properties": {\n    "name": {"type": "string"},\n    "age": {"type": "integer"}\n  },\n  "required": ["name", "age"]\n}\n',
@@ -14430,7 +14449,7 @@ export const CreateEvalLogsDataSourceConfigSchema = Schema.Struct({
     .pipe(Schema.withDecodingDefault(Effect.succeed('logs')))
     .annotate({ description: 'The type of data source. Always `logs`.' }),
   metadata: Schema.optionalKey(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description: 'Metadata filters for the logs data source.',
       jsonSchemaExamples: ['{\n  "use_case": "customer_support_agent"\n}\n'],
     }),
@@ -14451,7 +14470,7 @@ export const CreateEvalStoredCompletionsDataSourceConfigSchema = Schema.Struct({
     .pipe(Schema.withDecodingDefault(Effect.succeed('stored_completions')))
     .annotate({ description: 'The type of data source. Always `stored_completions`.' }),
   metadata: Schema.optionalKey(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description: 'Metadata filters for the stored completions data source.',
       jsonSchemaExamples: ['{\n  "use_case": "customer_support_agent"\n}\n'],
     }),
@@ -14735,7 +14754,7 @@ export type CreateEvalRequest = Schema.Schema.Type<typeof CreateEvalRequestSchem
 export const TextResponseFormatConfigurationSchema = Schema.Union([
   (() => {
     const M0 = ResponseFormatTextSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatText') })
+    const M1 = Schema.Struct({ type: Schema.Literal('text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -14764,7 +14783,7 @@ export const TextResponseFormatConfigurationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = TextResponseFormatJsonSchemaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('TextResponseFormatJsonSchema') })
+    const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -14793,7 +14812,7 @@ export const TextResponseFormatConfigurationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ResponseFormatJsonObjectSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatJsonObject') })
+    const M1 = Schema.Struct({ type: Schema.Literal('json_object') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -15257,155 +15276,170 @@ export const GraderMultiSchema = Schema.Struct({
     .pipe(Schema.withDecodingDefault(Effect.succeed('multi')))
     .annotate({ description: 'The object type, which is always `multi`.' }),
   name: Schema.String.annotate({ description: 'The name of the grader.' }),
-  graders: Schema.Record(
-    Schema.String,
-    Schema.Union([
-      (() => {
-        const M0 = GraderStringCheckSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('string_check') })
-        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
-          Schema.is(M0)(input) && Schema.is(M1)(input)
-        return Schema.Unknown.pipe(
-          Schema.decodeTo(Schema.declare(isAll), {
-            decode: SchemaGetter.transformEffect((input) =>
-              Effect.all([
-                Schema.decodeUnknownEffect(M0)(input),
-                Schema.decodeUnknownEffect(M1)(input),
-              ]).pipe(
-                Effect.mapError((error) => error.issue),
-                Effect.flatMap((values) => {
-                  const merged = values.every(
-                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
-                  )
-                    ? Object.assign({}, ...values)
-                    : values[0]
-                  return isAll(merged)
-                    ? Effect.succeed(merged)
-                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
-                }),
-              ),
-            ),
-            encode: SchemaGetter.passthrough({ strict: false }),
-          }),
-        )
-      })(),
-      (() => {
-        const M0 = GraderTextSimilaritySchema
-        const M1 = Schema.Struct({ type: Schema.Literal('text_similarity') })
-        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
-          Schema.is(M0)(input) && Schema.is(M1)(input)
-        return Schema.Unknown.pipe(
-          Schema.decodeTo(Schema.declare(isAll), {
-            decode: SchemaGetter.transformEffect((input) =>
-              Effect.all([
-                Schema.decodeUnknownEffect(M0)(input),
-                Schema.decodeUnknownEffect(M1)(input),
-              ]).pipe(
-                Effect.mapError((error) => error.issue),
-                Effect.flatMap((values) => {
-                  const merged = values.every(
-                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
-                  )
-                    ? Object.assign({}, ...values)
-                    : values[0]
-                  return isAll(merged)
-                    ? Effect.succeed(merged)
-                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
-                }),
-              ),
-            ),
-            encode: SchemaGetter.passthrough({ strict: false }),
-          }),
-        )
-      })(),
-      (() => {
-        const M0 = GraderPythonSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('python') })
-        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
-          Schema.is(M0)(input) && Schema.is(M1)(input)
-        return Schema.Unknown.pipe(
-          Schema.decodeTo(Schema.declare(isAll), {
-            decode: SchemaGetter.transformEffect((input) =>
-              Effect.all([
-                Schema.decodeUnknownEffect(M0)(input),
-                Schema.decodeUnknownEffect(M1)(input),
-              ]).pipe(
-                Effect.mapError((error) => error.issue),
-                Effect.flatMap((values) => {
-                  const merged = values.every(
-                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
-                  )
-                    ? Object.assign({}, ...values)
-                    : values[0]
-                  return isAll(merged)
-                    ? Effect.succeed(merged)
-                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
-                }),
-              ),
-            ),
-            encode: SchemaGetter.passthrough({ strict: false }),
-          }),
-        )
-      })(),
-      (() => {
-        const M0 = GraderScoreModelSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('score_model') })
-        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
-          Schema.is(M0)(input) && Schema.is(M1)(input)
-        return Schema.Unknown.pipe(
-          Schema.decodeTo(Schema.declare(isAll), {
-            decode: SchemaGetter.transformEffect((input) =>
-              Effect.all([
-                Schema.decodeUnknownEffect(M0)(input),
-                Schema.decodeUnknownEffect(M1)(input),
-              ]).pipe(
-                Effect.mapError((error) => error.issue),
-                Effect.flatMap((values) => {
-                  const merged = values.every(
-                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
-                  )
-                    ? Object.assign({}, ...values)
-                    : values[0]
-                  return isAll(merged)
-                    ? Effect.succeed(merged)
-                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
-                }),
-              ),
-            ),
-            encode: SchemaGetter.passthrough({ strict: false }),
-          }),
-        )
-      })(),
-      (() => {
-        const M0 = GraderLabelModelSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('label_model') })
-        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
-          Schema.is(M0)(input) && Schema.is(M1)(input)
-        return Schema.Unknown.pipe(
-          Schema.decodeTo(Schema.declare(isAll), {
-            decode: SchemaGetter.transformEffect((input) =>
-              Effect.all([
-                Schema.decodeUnknownEffect(M0)(input),
-                Schema.decodeUnknownEffect(M1)(input),
-              ]).pipe(
-                Effect.mapError((error) => error.issue),
-                Effect.flatMap((values) => {
-                  const merged = values.every(
-                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
-                  )
-                    ? Object.assign({}, ...values)
-                    : values[0]
-                  return isAll(merged)
-                    ? Effect.succeed(merged)
-                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
-                }),
-              ),
-            ),
-            encode: SchemaGetter.passthrough({ strict: false }),
-          }),
-        )
-      })(),
-    ]),
+  graders: Schema.StructWithRest(Schema.Struct({}), [
+    Schema.Record(Schema.String, Schema.Unknown),
+  ]).check(
+    Schema.makeFilter((input) => Object.keys(input).length >= 1),
+    Schema.makeFilter((input) =>
+      Object.values(input).every((value) =>
+        Schema.is(
+          Schema.toEncoded(
+            Schema.Union([
+              (() => {
+                const M0 = GraderStringCheckSchema
+                const M1 = Schema.Struct({ type: Schema.Literal('string_check') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = GraderTextSimilaritySchema
+                const M1 = Schema.Struct({ type: Schema.Literal('text_similarity') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = GraderPythonSchema
+                const M1 = Schema.Struct({ type: Schema.Literal('python') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = GraderScoreModelSchema
+                const M1 = Schema.Struct({ type: Schema.Literal('score_model') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = GraderLabelModelSchema
+                const M1 = Schema.Struct({ type: Schema.Literal('label_model') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ]),
+          ),
+        )(value),
+      ),
+    ),
   ),
   calculate_output: Schema.String.annotate({
     description: 'A formula to calculate the output based on grader results.',
@@ -16505,7 +16539,7 @@ export const ToolChoiceAllowedSchema = Schema.Struct({
       'Constrains the tools available to the model to a pre-defined set.\n\n`auto` allows the model to pick from among the allowed tools and generate a\nmessage.\n\n`required` requires the model to call one or more of the allowed tools.\n',
   }),
   tools: Schema.Array(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description: 'A tool definition that the model should be allowed to call.\n',
     }),
   ).annotate({
@@ -16899,7 +16933,7 @@ export type InputMessage = Schema.Schema.Type<typeof InputMessageSchema>
 export const OutputMessageContentSchema = Schema.Union([
   (() => {
     const M0 = OutputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('OutputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -16928,7 +16962,7 @@ export const OutputMessageContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = RefusalContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('RefusalContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17212,7 +17246,7 @@ export const FunctionCallOutputItemParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = InputTextContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InputTextContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -17242,7 +17276,7 @@ export const FunctionCallOutputItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = InputImageContentParamAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InputImageContentParamAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -17272,7 +17306,7 @@ export const FunctionCallOutputItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = InputFileContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InputFileContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -17475,7 +17509,7 @@ export const ToolSearchOutputNamespaceToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = ToolSearchOutputFunctionToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutputFunctionToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('function') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -17504,7 +17538,7 @@ export const ToolSearchOutputNamespaceToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = CustomToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('CustomToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('custom') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -17548,7 +17582,7 @@ export type ToolSearchOutputNamespaceToolParam = Schema.Schema.Type<
 export const ToolSearchOutputToolSchema = Schema.Union([
   (() => {
     const M0 = FunctionToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17577,7 +17611,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17606,7 +17640,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17635,7 +17669,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerUsePreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerUsePreviewTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_use_preview') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17664,7 +17698,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literals(['web_search', 'web_search_2025_08_26']) })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17693,7 +17727,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17722,7 +17756,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17751,7 +17785,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgrammaticToolCallingParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgrammaticToolCallingParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17780,7 +17814,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17809,7 +17843,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17838,7 +17872,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17867,7 +17901,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17896,7 +17930,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchOutputNamespaceToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutputNamespaceToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('namespace') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17925,7 +17959,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17954,7 +17988,9 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchPreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchPreviewTool') })
+    const M1 = Schema.Struct({
+      type: Schema.Literals(['web_search_preview', 'web_search_preview_2025_03_11']),
+    })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -17983,7 +18019,7 @@ export const ToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18115,7 +18151,7 @@ export const ResponseConfigurationUpdateItemParamSchema = Schema.Struct({
       format: Schema.Union([
         (() => {
           const M0 = ResponseFormatTextSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ResponseFormatText') })
+          const M1 = Schema.Struct({ type: Schema.Literal('text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -18145,7 +18181,7 @@ export const ResponseConfigurationUpdateItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = TextResponseFormatJsonSchemaSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('TextResponseFormatJsonSchema') })
+          const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -18302,7 +18338,7 @@ export const FunctionShellCallItemParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LocalEnvironmentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LocalEnvironmentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('local') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -18332,7 +18368,7 @@ export const FunctionShellCallItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = ContainerReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('ContainerReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -18402,7 +18438,7 @@ export type FunctionShellCallOutputExitOutcomeParam = Schema.Schema.Type<
 export const FunctionShellCallOutputOutcomeParamSchema = Schema.Union([
   (() => {
     const M0 = FunctionShellCallOutputTimeoutOutcomeParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutputTimeoutOutcomeParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('timeout') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18431,7 +18467,7 @@ export const FunctionShellCallOutputOutcomeParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallOutputExitOutcomeParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutputExitOutcomeParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('exit') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18619,7 +18655,7 @@ export type ApplyPatchUpdateFileOperationParam = Schema.Schema.Type<
 export const ApplyPatchOperationParamSchema = Schema.Union([
   (() => {
     const M0 = ApplyPatchCreateFileOperationParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchCreateFileOperationParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('create_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18648,7 +18684,7 @@ export const ApplyPatchOperationParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchDeleteFileOperationParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchDeleteFileOperationParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('delete_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18677,7 +18713,7 @@ export const ApplyPatchOperationParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchUpdateFileOperationParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchUpdateFileOperationParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('update_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18847,7 +18883,7 @@ export const MCPApprovalResponseSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['request_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['request_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'A response to an MCP approval request.\n' })
   .annotate({ identifier: 'MCPApprovalResponse' })
 
@@ -18914,7 +18950,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18943,7 +18979,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -18972,7 +19008,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19001,7 +19037,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19030,7 +19066,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19059,7 +19095,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19088,7 +19124,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19117,7 +19153,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19146,7 +19182,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AdditionalToolsItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AdditionalToolsItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19175,7 +19211,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ResponseConfigurationUpdateItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ResponseConfigurationUpdateItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('configuration_update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19204,7 +19240,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19233,7 +19269,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CompactionSummaryItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CompactionSummaryItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19262,7 +19298,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19291,7 +19327,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19320,7 +19356,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19349,7 +19385,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19378,7 +19414,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19407,7 +19443,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19436,7 +19472,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19465,7 +19501,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19494,7 +19530,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19523,7 +19559,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19552,7 +19588,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalResponseSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalResponse') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19581,7 +19617,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19610,7 +19646,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19639,7 +19675,7 @@ export const ItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19772,7 +19808,7 @@ export type ProgramOutputItemParam = Schema.Schema.Type<typeof ProgramOutputItem
 export const InputItemSchema = Schema.Union([
   (() => {
     const M0 = EasyInputMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('EasyInputMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19833,7 +19869,7 @@ export const InputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CompactionTriggerItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CompactionTriggerItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction_trigger') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19891,7 +19927,7 @@ export const InputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -19920,7 +19956,7 @@ export const InputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -20938,7 +20974,7 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = TranscriptTextUsageTokensSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TranscriptTextUsageTokens') })
+        const M1 = Schema.Struct({ type: Schema.Literal('tokens') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -20967,7 +21003,7 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = TranscriptTextUsageDurationSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('TranscriptTextUsageDuration') })
+        const M1 = Schema.Struct({ type: Schema.Literal('duration') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -22009,7 +22045,7 @@ export const EvalCustomDataSourceConfigSchema = Schema.Struct({
   type: Schema.Literal('custom')
     .pipe(Schema.withDecodingDefault(Effect.succeed('custom')))
     .annotate({ description: 'The type of data source. Always `custom`.' }),
-  schema: Schema.Unknown.annotate({
+  schema: Schema.Record(Schema.String, Schema.Unknown).annotate({
     description:
       'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
     jsonSchemaExamples: [
@@ -22036,7 +22072,7 @@ export const EvalLogsDataSourceConfigSchema = Schema.Struct({
     .pipe(Schema.withDecodingDefault(Effect.succeed('logs')))
     .annotate({ description: 'The type of data source. Always `logs`.' }),
   metadata: Schema.optionalKey(MetadataSchema),
-  schema: Schema.Unknown.annotate({
+  schema: Schema.Record(Schema.String, Schema.Unknown).annotate({
     description:
       'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   }),
@@ -22054,7 +22090,7 @@ export const EvalStoredCompletionsDataSourceConfigSchema = Schema.Struct({
     .pipe(Schema.withDecodingDefault(Effect.succeed('stored_completions')))
     .annotate({ description: 'The type of data source. Always `stored_completions`.' }),
   metadata: Schema.optionalKey(MetadataSchema),
-  schema: Schema.Unknown.annotate({
+  schema: Schema.Record(Schema.String, Schema.Unknown).annotate({
     description:
       'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   }),
@@ -22251,7 +22287,7 @@ export const EvalRunOutputItemResultSchema = Schema.Struct({
     description: 'Whether the grader considered the output a pass.',
   }),
   sample: Schema.optionalKey(
-    Schema.Union([Schema.Unknown, Schema.Null]).annotate({
+    Schema.Union([Schema.Record(Schema.String, Schema.Unknown), Schema.Null]).annotate({
       description: 'Optional sample or intermediate data produced by the grader.',
     }),
   ),
@@ -22279,7 +22315,7 @@ export const EvalRunOutputItemSchema = Schema.Struct({
   datasource_item_id: Schema.Number.check(Schema.isInt()).annotate({
     description: 'The identifier for the data source item.',
   }),
-  datasource_item: Schema.Unknown.annotate({
+  datasource_item: Schema.Record(Schema.String, Schema.Unknown).annotate({
     description: 'Details of the input data source item.',
   }),
   results: Schema.Array(EvalRunOutputItemResultSchema).annotate({
@@ -22493,7 +22529,9 @@ export const FineTuningJobSchema = Schema.StructWithRest(
           'For fine-tuning jobs that have `failed`, this will contain more information on the cause of the failure.',
       }),
       Schema.Null,
-      Schema.Struct({}),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(Schema.makeFilter((input) => Object.keys(input).length <= 0)),
     ]),
     fine_tuned_model: Schema.Union([
       Schema.String.annotate({
@@ -23223,7 +23261,7 @@ export const InputMessageResourceSchema = (() => {
       id: Schema.String.annotate({ description: 'The unique ID of the message input.\n' }),
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -23394,7 +23432,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = OutputMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('OutputMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23423,7 +23461,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23452,7 +23490,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23510,7 +23548,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23597,7 +23635,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23626,7 +23664,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23655,7 +23693,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23684,7 +23722,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ResponseConfigurationUpdateSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ResponseConfigurationUpdate') })
+    const M1 = Schema.Struct({ type: Schema.Literal('configuration_update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23713,7 +23751,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23742,7 +23780,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('Program') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23771,7 +23809,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23800,7 +23838,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23829,7 +23867,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23858,7 +23896,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23887,7 +23925,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23916,7 +23954,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23945,7 +23983,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -23974,7 +24012,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -24003,7 +24041,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -24032,7 +24070,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -24061,7 +24099,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -24090,7 +24128,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -24119,7 +24157,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -24148,7 +24186,7 @@ export const ItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -25146,9 +25184,7 @@ export const LiveHostedShellContainerAutoParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveContainerNetworkPolicyDisabledParamSchema
-          const M1 = Schema.Struct({
-            type: Schema.Literal('LiveContainerNetworkPolicyDisabledParam'),
-          })
+          const M1 = Schema.Struct({ type: Schema.Literal('disabled') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -25178,9 +25214,7 @@ export const LiveHostedShellContainerAutoParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveHostedShellNetworkPolicyAllowlistParamSchema
-          const M1 = Schema.Struct({
-            type: Schema.Literal('LiveHostedShellNetworkPolicyAllowlistParam'),
-          })
+          const M1 = Schema.Struct({ type: Schema.Literal('allowlist') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -25218,7 +25252,7 @@ export const LiveHostedShellContainerAutoParamSchema = Schema.Struct({
         Schema.Union([
           (() => {
             const M0 = LiveSkillReferenceParamSchema
-            const M1 = Schema.Struct({ type: Schema.Literal('LiveSkillReferenceParam') })
+            const M1 = Schema.Struct({ type: Schema.Literal('skill_reference') })
             const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
               Schema.is(M0)(input) && Schema.is(M1)(input)
             return Schema.Unknown.pipe(
@@ -25248,7 +25282,7 @@ export const LiveHostedShellContainerAutoParamSchema = Schema.Struct({
           })(),
           (() => {
             const M0 = LiveInlineSkillParamSchema
-            const M1 = Schema.Struct({ type: Schema.Literal('LiveInlineSkillParam') })
+            const M1 = Schema.Struct({ type: Schema.Literal('inline') })
             const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
               Schema.is(M0)(input) && Schema.is(M1)(input)
             return Schema.Unknown.pipe(
@@ -25334,7 +25368,7 @@ export const LiveHostedShellToolInputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveHostedShellContainerAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveHostedShellContainerAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_auto') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -25364,7 +25398,7 @@ export const LiveHostedShellToolInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveContainerReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveContainerReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -25394,7 +25428,7 @@ export const LiveHostedShellToolInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveLocalEnvironmentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveLocalEnvironmentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('local') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -25818,7 +25852,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = LiveFunctionToolChoiceParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveFunctionToolChoiceParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('function') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -25847,7 +25881,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveMCPToolChoiceParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveMCPToolChoiceParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -25876,7 +25910,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificFileSearchParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificFileSearchParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -25905,7 +25939,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificWebSearchParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificWebSearchParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('web_search') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -25934,7 +25968,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificWebSearchPreviewParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificWebSearchPreviewParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('web_search_preview') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -25963,7 +25997,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificImageGenParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificImageGenParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -25992,7 +26026,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificComputerParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificComputerParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('computer') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -26021,7 +26055,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificCodeInterpreterParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificCodeInterpreterParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -26050,9 +26084,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificProgrammaticToolCallingParamSchema
-        const M1 = Schema.Struct({
-          type: Schema.Literal('LiveSpecificProgrammaticToolCallingParam'),
-        })
+        const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -26081,7 +26113,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificFunctionShellParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificFunctionShellParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('shell') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -26110,7 +26142,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificCustomToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificCustomToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('custom') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -26139,7 +26171,7 @@ export const LiveAllowedToolsChoiceParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveSpecificApplyPatchParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificApplyPatchParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -26234,7 +26266,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveFunctionToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveFunctionToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('function') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26264,7 +26296,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveWebSearchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveWebSearchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('web_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26294,7 +26326,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveFileSearchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveFileSearchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26324,7 +26356,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveCodeInterpreterToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveCodeInterpreterToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26354,7 +26386,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveHostedShellToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveHostedShellToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('shell') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26384,7 +26416,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveImageGenerationToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveImageGenerationToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26414,7 +26446,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveMCPToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveMCPToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26444,7 +26476,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveCustomToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveCustomToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('custom') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26474,7 +26506,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveNamespaceToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveNamespaceToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('namespace') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26504,7 +26536,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveToolSearchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveToolSearchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('tool_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26534,7 +26566,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveProgrammaticToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveProgrammaticToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26564,7 +26596,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveComputerToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveComputerToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('computer') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26594,7 +26626,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveApplyPatchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveApplyPatchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26634,7 +26666,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveFunctionToolChoiceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveFunctionToolChoiceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('function') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26664,7 +26696,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveMCPToolChoiceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveMCPToolChoiceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26694,7 +26726,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificFileSearchParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificFileSearchParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26724,7 +26756,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificWebSearchParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificWebSearchParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('web_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26754,7 +26786,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificWebSearchPreviewParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificWebSearchPreviewParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('web_search_preview') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26784,7 +26816,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificImageGenParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificImageGenParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26814,7 +26846,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificComputerParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificComputerParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('computer') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26844,7 +26876,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificCodeInterpreterParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificCodeInterpreterParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26874,9 +26906,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificProgrammaticToolCallingParamSchema
-          const M1 = Schema.Struct({
-            type: Schema.Literal('LiveSpecificProgrammaticToolCallingParam'),
-          })
+          const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26906,7 +26936,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificFunctionShellParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificFunctionShellParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('shell') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26936,7 +26966,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificCustomToolParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificCustomToolParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('custom') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -26966,7 +26996,7 @@ export const LiveResponsesDelegationSettingsInputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveSpecificApplyPatchParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificApplyPatchParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27094,7 +27124,7 @@ export type LiveDecisionInputImageParam = Schema.Schema.Type<
   typeof LiveDecisionInputImageParamSchema
 >
 
-export const LiveDecisionJsonObjectSchema = Schema.Unknown.annotate({
+export const LiveDecisionJsonObjectSchema = Schema.Record(Schema.String, Schema.Unknown).annotate({
   identifier: 'LiveDecisionJsonObject',
 })
 
@@ -27123,7 +27153,7 @@ export const LiveDecisionChoiceQuestionParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27153,7 +27183,7 @@ export const LiveDecisionChoiceQuestionParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27183,7 +27213,7 @@ export const LiveDecisionChoiceQuestionParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputJsonParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputJsonParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_json') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27233,7 +27263,7 @@ export const LiveDecisionPredicateQuestionParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27263,7 +27293,7 @@ export const LiveDecisionPredicateQuestionParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27293,7 +27323,7 @@ export const LiveDecisionPredicateQuestionParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputJsonParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputJsonParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_json') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27348,7 +27378,7 @@ export const LiveDecisionScoreQuestionParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27378,7 +27408,7 @@ export const LiveDecisionScoreQuestionParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27408,7 +27438,7 @@ export const LiveDecisionScoreQuestionParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputJsonParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputJsonParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_json') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -27452,7 +27482,7 @@ export type LiveDecisionScoreQuestionParam = Schema.Schema.Type<
 export const LiveDecisionQuestionSchema = Schema.Union([
   (() => {
     const M0 = LiveDecisionChoiceQuestionParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionChoiceQuestionParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('choice') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -27481,7 +27511,7 @@ export const LiveDecisionQuestionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionPredicateQuestionParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionPredicateQuestionParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('predicate') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -27510,7 +27540,7 @@ export const LiveDecisionQuestionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionScoreQuestionParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionScoreQuestionParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('score') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -27579,7 +27609,7 @@ export const DelegationSchema = Schema.Union([
   Schema.Union([
     (() => {
       const M0 = LiveClientDelegationParamSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('LiveClientDelegationParam') })
+      const M1 = Schema.Struct({ type: Schema.Literal('client') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -27608,7 +27638,7 @@ export const DelegationSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveResponsesDelegationParamSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('LiveResponsesDelegationParam') })
+      const M1 = Schema.Struct({ type: Schema.Literal('responses') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -27637,7 +27667,7 @@ export const DelegationSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionsDelegationParamSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionsDelegationParam') })
+      const M1 = Schema.Struct({ type: Schema.Literal('decisions') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -27899,7 +27929,7 @@ export const LiveInitialAssistantMessageItemParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = LiveInitialTextContentPartParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveInitialTextContentPartParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -27928,7 +27958,7 @@ export const LiveInitialAssistantMessageItemParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = LiveInitialOutputTextContentPartParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveInitialOutputTextContentPartParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -27975,7 +28005,7 @@ export type LiveInitialAssistantMessageItemParam = Schema.Schema.Type<
 export const LiveInitialItemSchema = Schema.Union([
   (() => {
     const M0 = LiveInitialDeveloperMessageItemParamSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('LiveInitialDeveloperMessageItemParam') })
+    const M1 = Schema.Struct({ role: Schema.Literal('developer') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -28004,7 +28034,7 @@ export const LiveInitialItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInitialUserMessageItemParamSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('LiveInitialUserMessageItemParam') })
+    const M1 = Schema.Struct({ role: Schema.Literal('user') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -28033,7 +28063,7 @@ export const LiveInitialItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInitialAssistantMessageItemParamSchema
-    const M1 = Schema.Struct({ role: Schema.Literal('LiveInitialAssistantMessageItemParam') })
+    const M1 = Schema.Struct({ role: Schema.Literal('assistant') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -28242,7 +28272,7 @@ export type LiveSessionAudioFormatPCMAParam = Schema.Schema.Type<
 export const LiveAudioFormatSchema = Schema.Union([
   (() => {
     const M0 = LiveSessionAudioFormatPCMParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionAudioFormatPCMParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('audio/pcm') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -28271,7 +28301,7 @@ export const LiveAudioFormatSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionAudioFormatPCMUParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionAudioFormatPCMUParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('audio/pcmu') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -28300,7 +28330,7 @@ export const LiveAudioFormatSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionAudioFormatPCMAParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionAudioFormatPCMAParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('audio/pcma') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -28495,7 +28525,7 @@ export const LiveSessionCreateParamsSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveClientDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveClientDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('client') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28525,7 +28555,7 @@ export const LiveSessionCreateParamsSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveResponsesDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveResponsesDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('responses') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28555,7 +28585,7 @@ export const LiveSessionCreateParamsSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionsDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionsDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('decisions') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28715,7 +28745,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
       Schema.Union([
         (() => {
           const M0 = LiveFunctionToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveFunctionToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('function') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28745,7 +28775,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveWebSearchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveWebSearchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('web_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28775,7 +28805,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveFileSearchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveFileSearchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28805,7 +28835,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveCodeInterpreterToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveCodeInterpreterToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28835,7 +28865,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveHostedShellToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveHostedShellToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('shell') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28865,7 +28895,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveImageGenerationToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveImageGenerationToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28895,7 +28925,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveMCPToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveMCPToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28925,7 +28955,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveCustomToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveCustomToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('custom') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28955,7 +28985,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveNamespaceToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveNamespaceToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('namespace') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -28985,7 +29015,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveToolSearchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveToolSearchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('tool_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29015,7 +29045,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveProgrammaticToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveProgrammaticToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29045,7 +29075,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveComputerToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveComputerToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('computer') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29075,7 +29105,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveApplyPatchToolInputParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveApplyPatchToolInputParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29115,7 +29145,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
       Schema.Union([
         (() => {
           const M0 = LiveFunctionToolChoiceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveFunctionToolChoiceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('function') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29145,7 +29175,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveMCPToolChoiceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveMCPToolChoiceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29175,7 +29205,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificFileSearchParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificFileSearchParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29205,7 +29235,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificWebSearchParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificWebSearchParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('web_search') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29235,7 +29265,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificWebSearchPreviewParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificWebSearchPreviewParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('web_search_preview') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29265,7 +29295,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificImageGenParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificImageGenParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29295,7 +29325,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificComputerParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificComputerParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('computer') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29325,7 +29355,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificCodeInterpreterParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificCodeInterpreterParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29355,9 +29385,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificProgrammaticToolCallingParamSchema
-          const M1 = Schema.Struct({
-            type: Schema.Literal('LiveSpecificProgrammaticToolCallingParam'),
-          })
+          const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29387,7 +29415,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificFunctionShellParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificFunctionShellParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('shell') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29417,7 +29445,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificCustomToolParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificCustomToolParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('custom') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29447,7 +29475,7 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = Schema.Stru
         })(),
         (() => {
           const M0 = LiveSpecificApplyPatchParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveSpecificApplyPatchParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29580,7 +29608,7 @@ export const LiveSessionUpdateParamsSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveClientDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveClientDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('client') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29610,7 +29638,7 @@ export const LiveSessionUpdateParamsSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveResponsesDelegationUpdateParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveResponsesDelegationUpdateParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('responses') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -29640,7 +29668,7 @@ export const LiveSessionUpdateParamsSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionsDelegationUpdateParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionsDelegationUpdateParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('decisions') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30099,7 +30127,7 @@ export const LiveDecisionUserMessageParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionUserInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionUserInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30129,7 +30157,7 @@ export const LiveDecisionUserMessageParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionUserInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionUserInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30159,7 +30187,7 @@ export const LiveDecisionUserMessageParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputJsonParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputJsonParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_json') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30293,7 +30321,7 @@ export const LiveDecisionAssistantMessageParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionOutputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionOutputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30323,7 +30351,7 @@ export const LiveDecisionAssistantMessageParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionRefusalParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionRefusalParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30457,7 +30485,7 @@ export const LiveDecisionFunctionCallOutputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30487,7 +30515,7 @@ export const LiveDecisionFunctionCallOutputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30602,7 +30630,7 @@ export const LiveDecisionCustomToolCallOutputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30632,7 +30660,7 @@ export const LiveDecisionCustomToolCallOutputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -30673,7 +30701,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
   Schema.Union([
     (() => {
       const M0 = LiveDecisionUserMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionUserMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('user') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -30702,7 +30730,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionDeveloperMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionDeveloperMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('developer') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -30731,7 +30759,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionSystemMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionSystemMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('system') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -30760,7 +30788,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionAssistantMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionAssistantMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('assistant') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -30790,7 +30818,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
   ]),
   (() => {
     const M0 = LiveDecisionFunctionCallParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionFunctionCallParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -30819,7 +30847,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionFunctionCallOutputParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionFunctionCallOutputParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -30848,7 +30876,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionCustomToolCallParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionCustomToolCallParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -30877,7 +30905,7 @@ export const LiveDecisionInputItemParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionCustomToolCallOutputParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionCustomToolCallOutputParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31084,7 +31112,7 @@ export type LiveSessionCloseParam = Schema.Schema.Type<typeof LiveSessionClosePa
 export const LiveClientEventSchema = Schema.Union([
   (() => {
     const M0 = LiveSessionStartEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionStartEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.start') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31113,7 +31141,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionUpdateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUpdateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31142,7 +31170,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioAppendEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioAppendEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31171,7 +31199,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioMuteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioMuteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.mute') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31200,7 +31228,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioUnmuteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioUnmuteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.unmute') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31229,7 +31257,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlayParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.play') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31258,7 +31286,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInstructionsAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInstructionsAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.instructions.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31287,7 +31315,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveThinkingAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveThinkingAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.thinking.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31316,7 +31344,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveCommentaryAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveCommentaryAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.commentary.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31345,7 +31373,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31374,7 +31402,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31403,7 +31431,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemDeleteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemDeleteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.delete') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31432,7 +31460,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseItemCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseItemCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.item.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31461,7 +31489,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31490,7 +31518,7 @@ export const LiveClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionCloseParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionCloseParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.close') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31771,7 +31799,7 @@ export type LiveForkSessionStartEvent = Schema.Schema.Type<typeof LiveForkSessio
 export const LiveForkClientEventSchema = Schema.Union([
   (() => {
     const M0 = LiveForkSessionStartEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveForkSessionStartEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.start') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31800,7 +31828,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionUpdateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUpdateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31829,7 +31857,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioAppendEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioAppendEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31858,7 +31886,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioMuteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioMuteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.mute') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31887,7 +31915,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioUnmuteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioUnmuteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.unmute') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31916,7 +31944,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlayParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.play') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31945,7 +31973,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInstructionsAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInstructionsAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.instructions.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -31974,7 +32002,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveThinkingAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveThinkingAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.thinking.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32003,7 +32031,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveCommentaryAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveCommentaryAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.commentary.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32032,7 +32060,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32061,7 +32089,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32090,7 +32118,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemDeleteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemDeleteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.delete') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32119,7 +32147,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseItemCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseItemCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.item.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32148,7 +32176,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32177,7 +32205,7 @@ export const LiveForkClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionCloseParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionCloseParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.close') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -32323,7 +32351,7 @@ export const LiveSessionResourceParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveClientDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveClientDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('client') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -32353,7 +32381,7 @@ export const LiveSessionResourceParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveResponsesDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveResponsesDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('responses') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -32383,7 +32411,7 @@ export const LiveSessionResourceParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionsDelegationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionsDelegationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('decisions') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33609,7 +33637,7 @@ export const LiveDecisionStoredUserMessageParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionUserInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionUserInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33639,7 +33667,7 @@ export const LiveDecisionStoredUserMessageParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionUserInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionUserInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33669,7 +33697,7 @@ export const LiveDecisionStoredUserMessageParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputJsonParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputJsonParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_json') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33756,7 +33784,7 @@ export const LiveDecisionStoredAssistantMessageParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionOutputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionOutputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33786,7 +33814,7 @@ export const LiveDecisionStoredAssistantMessageParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionRefusalParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionRefusalParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33902,7 +33930,7 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -33932,7 +33960,7 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -34037,7 +34065,7 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = LiveDecisionInputTextParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputTextParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -34067,7 +34095,7 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = LiveDecisionInputImageParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionInputImageParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -34108,7 +34136,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
   Schema.Union([
     (() => {
       const M0 = LiveDecisionStoredUserMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionStoredUserMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('user') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -34137,7 +34165,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionStoredDeveloperMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionStoredDeveloperMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('developer') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -34166,7 +34194,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionStoredSystemMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionStoredSystemMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('system') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -34195,7 +34223,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
     })(),
     (() => {
       const M0 = LiveDecisionStoredAssistantMessageParamSchema
-      const M1 = Schema.Struct({ role: Schema.Literal('LiveDecisionStoredAssistantMessageParam') })
+      const M1 = Schema.Struct({ role: Schema.Literal('assistant') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -34225,7 +34253,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
   ]),
   (() => {
     const M0 = LiveDecisionStoredFunctionCallParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionStoredFunctionCallParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34254,7 +34282,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionStoredFunctionCallOutputParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionStoredFunctionCallOutputParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34283,7 +34311,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionStoredCustomToolCallParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionStoredCustomToolCallParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34312,9 +34340,7 @@ export const LiveDecisionStoredInputItemParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionStoredCustomToolCallOutputParamSchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('LiveDecisionStoredCustomToolCallOutputParam'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34816,7 +34842,7 @@ export type LiveTransportFailed = Schema.Schema.Type<typeof LiveTransportFailedS
 export const LiveServerEvent2Schema = Schema.Union([
   (() => {
     const M0 = LiveSessionStartedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionStarted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.started') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34845,7 +34871,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionUpdatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUpdated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.updated') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34874,7 +34900,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionResumedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionResumed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.resumed') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34903,7 +34929,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionPausedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionPaused') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.paused') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34932,7 +34958,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioMutedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioMuted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.muted') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34961,7 +34987,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioUnmutedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioUnmuted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.unmuted') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -34990,7 +35016,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayingSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlaying') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.playing') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35019,7 +35045,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlayed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.played') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35048,7 +35074,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInstructionsAppendedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInstructionsAppended') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.instructions.appended') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35077,7 +35103,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveThinkingAppendedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveThinkingAppended') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.thinking.appended') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35106,7 +35132,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveCommentaryAppendedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveCommentaryAppended') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.commentary.appended') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35135,7 +35161,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioAppendSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioAppend') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35164,7 +35190,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioDeltaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioDelta') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.delta') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35193,7 +35219,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputTranscriptDeltaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputTranscriptDelta') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_transcript.delta') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35222,7 +35248,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputTranscriptDeltaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputTranscriptDelta') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_transcript.delta') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35251,7 +35277,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDelegationCreatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDelegationCreated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.delegation.created') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35280,7 +35306,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.event') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35309,7 +35335,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemCreatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemCreated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.created') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35338,7 +35364,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemDeletedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemDeleted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.deleted') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35367,7 +35393,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.event') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35396,7 +35422,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionUsageUpdatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUsageUpdated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.usage.updated') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35425,7 +35451,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionClosedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionClosed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.closed') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35454,7 +35480,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveErrorEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveErrorEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35483,7 +35509,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInfoEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInfoEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('info') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35512,7 +35538,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportDTMFReceivedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportDTMFReceived') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.dtmf.received') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35541,7 +35567,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportDTMFSentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportDTMFSent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.dtmf.sent') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35570,7 +35596,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportRingingSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportRinging') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.ringing') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35599,7 +35625,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportAnsweredSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportAnswered') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.answered') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35628,7 +35654,7 @@ export const LiveServerEvent2Schema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportFailedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportFailed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.failed') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35792,7 +35818,7 @@ export const LiveSessionCreateRequestSchema = Schema.StructWithRest(
     transport: Schema.Union([
       (() => {
         const M0 = LiveWebRTCTransportSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveWebRTCTransport') })
+        const M1 = Schema.Struct({ type: Schema.Literal('webrtc') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -35821,7 +35847,7 @@ export const LiveSessionCreateRequestSchema = Schema.StructWithRest(
       })(),
       (() => {
         const M0 = LiveSIPTransportSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('LiveSIPTransport') })
+        const M1 = Schema.Struct({ type: Schema.Literal('sip') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -35887,7 +35913,7 @@ export const LiveSessionCreateResponseSchema = Schema.Struct({
   transport: Schema.Union([
     (() => {
       const M0 = LiveWebRTCTransportSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('LiveWebRTCTransport') })
+      const M1 = Schema.Struct({ type: Schema.Literal('webrtc') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -35966,7 +35992,7 @@ export type LiveTransportDTMFSendParam = Schema.Schema.Type<typeof LiveTransport
 export const LiveSidebandClientEventSchema = Schema.Union([
   (() => {
     const M0 = LiveSessionUpdateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUpdateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -35995,7 +36021,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioMuteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioMuteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.mute') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36024,7 +36050,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioUnmuteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioUnmuteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.unmute') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36053,7 +36079,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlayParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.play') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36082,7 +36108,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportDTMFSendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportDTMFSendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.dtmf.send') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36111,7 +36137,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInstructionsAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInstructionsAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.instructions.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36140,7 +36166,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveThinkingAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveThinkingAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.thinking.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36169,7 +36195,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveCommentaryAppendParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveCommentaryAppendParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.commentary.append') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36198,7 +36224,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36227,7 +36253,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36256,7 +36282,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemDeleteParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemDeleteParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.delete') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36285,7 +36311,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseItemCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseItemCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.item.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36314,7 +36340,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseCreateParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseCreateParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.create') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36343,7 +36369,7 @@ export const LiveSidebandClientEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionCloseParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionCloseParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.close') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36418,7 +36444,7 @@ export type LiveSidebandPathParams = Schema.Schema.Type<typeof LiveSidebandPathP
 export const LiveSidebandServerEventSchema = Schema.Union([
   (() => {
     const M0 = LiveTransportRingingSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportRinging') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.ringing') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36447,7 +36473,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportAnsweredSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportAnswered') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.answered') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36476,7 +36502,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportFailedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportFailed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.failed') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36505,7 +36531,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportDTMFReceivedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportDTMFReceived') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.dtmf.received') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36534,7 +36560,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveTransportDTMFSentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveTransportDTMFSent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('transport.dtmf.sent') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36563,7 +36589,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionStartedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionStarted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.started') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36592,7 +36618,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionUpdatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUpdated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.updated') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36621,7 +36647,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionResumedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionResumed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.resumed') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36650,7 +36676,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionPausedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionPaused') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.paused') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36679,7 +36705,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioMutedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioMuted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.muted') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36708,7 +36734,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputAudioUnmutedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputAudioUnmuted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_audio.unmuted') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36737,7 +36763,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayingSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlaying') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.playing') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36766,7 +36792,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputAudioFixturePlayedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputAudioFixturePlayed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_audio.fixture.played') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36795,7 +36821,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInstructionsAppendedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInstructionsAppended') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.instructions.appended') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36824,7 +36850,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveThinkingAppendedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveThinkingAppended') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.thinking.appended') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36853,7 +36879,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveCommentaryAppendedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveCommentaryAppended') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.commentary.appended') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36882,7 +36908,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInputTranscriptDeltaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInputTranscriptDelta') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.input_transcript.delta') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36911,7 +36937,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveOutputTranscriptDeltaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveOutputTranscriptDelta') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.output_transcript.delta') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36940,7 +36966,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDelegationCreatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDelegationCreated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.delegation.created') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36969,7 +36995,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.event') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -36998,7 +37024,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemCreatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemCreated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.created') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37027,7 +37053,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveDecisionItemDeletedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveDecisionItemDeleted') })
+    const M1 = Schema.Struct({ type: Schema.Literal('decision.item.deleted') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37056,7 +37082,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveResponseEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveResponseEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('response.event') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37085,7 +37111,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionUsageUpdatedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionUsageUpdated') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.usage.updated') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37114,7 +37140,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveSessionClosedSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveSessionClosed') })
+    const M1 = Schema.Struct({ type: Schema.Literal('session.closed') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37143,7 +37169,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveErrorEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveErrorEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37172,7 +37198,7 @@ export const LiveSidebandServerEventSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LiveInfoEventSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LiveInfoEvent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('info') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37601,7 +37627,7 @@ export type OutputAudio = Schema.Schema.Type<typeof OutputAudioSchema>
 export const OutputItemSchema = Schema.Union([
   (() => {
     const M0 = OutputMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('OutputMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37630,7 +37656,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37659,7 +37685,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37717,7 +37743,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37746,7 +37772,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37804,7 +37830,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37833,7 +37859,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('Program') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37862,7 +37888,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37891,7 +37917,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37920,7 +37946,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37949,7 +37975,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -37978,7 +38004,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38007,7 +38033,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38036,7 +38062,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38065,7 +38091,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38094,7 +38120,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38123,7 +38149,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38152,7 +38178,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38181,7 +38207,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38210,7 +38236,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38239,7 +38265,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38268,7 +38294,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38297,7 +38323,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38326,7 +38352,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -38355,7 +38381,7 @@ export const OutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -45673,7 +45699,7 @@ export type PromptCacheUnavailableDiagnosticsBody = Schema.Schema.Type<
 export const PromptCacheDiagnosticsSchema = Schema.Union([
   (() => {
     const M0 = PromptCacheMissDiagnosticsBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheMissDiagnosticsBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('cache_miss') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -45702,7 +45728,7 @@ export const PromptCacheDiagnosticsSchema = Schema.Union([
   })(),
   (() => {
     const M0 = PromptCacheHitDiagnosticsBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitDiagnosticsBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('cache_hit') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -45731,9 +45757,7 @@ export const PromptCacheDiagnosticsSchema = Schema.Union([
   })(),
   (() => {
     const M0 = PromptCacheComparisonResponseNotFoundDiagnosticsBodySchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('PromptCacheComparisonResponseNotFoundDiagnosticsBody'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('comparison_response_not_found') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -45762,7 +45786,7 @@ export const PromptCacheDiagnosticsSchema = Schema.Union([
   })(),
   (() => {
     const M0 = PromptCacheUnavailableDiagnosticsBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheUnavailableDiagnosticsBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('unavailable') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -45815,7 +45839,7 @@ export const ModerationSchema = Schema.Struct({
   input: Schema.Union([
     (() => {
       const M0 = ModerationResultBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ModerationResultBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('moderation_result') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -45844,7 +45868,7 @@ export const ModerationSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ModerationErrorBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ModerationErrorBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -45875,7 +45899,7 @@ export const ModerationSchema = Schema.Struct({
   output: Schema.Union([
     (() => {
       const M0 = ModerationResultBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ModerationResultBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('moderation_result') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -45904,7 +45928,7 @@ export const ModerationSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ModerationErrorBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ModerationErrorBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -46084,8 +46108,8 @@ export const ResponseSchema = (() => {
     [Schema.Record(Schema.String, Schema.Unknown)],
   ).check(
     Schema.makeFilter((input) =>
-      ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-        (key) => key in input,
+      ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+        Object.hasOwn(input, key),
       ),
     ),
   )
@@ -46209,7 +46233,7 @@ export const ResponseAudioDoneEventSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['response_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['response_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'Emitted when the audio response is complete.' })
   .annotate({ identifier: 'ResponseAudioDoneEvent' })
 
@@ -46229,7 +46253,7 @@ export const ResponseAudioTranscriptDeltaEventSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['response_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['response_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'Emitted when there is a partial transcript of audio.' })
   .annotate({ identifier: 'ResponseAudioTranscriptDeltaEvent' })
 
@@ -46248,7 +46272,7 @@ export const ResponseAudioTranscriptDoneEventSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['response_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['response_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'Emitted when the full audio transcript is completed.' })
   .annotate({ identifier: 'ResponseAudioTranscriptDoneEvent' })
 
@@ -47430,7 +47454,7 @@ export const UserMessageItemParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = InputTextContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InputTextContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -47460,7 +47484,7 @@ export const UserMessageItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = InputImageContentParamAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InputImageContentParamAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -47490,7 +47514,7 @@ export const UserMessageItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = InputFileContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('InputFileContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -51427,7 +51451,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = UsageCompletionsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageCompletionsResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.completions.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51456,7 +51482,7 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageEmbeddingsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageEmbeddingsResult') })
+        const M1 = Schema.Struct({ object: Schema.Literal('organization.usage.embeddings.result') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51485,7 +51511,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageModerationsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageModerationsResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.moderations.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51514,7 +51542,7 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageImagesResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageImagesResult') })
+        const M1 = Schema.Struct({ object: Schema.Literal('organization.usage.images.result') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51543,7 +51571,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageAudioSpeechesResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageAudioSpeechesResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.audio_speeches.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51572,7 +51602,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageAudioTranscriptionsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageAudioTranscriptionsResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.audio_transcriptions.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51601,7 +51633,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageVectorStoresResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageVectorStoresResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.vector_stores.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51630,7 +51664,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageCodeInterpreterSessionsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageCodeInterpreterSessionsResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.code_interpreter_sessions.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51659,7 +51695,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageFileSearchCallsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageFileSearchCallsResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.file_searches.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51688,7 +51726,9 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UsageWebSearchCallsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('UsageWebSearchCallsResult') })
+        const M1 = Schema.Struct({
+          object: Schema.Literal('organization.usage.web_searches.result'),
+        })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -51717,7 +51757,7 @@ export const UsageTimeBucketSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = CostsResultSchema
-        const M1 = Schema.Struct({ object: Schema.Literal('CostsResult') })
+        const M1 = Schema.Struct({ object: Schema.Literal('organization.costs.result') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -53871,7 +53911,7 @@ export type OciExternalKeyParams = Schema.Schema.Type<typeof OciExternalKeyParam
 export const V1OrganizationExternalKeysPostRequestSchema = Schema.Union([
   (() => {
     const M0 = AwsExternalKeyParamsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AwsExternalKeyParams') })
+    const M1 = Schema.Struct({ type: Schema.Literal('aws') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -53900,7 +53940,7 @@ export const V1OrganizationExternalKeysPostRequestSchema = Schema.Union([
   })(),
   (() => {
     const M0 = GcpExternalKeyParamsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('GcpExternalKeyParams') })
+    const M1 = Schema.Struct({ type: Schema.Literal('gcp') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -53929,7 +53969,7 @@ export const V1OrganizationExternalKeysPostRequestSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AzureExternalKeyParamsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AzureExternalKeyParams') })
+    const M1 = Schema.Struct({ type: Schema.Literal('azure') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -53958,7 +53998,7 @@ export const V1OrganizationExternalKeysPostRequestSchema = Schema.Union([
   })(),
   (() => {
     const M0 = OciExternalKeyParamsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('OciExternalKeyParams') })
+    const M1 = Schema.Struct({ type: Schema.Literal('oci') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -54607,7 +54647,7 @@ export const ExternalStorageResponseSchema = Schema.Struct({
   provider: Schema.Union([
     (() => {
       const M0 = AwsExternalStorageProviderResponseSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('AwsExternalStorageProviderResponse') })
+      const M1 = Schema.Struct({ type: Schema.Literal('aws') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54636,7 +54676,7 @@ export const ExternalStorageResponseSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = AzureExternalStorageProviderResponseSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('AzureExternalStorageProviderResponse') })
+      const M1 = Schema.Struct({ type: Schema.Literal('azure') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54665,7 +54705,7 @@ export const ExternalStorageResponseSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = GcpExternalStorageProviderResponseSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('GcpExternalStorageProviderResponse') })
+      const M1 = Schema.Struct({ type: Schema.Literal('gcp') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54694,7 +54734,7 @@ export const ExternalStorageResponseSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = OciExternalStorageProviderResponseSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('OciExternalStorageProviderResponse') })
+      const M1 = Schema.Struct({ type: Schema.Literal('oci') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54792,7 +54832,7 @@ export const CreateExternalStorageBodySchema = Schema.Struct({
   provider: Schema.Union([
     (() => {
       const M0 = AwsExternalStorageProviderParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('AwsExternalStorageProviderParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('aws') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54821,7 +54861,7 @@ export const CreateExternalStorageBodySchema = Schema.Struct({
     })(),
     (() => {
       const M0 = AzureExternalStorageProviderParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('AzureExternalStorageProviderParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('azure') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54850,7 +54890,7 @@ export const CreateExternalStorageBodySchema = Schema.Struct({
     })(),
     (() => {
       const M0 = GcpExternalStorageProviderParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('GcpExternalStorageProviderParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('gcp') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -54879,7 +54919,7 @@ export const CreateExternalStorageBodySchema = Schema.Struct({
     })(),
     (() => {
       const M0 = OciExternalStorageProviderParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('OciExternalStorageProviderParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('oci') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55375,7 +55415,7 @@ export const HealthAlertResourceSchema = Schema.Struct({
   measurement: Schema.Union([
     (() => {
       const M0 = ErrorRateMeasurementSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateMeasurement') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55404,7 +55444,7 @@ export const HealthAlertResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = PromptCacheHitRateMeasurementSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateMeasurement') })
+      const M1 = Schema.Struct({ type: Schema.Literal('prompt_cache_hit_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55433,7 +55473,7 @@ export const HealthAlertResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = RateLimitUtilizationMeasurementSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationMeasurement') })
+      const M1 = Schema.Struct({ type: Schema.Literal('rate_limit_utilization') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55462,7 +55502,7 @@ export const HealthAlertResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ServiceTierFallbackRateMeasurementSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackRateMeasurement') })
+      const M1 = Schema.Struct({ type: Schema.Literal('service_tier_fallback_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55616,7 +55656,7 @@ export const HealthAlertRuleResourceSchema = Schema.Struct({
   condition: Schema.Union([
     (() => {
       const M0 = ErrorRateConditionSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateCondition') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55645,7 +55685,7 @@ export const HealthAlertRuleResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = PromptCacheHitRateConditionSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateCondition') })
+      const M1 = Schema.Struct({ type: Schema.Literal('prompt_cache_hit_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55674,7 +55714,7 @@ export const HealthAlertRuleResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = RateLimitUtilizationConditionSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationCondition') })
+      const M1 = Schema.Struct({ type: Schema.Literal('rate_limit_utilization') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55703,7 +55743,7 @@ export const HealthAlertRuleResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ServiceTierFallbackConditionSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackCondition') })
+      const M1 = Schema.Struct({ type: Schema.Literal('service_tier_fallback_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55918,7 +55958,7 @@ export const CreateHealthAlertRuleBodySchema = Schema.Struct({
   condition: Schema.Union([
     (() => {
       const M0 = ErrorRateConditionParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55947,7 +55987,7 @@ export const CreateHealthAlertRuleBodySchema = Schema.Struct({
     })(),
     (() => {
       const M0 = PromptCacheHitRateConditionParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateConditionParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('prompt_cache_hit_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -55976,7 +56016,7 @@ export const CreateHealthAlertRuleBodySchema = Schema.Struct({
     })(),
     (() => {
       const M0 = RateLimitUtilizationConditionParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationConditionParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('rate_limit_utilization') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -56005,7 +56045,7 @@ export const CreateHealthAlertRuleBodySchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ServiceTierFallbackConditionParamsSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackConditionParams') })
+      const M1 = Schema.Struct({ type: Schema.Literal('service_tier_fallback_rate') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -56099,7 +56139,7 @@ export const UpdateHealthAlertRuleBodySchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = ErrorRateConditionParamsSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+        const M1 = Schema.Struct({ type: Schema.Literal('error_rate') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -56128,7 +56168,7 @@ export const UpdateHealthAlertRuleBodySchema = Schema.Struct({
       })(),
       (() => {
         const M0 = PromptCacheHitRateConditionParamsSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateConditionParams') })
+        const M1 = Schema.Struct({ type: Schema.Literal('prompt_cache_hit_rate') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -56157,7 +56197,7 @@ export const UpdateHealthAlertRuleBodySchema = Schema.Struct({
       })(),
       (() => {
         const M0 = RateLimitUtilizationConditionParamsSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationConditionParams') })
+        const M1 = Schema.Struct({ type: Schema.Literal('rate_limit_utilization') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -56186,7 +56226,7 @@ export const UpdateHealthAlertRuleBodySchema = Schema.Struct({
       })(),
       (() => {
         const M0 = ServiceTierFallbackConditionParamsSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackConditionParams') })
+        const M1 = Schema.Struct({ type: Schema.Literal('service_tier_fallback_rate') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -56344,7 +56384,7 @@ export const ProvenanceResourceSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = C2PAProvenanceResultSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('C2PAProvenanceResult') })
+        const M1 = Schema.Struct({ type: Schema.Literal('c2pa') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -56373,7 +56413,7 @@ export const ProvenanceResourceSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = SynthIDProvenanceResultSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('SynthIDProvenanceResult') })
+        const M1 = Schema.Struct({ type: Schema.Literal('synthid') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -57094,7 +57134,7 @@ export type CompactResponseMethodPublicBody = Schema.Schema.Type<
 export const ItemFieldSchema = Schema.Union([
   (() => {
     const M0 = MessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('Message') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57123,7 +57163,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('Program') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57152,7 +57192,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57181,7 +57221,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57210,7 +57250,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57239,7 +57279,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57268,7 +57308,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57297,7 +57337,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57326,7 +57366,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57355,7 +57395,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57384,7 +57424,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57413,7 +57453,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57471,7 +57511,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57500,7 +57540,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57529,7 +57569,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57558,7 +57598,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallSchema.annotate({ jsonSchemaDeprecated: true })
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57587,7 +57627,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = LocalShellToolCallOutputSchema.annotate({ jsonSchemaDeprecated: true })
-    const M1 = Schema.Struct({ type: Schema.Literal('LocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57616,7 +57656,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57645,7 +57685,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = FunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('FunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57674,7 +57714,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57703,7 +57743,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57732,7 +57772,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57761,7 +57801,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57790,7 +57830,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57819,7 +57859,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = MCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('MCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57848,7 +57888,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -57877,7 +57917,7 @@ export const ItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = CustomToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('CustomToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -58314,22 +58354,32 @@ export const WorkflowParamSchema = Schema.Struct({
     }),
   ),
   state_variables: Schema.optionalKey(
-    Schema.Record(
-      Schema.String,
-      Schema.Union([
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length <= 10485760, {
-            expected: 'a string of at most 10485760 characters',
-          }),
+    Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length <= 64),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.Union([
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length <= 10485760, {
+                      expected: 'a string of at most 10485760 characters',
+                    }),
+                  ),
+                  Schema.Number.check(Schema.isInt()),
+                  Schema.Boolean,
+                  Schema.Number,
+                ]),
+              ),
+            )(value),
+          ),
         ),
-        Schema.Number.check(Schema.isInt()),
-        Schema.Boolean,
-        Schema.Number,
-      ]),
-    ).annotate({
-      description:
-        'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
-    }),
+      )
+      .annotate({
+        description:
+          'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
+      }),
   ),
   tracing: Schema.optionalKey(
     WorkflowTracingParamSchema.annotate({
@@ -58594,7 +58644,7 @@ export const UserMessageItemSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = UserMessageInputTextSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('UserMessageInputText') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -58623,7 +58673,7 @@ export const UserMessageItemSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UserMessageQuotedTextSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('UserMessageQuotedText') })
+        const M1 = Schema.Struct({ type: Schema.Literal('quoted_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -58724,7 +58774,7 @@ export const ResponseOutputTextSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = FileAnnotationSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('FileAnnotation') })
+        const M1 = Schema.Struct({ type: Schema.Literal('file') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -58753,7 +58803,7 @@ export const ResponseOutputTextSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = UrlAnnotationSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('UrlAnnotation') })
+        const M1 = Schema.Struct({ type: Schema.Literal('url') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -58949,7 +58999,7 @@ export type TaskGroupItem = Schema.Schema.Type<typeof TaskGroupItemSchema>
 export const ThreadItemSchema = Schema.Union([
   (() => {
     const M0 = UserMessageItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('UserMessageItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('chatkit.user_message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -58978,7 +59028,7 @@ export const ThreadItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = AssistantMessageItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('AssistantMessageItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('chatkit.assistant_message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -59007,7 +59057,7 @@ export const ThreadItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = WidgetMessageItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('WidgetMessageItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('chatkit.widget') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -59036,7 +59086,7 @@ export const ThreadItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = ClientToolCallItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('ClientToolCallItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('chatkit.client_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -59065,7 +59115,7 @@ export const ThreadItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = TaskItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('TaskItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('chatkit.task') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -59094,7 +59144,7 @@ export const ThreadItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = TaskGroupItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('TaskGroupItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('chatkit.task_group') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -59207,7 +59257,7 @@ export const ThreadResourceSchema = Schema.Struct({
   status: Schema.Union([
     (() => {
       const M0 = ActiveStatusSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ActiveStatus') })
+      const M1 = Schema.Struct({ type: Schema.Literal('active') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -59236,7 +59286,7 @@ export const ThreadResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = LockedStatusSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('LockedStatus') })
+      const M1 = Schema.Struct({ type: Schema.Literal('locked') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -59265,7 +59315,7 @@ export const ThreadResourceSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = ClosedStatusSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('ClosedStatus') })
+      const M1 = Schema.Struct({ type: Schema.Literal('closed') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -59456,10 +59506,34 @@ export const DecisionInputJsonSchema = Schema.StructWithRest(
       Schema.withDecodingDefault(Effect.succeed('input_json')),
     ),
     data: Schema.Union([
-      Schema.Record(Schema.String, Schema.Union([Schema.Unknown, Schema.Null])),
-      Schema.Array(Schema.Record(Schema.String, Schema.Union([Schema.Unknown, Schema.Null]))).check(
-        Schema.isMinLength(0),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(Schema.toEncoded(Schema.Union([Schema.Unknown, Schema.Null])))(value),
+          ),
+        ),
       ),
+      Schema.Array(
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 0),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(Schema.toEncoded(Schema.Union([Schema.Unknown, Schema.Null])))(value),
+            ),
+          ),
+        ),
+      ).check(Schema.isMinLength(0)),
     ]),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
@@ -61062,9 +61136,17 @@ export const TextFormatResourceJsonSchemaSchema = Schema.StructWithRest(
     type: Schema.Literal('json_schema')
       .pipe(Schema.withDecodingDefault(Effect.succeed('json_schema')))
       .annotate({ description: 'The type of the object. Always `json_schema`.' }),
-    schema: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: 'The JSON Schema that generated text must match.',
-    }),
+    schema: Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: 'The JSON Schema that generated text must match.' }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
@@ -61200,9 +61282,19 @@ export const AgentToolResourceFunctionSchema = Schema.StructWithRest(
         expected: 'a string of at least 0 characters',
       }),
     ).annotate({ description: 'A description of what the function does.' }),
-    parameters: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: "A JSON Schema object describing the function's arguments.",
-    }),
+    parameters: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: Schema.Boolean.annotate({
       description: 'Whether the function is deferred and discovered through tool search.',
     }),
@@ -61418,9 +61510,19 @@ export const AgentToolResourceMcpSchema = Schema.StructWithRest(
     transport: McpTransportResourceSchema.annotate({
       description: 'The transport used to connect to the MCP server.',
     }),
-    request_metadata: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: 'Metadata included with requests to this MCP server.',
-    }),
+    request_metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: 'Metadata included with requests to this MCP server.' }),
     allowed_tools: Schema.NullOr(
       Schema.Array(
         Schema.String.check(
@@ -62792,14 +62894,29 @@ export const AutomationTargetResourceNewSessionSchema = Schema.StructWithRest(
     )
       .check(Schema.isMinLength(0), Schema.isMaxLength(2000))
       .annotate({ description: 'Vaults made available to each new session.' }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({ description: 'Metadata attached to each new session.' }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({ description: 'Metadata attached to each new session.' }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
@@ -63075,14 +63192,29 @@ export const AutomationResourcePeriodicSchema = Schema.StructWithRest(
     target: AutomationTargetResourceSchema.annotate({
       description: 'The session configuration or existing session receiving invocations.',
     }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({ description: 'Custom string key-value pairs attached to the automation.' }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({ description: 'Custom string key-value pairs attached to the automation.' }),
     created_by: AutomationCreatedByResourceSchema.annotate({
       description: 'Service-recorded provenance; callers cannot supply this field.',
     }),
@@ -63181,14 +63313,29 @@ export const AutomationResourceOnceSchema = Schema.StructWithRest(
     target: AutomationTargetResourceSchema.annotate({
       description: 'The session configuration or existing session receiving invocations.',
     }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({ description: 'Custom string key-value pairs attached to the automation.' }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({ description: 'Custom string key-value pairs attached to the automation.' }),
     created_by: AutomationCreatedByResourceSchema.annotate({
       description: 'Service-recorded provenance; callers cannot supply this field.',
     }),
@@ -63451,9 +63598,20 @@ export const TextFormatParamJsonSchemaSchema = Schema.StructWithRest(
     type: Schema.Literal('json_schema')
       .pipe(Schema.withDecodingDefault(Effect.succeed('json_schema')))
       .annotate({ description: 'The type of the object. Always `json_schema`.' }),
-    schema: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: 'The JSON Schema that generated text must match.',
-    }),
+    schema: Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+        Schema.makeFilter(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 256),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: 'The JSON Schema that generated text must match.' }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
@@ -63657,9 +63815,22 @@ export const AgentToolConfigParamFunctionSchema = Schema.StructWithRest(
         expected: 'a string of at most 1048576 characters',
       }),
     ).annotate({ description: 'A description of what the function does.' }),
-    parameters: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: "A JSON Schema object describing the function's arguments.",
-    }),
+    parameters: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+        Schema.makeFilter(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 256),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))).annotate({
       description:
         'Whether this function is deferred and discovered through tool search. Defaults to `false`.',
@@ -63753,15 +63924,31 @@ export const McpTransportConfigParamHttpSchema = Schema.StructWithRest(
     ),
     headers: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Additional HTTP headers sent to the MCP server.' }),
@@ -63820,15 +64007,31 @@ export const McpTransportConfigParamStdioSchema = Schema.StructWithRest(
     ).annotate({ description: 'The working directory used to start the MCP server.' }),
     env: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Environment variables set for the MCP server process.' }),
@@ -63970,9 +64173,24 @@ export const AgentToolConfigParamMcpSchema = Schema.StructWithRest(
       description: 'The transport used to connect to the MCP server.',
     }),
     request_metadata: Schema.optionalKey(
-      Schema.NullOr(Schema.Record(Schema.String, Schema.Unknown)).annotate({
-        description: 'Metadata included with requests to this MCP server.',
-      }),
+      Schema.NullOr(
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(Schema.toEncoded(Schema.Unknown))(value),
+            ),
+          ),
+        ),
+      ).annotate({ description: 'Metadata included with requests to this MCP server.' }),
     ),
     allowed_tools: Schema.optionalKey(
       Schema.NullOr(
@@ -65140,15 +65358,31 @@ export const EnvironmentParamOpenaiHostedSchema = Schema.StructWithRest(
     ),
     env: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Environment variables made available to the agent.' }),
@@ -65584,15 +65818,31 @@ export const AutomationTargetParamNewSessionSchema = Schema.StructWithRest(
     ),
     metadata: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 512, {
-              expected: 'a string of at most 512 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Metadata attached to each new session.' }),
@@ -65732,15 +65982,31 @@ export const CreateAutomationParamsPeriodicSchema = Schema.StructWithRest(
     ).annotate({ description: 'A human-readable name for the automation.' }),
     target: AutomationTargetParamSchema,
     metadata: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 0, {
-            expected: 'a string of at least 0 characters',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 512, {
-            expected: 'a string of at most 512 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) => Object.keys(input).length <= 16),
+        Schema.makeFilter(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 512, {
+                    expected: 'a string of at most 512 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -65793,15 +66059,31 @@ export const CreateAutomationParamsOnceSchema = Schema.StructWithRest(
     ).annotate({ description: 'A human-readable name for the automation.' }),
     target: AutomationTargetParamSchema,
     metadata: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 0, {
-            expected: 'a string of at least 0 characters',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 512, {
-            expected: 'a string of at most 512 characters',
-          }),
+      Schema.StructWithRest(Schema.Struct({}), [
+        Schema.Record(Schema.String, Schema.Unknown),
+      ]).check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) => Object.keys(input).length <= 16),
+        Schema.makeFilter(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                  Schema.makeFilter((input) => [...input].length <= 512, {
+                    expected: 'a string of at most 512 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
         ),
       ),
     ),
@@ -65920,17 +66202,33 @@ export const UpdateAutomationParamsSchema = Schema.StructWithRest(
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 0, {
-            expected: 'a string of at least 0 characters',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 512, {
-            expected: 'a string of at most 512 characters',
-          }),
-        ),
-      ).annotate({ description: 'Replaces all metadata; omit to leave unchanged.' }),
+      Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+        .check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
+          ),
+        )
+        .annotate({ description: 'Replaces all metadata; omit to leave unchanged.' }),
     ),
     expression: Schema.optionalKey(
       Schema.String.check(
@@ -66719,15 +67017,31 @@ export const CreateEnvironmentParamOpenaiHostedSchema = Schema.StructWithRest(
     ),
     env: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Environment variables made available to the agent.' }),
@@ -69826,9 +70140,19 @@ export const PersistedAgentToolResourceFunctionSchema = Schema.StructWithRest(
         expected: 'a string of at least 0 characters',
       }),
     ).annotate({ description: 'A description of what the function does.' }),
-    parameters: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: "A JSON Schema object describing the function's arguments.",
-    }),
+    parameters: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: Schema.Boolean.annotate({
       description: 'Whether the function is deferred and discovered through tool search.',
     }),
@@ -69905,14 +70229,29 @@ export const PersistedMcpTransportResourceHttpSchema = Schema.StructWithRest(
         expected: 'a string of at least 0 characters',
       }),
     ).annotate({ description: 'The URL of the MCP server.' }),
-    headers: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({ description: 'Non-secret HTTP headers sent to the MCP server.' }),
+    headers: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({ description: 'Non-secret HTTP headers sent to the MCP server.' }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
@@ -70067,9 +70406,19 @@ export const PersistedAgentToolResourceMcpSchema = Schema.StructWithRest(
     transport: PersistedMcpTransportResourceSchema.annotate({
       description: 'The credential-free transport used to connect to the MCP server.',
     }),
-    request_metadata: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: 'Metadata included with requests to this MCP server.',
-    }),
+    request_metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: 'Metadata included with requests to this MCP server.' }),
     allowed_tools: Schema.NullOr(
       Schema.Array(
         Schema.String.check(
@@ -70460,14 +70809,29 @@ export const AgentResourceSchema = Schema.StructWithRest(
         }),
       ),
     ).annotate({ description: 'A human-readable name for the agent, or null if it is unnamed.' }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({ description: 'Custom string key-value pairs attached to the agent.' }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({ description: 'Custom string key-value pairs attached to the agent.' }),
     model: Schema.String.check(
       Schema.makeFilter((input) => [...input].length >= 0, {
         expected: 'a string of at least 0 characters',
@@ -70630,9 +70994,22 @@ export const PersistedAgentToolConfigParamFunctionSchema = Schema.StructWithRest
         expected: 'a string of at most 1048576 characters',
       }),
     ).annotate({ description: 'A description of what the function does.' }),
-    parameters: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description: "A JSON Schema object describing the function's arguments.",
-    }),
+    parameters: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+        Schema.makeFilter(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 256),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({ description: "A JSON Schema object describing the function's arguments." }),
     defer_loading: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))).annotate({
       description:
         'Whether this function is deferred and discovered through tool search. Defaults to `false`.',
@@ -70714,15 +71091,31 @@ export const PersistedMcpTransportConfigParamHttpSchema = Schema.StructWithRest(
     ).annotate({ description: 'The URL of the MCP server.' }),
     headers: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Non-secret HTTP headers sent to the MCP server.' }),
@@ -70910,9 +71303,24 @@ export const PersistedAgentToolConfigParamMcpSchema = Schema.StructWithRest(
       description: 'The credential-free transport used to connect to the MCP server.',
     }),
     request_metadata: Schema.optionalKey(
-      Schema.NullOr(Schema.Record(Schema.String, Schema.Unknown)).annotate({
-        description: 'Metadata included with requests to this MCP server.',
-      }),
+      Schema.NullOr(
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(Schema.toEncoded(Schema.Unknown))(value),
+            ),
+          ),
+        ),
+      ).annotate({ description: 'Metadata included with requests to this MCP server.' }),
     ),
     allowed_tools: Schema.optionalKey(
       Schema.NullOr(
@@ -71281,15 +71689,31 @@ export const CreateAgentParamsSchema = Schema.StructWithRest(
     }),
     metadata: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 512, {
-              expected: 'a string of at most 512 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({
@@ -71465,15 +71889,31 @@ export const UpdateAgentParamsSchema = Schema.StructWithRest(
     ),
     metadata: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 512, {
-              expected: 'a string of at most 512 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({
@@ -71755,15 +72195,31 @@ export const CreateEnvironmentTemplateParamsSchema = Schema.StructWithRest(
     ),
     env: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Environment variables made available to the agent.' }),
@@ -71895,15 +72351,31 @@ export const UpdateEnvironmentTemplateParamsSchema = Schema.StructWithRest(
     ),
     env: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({ description: 'Replacement confidential environment values.' }),
@@ -72912,14 +73384,29 @@ export const SessionResourceSchema = Schema.StructWithRest(
       description:
         'Spending limit and best-effort consumption, in USD cents. The limit is null for an unlimited session. Consumption is null when unavailable.',
     }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({ description: 'Custom string key-value pairs attached to the session.' }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({ description: 'Custom string key-value pairs attached to the session.' }),
     id: Schema.String.check(
       Schema.makeFilter((input) => [...input].length >= 0, {
         expected: 'a string of at least 0 characters',
@@ -73215,15 +73702,31 @@ export const CreateAgentSessionParamsSchema = Schema.StructWithRest(
     ),
     metadata: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 512, {
-              expected: 'a string of at most 512 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({
@@ -77260,15 +77763,31 @@ export const UpdateAgentSessionParamsSchema = Schema.StructWithRest(
     ),
     metadata: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 512, {
-              expected: 'a string of at most 512 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({
@@ -78220,10 +78739,20 @@ export const SessionTurnTraceResourceSchema = Schema.StructWithRest(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
       .annotate({ description: 'The Unix timestamp in seconds when the root turn was created.' }),
-    otlp: Schema.Record(Schema.String, Schema.Unknown).annotate({
-      description:
-        'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
-    }),
+    otlp: Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) => Schema.is(Schema.toEncoded(Schema.Unknown))(value)),
+        ),
+      )
+      .annotate({
+        description:
+          'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
+      }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
@@ -78321,17 +78850,32 @@ export const VaultResourceSchema = Schema.StructWithRest(
         }),
       ),
     ).annotate({ description: 'The human-readable name of the vault, if set.' }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({
-      description:
-        'Key-value pairs associated with the vault, such as an application or team identifier.',
-    }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({
+        description:
+          'Key-value pairs associated with the vault, such as an application or team identifier.',
+      }),
     created_at: Schema.Union([
       Schema.BigInt,
       Schema.Number.check(Schema.isInt()),
@@ -78433,15 +78977,31 @@ export const CreateVaultParamsSchema = Schema.StructWithRest(
     ),
     metadata: Schema.optionalKey(
       Schema.NullOr(
-        Schema.Record(
-          Schema.String,
-          Schema.String.check(
-            Schema.makeFilter((input) => [...input].length >= 0, {
-              expected: 'a string of at least 0 characters',
-            }),
-            Schema.makeFilter((input) => [...input].length <= 1048576, {
-              expected: 'a string of at most 1048576 characters',
-            }),
+        Schema.StructWithRest(Schema.Struct({}), [
+          Schema.Record(Schema.String, Schema.Unknown),
+        ]).check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 1024),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 256),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 1048576, {
+                      expected: 'a string of at most 1048576 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
           ),
         ),
       ).annotate({
@@ -78467,20 +79027,36 @@ export type CreateVaultParams = Schema.Schema.Type<typeof CreateVaultParamsSchem
 export const UpdateVaultParamsSchema = Schema.StructWithRest(
   Schema.Struct({
     metadata: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 0, {
-            expected: 'a string of at least 0 characters',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 512, {
-            expected: 'a string of at most 512 characters',
-          }),
-        ),
-      ).annotate({
-        description:
-          'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-      }),
+      Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+        .check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
+          ),
+        )
+        .annotate({
+          description:
+            'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+        }),
     ),
     name: Schema.optionalKey(
       Schema.NullOr(
@@ -79081,16 +79657,31 @@ export const VaultCredentialResourceSchema = Schema.StructWithRest(
     auth: VaultCredentialAuthResourceSchema.annotate({
       description: 'The authentication method and non-secret configuration of the credential.',
     }),
-    metadata: Schema.Record(
-      Schema.String,
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length >= 0, {
-          expected: 'a string of at least 0 characters',
-        }),
-      ),
-    ).annotate({
-      description: 'Application-defined key-value pairs associated with this credential.',
-    }),
+    metadata: Schema.StructWithRest(Schema.Struct({}), [
+      Schema.Record(Schema.String, Schema.Unknown),
+    ])
+      .check(
+        Schema.makeFilter((input) => Object.keys(input).length >= 0),
+        Schema.makeFilter((input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 0),
+        ),
+        Schema.makeFilter((input) =>
+          Object.values(input).every((value) =>
+            Schema.is(
+              Schema.toEncoded(
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length >= 0, {
+                    expected: 'a string of at least 0 characters',
+                  }),
+                ),
+              ),
+            )(value),
+          ),
+        ),
+      )
+      .annotate({
+        description: 'Application-defined key-value pairs associated with this credential.',
+      }),
     created_at: Schema.Union([
       Schema.BigInt,
       Schema.Number.check(Schema.isInt()),
@@ -79857,20 +80448,36 @@ export const CreateVaultCredentialParamsSchema = Schema.StructWithRest(
       description: 'The authentication method and write-only secret values to store.',
     }),
     metadata: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 0, {
-            expected: 'a string of at least 0 characters',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 512, {
-            expected: 'a string of at most 512 characters',
-          }),
-        ),
-      ).annotate({
-        description:
-          'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
-      }),
+      Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+        .check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
+          ),
+        )
+        .annotate({
+          description:
+            'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
+        }),
     ),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
@@ -80308,20 +80915,36 @@ export const RotateVaultCredentialParamsSchema = Schema.StructWithRest(
       }),
     ),
     metadata: Schema.optionalKey(
-      Schema.Record(
-        Schema.String,
-        Schema.String.check(
-          Schema.makeFilter((input) => [...input].length >= 0, {
-            expected: 'a string of at least 0 characters',
-          }),
-          Schema.makeFilter((input) => [...input].length <= 512, {
-            expected: 'a string of at most 512 characters',
-          }),
-        ),
-      ).annotate({
-        description:
-          'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-      }),
+      Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+        .check(
+          Schema.makeFilter((input) => Object.keys(input).length >= 0),
+          Schema.makeFilter((input) => Object.keys(input).length <= 16),
+          Schema.makeFilter(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          Schema.makeFilter((input) =>
+            Object.values(input).every((value) =>
+              Schema.is(
+                Schema.toEncoded(
+                  Schema.String.check(
+                    Schema.makeFilter((input) => [...input].length >= 0, {
+                      expected: 'a string of at least 0 characters',
+                    }),
+                    Schema.makeFilter((input) => [...input].length <= 512, {
+                      expected: 'a string of at most 512 characters',
+                    }),
+                  ),
+                ),
+              )(value),
+            ),
+          ),
+        )
+        .annotate({
+          description:
+            'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+        }),
     ),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
@@ -80767,7 +81390,7 @@ export type BetaInputFileContent = Schema.Schema.Type<typeof BetaInputFileConten
 export const BetaInputContentSchema = Schema.Union([
   (() => {
     const M0 = BetaInputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -80796,7 +81419,7 @@ export const BetaInputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaInputImageContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -80825,7 +81448,7 @@ export const BetaInputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaInputFileContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaInputFileContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81016,7 +81639,7 @@ export type BetaFilePath = Schema.Schema.Type<typeof BetaFilePathSchema>
 export const BetaAnnotationSchema = Schema.Union([
   (() => {
     const M0 = BetaFileCitationBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileCitationBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_citation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81045,7 +81668,7 @@ export const BetaAnnotationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaUrlCitationBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaUrlCitationBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('url_citation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81074,7 +81697,7 @@ export const BetaAnnotationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaContainerFileCitationBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaContainerFileCitationBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('container_file_citation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81103,7 +81726,7 @@ export const BetaAnnotationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFilePathSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFilePath') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_path') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81186,7 +81809,7 @@ export type BetaRefusalContent = Schema.Schema.Type<typeof BetaRefusalContentSch
 export const BetaOutputMessageContentSchema = Schema.Union([
   (() => {
     const M0 = BetaOutputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaOutputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81215,7 +81838,7 @@ export const BetaOutputMessageContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaRefusalContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaRefusalContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81274,21 +81897,32 @@ export const BetaOutputMessageSchema = Schema.Struct({
 export type BetaOutputMessage = Schema.Schema.Type<typeof BetaOutputMessageSchema>
 
 export const BetaVectorStoreFileAttributesSchema = Schema.Union([
-  Schema.Record(
-    Schema.String,
-    Schema.Union([
-      Schema.String.check(
-        Schema.makeFilter((input) => [...input].length <= 512, {
-          expected: 'a string of at most 512 characters',
-        }),
+  Schema.StructWithRest(Schema.Struct({}), [Schema.Record(Schema.String, Schema.Unknown)])
+    .check(
+      Schema.makeFilter((input) => Object.keys(input).length <= 16),
+      Schema.makeFilter((input) => Object.keys(input).every((key) => Array.from(key).length <= 64)),
+      Schema.makeFilter((input) =>
+        Object.values(input).every((value) =>
+          Schema.is(
+            Schema.toEncoded(
+              Schema.Union([
+                Schema.String.check(
+                  Schema.makeFilter((input) => [...input].length <= 512, {
+                    expected: 'a string of at most 512 characters',
+                  }),
+                ),
+                Schema.Number,
+                Schema.Boolean,
+              ]),
+            ),
+          )(value),
+        ),
       ),
-      Schema.Number,
-      Schema.Boolean,
-    ]),
-  ).annotate({
-    description:
-      'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
-  }),
+    )
+    .annotate({
+      description:
+        'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
+    }),
   Schema.Null,
 ]).annotate({ identifier: 'BetaVectorStoreFileAttributes' })
 
@@ -81569,7 +82203,7 @@ export type BetaWaitParam = Schema.Schema.Type<typeof BetaWaitParamSchema>
 export const BetaComputerActionSchema = Schema.Union([
   (() => {
     const M0 = BetaClickParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaClickParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('click') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81598,7 +82232,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaDoubleClickActionSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaDoubleClickAction') })
+    const M1 = Schema.Struct({ type: Schema.Literal('double_click') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81627,7 +82261,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaDragParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaDragParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('drag') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81656,7 +82290,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaKeyPressActionSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaKeyPressAction') })
+    const M1 = Schema.Struct({ type: Schema.Literal('keypress') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81685,7 +82319,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMoveParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMoveParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('move') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81714,7 +82348,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaScreenshotParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaScreenshotParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('screenshot') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81743,7 +82377,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaScrollParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaScrollParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('scroll') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81772,7 +82406,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaTypeParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaTypeParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('type') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -81801,7 +82435,7 @@ export const BetaComputerActionSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWaitParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWaitParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('wait') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -82085,7 +82719,7 @@ export const BetaWebSearchToolCallSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaWebSearchActionSearchSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchActionSearch') })
+        const M1 = Schema.Struct({ type: Schema.Literal('search') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -82114,7 +82748,7 @@ export const BetaWebSearchToolCallSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaWebSearchActionOpenPageSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchActionOpenPage') })
+        const M1 = Schema.Struct({ type: Schema.Literal('open_page') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -82143,7 +82777,7 @@ export const BetaWebSearchToolCallSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaWebSearchActionFindSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchActionFind') })
+        const M1 = Schema.Struct({ type: Schema.Literal('find_in_page') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -82202,7 +82836,7 @@ export type BetaProgramToolCallCaller = Schema.Schema.Type<typeof BetaProgramToo
 export const BetaToolCallCallerSchema = Schema.Union([
   (() => {
     const M0 = BetaDirectToolCallCallerSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaDirectToolCallCaller') })
+    const M1 = Schema.Struct({ type: Schema.Literal('direct') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -82231,7 +82865,7 @@ export const BetaToolCallCallerSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramToolCallCallerSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramToolCallCaller') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -82490,7 +83124,7 @@ export type BetaProgramToolCallCallerParam = Schema.Schema.Type<
 export const BetaToolCallCallerParamSchema = Schema.Union([
   (() => {
     const M0 = BetaDirectToolCallCallerParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaDirectToolCallCallerParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('direct') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -82519,7 +83153,7 @@ export const BetaToolCallCallerParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramToolCallCallerParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramToolCallCallerParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -82599,7 +83233,7 @@ export const BetaFunctionCallOutputItemParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaInputTextContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -82629,7 +83263,7 @@ export const BetaFunctionCallOutputItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaInputImageContentParamAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContentParamAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -82659,7 +83293,7 @@ export const BetaFunctionCallOutputItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaInputFileContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInputFileContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -82789,7 +83423,7 @@ export const BetaAgentMessageItemParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaInputTextContentParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContentParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -82818,7 +83452,7 @@ export const BetaAgentMessageItemParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaInputImageContentParamAutoParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContentParamAutoParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -82847,7 +83481,7 @@ export const BetaAgentMessageItemParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaEncryptedContentParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaEncryptedContentParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('encrypted_content') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -83003,7 +83637,7 @@ export const BetaOutputTextContentParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaFileCitationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaFileCitationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('file_citation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -83033,7 +83667,7 @@ export const BetaOutputTextContentParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaUrlCitationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaUrlCitationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('url_citation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -83063,7 +83697,7 @@ export const BetaOutputTextContentParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaContainerFileCitationParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaContainerFileCitationParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_file_citation') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -83361,7 +83995,9 @@ export const BetaCompoundFilterSchema: Schema.Codec<BetaCompoundFilterType, unkn
         Schema.Union([
           (() => {
             const M0 = BetaComparisonFilterSchema
-            const M1 = Schema.Struct({ type: Schema.Literal('BetaComparisonFilter') })
+            const M1 = Schema.Struct({
+              type: Schema.Literals(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']),
+            })
             const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
               Schema.is(M0)(input) && Schema.is(M1)(input)
             return Schema.Unknown.pipe(
@@ -83391,7 +84027,7 @@ export const BetaCompoundFilterSchema: Schema.Codec<BetaCompoundFilterType, unkn
           })(),
           (() => {
             const M0 = Schema.suspend(() => BetaCompoundFilterSchema)
-            const M1 = Schema.Struct({ type: Schema.Literal('BetaCompoundFilter') })
+            const M1 = Schema.Struct({ type: Schema.Literals(['and', 'or']) })
             const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
               Schema.is(M0)(input) && Schema.is(M1)(input)
             return Schema.Unknown.pipe(
@@ -83833,9 +84469,7 @@ export const BetaAutoCodeInterpreterToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaContainerNetworkPolicyDisabledParamSchema
-        const M1 = Schema.Struct({
-          type: Schema.Literal('BetaContainerNetworkPolicyDisabledParam'),
-        })
+        const M1 = Schema.Struct({ type: Schema.Literal('disabled') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -83864,9 +84498,7 @@ export const BetaAutoCodeInterpreterToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaContainerNetworkPolicyAllowlistParamSchema
-        const M1 = Schema.Struct({
-          type: Schema.Literal('BetaContainerNetworkPolicyAllowlistParam'),
-        })
+        const M1 = Schema.Struct({ type: Schema.Literal('allowlist') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84237,9 +84869,7 @@ export const BetaContainerAutoParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaContainerNetworkPolicyDisabledParamSchema
-        const M1 = Schema.Struct({
-          type: Schema.Literal('BetaContainerNetworkPolicyDisabledParam'),
-        })
+        const M1 = Schema.Struct({ type: Schema.Literal('disabled') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84268,9 +84898,7 @@ export const BetaContainerAutoParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaContainerNetworkPolicyAllowlistParamSchema
-        const M1 = Schema.Struct({
-          type: Schema.Literal('BetaContainerNetworkPolicyAllowlistParam'),
-        })
+        const M1 = Schema.Struct({ type: Schema.Literal('allowlist') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84304,7 +84932,7 @@ export const BetaContainerAutoParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaSkillReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaSkillReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('skill_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -84334,7 +84962,7 @@ export const BetaContainerAutoParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaInlineSkillParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInlineSkillParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('inline') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -84418,7 +85046,7 @@ export const BetaFunctionShellToolParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaContainerAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaContainerAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_auto') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -84448,7 +85076,7 @@ export const BetaFunctionShellToolParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaLocalEnvironmentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalEnvironmentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('local') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -84478,7 +85106,7 @@ export const BetaFunctionShellToolParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaContainerReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaContainerReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -84578,7 +85206,7 @@ export const BetaCustomToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaCustomTextFormatParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomTextFormatParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84607,7 +85235,7 @@ export const BetaCustomToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaCustomGrammarFormatParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomGrammarFormatParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('grammar') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84732,7 +85360,7 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaToolSearchOutputFunctionToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchOutputFunctionToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('function') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84761,7 +85389,7 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaCustomToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('custom') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -84942,7 +85570,7 @@ export type BetaApplyPatchToolParam = Schema.Schema.Type<typeof BetaApplyPatchTo
 export const BetaToolSearchOutputToolSchema = Schema.Union([
   (() => {
     const M0 = BetaFunctionToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -84971,7 +85599,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFileSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85000,7 +85628,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85029,7 +85657,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerUsePreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerUsePreviewTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_use_preview') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85058,7 +85686,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literals(['web_search', 'web_search_2025_08_26']) })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85087,7 +85715,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85116,7 +85744,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCodeInterpreterToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85145,7 +85773,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgrammaticToolCallingParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgrammaticToolCallingParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85174,7 +85802,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaImageGenToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaImageGenTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85203,7 +85831,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85232,7 +85860,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85261,7 +85889,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85290,7 +85918,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchOutputNamespaceToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchOutputNamespaceToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('namespace') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85319,7 +85947,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85348,7 +85976,9 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchPreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchPreviewTool') })
+    const M1 = Schema.Struct({
+      type: Schema.Literals(['web_search_preview', 'web_search_preview_2025_03_11']),
+    })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85377,7 +86007,7 @@ export const BetaToolSearchOutputToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85534,7 +86164,7 @@ export const BetaNamespaceToolParamSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaFunctionToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('function') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -85563,7 +86193,7 @@ export const BetaNamespaceToolParamSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaCustomToolParamSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolParam') })
+        const M1 = Schema.Struct({ type: Schema.Literal('custom') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -85603,7 +86233,7 @@ export type BetaNamespaceToolParam = Schema.Schema.Type<typeof BetaNamespaceTool
 export const BetaToolSchema = Schema.Union([
   (() => {
     const M0 = BetaFunctionToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85632,7 +86262,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFileSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85661,7 +86291,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85690,7 +86320,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerUsePreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerUsePreviewTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_use_preview') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85719,7 +86349,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchTool') })
+    const M1 = Schema.Struct({ type: Schema.Literals(['web_search', 'web_search_2025_08_26']) })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85748,7 +86378,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85777,7 +86407,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCodeInterpreterToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85806,7 +86436,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgrammaticToolCallingParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgrammaticToolCallingParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('programmatic_tool_calling') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85835,7 +86465,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaImageGenToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaImageGenTool') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85864,7 +86494,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85893,7 +86523,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85922,7 +86552,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85951,7 +86581,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaNamespaceToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaNamespaceToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('namespace') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -85980,7 +86610,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -86009,7 +86639,9 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchPreviewToolSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchPreviewTool') })
+    const M1 = Schema.Struct({
+      type: Schema.Literals(['web_search_preview', 'web_search_preview_2025_03_11']),
+    })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -86038,7 +86670,7 @@ export const BetaToolSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -86126,10 +86758,12 @@ export const BetaResponseFormatTextSchema = Schema.Struct({
 
 export type BetaResponseFormatText = Schema.Schema.Type<typeof BetaResponseFormatTextSchema>
 
-export const BetaResponseFormatJsonSchemaSchemaSchema = Schema.Unknown.annotate({
-  description:
-    'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
-}).annotate({ identifier: 'BetaResponseFormatJsonSchemaSchema' })
+export const BetaResponseFormatJsonSchemaSchemaSchema = Schema.Record(Schema.String, Schema.Unknown)
+  .annotate({
+    description:
+      'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
+  })
+  .annotate({ identifier: 'BetaResponseFormatJsonSchemaSchema' })
 
 export type BetaResponseFormatJsonSchemaSchema = Schema.Schema.Type<
   typeof BetaResponseFormatJsonSchemaSchemaSchema
@@ -86202,7 +86836,7 @@ export const BetaResponseConfigurationUpdateItemParamSchema = Schema.Struct({
       format: Schema.Union([
         (() => {
           const M0 = BetaResponseFormatTextSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaResponseFormatText') })
+          const M1 = Schema.Struct({ type: Schema.Literal('text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -86232,7 +86866,7 @@ export const BetaResponseConfigurationUpdateItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaTextResponseFormatJsonSchemaSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaTextResponseFormatJsonSchema') })
+          const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -86579,7 +87213,7 @@ export const BetaCodeInterpreterToolCallSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaCodeInterpreterOutputLogsSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterOutputLogs') })
+          const M1 = Schema.Struct({ type: Schema.Literal('logs') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -86609,7 +87243,7 @@ export const BetaCodeInterpreterToolCallSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaCodeInterpreterOutputImageSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterOutputImage') })
+          const M1 = Schema.Struct({ type: Schema.Literal('image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -86738,7 +87372,7 @@ export const BetaLocalShellToolCallOutputSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['call_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['call_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'The output of a local shell tool call.\n' })
   .annotate({ identifier: 'BetaLocalShellToolCallOutput' })
 
@@ -86840,7 +87474,7 @@ export const BetaFunctionShellCallItemParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaLocalEnvironmentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalEnvironmentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('local') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -86870,7 +87504,7 @@ export const BetaFunctionShellCallItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaContainerReferenceParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaContainerReferenceParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -86942,9 +87576,7 @@ export type BetaFunctionShellCallOutputExitOutcomeParam = Schema.Schema.Type<
 export const BetaFunctionShellCallOutputOutcomeParamSchema = Schema.Union([
   (() => {
     const M0 = BetaFunctionShellCallOutputTimeoutOutcomeParamSchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('BetaFunctionShellCallOutputTimeoutOutcomeParam'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('timeout') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -86973,9 +87605,7 @@ export const BetaFunctionShellCallOutputOutcomeParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallOutputExitOutcomeParamSchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('BetaFunctionShellCallOutputExitOutcomeParam'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('exit') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87171,7 +87801,7 @@ export type BetaApplyPatchUpdateFileOperationParam = Schema.Schema.Type<
 export const BetaApplyPatchOperationParamSchema = Schema.Union([
   (() => {
     const M0 = BetaApplyPatchCreateFileOperationParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchCreateFileOperationParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('create_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87200,7 +87830,7 @@ export const BetaApplyPatchOperationParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchDeleteFileOperationParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchDeleteFileOperationParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('delete_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87229,7 +87859,7 @@ export const BetaApplyPatchOperationParamSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchUpdateFileOperationParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchUpdateFileOperationParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('update_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87490,7 +88120,7 @@ export const BetaMCPApprovalResponseSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['request_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['request_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'A response to an MCP approval request.\n' })
   .annotate({ identifier: 'BetaMCPApprovalResponse' })
 
@@ -87526,7 +88156,7 @@ export type BetaHTTPError = Schema.Schema.Type<typeof BetaHTTPErrorSchema>
 export const BetaMCPToolCallErrorSchema = Schema.Union([
   (() => {
     const M0 = BetaMCPProtocolErrorSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPProtocolError') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_protocol_error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87555,7 +88185,7 @@ export const BetaMCPToolCallErrorSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolExecutionErrorSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPToolExecutionError') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_tool_execution_error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87584,7 +88214,7 @@ export const BetaMCPToolCallErrorSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaHTTPErrorSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaHTTPError') })
+    const M1 = Schema.Struct({ type: Schema.Literal('http_error') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87677,7 +88307,7 @@ export type BetaMCPToolCall = Schema.Schema.Type<typeof BetaMCPToolCallSchema>
 export const BetaFunctionAndCustomToolCallOutputSchema = Schema.Union([
   (() => {
     const M0 = BetaInputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87706,7 +88336,7 @@ export const BetaFunctionAndCustomToolCallOutputSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaInputImageContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87735,7 +88365,7 @@ export const BetaFunctionAndCustomToolCallOutputSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaInputFileContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaInputFileContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87898,7 +88528,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87927,7 +88557,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87956,7 +88586,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -87985,7 +88615,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88014,7 +88644,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88043,7 +88673,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88072,7 +88702,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAgentMessageItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAgentMessageItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('agent_message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88101,7 +88731,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88130,7 +88760,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88159,7 +88789,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88188,7 +88818,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88217,7 +88847,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAdditionalToolsItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAdditionalToolsItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88246,7 +88876,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaResponseConfigurationUpdateItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaResponseConfigurationUpdateItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('configuration_update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88275,7 +88905,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88304,7 +88934,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCompactionSummaryItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCompactionSummaryItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88333,7 +88963,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88362,7 +88992,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88391,7 +89021,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88420,7 +89050,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88449,7 +89079,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88478,7 +89108,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88507,7 +89137,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCallItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88536,7 +89166,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCallOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88565,7 +89195,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88594,7 +89224,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88623,7 +89253,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalResponseSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalResponse') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88652,7 +89282,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88681,7 +89311,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88710,7 +89340,7 @@ export const BetaItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88872,7 +89502,7 @@ export type BetaProgramOutputItemParam = Schema.Schema.Type<typeof BetaProgramOu
 export const BetaInputItemSchema = Schema.Union([
   (() => {
     const M0 = BetaEasyInputMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaEasyInputMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88933,7 +89563,7 @@ export const BetaInputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCompactionTriggerItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCompactionTriggerItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction_trigger') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -88991,7 +89621,7 @@ export const BetaInputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -89020,7 +89650,7 @@ export const BetaInputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramOutputItemParamSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramOutputItemParam') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -89069,7 +89699,7 @@ export type BetaResponseFormatJsonObject = Schema.Schema.Type<
 export const BetaTextResponseFormatConfigurationSchema = Schema.Union([
   (() => {
     const M0 = BetaResponseFormatTextSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaResponseFormatText') })
+    const M1 = Schema.Struct({ type: Schema.Literal('text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -89098,7 +89728,7 @@ export const BetaTextResponseFormatConfigurationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaTextResponseFormatJsonSchemaSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaTextResponseFormatJsonSchema') })
+    const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -89127,7 +89757,7 @@ export const BetaTextResponseFormatConfigurationSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaResponseFormatJsonObjectSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaResponseFormatJsonObject') })
+    const M1 = Schema.Struct({ type: Schema.Literal('json_object') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -89295,7 +89925,7 @@ export const BetaToolChoiceAllowedSchema = Schema.Struct({
       'Constrains the tools available to the model to a pre-defined set.\n\n`auto` allows the model to pick from among the allowed tools and generate a\nmessage.\n\n`required` requires the model to call one or more of the allowed tools.\n',
   }),
   tools: Schema.Array(
-    Schema.Unknown.annotate({
+    Schema.Record(Schema.String, Schema.Unknown).annotate({
       description: 'A tool definition that the model should be allowed to call.\n',
     }),
   ).annotate({
@@ -89950,7 +90580,7 @@ export const BetaInputMessageResourceSchema = (() => {
       id: Schema.String.annotate({ description: 'The unique ID of the message input.\n' }),
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -90041,7 +90671,7 @@ export const BetaComputerToolCallOutputResourceSchema = (() => {
       ),
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['id'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['id'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -90302,7 +90932,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaInputTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90331,7 +90961,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaOutputTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaOutputTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90360,7 +90990,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90389,7 +91019,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaSummaryTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaSummaryTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('summary_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90418,7 +91048,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaReasoningTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('reasoning_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90447,7 +91077,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaRefusalContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaRefusalContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90476,7 +91106,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaInputImageContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90505,7 +91135,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaComputerScreenshotContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerScreenshotContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('computer_screenshot') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90534,7 +91164,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaInputFileContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputFileContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90563,7 +91193,7 @@ export const BetaAgentMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaEncryptedContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaEncryptedContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('encrypted_content') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -90764,7 +91394,7 @@ export const BetaResponseConfigurationUpdateSchema = Schema.Struct({
       format: Schema.Union([
         (() => {
           const M0 = BetaResponseFormatTextSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaResponseFormatText') })
+          const M1 = Schema.Struct({ type: Schema.Literal('text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -90794,7 +91424,7 @@ export const BetaResponseConfigurationUpdateSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaTextResponseFormatJsonSchemaSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaTextResponseFormatJsonSchema') })
+          const M1 = Schema.Struct({ type: Schema.Literal('json_schema') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -90991,7 +91621,7 @@ export const BetaFunctionShellCallSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaLocalEnvironmentResourceSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalEnvironmentResource') })
+        const M1 = Schema.Struct({ type: Schema.Literal('local') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -91020,7 +91650,7 @@ export const BetaFunctionShellCallSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaContainerReferenceResourceSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaContainerReferenceResource') })
+        const M1 = Schema.Struct({ type: Schema.Literal('container_reference') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -91106,9 +91736,7 @@ export const BetaFunctionShellCallOutputContentSchema = Schema.Struct({
   outcome: Schema.Union([
     (() => {
       const M0 = BetaFunctionShellCallOutputTimeoutOutcomeSchema
-      const M1 = Schema.Struct({
-        type: Schema.Literal('BetaFunctionShellCallOutputTimeoutOutcome'),
-      })
+      const M1 = Schema.Struct({ type: Schema.Literal('timeout') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -91137,7 +91765,7 @@ export const BetaFunctionShellCallOutputContentSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = BetaFunctionShellCallOutputExitOutcomeSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCallOutputExitOutcome') })
+      const M1 = Schema.Struct({ type: Schema.Literal('exit') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -91308,7 +91936,7 @@ export const BetaApplyPatchToolCallSchema = Schema.Struct({
   operation: Schema.Union([
     (() => {
       const M0 = BetaApplyPatchCreateFileOperationSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchCreateFileOperation') })
+      const M1 = Schema.Struct({ type: Schema.Literal('create_file') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -91337,7 +91965,7 @@ export const BetaApplyPatchToolCallSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = BetaApplyPatchDeleteFileOperationSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchDeleteFileOperation') })
+      const M1 = Schema.Struct({ type: Schema.Literal('delete_file') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -91366,7 +91994,7 @@ export const BetaApplyPatchToolCallSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = BetaApplyPatchUpdateFileOperationSchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchUpdateFileOperation') })
+      const M1 = Schema.Struct({ type: Schema.Literal('update_file') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -91487,7 +92115,7 @@ export const BetaMCPApprovalResponseResourceSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['request_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['request_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'A response to an MCP approval request.\n' })
   .annotate({ identifier: 'BetaMCPApprovalResponseResource' })
 
@@ -91617,7 +92245,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaOutputMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaOutputMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91646,7 +92274,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91675,7 +92303,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91733,7 +92361,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91820,7 +92448,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAgentMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAgentMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('agent_message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91849,7 +92477,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91878,7 +92506,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91907,7 +92535,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91936,7 +92564,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91965,7 +92593,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -91994,7 +92622,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaResponseConfigurationUpdateSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaResponseConfigurationUpdate') })
+    const M1 = Schema.Struct({ type: Schema.Literal('configuration_update') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92023,7 +92651,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92052,7 +92680,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgram') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92081,7 +92709,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92110,7 +92738,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92139,7 +92767,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92168,7 +92796,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92197,7 +92825,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92226,7 +92854,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92255,7 +92883,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92284,7 +92912,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92313,7 +92941,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92342,7 +92970,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92371,7 +92999,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92400,7 +93028,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92429,7 +93057,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92458,7 +93086,7 @@ export const BetaItemResourceSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92616,7 +93244,7 @@ export const BetaMessageSchema = Schema.Struct({
     Schema.Union([
       (() => {
         const M0 = BetaInputTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92645,7 +93273,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaOutputTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaOutputTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92674,7 +93302,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92703,7 +93331,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaSummaryTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaSummaryTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('summary_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92732,7 +93360,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaReasoningTextContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningTextContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('reasoning_text') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92761,7 +93389,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaRefusalContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaRefusalContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92790,7 +93418,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaInputImageContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92819,7 +93447,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaComputerScreenshotContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerScreenshotContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('computer_screenshot') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92848,7 +93476,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaInputFileContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaInputFileContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92877,7 +93505,7 @@ export const BetaMessageSchema = Schema.Struct({
       })(),
       (() => {
         const M0 = BetaEncryptedContentSchema
-        const M1 = Schema.Struct({ type: Schema.Literal('BetaEncryptedContent') })
+        const M1 = Schema.Struct({ type: Schema.Literal('encrypted_content') })
         const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
           Schema.is(M0)(input) && Schema.is(M1)(input)
         return Schema.Unknown.pipe(
@@ -92924,7 +93552,7 @@ export type BetaMessage = Schema.Schema.Type<typeof BetaMessageSchema>
 export const BetaItemFieldSchema = Schema.Union([
   (() => {
     const M0 = BetaMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92953,7 +93581,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgram') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -92982,7 +93610,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93011,7 +93639,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93040,7 +93668,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93069,7 +93697,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93098,7 +93726,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93127,7 +93755,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93156,7 +93784,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93185,7 +93813,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAgentMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAgentMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('agent_message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93214,7 +93842,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93243,7 +93871,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93272,7 +93900,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93301,7 +93929,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93330,7 +93958,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93388,7 +94016,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93417,7 +94045,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93446,7 +94074,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93475,7 +94103,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallSchema.annotate({ jsonSchemaDeprecated: true })
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93504,7 +94132,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallOutputSchema.annotate({ jsonSchemaDeprecated: true })
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93533,7 +94161,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93562,7 +94190,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93591,7 +94219,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93620,7 +94248,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93649,7 +94277,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93678,7 +94306,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93707,7 +94335,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93736,7 +94364,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93765,7 +94393,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -93794,7 +94422,7 @@ export const BetaItemFieldSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94287,7 +94915,7 @@ export type BetaReasoningInputTransformation = Schema.Schema.Type<
 export const BetaOutputItemSchema = Schema.Union([
   (() => {
     const M0 = BetaOutputMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaOutputMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94316,7 +94944,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFileSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFileSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('file_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94345,7 +94973,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('function_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94403,7 +95031,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAgentMessageSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAgentMessage') })
+    const M1 = Schema.Struct({ type: Schema.Literal('agent_message') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94432,7 +95060,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94461,7 +95089,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMultiAgentCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMultiAgentCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('multi_agent_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94490,7 +95118,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaWebSearchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaWebSearchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('web_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94519,7 +95147,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaComputerToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaComputerToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('computer_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94577,7 +95205,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaReasoningItemSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningItem') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94606,7 +95234,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgram') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94635,7 +95263,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaProgramOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaProgramOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('program_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94664,7 +95292,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94693,7 +95321,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaToolSearchOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaToolSearchOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('tool_search_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94722,7 +95350,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaAdditionalToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaAdditionalTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('additional_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94751,7 +95379,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCompactionBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCompactionBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('compaction') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94780,7 +95408,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaImageGenToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaImageGenToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('image_generation_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94809,7 +95437,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCodeInterpreterToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCodeInterpreterToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('code_interpreter_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94838,7 +95466,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94867,7 +95495,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaLocalShellToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaLocalShellToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('local_shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94896,7 +95524,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94925,7 +95553,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaFunctionShellCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaFunctionShellCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('shell_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94954,7 +95582,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -94983,7 +95611,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaApplyPatchToolCallOutputSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaApplyPatchToolCallOutput') })
+    const M1 = Schema.Struct({ type: Schema.Literal('apply_patch_call_output') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95012,7 +95640,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95041,7 +95669,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPListToolsSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPListTools') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_list_tools') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95070,7 +95698,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalRequestSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalRequest') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_request') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95099,7 +95727,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaMCPApprovalResponseResourceSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaMCPApprovalResponseResource') })
+    const M1 = Schema.Struct({ type: Schema.Literal('mcp_approval_response') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95128,7 +95756,7 @@ export const BetaOutputItemSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaCustomToolCallSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaCustomToolCall') })
+    const M1 = Schema.Struct({ type: Schema.Literal('custom_tool_call') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95364,7 +95992,7 @@ export type BetaPromptCacheUnavailableDiagnosticsBody = Schema.Schema.Type<
 export const BetaPromptCacheDiagnosticsSchema = Schema.Union([
   (() => {
     const M0 = BetaPromptCacheMissDiagnosticsBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaPromptCacheMissDiagnosticsBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('cache_miss') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95393,7 +96021,7 @@ export const BetaPromptCacheDiagnosticsSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaPromptCacheHitDiagnosticsBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaPromptCacheHitDiagnosticsBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('cache_hit') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95422,9 +96050,7 @@ export const BetaPromptCacheDiagnosticsSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodySchema
-    const M1 = Schema.Struct({
-      type: Schema.Literal('BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody'),
-    })
+    const M1 = Schema.Struct({ type: Schema.Literal('comparison_response_not_found') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95453,7 +96079,7 @@ export const BetaPromptCacheDiagnosticsSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaPromptCacheUnavailableDiagnosticsBodySchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaPromptCacheUnavailableDiagnosticsBody') })
+    const M1 = Schema.Struct({ type: Schema.Literal('unavailable') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -95542,7 +96168,7 @@ export const BetaModerationSchema = Schema.Struct({
   input: Schema.Union([
     (() => {
       const M0 = BetaModerationResultBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaModerationResultBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('moderation_result') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -95571,7 +96197,7 @@ export const BetaModerationSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = BetaModerationErrorBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaModerationErrorBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -95602,7 +96228,7 @@ export const BetaModerationSchema = Schema.Struct({
   output: Schema.Union([
     (() => {
       const M0 = BetaModerationResultBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaModerationResultBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('moderation_result') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -95631,7 +96257,7 @@ export const BetaModerationSchema = Schema.Struct({
     })(),
     (() => {
       const M0 = BetaModerationErrorBodySchema
-      const M1 = Schema.Struct({ type: Schema.Literal('BetaModerationErrorBody') })
+      const M1 = Schema.Struct({ type: Schema.Literal('error') })
       const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
         Schema.is(M0)(input) && Schema.is(M1)(input)
       return Schema.Unknown.pipe(
@@ -95811,8 +96437,8 @@ export const BetaResponseSchema = (() => {
     [Schema.Record(Schema.String, Schema.Unknown)],
   ).check(
     Schema.makeFilter((input) =>
-      ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-        (key) => key in input,
+      ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+        Object.hasOwn(input, key),
       ),
     ),
   )
@@ -97085,7 +97711,7 @@ export type BetaResponseCreatedEvent = Schema.Schema.Type<typeof BetaResponseCre
 export const BetaOutputContentSchema = Schema.Union([
   (() => {
     const M0 = BetaOutputTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaOutputTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('output_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -97114,7 +97740,7 @@ export const BetaOutputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaRefusalContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaRefusalContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('refusal') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -97143,7 +97769,7 @@ export const BetaOutputContentSchema = Schema.Union([
   })(),
   (() => {
     const M0 = BetaReasoningTextContentSchema
-    const M1 = Schema.Struct({ type: Schema.Literal('BetaReasoningTextContent') })
+    const M1 = Schema.Struct({ type: Schema.Literal('reasoning_text') })
     const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
       Schema.is(M0)(input) && Schema.is(M1)(input)
     return Schema.Unknown.pipe(
@@ -97440,7 +98066,7 @@ export const BetaResponseAudioTranscriptDoneEventSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['response_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['response_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'Emitted when the full audio transcript is completed.' })
   .annotate({ identifier: 'BetaResponseAudioTranscriptDoneEvent' })
 
@@ -97467,7 +98093,7 @@ export const BetaResponseAudioTranscriptDeltaEventSchema = Schema.StructWithRest
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['response_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['response_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'Emitted when there is a partial transcript of audio.' })
   .annotate({ identifier: 'BetaResponseAudioTranscriptDeltaEvent' })
 
@@ -97491,7 +98117,7 @@ export const BetaResponseAudioDoneEventSchema = Schema.StructWithRest(
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['response_id'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['response_id'].every((key) => Object.hasOwn(input, key))))
   .annotate({ description: 'Emitted when the audio response is complete.' })
   .annotate({ identifier: 'BetaResponseAudioDoneEvent' })
 
@@ -97668,7 +98294,7 @@ export const BetaUserMessageItemParamSchema = Schema.Struct({
       Schema.Union([
         (() => {
           const M0 = BetaInputTextContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInputTextContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_text') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -97698,7 +98324,7 @@ export const BetaUserMessageItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaInputImageContentParamAutoParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInputImageContentParamAutoParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_image') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(
@@ -97728,7 +98354,7 @@ export const BetaUserMessageItemParamSchema = Schema.Struct({
         })(),
         (() => {
           const M0 = BetaInputFileContentParamSchema
-          const M1 = Schema.Struct({ type: Schema.Literal('BetaInputFileContentParam') })
+          const M1 = Schema.Struct({ type: Schema.Literal('input_file') })
           const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
             Schema.is(M0)(input) && Schema.is(M1)(input)
           return Schema.Unknown.pipe(

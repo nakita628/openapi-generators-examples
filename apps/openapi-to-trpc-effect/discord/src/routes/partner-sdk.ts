@@ -16,14 +16,26 @@ export const partnerSdkRouter = t.router({
           user_id_1: SnowflakeTypeSchema,
           user_id_2: SnowflakeTypeSchema,
           message_id: SnowflakeTypeSchema,
-          body: Schema.Record(
-            Schema.String,
-            Schema.String.check(
-              Schema.makeFilter((input) => [...input].length <= 2000, {
-                expected: 'a string of at most 2000 characters',
-              }),
-            ),
-          ).annotate({ description: 'The moderation metadata attached to the message' }),
+          body: Schema.StructWithRest(Schema.Struct({}), [
+            Schema.Record(Schema.String, Schema.Unknown),
+          ])
+            .check(
+              Schema.makeFilter((input) => Object.keys(input).length <= 5),
+              Schema.makeFilter((input) =>
+                Object.values(input).every((value) =>
+                  Schema.is(
+                    Schema.toEncoded(
+                      Schema.String.check(
+                        Schema.makeFilter((input) => [...input].length <= 2000, {
+                          expected: 'a string of at most 2000 characters',
+                        }),
+                      ),
+                    ),
+                  )(value),
+                ),
+              ),
+            )
+            .annotate({ description: 'The moderation metadata attached to the message' }),
         }),
       ),
     )

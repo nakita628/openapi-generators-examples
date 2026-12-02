@@ -904,7 +904,7 @@ export const meHandler = new Hono()
             })
             .exactOptional(),
           offset: z
-            .any()
+            .looseObject({})
             .meta({
               description:
                 'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',

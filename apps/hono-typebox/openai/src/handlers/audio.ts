@@ -71,6 +71,8 @@ export const audioHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.String({
+                  description:
+                    'The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.\n',
                   pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                   default: '0',
                 }),
@@ -99,6 +101,8 @@ export const audioHandler = new Hono()
               Type.Optional(
                 Codec(
                   Type.String({
+                    description:
+                      'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
                     pattern:
                       '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
                     default: 'false',
@@ -130,7 +134,12 @@ export const audioHandler = new Hono()
                       prefix_padding_ms: Type.Optional(
                         Codec(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '300' }),
+                            Type.String({
+                              description:
+                                'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                              pattern: '^-?(?:0|[1-9]\\d*)$',
+                              default: '300',
+                            }),
                             (value) => Number.isSafeInteger(Number(value)),
                             () => 'must be a safe integer',
                           ),
@@ -141,7 +150,12 @@ export const audioHandler = new Hono()
                       silence_duration_ms: Type.Optional(
                         Codec(
                           Type.Refine(
-                            Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '200' }),
+                            Type.String({
+                              description:
+                                'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                              pattern: '^-?(?:0|[1-9]\\d*)$',
+                              default: '200',
+                            }),
                             (value) => Number.isSafeInteger(Number(value)),
                             () => 'must be a safe integer',
                           ),
@@ -153,6 +167,8 @@ export const audioHandler = new Hono()
                         Codec(
                           Type.Refine(
                             Type.String({
+                              description:
+                                'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
                               pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                               default: '0.5',
                             }),
@@ -236,6 +252,8 @@ export const audioHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.String({
+                  description:
+                    'The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.\n',
                   pattern: '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
                   default: '0',
                 }),

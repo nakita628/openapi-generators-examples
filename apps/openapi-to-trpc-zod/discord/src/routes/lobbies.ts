@@ -30,8 +30,22 @@ export const lobbiesRouter = t.router({
     .input(
       z.object({
         idle_timeout_seconds: z.int32().min(5).max(604800).nullable().exactOptional(),
-        lobby_metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
-        member_metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        lobby_metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
+        member_metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         secret: z.string().max(250),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         name: z.string().min(1).max(100).nullable().exactOptional(),
@@ -46,7 +60,14 @@ export const lobbiesRouter = t.router({
       z.object({
         idle_timeout_seconds: z.int32().min(5).max(604800).nullable().exactOptional(),
         members: z.array(LobbyMemberRequestSchema).max(25).nullable().exactOptional(),
-        metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         override_event_webhooks_url: z.url().max(512).nullable().exactOptional(),
         name: z.string().min(1).max(100).nullable().exactOptional(),
@@ -72,7 +93,14 @@ export const lobbiesRouter = t.router({
       z.object({
         lobby_id: SnowflakeTypeSchema,
         idle_timeout_seconds: z.int32().min(5).max(604800).nullable().exactOptional(),
-        metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         members: z.array(LobbyMemberRequestSchema).max(25).nullable().exactOptional(),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         override_event_webhooks_url: z.url().max(512).nullable().exactOptional(),
@@ -121,7 +149,14 @@ export const lobbiesRouter = t.router({
       z.object({
         lobby_id: SnowflakeTypeSchema,
         user_id: SnowflakeTypeSchema,
-        metadata: z.record(z.string(), z.string().max(1024)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 25)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(1024).safeParse(value).success),
+          )
+          .nullable()
+          .exactOptional(),
         flags: z.xor([z.null(), z.literal(1)]).exactOptional(),
         additional_name: z.string().min(1).max(80).nullable().exactOptional(),
       }),
@@ -201,7 +236,11 @@ export const lobbiesRouter = t.router({
         lobby_id: SnowflakeTypeSchema,
         message_id: SnowflakeTypeSchema,
         body: z
-          .record(z.string(), z.string().max(2000))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 5)
+          .refine((val) =>
+            Object.values(val).every((value) => z.string().max(2000).safeParse(value).success),
+          )
           .meta({ description: 'The moderation metadata attached to the message' }),
       }),
     )

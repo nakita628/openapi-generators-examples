@@ -779,14 +779,14 @@ export const PlaylistTrackObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('Information about the track or episode.'),
     ),
     track: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description(
@@ -803,7 +803,7 @@ export const QueueObjectSchema = v.partial(
   v.object({
     currently_playing: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -811,7 +811,7 @@ export const QueueObjectSchema = v.partial(
     queue: v.pipe(
       v.array(
         v.union([
-          v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+          v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
           v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
         ]),
       ),
@@ -933,7 +933,7 @@ export const CurrentlyPlayingContextObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -1818,7 +1818,7 @@ export const PagingObjectSchema = v.pipe(
       v.metadata({ examples: [4] }),
     ),
   }),
-  v.check((input) => ['items'].every((key) => key in input)),
+  v.check((input) => ['items'].every((key) => Object.hasOwn(input, key))),
 )
 
 export type PagingObject = v.InferOutput<typeof PagingObjectSchema>
@@ -2637,7 +2637,7 @@ export const CurrentlyPlayingObjectSchema = v.partial(
     ),
     item: v.pipe(
       v.union([
-        v.intersect([TrackObjectSchema, v.object({ type: v.literal('TrackObject') })]),
+        v.intersect([TrackObjectSchema, v.object({ type: v.literal('track') })]),
         v.intersect([EpisodeObjectSchema, v.object({ type: v.literal('EpisodeObject') })]),
       ]),
       v.description('The currently playing track or episode. Can be `null`.'),
@@ -2711,6 +2711,14 @@ export const QueryLimitParamsSchema = v.pipe(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({
+        type: 'integer',
+        minimum: 1,
+        maximum: 50,
+        description:
+          'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+        examples: [10],
+      }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -2720,13 +2728,19 @@ export const QueryLimitParamsSchema = v.pipe(
     '20',
   ),
   v.description('The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n'),
-  v.metadata({ examples: [10] }),
+  v.metadata({ examples: [10], default: 20 }),
 )
 export const QueryOffsetParamsSchema = v.pipe(
   v.optional(
     v.pipe(
       v.string(),
       v.regex(/^-?(?:0|[1-9]\d*)$/),
+      v.metadata({
+        type: 'integer',
+        description:
+          'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+        examples: [5],
+      }),
       v.transform((input) => Number(input)),
       v.number(),
       v.safeInteger(),
@@ -2736,7 +2750,7 @@ export const QueryOffsetParamsSchema = v.pipe(
   v.description(
     'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
   ),
-  v.metadata({ examples: [5] }),
+  v.metadata({ examples: [5], default: 0 }),
 )
 export const QueryAdditionalTypesParamsSchema = v.pipe(
   v.string(),
@@ -3232,6 +3246,14 @@ export const getAlbumsIdTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3243,13 +3265,19 @@ export const getAlbumsIdTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3259,7 +3287,7 @@ export const getAlbumsIdTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSimplifiedTrackObjectSchema,
@@ -3327,6 +3355,14 @@ export const getArtistsIdAlbumsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 10,
+            description:
+              'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3338,13 +3374,19 @@ export const getArtistsIdAlbumsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 5. Minimum: 1. Maximum: 10.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 5 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3354,7 +3396,7 @@ export const getArtistsIdAlbumsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingArtistDiscographyAlbumObjectSchema,
@@ -3468,6 +3510,14 @@ export const getShowsIdEpisodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3479,13 +3529,19 @@ export const getShowsIdEpisodesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3495,7 +3551,7 @@ export const getShowsIdEpisodesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSimplifiedEpisodeObjectSchema,
@@ -3620,6 +3676,14 @@ export const getAudiobooksIdChaptersHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3631,13 +3695,19 @@ export const getAudiobooksIdChaptersHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3647,7 +3717,7 @@ export const getAudiobooksIdChaptersHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSimplifiedChapterObjectSchema,
@@ -3660,6 +3730,14 @@ export const getMeAudiobooksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3671,13 +3749,19 @@ export const getMeAudiobooksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3687,7 +3771,7 @@ export const getMeAudiobooksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedAudiobookObjectSchema,
@@ -3745,6 +3829,14 @@ export const getMePlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3756,13 +3848,19 @@ export const getMePlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3772,7 +3870,7 @@ export const getMePlaylistsHandler = defineHandler({
       v.description(
         "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingPlaylistObjectSchema,
@@ -3871,6 +3969,14 @@ export const getMeAlbumsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3882,13 +3988,19 @@ export const getMeAlbumsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -3898,7 +4010,7 @@ export const getMeAlbumsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     market: v.optional(
       v.pipe(
@@ -3992,6 +4104,14 @@ export const getMeTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4003,13 +4123,19 @@ export const getMeTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4019,7 +4145,7 @@ export const getMeTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedTrackObjectSchema,
@@ -4119,6 +4245,14 @@ export const getMeEpisodesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4130,13 +4264,19 @@ export const getMeEpisodesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4146,7 +4286,7 @@ export const getMeEpisodesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedEpisodeObjectSchema,
@@ -4216,6 +4356,14 @@ export const getMeShowsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4227,13 +4375,19 @@ export const getMeShowsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4243,7 +4397,7 @@ export const getMeShowsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingSavedShowObjectSchema,
@@ -4334,6 +4488,14 @@ export const getMeFollowingHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4345,7 +4507,7 @@ export const getMeFollowingHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
   }),
   response: v.object({ artists: CursorPagingSimplifiedArtistObjectSchema }),
@@ -4523,7 +4685,7 @@ export const putMePlayerPlayHandler = defineHandler({
           ),
         ),
         offset: v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description(
             'Optional. Indicates from where in the context playback should start. Only available when context_uri corresponds to an album or playlist object\n"position" is zero based and can’t be negative. Example: `"offset": {"position": 5}`\n"uri" is a string representing the uri of the item to start at. Example: `"offset": {"uri": "spotify:track:1301WleyT98MSxVHPZCA6M"}`\n',
           ),
@@ -4596,6 +4758,12 @@ export const putMePlayerSeekHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({
+          type: 'integer',
+          description:
+            'The position in milliseconds to seek to. Must be a\npositive number. Passing in a position that is greater than the length of\nthe track will cause the player to start playing the next song.\n',
+          examples: [25000],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -4644,6 +4812,11 @@ export const putMePlayerVolumeHandler = defineHandler({
       v.pipe(
         v.string(),
         v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({
+          type: 'integer',
+          description: 'The volume to set. Must be a value from 0 to 100 inclusive.\n',
+          examples: [50],
+        }),
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
@@ -4668,8 +4841,18 @@ export const putMePlayerShuffleHandler = defineHandler({
     state: v.pipe(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({
+          title: 'State',
+          description:
+            "**true** : Shuffle user's playback.<br/>\n**false** : Do not shuffle user's playback.\n",
+          type: 'boolean',
+          examples: [true],
+        }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       v.description(
         "**true** : Shuffle user's playback.<br/>\n**false** : Do not shuffle user's playback.\n",
@@ -4695,6 +4878,14 @@ export const getMePlayerRecentlyPlayedHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4706,13 +4897,19 @@ export const getMePlayerRecentlyPlayedHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     after: v.optional(
       v.pipe(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'A Unix timestamp in milliseconds. Returns all items\nafter (but not including) this cursor position. If `after` is specified, `before`\nmust not be specified.\n',
+            examples: [1484811043508],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4728,6 +4925,11 @@ export const getMePlayerRecentlyPlayedHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'A Unix timestamp in milliseconds. Returns all items\nbefore (but not including) this cursor position. If `before` is specified,\n`after` must not be specified.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4778,6 +4980,14 @@ export const getMeTopArtistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4789,13 +4999,19 @@ export const getMeTopArtistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4805,7 +5021,7 @@ export const getMeTopArtistsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingArtistObjectSchema,
@@ -4825,6 +5041,14 @@ export const getMeTopTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4836,13 +5060,19 @@ export const getMeTopTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4852,7 +5082,7 @@ export const getMeTopTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingTrackObjectSchema,
@@ -4966,6 +5196,16 @@ export const getSearchHandler = defineHandler({
     type: v.pipe(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          title: 'Item type',
+          description:
+            'A comma-separated list of item types to search across. Search results include hits\nfrom all the specified item types. For example: `q=abacab&type=album,track` returns\nboth albums and tracks matching "abacab".\n',
+          items: {
+            type: 'string',
+            enum: ['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook'],
+          },
+          type: 'array',
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.picklist(['album', 'artist', 'playlist', 'track', 'show', 'episode', 'audiobook']),
@@ -4989,6 +5229,13 @@ export const getSearchHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 10,
+            description: 'The maximum number of results to return in each item type.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -4998,13 +5245,21 @@ export const getSearchHandler = defineHandler({
         '5',
       ),
       v.description('The maximum number of results to return in each item type.\n'),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 5 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 1000,
+            description:
+              'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5016,7 +5271,7 @@ export const getSearchHandler = defineHandler({
       v.description(
         'The index of the first result to return. Use\nwith limit to get the next page of search results.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     include_external: v.optional(
       v.pipe(
@@ -5160,6 +5415,14 @@ export const getPlaylistsPlaylistIdTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 100,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 100.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5171,13 +5434,19 @@ export const getPlaylistsPlaylistIdTracksHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 100.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5187,7 +5456,7 @@ export const getPlaylistsPlaylistIdTracksHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     additional_types: v.optional(
       v.pipe(
@@ -5270,6 +5539,12 @@ export const postPlaylistsPlaylistIdTracksHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The position to insert the items, a zero-based index. For example, to insert the items in the first position: `position=0`; to insert the items in the third position: `position=2`. If omitted, the items will be appended to the playlist. Items are added in the order they are listed in the query string or request body.\n',
+            examples: [0],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5376,6 +5651,14 @@ export const getPlaylistsPlaylistIdItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5387,13 +5670,19 @@ export const getPlaylistsPlaylistIdItemsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5403,7 +5692,7 @@ export const getPlaylistsPlaylistIdItemsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
     additional_types: v.optional(
       v.pipe(
@@ -5486,6 +5775,12 @@ export const postPlaylistsPlaylistIdItemsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The position to insert the items, a zero-based index. For example, to insert the items in the first position: `position=0`; to insert the items in the third position: `position=2`. If omitted, the items will be appended to the playlist. Items are added in the order they are listed in the query string or request body.\n',
+            examples: [0],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5673,6 +5968,14 @@ export const getUsersUserIdPlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5684,13 +5987,19 @@ export const getUsersUserIdPlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5700,7 +6009,7 @@ export const getUsersUserIdPlaylistsHandler = defineHandler({
       v.description(
         'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingPlaylistObjectSchema,
@@ -5772,6 +6081,14 @@ export const getBrowseFeaturedPlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5783,13 +6100,19 @@ export const getBrowseFeaturedPlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5799,7 +6122,7 @@ export const getBrowseFeaturedPlaylistsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingFeaturedPlaylistObjectSchema,
@@ -5821,6 +6144,14 @@ export const getBrowseCategoriesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5832,13 +6163,19 @@ export const getBrowseCategoriesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5848,7 +6185,7 @@ export const getBrowseCategoriesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: v.object({
@@ -5899,6 +6236,14 @@ export const getBrowseCategoriesCategoryIdPlaylistsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5910,13 +6255,19 @@ export const getBrowseCategoriesCategoryIdPlaylistsHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5926,7 +6277,7 @@ export const getBrowseCategoriesCategoryIdPlaylistsHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: PagingFeaturedPlaylistObjectSchema,
@@ -5939,6 +6290,14 @@ export const getBrowseNewReleasesHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 50,
+            description:
+              'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5950,13 +6309,19 @@ export const getBrowseNewReleasesHandler = defineHandler({
       v.description(
         'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     offset: v.pipe(
       v.optional(
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+            examples: [5],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -5966,7 +6331,7 @@ export const getBrowseNewReleasesHandler = defineHandler({
       v.description(
         'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
       ),
-      v.metadata({ examples: [5] }),
+      v.metadata({ examples: [5], default: 0 }),
     ),
   }),
   response: v.object({ albums: PagingSimplifiedAlbumObjectSchema }),
@@ -6020,6 +6385,14 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 1,
+            maximum: 100,
+            description:
+              'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
+            examples: [10],
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6031,7 +6404,7 @@ export const getRecommendationsHandler = defineHandler({
       v.description(
         'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
       ),
-      v.metadata({ examples: [10] }),
+      v.metadata({ examples: [10], default: 20 }),
     ),
     market: v.optional(
       v.pipe(
@@ -6074,6 +6447,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6090,6 +6470,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6106,6 +6493,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6122,6 +6516,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6138,6 +6539,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6154,6 +6562,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6170,6 +6585,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6184,6 +6604,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6198,6 +6623,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', description: 'Target duration of the track (ms)' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6210,6 +6636,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6226,6 +6659,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6242,6 +6682,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6258,6 +6705,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6274,6 +6728,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6290,6 +6751,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6306,6 +6774,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 11,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6322,6 +6797,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 11,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6338,6 +6820,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 11,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6354,6 +6843,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6370,6 +6866,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6386,6 +6889,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6402,6 +6912,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6416,6 +6931,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6430,6 +6950,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6444,6 +6969,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6460,6 +6992,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6476,6 +7015,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6492,6 +7038,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 100,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6508,6 +7061,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 100,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6524,6 +7084,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            minimum: 0,
+            maximum: 100,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6540,6 +7107,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6556,6 +7130,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6572,6 +7153,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6588,6 +7176,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6602,6 +7195,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6616,6 +7214,7 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({ type: 'number', description: 'Target tempo (BPM)' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6628,6 +7227,12 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            maximum: 11,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6643,6 +7248,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6657,6 +7267,11 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({
+            type: 'integer',
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -6671,6 +7286,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6687,6 +7309,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -6703,6 +7332,13 @@ export const getRecommendationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+          v.metadata({
+            type: 'number',
+            minimum: 0,
+            maximum: 1,
+            description:
+              'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),

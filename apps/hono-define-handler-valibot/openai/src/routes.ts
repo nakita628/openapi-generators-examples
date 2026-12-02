@@ -152,11 +152,11 @@ export const AssignedRoleDetailsSchema = v.pipe(
       v.description('Identifier of the actor who created the role.'),
     ),
     created_by_user_obj: v.pipe(
-      v.union([v.any(), v.null()]),
+      v.union([v.looseObject({}), v.null()]),
       v.description('User details for the actor that created the role, when available.'),
     ),
     metadata: v.pipe(
-      v.union([v.any(), v.null()]),
+      v.union([v.looseObject({}), v.null()]),
       v.description('Arbitrary metadata stored on the role.'),
     ),
     assignment_sources: v.pipe(
@@ -235,7 +235,7 @@ export const AssistantToolsFileSearchSchema = v.object({
 export type AssistantToolsFileSearch = v.InferOutput<typeof AssistantToolsFileSearchSchema>
 
 export const FunctionParametersSchema = v.pipe(
-  v.any(),
+  v.looseObject({}),
   v.description(
     'The parameters the functions accepts, described as a JSON Schema object. See the [guide](https://developers.openai.com/api/docs/guides/function-calling) for examples, and the [JSON Schema reference](https://json-schema.org/understanding-json-schema/) for documentation about the format.\n\nOmitting `parameters` defines a function with an empty parameter list.',
   ),
@@ -320,7 +320,7 @@ export const ResponseFormatJsonObjectSchema = v.pipe(
 export type ResponseFormatJsonObject = v.InferOutput<typeof ResponseFormatJsonObjectSchema>
 
 export const ResponseFormatJsonSchemaSchemaSchema = v.pipe(
-  v.any(),
+  v.looseObject({}),
   v.description(
     'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   ),
@@ -2603,22 +2603,10 @@ export type OciExternalStorageProviderResponse = v.InferOutput<
 >
 
 export const ProviderSchema = v.union([
-  v.intersect([
-    AwsExternalStorageProviderResponseSchema,
-    v.object({ type: v.literal('AwsExternalStorageProviderResponse') }),
-  ]),
-  v.intersect([
-    AzureExternalStorageProviderResponseSchema,
-    v.object({ type: v.literal('AzureExternalStorageProviderResponse') }),
-  ]),
-  v.intersect([
-    GcpExternalStorageProviderResponseSchema,
-    v.object({ type: v.literal('GcpExternalStorageProviderResponse') }),
-  ]),
-  v.intersect([
-    OciExternalStorageProviderResponseSchema,
-    v.object({ type: v.literal('OciExternalStorageProviderResponse') }),
-  ]),
+  v.intersect([AwsExternalStorageProviderResponseSchema, v.object({ type: v.literal('aws') })]),
+  v.intersect([AzureExternalStorageProviderResponseSchema, v.object({ type: v.literal('azure') })]),
+  v.intersect([GcpExternalStorageProviderResponseSchema, v.object({ type: v.literal('gcp') })]),
+  v.intersect([OciExternalStorageProviderResponseSchema, v.object({ type: v.literal('oci') })]),
 ])
 
 export type Provider = v.InferOutput<typeof ProviderSchema>
@@ -3992,7 +3980,7 @@ export const ChatCompletionAllowedToolsSchema = v.pipe(
     tools: v.pipe(
       v.array(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description('A tool definition that the model should be allowed to call.\n'),
         ),
       ),
@@ -4118,13 +4106,10 @@ export type ChatCompletionMessageCustomToolCall = v.InferOutput<
 export const ChatCompletionMessageToolCallsSchema = v.pipe(
   v.array(
     v.union([
-      v.intersect([
-        ChatCompletionMessageToolCallSchema,
-        v.object({ type: v.literal('ChatCompletionMessageToolCall') }),
-      ]),
+      v.intersect([ChatCompletionMessageToolCallSchema, v.object({ type: v.literal('function') })]),
       v.intersect([
         ChatCompletionMessageCustomToolCallSchema,
-        v.object({ type: v.literal('ChatCompletionMessageCustomToolCall') }),
+        v.object({ type: v.literal('custom') }),
       ]),
     ]),
   ),
@@ -4459,12 +4444,9 @@ export const ChatCompletionModerationSchema = v.pipe(
       v.union([
         v.intersect([
           ChatCompletionModerationResultsSchema,
-          v.object({ type: v.literal('ChatCompletionModerationResults') }),
+          v.object({ type: v.literal('moderation_results') }),
         ]),
-        v.intersect([
-          ChatCompletionModerationErrorSchema,
-          v.object({ type: v.literal('ChatCompletionModerationError') }),
-        ]),
+        v.intersect([ChatCompletionModerationErrorSchema, v.object({ type: v.literal('error') })]),
       ]),
       v.description('Moderation for the request input.'),
     ),
@@ -4472,12 +4454,9 @@ export const ChatCompletionModerationSchema = v.pipe(
       v.union([
         v.intersect([
           ChatCompletionModerationResultsSchema,
-          v.object({ type: v.literal('ChatCompletionModerationResults') }),
+          v.object({ type: v.literal('moderation_results') }),
         ]),
-        v.intersect([
-          ChatCompletionModerationErrorSchema,
-          v.object({ type: v.literal('ChatCompletionModerationError') }),
-        ]),
+        v.intersect([ChatCompletionModerationErrorSchema, v.object({ type: v.literal('error') })]),
       ]),
       v.description('Moderation for the generated output.'),
     ),
@@ -4797,11 +4776,11 @@ export type ChatCompletionRequestMessageContentPartRefusal = v.InferOutput<
 export const ChatCompletionRequestAssistantMessageContentPartSchema = v.union([
   v.intersect([
     ChatCompletionRequestMessageContentPartTextSchema,
-    v.object({ type: v.literal('ChatCompletionRequestMessageContentPartText') }),
+    v.object({ type: v.literal('text') }),
   ]),
   v.intersect([
     ChatCompletionRequestMessageContentPartRefusalSchema,
-    v.object({ type: v.literal('ChatCompletionRequestMessageContentPartRefusal') }),
+    v.object({ type: v.literal('refusal') }),
   ]),
 ])
 
@@ -5160,27 +5139,18 @@ export type ChatCompletionRequestToolMessage = v.InferOutput<
 export const ChatCompletionRequestMessageSchema = v.union([
   v.intersect([
     ChatCompletionRequestDeveloperMessageSchema,
-    v.object({ role: v.literal('ChatCompletionRequestDeveloperMessage') }),
+    v.object({ role: v.literal('developer') }),
   ]),
-  v.intersect([
-    ChatCompletionRequestSystemMessageSchema,
-    v.object({ role: v.literal('ChatCompletionRequestSystemMessage') }),
-  ]),
-  v.intersect([
-    ChatCompletionRequestUserMessageSchema,
-    v.object({ role: v.literal('ChatCompletionRequestUserMessage') }),
-  ]),
+  v.intersect([ChatCompletionRequestSystemMessageSchema, v.object({ role: v.literal('system') })]),
+  v.intersect([ChatCompletionRequestUserMessageSchema, v.object({ role: v.literal('user') })]),
   v.intersect([
     ChatCompletionRequestAssistantMessageSchema,
-    v.object({ role: v.literal('ChatCompletionRequestAssistantMessage') }),
+    v.object({ role: v.literal('assistant') }),
   ]),
-  v.intersect([
-    ChatCompletionRequestToolMessageSchema,
-    v.object({ role: v.literal('ChatCompletionRequestToolMessage') }),
-  ]),
+  v.intersect([ChatCompletionRequestToolMessageSchema, v.object({ role: v.literal('tool') })]),
   v.intersect([
     ChatCompletionRequestFunctionMessageSchema,
-    v.object({ role: v.literal('ChatCompletionRequestFunctionMessage') }),
+    v.object({ role: v.literal('function') }),
   ]),
 ])
 
@@ -5350,13 +5320,10 @@ export type StaticChunkingStrategyRequestParam = v.InferOutput<
 
 export const ChunkingStrategyRequestParamSchema = v.pipe(
   v.union([
-    v.intersect([
-      AutoChunkingStrategyRequestParamSchema,
-      v.object({ type: v.literal('AutoChunkingStrategyRequestParam') }),
-    ]),
+    v.intersect([AutoChunkingStrategyRequestParamSchema, v.object({ type: v.literal('auto') })]),
     v.intersect([
       StaticChunkingStrategyRequestParamSchema,
-      v.object({ type: v.literal('StaticChunkingStrategyRequestParam') }),
+      v.object({ type: v.literal('static') }),
     ]),
   ]),
   v.description(
@@ -5478,11 +5445,11 @@ export const AutoCodeInterpreterToolParamSchema = v.pipe(
         v.union([
           v.intersect([
             ContainerNetworkPolicyDisabledParamSchema,
-            v.object({ type: v.literal('ContainerNetworkPolicyDisabledParam') }),
+            v.object({ type: v.literal('disabled') }),
           ]),
           v.intersect([
             ContainerNetworkPolicyAllowlistParamSchema,
-            v.object({ type: v.literal('ContainerNetworkPolicyAllowlistParam') }),
+            v.object({ type: v.literal('allowlist') }),
           ]),
         ]),
         v.description('Network access policy for the container.'),
@@ -5586,14 +5553,8 @@ export const CodeInterpreterToolCallSchema = v.pipe(
       v.pipe(
         v.array(
           v.union([
-            v.intersect([
-              CodeInterpreterOutputLogsSchema,
-              v.object({ type: v.literal('CodeInterpreterOutputLogs') }),
-            ]),
-            v.intersect([
-              CodeInterpreterOutputImageSchema,
-              v.object({ type: v.literal('CodeInterpreterOutputImage') }),
-            ]),
+            v.intersect([CodeInterpreterOutputLogsSchema, v.object({ type: v.literal('logs') })]),
+            v.intersect([CodeInterpreterOutputImageSchema, v.object({ type: v.literal('image') })]),
           ]),
         ),
         v.description(
@@ -5656,10 +5617,13 @@ export const CompoundFilterSchema: v.GenericSchema<CompoundFilterType> = v.pipe(
     filters: v.pipe(
       v.array(
         v.union([
-          v.intersect([ComparisonFilterSchema, v.object({ type: v.literal('ComparisonFilter') })]),
+          v.intersect([
+            ComparisonFilterSchema,
+            v.object({ type: v.picklist(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']) }),
+          ]),
           v.intersect([
             v.lazy(() => CompoundFilterSchema),
-            v.object({ type: v.literal('CompoundFilter') }),
+            v.object({ type: v.picklist(['and', 'or']) }),
           ]),
         ]),
       ),
@@ -5897,15 +5861,15 @@ export const WaitParamSchema = v.pipe(
 export type WaitParam = v.InferOutput<typeof WaitParamSchema>
 
 export const ComputerActionSchema = v.union([
-  v.intersect([ClickParamSchema, v.object({ type: v.literal('ClickParam') })]),
-  v.intersect([DoubleClickActionSchema, v.object({ type: v.literal('DoubleClickAction') })]),
-  v.intersect([DragParamSchema, v.object({ type: v.literal('DragParam') })]),
-  v.intersect([KeyPressActionSchema, v.object({ type: v.literal('KeyPressAction') })]),
-  v.intersect([MoveParamSchema, v.object({ type: v.literal('MoveParam') })]),
-  v.intersect([ScreenshotParamSchema, v.object({ type: v.literal('ScreenshotParam') })]),
-  v.intersect([ScrollParamSchema, v.object({ type: v.literal('ScrollParam') })]),
-  v.intersect([TypeParamSchema, v.object({ type: v.literal('TypeParam') })]),
-  v.intersect([WaitParamSchema, v.object({ type: v.literal('WaitParam') })]),
+  v.intersect([ClickParamSchema, v.object({ type: v.literal('click') })]),
+  v.intersect([DoubleClickActionSchema, v.object({ type: v.literal('double_click') })]),
+  v.intersect([DragParamSchema, v.object({ type: v.literal('drag') })]),
+  v.intersect([KeyPressActionSchema, v.object({ type: v.literal('keypress') })]),
+  v.intersect([MoveParamSchema, v.object({ type: v.literal('move') })]),
+  v.intersect([ScreenshotParamSchema, v.object({ type: v.literal('screenshot') })]),
+  v.intersect([ScrollParamSchema, v.object({ type: v.literal('scroll') })]),
+  v.intersect([TypeParamSchema, v.object({ type: v.literal('type') })]),
+  v.intersect([WaitParamSchema, v.object({ type: v.literal('wait') })]),
 ])
 
 export type ComputerAction = v.InferOutput<typeof ComputerActionSchema>
@@ -6046,7 +6010,7 @@ export const ComputerToolCallOutputResourceSchema = v.intersect([
         v.pipe(v.string(), v.description('The identifier of the actor that created the item.\n')),
       ),
     }),
-    v.check((input) => ['id'].every((key) => key in input)),
+    v.check((input) => ['id'].every((key) => Object.hasOwn(input, key))),
   ),
 ])
 
@@ -6272,9 +6236,9 @@ export const InputFileContentSchema = v.pipe(
 export type InputFileContent = v.InferOutput<typeof InputFileContentSchema>
 
 export const InputContentSchema = v.union([
-  v.intersect([InputTextContentSchema, v.object({ type: v.literal('InputTextContent') })]),
-  v.intersect([InputImageContentSchema, v.object({ type: v.literal('InputImageContent') })]),
-  v.intersect([InputFileContentSchema, v.object({ type: v.literal('InputFileContent') })]),
+  v.intersect([InputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+  v.intersect([InputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+  v.intersect([InputFileContentSchema, v.object({ type: v.literal('input_file') })]),
 ])
 
 export type InputContent = v.InferOutput<typeof InputContentSchema>
@@ -6365,13 +6329,13 @@ export type FilePath = v.InferOutput<typeof FilePathSchema>
 
 export const AnnotationSchema = v.pipe(
   v.union([
-    v.intersect([FileCitationBodySchema, v.object({ type: v.literal('FileCitationBody') })]),
-    v.intersect([UrlCitationBodySchema, v.object({ type: v.literal('UrlCitationBody') })]),
+    v.intersect([FileCitationBodySchema, v.object({ type: v.literal('file_citation') })]),
+    v.intersect([UrlCitationBodySchema, v.object({ type: v.literal('url_citation') })]),
     v.intersect([
       ContainerFileCitationBodySchema,
-      v.object({ type: v.literal('ContainerFileCitationBody') }),
+      v.object({ type: v.literal('container_file_citation') }),
     ]),
-    v.intersect([FilePathSchema, v.object({ type: v.literal('FilePath') })]),
+    v.intersect([FilePathSchema, v.object({ type: v.literal('file_path') })]),
   ]),
   v.description('An annotation that applies to a span of output text.'),
 )
@@ -6446,9 +6410,9 @@ export const ReasoningTextContentSchema = v.pipe(
 export type ReasoningTextContent = v.InferOutput<typeof ReasoningTextContentSchema>
 
 export const OutputContentSchema = v.union([
-  v.intersect([OutputTextContentSchema, v.object({ type: v.literal('OutputTextContent') })]),
-  v.intersect([RefusalContentSchema, v.object({ type: v.literal('RefusalContent') })]),
-  v.intersect([ReasoningTextContentSchema, v.object({ type: v.literal('ReasoningTextContent') })]),
+  v.intersect([OutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+  v.intersect([RefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+  v.intersect([ReasoningTextContentSchema, v.object({ type: v.literal('reasoning_text') })]),
 ])
 
 export type OutputContent = v.InferOutput<typeof OutputContentSchema>
@@ -6559,36 +6523,21 @@ export const MessageSchema = v.pipe(
       v.array(
         v.pipe(
           v.union([
-            v.intersect([
-              InputTextContentSchema,
-              v.object({ type: v.literal('InputTextContent') }),
-            ]),
-            v.intersect([
-              OutputTextContentSchema,
-              v.object({ type: v.literal('OutputTextContent') }),
-            ]),
-            v.intersect([TextContentSchema, v.object({ type: v.literal('TextContent') })]),
-            v.intersect([
-              SummaryTextContentSchema,
-              v.object({ type: v.literal('SummaryTextContent') }),
-            ]),
+            v.intersect([InputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+            v.intersect([OutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+            v.intersect([TextContentSchema, v.object({ type: v.literal('text') })]),
+            v.intersect([SummaryTextContentSchema, v.object({ type: v.literal('summary_text') })]),
             v.intersect([
               ReasoningTextContentSchema,
-              v.object({ type: v.literal('ReasoningTextContent') }),
+              v.object({ type: v.literal('reasoning_text') }),
             ]),
-            v.intersect([RefusalContentSchema, v.object({ type: v.literal('RefusalContent') })]),
-            v.intersect([
-              InputImageContentSchema,
-              v.object({ type: v.literal('InputImageContent') }),
-            ]),
+            v.intersect([RefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+            v.intersect([InputImageContentSchema, v.object({ type: v.literal('input_image') })]),
             v.intersect([
               ComputerScreenshotContentSchema,
-              v.object({ type: v.literal('ComputerScreenshotContent') }),
+              v.object({ type: v.literal('computer_screenshot') }),
             ]),
-            v.intersect([
-              InputFileContentSchema,
-              v.object({ type: v.literal('InputFileContent') }),
-            ]),
+            v.intersect([InputFileContentSchema, v.object({ type: v.literal('input_file') })]),
           ]),
           v.description('A content part that makes up an input or output item.'),
         ),
@@ -6630,14 +6579,8 @@ export type ProgramToolCallCaller = v.InferOutput<typeof ProgramToolCallCallerSc
 
 export const ToolCallCallerSchema = v.pipe(
   v.union([
-    v.intersect([
-      DirectToolCallCallerSchema,
-      v.object({ type: v.literal('DirectToolCallCaller') }),
-    ]),
-    v.intersect([
-      ProgramToolCallCallerSchema,
-      v.object({ type: v.literal('ProgramToolCallCaller') }),
-    ]),
+    v.intersect([DirectToolCallCallerSchema, v.object({ type: v.literal('direct') })]),
+    v.intersect([ProgramToolCallCallerSchema, v.object({ type: v.literal('program') })]),
   ]),
   v.description('The execution context that produced this tool call.'),
 )
@@ -6729,14 +6672,8 @@ export type ProgramToolCallCallerParam = v.InferOutput<typeof ProgramToolCallCal
 
 export const ToolCallCallerParamSchema = v.pipe(
   v.union([
-    v.intersect([
-      DirectToolCallCallerParamSchema,
-      v.object({ type: v.literal('DirectToolCallCallerParam') }),
-    ]),
-    v.intersect([
-      ProgramToolCallCallerParamSchema,
-      v.object({ type: v.literal('ProgramToolCallCallerParam') }),
-    ]),
+    v.intersect([DirectToolCallCallerParamSchema, v.object({ type: v.literal('direct') })]),
+    v.intersect([ProgramToolCallCallerParamSchema, v.object({ type: v.literal('program') })]),
   ]),
   v.description('The execution context that produced this tool call.'),
 )
@@ -6744,9 +6681,9 @@ export const ToolCallCallerParamSchema = v.pipe(
 export type ToolCallCallerParam = v.InferOutput<typeof ToolCallCallerParamSchema>
 
 export const FunctionAndCustomToolCallOutputSchema = v.union([
-  v.intersect([InputTextContentSchema, v.object({ type: v.literal('InputTextContent') })]),
-  v.intersect([InputImageContentSchema, v.object({ type: v.literal('InputImageContent') })]),
-  v.intersect([InputFileContentSchema, v.object({ type: v.literal('InputFileContent') })]),
+  v.intersect([InputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+  v.intersect([InputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+  v.intersect([InputFileContentSchema, v.object({ type: v.literal('input_file') })]),
 ])
 
 export type FunctionAndCustomToolCallOutput = v.InferOutput<
@@ -6836,9 +6773,19 @@ export type FunctionToolCallOutputResource = v.InferOutput<
 
 export const VectorStoreFileAttributesSchema = v.union([
   v.pipe(
-    v.record(
-      v.string(),
-      v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+    v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length <= 16),
+      v.check((input) => Object.keys(input).every((key) => Array.from(key).length <= 64)),
+      v.check((input) =>
+        Object.values(input).every(
+          (value) =>
+            v.safeParse(
+              v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+              value,
+            ).success,
+        ),
+      ),
     ),
     v.description(
       'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
@@ -6990,18 +6937,9 @@ export const WebSearchToolCallSchema = v.pipe(
     action: v.optional(
       v.pipe(
         v.union([
-          v.intersect([
-            WebSearchActionSearchSchema,
-            v.object({ type: v.literal('WebSearchActionSearch') }),
-          ]),
-          v.intersect([
-            WebSearchActionOpenPageSchema,
-            v.object({ type: v.literal('WebSearchActionOpenPage') }),
-          ]),
-          v.intersect([
-            WebSearchActionFindSchema,
-            v.object({ type: v.literal('WebSearchActionFind') }),
-          ]),
+          v.intersect([WebSearchActionSearchSchema, v.object({ type: v.literal('search') })]),
+          v.intersect([WebSearchActionOpenPageSchema, v.object({ type: v.literal('open_page') })]),
+          v.intersect([WebSearchActionFindSchema, v.object({ type: v.literal('find_in_page') })]),
         ]),
         v.description(
           'An object describing the specific action taken in this web search call.\nIncludes details on how the model used the web (search, open_page, find_in_page).\n',
@@ -7911,11 +7849,11 @@ export const ContainerAutoParamSchema = v.object({
       v.union([
         v.intersect([
           ContainerNetworkPolicyDisabledParamSchema,
-          v.object({ type: v.literal('ContainerNetworkPolicyDisabledParam') }),
+          v.object({ type: v.literal('disabled') }),
         ]),
         v.intersect([
           ContainerNetworkPolicyAllowlistParamSchema,
-          v.object({ type: v.literal('ContainerNetworkPolicyAllowlistParam') }),
+          v.object({ type: v.literal('allowlist') }),
         ]),
       ]),
       v.description('Network access policy for the container.'),
@@ -7928,12 +7866,9 @@ export const ContainerAutoParamSchema = v.object({
           v.union([
             v.intersect([
               SkillReferenceParamSchema,
-              v.object({ type: v.literal('SkillReferenceParam') }),
+              v.object({ type: v.literal('skill_reference') }),
             ]),
-            v.intersect([
-              InlineSkillParamSchema,
-              v.object({ type: v.literal('InlineSkillParam') }),
-            ]),
+            v.intersect([InlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
           ]),
         ),
         v.maxLength(200),
@@ -7993,17 +7928,11 @@ export const FunctionShellToolParamSchema = v.pipe(
     environment: v.optional(
       v.union([
         v.union([
-          v.intersect([
-            ContainerAutoParamSchema,
-            v.object({ type: v.literal('ContainerAutoParam') }),
-          ]),
-          v.intersect([
-            LocalEnvironmentParamSchema,
-            v.object({ type: v.literal('LocalEnvironmentParam') }),
-          ]),
+          v.intersect([ContainerAutoParamSchema, v.object({ type: v.literal('container_auto') })]),
+          v.intersect([LocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
           v.intersect([
             ContainerReferenceParamSchema,
-            v.object({ type: v.literal('ContainerReferenceParam') }),
+            v.object({ type: v.literal('container_reference') }),
           ]),
         ]),
         v.null(),
@@ -8084,14 +8013,8 @@ export const CustomToolParamSchema = v.pipe(
     format: v.optional(
       v.pipe(
         v.union([
-          v.intersect([
-            CustomTextFormatParamSchema,
-            v.object({ type: v.literal('CustomTextFormatParam') }),
-          ]),
-          v.intersect([
-            CustomGrammarFormatParamSchema,
-            v.object({ type: v.literal('CustomGrammarFormatParam') }),
-          ]),
+          v.intersect([CustomTextFormatParamSchema, v.object({ type: v.literal('text') })]),
+          v.intersect([CustomGrammarFormatParamSchema, v.object({ type: v.literal('grammar') })]),
         ]),
         v.description('The input format for the custom tool. Default is unconstrained text.'),
       ),
@@ -8196,14 +8119,8 @@ export const NamespaceToolParamSchema = v.pipe(
         v.array(
           v.pipe(
             v.union([
-              v.intersect([
-                FunctionToolParamSchema,
-                v.object({ type: v.literal('FunctionToolParam') }),
-              ]),
-              v.intersect([
-                CustomToolParamSchema,
-                v.object({ type: v.literal('CustomToolParam') }),
-              ]),
+              v.intersect([FunctionToolParamSchema, v.object({ type: v.literal('function') })]),
+              v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
             ]),
             v.description('A function or custom tool that belongs to a namespace.'),
           ),
@@ -8373,34 +8290,34 @@ export type ApplyPatchToolParam = v.InferOutput<typeof ApplyPatchToolParamSchema
 
 export const ToolSchema = v.pipe(
   v.union([
-    v.intersect([FunctionToolSchema, v.object({ type: v.literal('FunctionTool') })]),
-    v.intersect([FileSearchToolSchema, v.object({ type: v.literal('FileSearchTool') })]),
-    v.intersect([ComputerToolSchema, v.object({ type: v.literal('ComputerTool') })]),
+    v.intersect([FunctionToolSchema, v.object({ type: v.literal('function') })]),
+    v.intersect([FileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+    v.intersect([ComputerToolSchema, v.object({ type: v.literal('computer') })]),
     v.intersect([
       ComputerUsePreviewToolSchema,
-      v.object({ type: v.literal('ComputerUsePreviewTool') }),
+      v.object({ type: v.literal('computer_use_preview') }),
     ]),
-    v.intersect([WebSearchToolSchema, v.object({ type: v.literal('WebSearchTool') })]),
-    v.intersect([MCPToolSchema, v.object({ type: v.literal('MCPTool') })]),
-    v.intersect([CodeInterpreterToolSchema, v.object({ type: v.literal('CodeInterpreterTool') })]),
+    v.intersect([
+      WebSearchToolSchema,
+      v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
+    ]),
+    v.intersect([MCPToolSchema, v.object({ type: v.literal('mcp') })]),
+    v.intersect([CodeInterpreterToolSchema, v.object({ type: v.literal('code_interpreter') })]),
     v.intersect([
       ProgrammaticToolCallingParamSchema,
-      v.object({ type: v.literal('ProgrammaticToolCallingParam') }),
+      v.object({ type: v.literal('programmatic_tool_calling') }),
     ]),
-    v.intersect([ImageGenToolSchema, v.object({ type: v.literal('ImageGenTool') })]),
-    v.intersect([LocalShellToolParamSchema, v.object({ type: v.literal('LocalShellToolParam') })]),
-    v.intersect([
-      FunctionShellToolParamSchema,
-      v.object({ type: v.literal('FunctionShellToolParam') }),
-    ]),
-    v.intersect([CustomToolParamSchema, v.object({ type: v.literal('CustomToolParam') })]),
-    v.intersect([NamespaceToolParamSchema, v.object({ type: v.literal('NamespaceToolParam') })]),
-    v.intersect([ToolSearchToolParamSchema, v.object({ type: v.literal('ToolSearchToolParam') })]),
+    v.intersect([ImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+    v.intersect([LocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+    v.intersect([FunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+    v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
+    v.intersect([NamespaceToolParamSchema, v.object({ type: v.literal('namespace') })]),
+    v.intersect([ToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
     v.intersect([
       WebSearchPreviewToolSchema,
-      v.object({ type: v.literal('WebSearchPreviewTool') }),
+      v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ]),
-    v.intersect([ApplyPatchToolParamSchema, v.object({ type: v.literal('ApplyPatchToolParam') })]),
+    v.intersect([ApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
   ]),
   v.description('A tool that can be used to generate a response.\n'),
 )
@@ -8537,13 +8454,10 @@ export const ResponseConfigurationUpdateSchema = v.pipe(
         v.object({
           format: v.pipe(
             v.union([
-              v.intersect([
-                ResponseFormatTextSchema,
-                v.object({ type: v.literal('ResponseFormatText') }),
-              ]),
+              v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
               v.intersect([
                 TextResponseFormatJsonSchemaSchema,
-                v.object({ type: v.literal('TextResponseFormatJsonSchema') }),
+                v.object({ type: v.literal('json_schema') }),
               ]),
             ]),
             v.description(
@@ -8753,7 +8667,7 @@ export const LocalShellToolCallOutputSchema = v.pipe(
         ]),
       ),
     }),
-    v.check((input) => ['call_id'].every((key) => key in input)),
+    v.check((input) => ['call_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('The output of a local shell tool call.\n'),
 )
@@ -8849,13 +8763,10 @@ export const FunctionShellCallSchema = v.pipe(
     ),
     environment: v.union([
       v.union([
-        v.intersect([
-          LocalEnvironmentResourceSchema,
-          v.object({ type: v.literal('LocalEnvironmentResource') }),
-        ]),
+        v.intersect([LocalEnvironmentResourceSchema, v.object({ type: v.literal('local') })]),
         v.intersect([
           ContainerReferenceResourceSchema,
-          v.object({ type: v.literal('ContainerReferenceResource') }),
+          v.object({ type: v.literal('container_reference') }),
         ]),
       ]),
       v.null(),
@@ -8919,11 +8830,11 @@ export const FunctionShellCallOutputContentSchema = v.pipe(
       v.union([
         v.intersect([
           FunctionShellCallOutputTimeoutOutcomeSchema,
-          v.object({ type: v.literal('FunctionShellCallOutputTimeoutOutcome') }),
+          v.object({ type: v.literal('timeout') }),
         ]),
         v.intersect([
           FunctionShellCallOutputExitOutcomeSchema,
-          v.object({ type: v.literal('FunctionShellCallOutputExitOutcome') }),
+          v.object({ type: v.literal('exit') }),
         ]),
       ]),
       v.description(
@@ -9080,15 +8991,15 @@ export const ApplyPatchToolCallSchema = v.pipe(
       v.union([
         v.intersect([
           ApplyPatchCreateFileOperationSchema,
-          v.object({ type: v.literal('ApplyPatchCreateFileOperation') }),
+          v.object({ type: v.literal('create_file') }),
         ]),
         v.intersect([
           ApplyPatchDeleteFileOperationSchema,
-          v.object({ type: v.literal('ApplyPatchDeleteFileOperation') }),
+          v.object({ type: v.literal('delete_file') }),
         ]),
         v.intersect([
           ApplyPatchUpdateFileOperationSchema,
-          v.object({ type: v.literal('ApplyPatchUpdateFileOperation') }),
+          v.object({ type: v.literal('update_file') }),
         ]),
       ]),
       v.description(
@@ -9242,7 +9153,7 @@ export const MCPApprovalResponseResourceSchema = v.pipe(
         ]),
       ),
     }),
-    v.check((input) => ['request_id'].every((key) => key in input)),
+    v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('A response to an MCP approval request.\n'),
 )
@@ -9273,12 +9184,12 @@ export const HTTPErrorSchema = v.object({
 export type HTTPError = v.InferOutput<typeof HTTPErrorSchema>
 
 export const MCPToolCallErrorSchema = v.union([
-  v.intersect([MCPProtocolErrorSchema, v.object({ type: v.literal('MCPProtocolError') })]),
+  v.intersect([MCPProtocolErrorSchema, v.object({ type: v.literal('mcp_protocol_error') })]),
   v.intersect([
     MCPToolExecutionErrorSchema,
-    v.object({ type: v.literal('MCPToolExecutionError') }),
+    v.object({ type: v.literal('mcp_tool_execution_error') }),
   ]),
-  v.intersect([HTTPErrorSchema, v.object({ type: v.literal('HTTPError') })]),
+  v.intersect([HTTPErrorSchema, v.object({ type: v.literal('http_error') })]),
 ])
 
 export type MCPToolCallError = v.InferOutput<typeof MCPToolCallErrorSchema>
@@ -9416,7 +9327,7 @@ export type CustomToolCallOutput = v.InferOutput<typeof CustomToolCallOutputSche
 
 export const ConversationItemSchema = v.pipe(
   v.union([
-    v.intersect([MessageSchema, v.object({ type: v.literal('Message') })]),
+    v.intersect([MessageSchema, v.object({ type: v.literal('message') })]),
     v.intersect([
       FunctionToolCallResourceSchema,
       v.object({ type: v.literal('FunctionToolCallResource') }),
@@ -9425,55 +9336,55 @@ export const ConversationItemSchema = v.pipe(
       FunctionToolCallOutputResourceSchema,
       v.object({ type: v.literal('FunctionToolCallOutputResource') }),
     ]),
-    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
-    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
+    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       ComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('ComputerToolCallOutputResource') }),
     ]),
-    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
+    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
     v.intersect([
       ResponseConfigurationUpdateSchema,
-      v.object({ type: v.literal('ResponseConfigurationUpdate') }),
+      v.object({ type: v.literal('configuration_update') }),
     ]),
-    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-    v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-    v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
+    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
     v.intersect([
       CodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('CodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       LocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('LocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       FunctionShellCallOutputSchema,
-      v.object({ type: v.literal('FunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       ApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('mcp_approval_request') })]),
     v.intersect([
       MCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('MCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
-    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     v.intersect([
       CustomToolCallOutputSchema,
-      v.object({ type: v.literal('CustomToolCallOutput') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
   ]),
   v.description(
@@ -10357,17 +10268,14 @@ export const CreateChatCompletionRequestSchema = v.intersect([
     response_format: v.optional(
       v.pipe(
         v.union([
-          v.intersect([
-            ResponseFormatTextSchema,
-            v.object({ type: v.literal('ResponseFormatText') }),
-          ]),
+          v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
           v.intersect([
             ResponseFormatJsonSchemaSchema,
-            v.object({ type: v.literal('ResponseFormatJsonSchema') }),
+            v.object({ type: v.literal('json_schema') }),
           ]),
           v.intersect([
             ResponseFormatJsonObjectSchema,
-            v.object({ type: v.literal('ResponseFormatJsonObject') }),
+            v.object({ type: v.literal('json_object') }),
           ]),
         ]),
         v.description(
@@ -10873,9 +10781,9 @@ export const CreateContainerBodySchema = v.object({
         v.union([
           v.intersect([
             SkillReferenceParamSchema,
-            v.object({ type: v.literal('SkillReferenceParam') }),
+            v.object({ type: v.literal('skill_reference') }),
           ]),
-          v.intersect([InlineSkillParamSchema, v.object({ type: v.literal('InlineSkillParam') })]),
+          v.intersect([InlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
         ]),
       ),
       v.description('An optional list of skills referenced by id or inline data.'),
@@ -10892,11 +10800,11 @@ export const CreateContainerBodySchema = v.object({
       v.union([
         v.intersect([
           ContainerNetworkPolicyDisabledParamSchema,
-          v.object({ type: v.literal('ContainerNetworkPolicyDisabledParam') }),
+          v.object({ type: v.literal('disabled') }),
         ]),
         v.intersect([
           ContainerNetworkPolicyAllowlistParamSchema,
-          v.object({ type: v.literal('ContainerNetworkPolicyAllowlistParam') }),
+          v.object({ type: v.literal('allowlist') }),
         ]),
       ]),
       v.description('Network access policy for the container.'),
@@ -11216,7 +11124,7 @@ export const EvalJsonlFileContentSourceSchema = v.object({
     v.description('The type of jsonl source. Always `file_content`.'),
   ),
   content: v.pipe(
-    v.array(v.object({ item: v.any(), sample: v.optional(v.any()) })),
+    v.array(v.object({ item: v.looseObject({}), sample: v.optional(v.looseObject({})) })),
     v.description('The content of the jsonl file.'),
   ),
 })
@@ -11395,7 +11303,7 @@ export const CreateEvalCustomDataSourceConfigSchema = v.pipe(
       v.description('The type of data source. Always `custom`.'),
     ),
     item_schema: v.pipe(
-      v.any(),
+      v.looseObject({}),
       v.description('The json schema for each row in the data source.'),
       v.metadata({
         examples: [
@@ -11496,7 +11404,7 @@ export const CreateEvalLogsDataSourceConfigSchema = v.pipe(
     ),
     metadata: v.optional(
       v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description('Metadata filters for the logs data source.'),
         v.metadata({ examples: ['{\n  "use_case": "customer_support_agent"\n}\n'] }),
       ),
@@ -11519,7 +11427,7 @@ export const CreateEvalStoredCompletionsDataSourceConfigSchema = v.pipe(
     ),
     metadata: v.optional(
       v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description('Metadata filters for the stored completions data source.'),
         v.metadata({ examples: ['{\n  "use_case": "customer_support_agent"\n}\n'] }),
       ),
@@ -11739,15 +11647,9 @@ export type CreateEvalRequest = v.InferOutput<typeof CreateEvalRequestSchema>
 
 export const TextResponseFormatConfigurationSchema = v.pipe(
   v.union([
-    v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('ResponseFormatText') })]),
-    v.intersect([
-      TextResponseFormatJsonSchemaSchema,
-      v.object({ type: v.literal('TextResponseFormatJsonSchema') }),
-    ]),
-    v.intersect([
-      ResponseFormatJsonObjectSchema,
-      v.object({ type: v.literal('ResponseFormatJsonObject') }),
-    ]),
+    v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
+    v.intersect([TextResponseFormatJsonSchemaSchema, v.object({ type: v.literal('json_schema') })]),
+    v.intersect([ResponseFormatJsonObjectSchema, v.object({ type: v.literal('json_object') })]),
   ]),
   v.description(
     'An object specifying the format that the model must output.\n\nConfiguring `{ "type": "json_schema" }` enables Structured Outputs,\nwhich ensures the model will match your supplied JSON schema. Learn more in the\n[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).\n\nThe default format is `{ "type": "text" }` with no additional options.\n\n**Not recommended for gpt-4o and newer models:**\n\nSetting to `{ "type": "json_object" }` enables the older JSON mode, which\nensures the message the model generates is valid JSON. Using `json_schema`\nis preferred for models that support it.\n',
@@ -12199,15 +12101,30 @@ export const GraderMultiSchema = v.pipe(
       v.description('The object type, which is always `multi`.'),
     ),
     name: v.pipe(v.string(), v.description('The name of the grader.')),
-    graders: v.record(
-      v.string(),
-      v.union([
-        v.intersect([GraderStringCheckSchema, v.object({ type: v.literal('string_check') })]),
-        v.intersect([GraderTextSimilaritySchema, v.object({ type: v.literal('text_similarity') })]),
-        v.intersect([GraderPythonSchema, v.object({ type: v.literal('python') })]),
-        v.intersect([GraderScoreModelSchema, v.object({ type: v.literal('score_model') })]),
-        v.intersect([GraderLabelModelSchema, v.object({ type: v.literal('label_model') })]),
-      ]),
+    graders: v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length >= 1),
+      v.check((input) =>
+        Object.values(input).every(
+          (value) =>
+            v.safeParse(
+              v.union([
+                v.intersect([
+                  GraderStringCheckSchema,
+                  v.object({ type: v.literal('string_check') }),
+                ]),
+                v.intersect([
+                  GraderTextSimilaritySchema,
+                  v.object({ type: v.literal('text_similarity') }),
+                ]),
+                v.intersect([GraderPythonSchema, v.object({ type: v.literal('python') })]),
+                v.intersect([GraderScoreModelSchema, v.object({ type: v.literal('score_model') })]),
+                v.intersect([GraderLabelModelSchema, v.object({ type: v.literal('label_model') })]),
+              ]),
+              value,
+            ).success,
+        ),
+      ),
     ),
     calculate_output: v.pipe(
       v.string(),
@@ -13393,7 +13310,7 @@ export const ToolChoiceAllowedSchema = v.pipe(
     tools: v.pipe(
       v.array(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description('A tool definition that the model should be allowed to call.\n'),
         ),
       ),
@@ -13797,8 +13714,8 @@ export const InputMessageSchema = v.pipe(
 export type InputMessage = v.InferOutput<typeof InputMessageSchema>
 
 export const OutputMessageContentSchema = v.union([
-  v.intersect([OutputTextContentSchema, v.object({ type: v.literal('OutputTextContent') })]),
-  v.intersect([RefusalContentSchema, v.object({ type: v.literal('RefusalContent') })]),
+  v.intersect([OutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+  v.intersect([RefusalContentSchema, v.object({ type: v.literal('refusal') })]),
 ])
 
 export type OutputMessageContent = v.InferOutput<typeof OutputMessageContentSchema>
@@ -14052,15 +13969,15 @@ export const FunctionCallOutputItemParamSchema = v.pipe(
               v.union([
                 v.intersect([
                   InputTextContentParamSchema,
-                  v.object({ type: v.literal('InputTextContentParam') }),
+                  v.object({ type: v.literal('input_text') }),
                 ]),
                 v.intersect([
                   InputImageContentParamAutoParamSchema,
-                  v.object({ type: v.literal('InputImageContentParamAutoParam') }),
+                  v.object({ type: v.literal('input_image') }),
                 ]),
                 v.intersect([
                   InputFileContentParamSchema,
-                  v.object({ type: v.literal('InputFileContentParam') }),
+                  v.object({ type: v.literal('input_file') }),
                 ]),
               ]),
               v.description('A piece of message content, such as text, an image, or a file.'),
@@ -14246,12 +14163,9 @@ export const ToolSearchOutputNamespaceToolParamSchema = v.pipe(
             v.union([
               v.intersect([
                 ToolSearchOutputFunctionToolParamSchema,
-                v.object({ type: v.literal('ToolSearchOutputFunctionToolParam') }),
+                v.object({ type: v.literal('function') }),
               ]),
-              v.intersect([
-                CustomToolParamSchema,
-                v.object({ type: v.literal('CustomToolParam') }),
-              ]),
+              v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
             ]),
             v.description('A function or custom tool loaded into a namespace by tool search.'),
           ),
@@ -14270,37 +14184,37 @@ export type ToolSearchOutputNamespaceToolParam = v.InferOutput<
 
 export const ToolSearchOutputToolSchema = v.pipe(
   v.union([
-    v.intersect([FunctionToolSchema, v.object({ type: v.literal('FunctionTool') })]),
-    v.intersect([FileSearchToolSchema, v.object({ type: v.literal('FileSearchTool') })]),
-    v.intersect([ComputerToolSchema, v.object({ type: v.literal('ComputerTool') })]),
+    v.intersect([FunctionToolSchema, v.object({ type: v.literal('function') })]),
+    v.intersect([FileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+    v.intersect([ComputerToolSchema, v.object({ type: v.literal('computer') })]),
     v.intersect([
       ComputerUsePreviewToolSchema,
-      v.object({ type: v.literal('ComputerUsePreviewTool') }),
+      v.object({ type: v.literal('computer_use_preview') }),
     ]),
-    v.intersect([WebSearchToolSchema, v.object({ type: v.literal('WebSearchTool') })]),
-    v.intersect([MCPToolSchema, v.object({ type: v.literal('MCPTool') })]),
-    v.intersect([CodeInterpreterToolSchema, v.object({ type: v.literal('CodeInterpreterTool') })]),
+    v.intersect([
+      WebSearchToolSchema,
+      v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
+    ]),
+    v.intersect([MCPToolSchema, v.object({ type: v.literal('mcp') })]),
+    v.intersect([CodeInterpreterToolSchema, v.object({ type: v.literal('code_interpreter') })]),
     v.intersect([
       ProgrammaticToolCallingParamSchema,
-      v.object({ type: v.literal('ProgrammaticToolCallingParam') }),
+      v.object({ type: v.literal('programmatic_tool_calling') }),
     ]),
-    v.intersect([ImageGenToolSchema, v.object({ type: v.literal('ImageGenTool') })]),
-    v.intersect([LocalShellToolParamSchema, v.object({ type: v.literal('LocalShellToolParam') })]),
-    v.intersect([
-      FunctionShellToolParamSchema,
-      v.object({ type: v.literal('FunctionShellToolParam') }),
-    ]),
-    v.intersect([CustomToolParamSchema, v.object({ type: v.literal('CustomToolParam') })]),
+    v.intersect([ImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+    v.intersect([LocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+    v.intersect([FunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+    v.intersect([CustomToolParamSchema, v.object({ type: v.literal('custom') })]),
     v.intersect([
       ToolSearchOutputNamespaceToolParamSchema,
-      v.object({ type: v.literal('ToolSearchOutputNamespaceToolParam') }),
+      v.object({ type: v.literal('namespace') }),
     ]),
-    v.intersect([ToolSearchToolParamSchema, v.object({ type: v.literal('ToolSearchToolParam') })]),
+    v.intersect([ToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
     v.intersect([
       WebSearchPreviewToolSchema,
-      v.object({ type: v.literal('WebSearchPreviewTool') }),
+      v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ]),
-    v.intersect([ApplyPatchToolParamSchema, v.object({ type: v.literal('ApplyPatchToolParam') })]),
+    v.intersect([ApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
   ]),
   v.description('A tool definition returned by a tool search output.\n'),
 )
@@ -14414,13 +14328,10 @@ export const ResponseConfigurationUpdateItemParamSchema = v.pipe(
         v.object({
           format: v.pipe(
             v.union([
-              v.intersect([
-                ResponseFormatTextSchema,
-                v.object({ type: v.literal('ResponseFormatText') }),
-              ]),
+              v.intersect([ResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
               v.intersect([
                 TextResponseFormatJsonSchemaSchema,
-                v.object({ type: v.literal('TextResponseFormatJsonSchema') }),
+                v.object({ type: v.literal('json_schema') }),
               ]),
             ]),
             v.description(
@@ -14560,13 +14471,10 @@ export const FunctionShellCallItemParamSchema = v.pipe(
       v.union([
         v.pipe(
           v.union([
-            v.intersect([
-              LocalEnvironmentParamSchema,
-              v.object({ type: v.literal('LocalEnvironmentParam') }),
-            ]),
+            v.intersect([LocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
             v.intersect([
               ContainerReferenceParamSchema,
-              v.object({ type: v.literal('ContainerReferenceParam') }),
+              v.object({ type: v.literal('container_reference') }),
             ]),
           ]),
           v.description('The environment to execute the shell commands in.'),
@@ -14616,11 +14524,11 @@ export const FunctionShellCallOutputOutcomeParamSchema = v.pipe(
   v.union([
     v.intersect([
       FunctionShellCallOutputTimeoutOutcomeParamSchema,
-      v.object({ type: v.literal('FunctionShellCallOutputTimeoutOutcomeParam') }),
+      v.object({ type: v.literal('timeout') }),
     ]),
     v.intersect([
       FunctionShellCallOutputExitOutcomeParamSchema,
-      v.object({ type: v.literal('FunctionShellCallOutputExitOutcomeParam') }),
+      v.object({ type: v.literal('exit') }),
     ]),
   ]),
   v.description('The exit or timeout outcome associated with this shell call.'),
@@ -14790,15 +14698,15 @@ export const ApplyPatchOperationParamSchema = v.pipe(
   v.union([
     v.intersect([
       ApplyPatchCreateFileOperationParamSchema,
-      v.object({ type: v.literal('ApplyPatchCreateFileOperationParam') }),
+      v.object({ type: v.literal('create_file') }),
     ]),
     v.intersect([
       ApplyPatchDeleteFileOperationParamSchema,
-      v.object({ type: v.literal('ApplyPatchDeleteFileOperationParam') }),
+      v.object({ type: v.literal('delete_file') }),
     ]),
     v.intersect([
       ApplyPatchUpdateFileOperationParamSchema,
-      v.object({ type: v.literal('ApplyPatchUpdateFileOperationParam') }),
+      v.object({ type: v.literal('update_file') }),
     ]),
   ]),
   v.description(
@@ -14949,7 +14857,7 @@ export const MCPApprovalResponseSchema = v.pipe(
         ]),
       ),
     }),
-    v.check((input) => ['request_id'].every((key) => key in input)),
+    v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('A response to an MCP approval request.\n'),
 )
@@ -14960,74 +14868,68 @@ export const ItemSchema = v.pipe(
   v.union([
     v.intersect([InputMessageSchema, v.object({ type: v.literal('InputMessage') })]),
     v.intersect([OutputMessageSchema, v.object({ type: v.literal('OutputMessage') })]),
-    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       ComputerCallOutputItemParamSchema,
-      v.object({ type: v.literal('ComputerCallOutputItemParam') }),
+      v.object({ type: v.literal('computer_call_output') }),
     ]),
-    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-    v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('FunctionToolCall') })]),
+    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+    v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
     v.intersect([
       FunctionCallOutputItemParamSchema,
-      v.object({ type: v.literal('FunctionCallOutputItemParam') }),
+      v.object({ type: v.literal('function_call_output') }),
     ]),
-    v.intersect([
-      ToolSearchCallItemParamSchema,
-      v.object({ type: v.literal('ToolSearchCallItemParam') }),
-    ]),
+    v.intersect([ToolSearchCallItemParamSchema, v.object({ type: v.literal('tool_search_call') })]),
     v.intersect([
       ToolSearchOutputItemParamSchema,
-      v.object({ type: v.literal('ToolSearchOutputItemParam') }),
+      v.object({ type: v.literal('tool_search_output') }),
     ]),
     v.intersect([
       AdditionalToolsItemParamSchema,
-      v.object({ type: v.literal('AdditionalToolsItemParam') }),
+      v.object({ type: v.literal('additional_tools') }),
     ]),
     v.intersect([
       ResponseConfigurationUpdateItemParamSchema,
-      v.object({ type: v.literal('ResponseConfigurationUpdateItemParam') }),
+      v.object({ type: v.literal('configuration_update') }),
     ]),
-    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-    v.intersect([
-      CompactionSummaryItemParamSchema,
-      v.object({ type: v.literal('CompactionSummaryItemParam') }),
-    ]),
-    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
+    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([CompactionSummaryItemParamSchema, v.object({ type: v.literal('compaction') })]),
+    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
     v.intersect([
       CodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('CodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       LocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('LocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([
-      FunctionShellCallItemParamSchema,
-      v.object({ type: v.literal('FunctionShellCallItemParam') }),
-    ]),
+    v.intersect([FunctionShellCallItemParamSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       FunctionShellCallOutputItemParamSchema,
-      v.object({ type: v.literal('FunctionShellCallOutputItemParam') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
     v.intersect([
       ApplyPatchToolCallItemParamSchema,
-      v.object({ type: v.literal('ApplyPatchToolCallItemParam') }),
+      v.object({ type: v.literal('apply_patch_call') }),
     ]),
     v.intersect([
       ApplyPatchToolCallOutputItemParamSchema,
-      v.object({ type: v.literal('ApplyPatchToolCallOutputItemParam') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
-    v.intersect([MCPApprovalResponseSchema, v.object({ type: v.literal('MCPApprovalResponse') })]),
-    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
+    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('mcp_approval_request') })]),
+    v.intersect([
+      MCPApprovalResponseSchema,
+      v.object({ type: v.literal('mcp_approval_response') }),
+    ]),
+    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
     v.intersect([
       CustomToolCallOutputSchema,
-      v.object({ type: v.literal('CustomToolCallOutput') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
-    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
   ]),
   v.description('Content item used to generate a response.\n'),
 )
@@ -15131,7 +15033,7 @@ export const ProgramOutputItemParamSchema = v.object({
 export type ProgramOutputItemParam = v.InferOutput<typeof ProgramOutputItemParamSchema>
 
 export const InputItemSchema = v.union([
-  v.intersect([EasyInputMessageSchema, v.object({ type: v.literal('EasyInputMessage') })]),
+  v.intersect([EasyInputMessageSchema, v.object({ type: v.literal('message') })]),
   v.intersect([
     v.pipe(
       ItemSchema,
@@ -15143,14 +15045,11 @@ export const InputItemSchema = v.union([
   ]),
   v.intersect([
     CompactionTriggerItemParamSchema,
-    v.object({ type: v.literal('CompactionTriggerItemParam') }),
+    v.object({ type: v.literal('compaction_trigger') }),
   ]),
   v.intersect([ItemReferenceParamSchema, v.object({ type: v.literal('ItemReferenceParam') })]),
-  v.intersect([ProgramItemParamSchema, v.object({ type: v.literal('ProgramItemParam') })]),
-  v.intersect([
-    ProgramOutputItemParamSchema,
-    v.object({ type: v.literal('ProgramOutputItemParam') }),
-  ]),
+  v.intersect([ProgramItemParamSchema, v.object({ type: v.literal('program') })]),
+  v.intersect([ProgramOutputItemParamSchema, v.object({ type: v.literal('program_output') })]),
 ])
 
 export type InputItem = v.InferOutput<typeof InputItemSchema>
@@ -16083,13 +15982,10 @@ export const CreateTranscriptionResponseDiarizedJsonSchema = v.pipe(
     usage: v.optional(
       v.pipe(
         v.union([
-          v.intersect([
-            TranscriptTextUsageTokensSchema,
-            v.object({ type: v.literal('TranscriptTextUsageTokens') }),
-          ]),
+          v.intersect([TranscriptTextUsageTokensSchema, v.object({ type: v.literal('tokens') })]),
           v.intersect([
             TranscriptTextUsageDurationSchema,
-            v.object({ type: v.literal('TranscriptTextUsageDuration') }),
+            v.object({ type: v.literal('duration') }),
           ]),
         ]),
         v.description('Token or duration usage statistics for the request.'),
@@ -16448,7 +16344,28 @@ export const CreateVectorStoreFileRequestSchema = v.strictObject({
 
 export type CreateVectorStoreFileRequest = v.InferOutput<typeof CreateVectorStoreFileRequestSchema>
 
-export const CreateVectorStoreFileBatchRequestSchema = v.union([v.any(), v.any()])
+export const CreateVectorStoreFileBatchRequestSchema = v.intersect([
+  v.union([v.any(), v.any()]),
+  v.union([
+    v.custom<unknown>(
+      (input) => typeof input !== 'object' || input === null || Array.isArray(input),
+    ),
+    v.pipe(
+      v.unknown(),
+      v.rawCheck(({ dataset, addIssue }) => {
+        if (!dataset.typed) return
+        const o = dataset.value
+        if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+        for (const [k, val] of Object.entries(o)) {
+          if (!['file_ids', 'files', 'chunking_strategy', 'attributes'].includes(k)) {
+            addIssue({ message: 'Unevaluated property: ' + k })
+          }
+        }
+      }),
+      v.object({}),
+    ),
+  ]),
+])
 
 export type CreateVectorStoreFileBatchRequest = v.InferOutput<
   typeof CreateVectorStoreFileBatchRequestSchema
@@ -16740,7 +16657,28 @@ export type DeletedRoleAssignmentResource = v.InferOutput<
 >
 
 export const ImageRefParamSchema = v.pipe(
-  v.union([v.any(), v.any()]),
+  v.intersect([
+    v.union([v.any(), v.any()]),
+    v.union([
+      v.custom<unknown>(
+        (input) => typeof input !== 'object' || input === null || Array.isArray(input),
+      ),
+      v.pipe(
+        v.unknown(),
+        v.rawCheck(({ dataset, addIssue }) => {
+          if (!dataset.typed) return
+          const o = dataset.value
+          if (typeof o !== 'object' || o === null || Array.isArray(o)) return
+          for (const [k, val] of Object.entries(o)) {
+            if (!['image_url', 'file_id'].includes(k)) {
+              addIssue({ message: 'Unevaluated property: ' + k })
+            }
+          }
+        }),
+        v.object({}),
+      ),
+    ]),
+  ]),
   v.description(
     'Reference an input image by either URL or uploaded file ID.\nProvide exactly one of `image_url` or `file_id`.\n',
   ),
@@ -16916,7 +16854,7 @@ export const EvalCustomDataSourceConfigSchema = v.pipe(
       v.description('The type of data source. Always `custom`.'),
     ),
     schema: v.pipe(
-      v.any(),
+      v.looseObject({}),
       v.description(
         'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
       ),
@@ -16952,7 +16890,7 @@ export const EvalLogsDataSourceConfigSchema = v.pipe(
     ),
     metadata: v.optional(MetadataSchema),
     schema: v.pipe(
-      v.any(),
+      v.looseObject({}),
       v.description(
         'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
       ),
@@ -16973,7 +16911,7 @@ export const EvalStoredCompletionsDataSourceConfigSchema = v.pipe(
     ),
     metadata: v.optional(MetadataSchema),
     schema: v.pipe(
-      v.any(),
+      v.looseObject({}),
       v.description(
         'The json schema for the run data source items.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
       ),
@@ -17213,7 +17151,7 @@ export const EvalRunOutputItemResultSchema = v.pipe(
     passed: v.pipe(v.boolean(), v.description('Whether the grader considered the output a pass.')),
     sample: v.optional(
       v.pipe(
-        v.union([v.any(), v.null()]),
+        v.union([v.looseObject({}), v.null()]),
         v.description('Optional sample or intermediate data produced by the grader.'),
       ),
     ),
@@ -17244,7 +17182,10 @@ export const EvalRunOutputItemSchema = v.pipe(
       v.pipe(v.number(), v.integer()),
       v.description('The identifier for the data source item.'),
     ),
-    datasource_item: v.pipe(v.any(), v.description('Details of the input data source item.')),
+    datasource_item: v.pipe(
+      v.looseObject({}),
+      v.description('Details of the input data source item.'),
+    ),
     results: v.pipe(
       v.array(EvalRunOutputItemResultSchema),
       v.description('A list of grader results for this output item.'),
@@ -17483,7 +17424,10 @@ export const FineTuningJobSchema = v.pipe(
           ),
         ),
         v.null(),
-        v.object({}),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 0),
+        ),
       ]),
       fine_tuned_model: v.union([
         v.pipe(
@@ -18295,7 +18239,7 @@ export const InputMessageResourceSchema = v.intersect([
     v.looseObject({
       id: v.pipe(v.string(), v.description('The unique ID of the message input.\n')),
     }),
-    v.check((input) => ['type'].every((key) => key in input)),
+    v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
   ),
 ])
 
@@ -18426,14 +18370,14 @@ export const ItemResourceSchema = v.pipe(
       InputMessageResourceSchema,
       v.object({ type: v.literal('InputMessageResource') }),
     ]),
-    v.intersect([OutputMessageSchema, v.object({ type: v.literal('OutputMessage') })]),
-    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+    v.intersect([OutputMessageSchema, v.object({ type: v.literal('message') })]),
+    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       ComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('ComputerToolCallOutputResource') }),
     ]),
-    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
+    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
     v.intersect([
       FunctionToolCallResourceSchema,
       v.object({ type: v.literal('FunctionToolCallResource') }),
@@ -18442,44 +18386,44 @@ export const ItemResourceSchema = v.pipe(
       FunctionToolCallOutputResourceSchema,
       v.object({ type: v.literal('FunctionToolCallOutputResource') }),
     ]),
-    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
+    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
     v.intersect([
       ResponseConfigurationUpdateSchema,
-      v.object({ type: v.literal('ResponseConfigurationUpdate') }),
+      v.object({ type: v.literal('configuration_update') }),
     ]),
-    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-    v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-    v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
-    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
+    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
+    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
     v.intersect([
       CodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('CodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+    v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       LocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('LocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       FunctionShellCallOutputSchema,
-      v.object({ type: v.literal('FunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       ApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('mcp_approval_request') })]),
     v.intersect([
       MCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('MCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
+    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
     v.intersect([
       CustomToolCallResourceSchema,
       v.object({ type: v.literal('CustomToolCallResource') }),
@@ -19387,11 +19331,11 @@ export const LiveHostedShellContainerAutoParamSchema = v.object({
         v.union([
           v.intersect([
             LiveContainerNetworkPolicyDisabledParamSchema,
-            v.object({ type: v.literal('LiveContainerNetworkPolicyDisabledParam') }),
+            v.object({ type: v.literal('disabled') }),
           ]),
           v.intersect([
             LiveHostedShellNetworkPolicyAllowlistParamSchema,
-            v.object({ type: v.literal('LiveHostedShellNetworkPolicyAllowlistParam') }),
+            v.object({ type: v.literal('allowlist') }),
           ]),
         ]),
         v.description('Network access policy for the container.'),
@@ -19407,12 +19351,9 @@ export const LiveHostedShellContainerAutoParamSchema = v.object({
             v.union([
               v.intersect([
                 LiveSkillReferenceParamSchema,
-                v.object({ type: v.literal('LiveSkillReferenceParam') }),
+                v.object({ type: v.literal('skill_reference') }),
               ]),
-              v.intersect([
-                LiveInlineSkillParamSchema,
-                v.object({ type: v.literal('LiveInlineSkillParam') }),
-              ]),
+              v.intersect([LiveInlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
             ]),
           ),
           v.maxLength(200),
@@ -19474,16 +19415,13 @@ export const LiveHostedShellToolInputParamSchema = v.pipe(
         v.union([
           v.intersect([
             LiveHostedShellContainerAutoParamSchema,
-            v.object({ type: v.literal('LiveHostedShellContainerAutoParam') }),
+            v.object({ type: v.literal('container_auto') }),
           ]),
           v.intersect([
             LiveContainerReferenceParamSchema,
-            v.object({ type: v.literal('LiveContainerReferenceParam') }),
+            v.object({ type: v.literal('container_reference') }),
           ]),
-          v.intersect([
-            LiveLocalEnvironmentParamSchema,
-            v.object({ type: v.literal('LiveLocalEnvironmentParam') }),
-          ]),
+          v.intersect([LiveLocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
         ]),
         v.null(),
       ]),
@@ -19873,51 +19811,42 @@ export const LiveAllowedToolsChoiceParamSchema = v.object({
         v.union([
           v.intersect([
             LiveFunctionToolChoiceParamSchema,
-            v.object({ type: v.literal('LiveFunctionToolChoiceParam') }),
+            v.object({ type: v.literal('function') }),
           ]),
-          v.intersect([
-            LiveMCPToolChoiceParamSchema,
-            v.object({ type: v.literal('LiveMCPToolChoiceParam') }),
-          ]),
+          v.intersect([LiveMCPToolChoiceParamSchema, v.object({ type: v.literal('mcp') })]),
           v.intersect([
             LiveSpecificFileSearchParamSchema,
-            v.object({ type: v.literal('LiveSpecificFileSearchParam') }),
+            v.object({ type: v.literal('file_search') }),
           ]),
           v.intersect([
             LiveSpecificWebSearchParamSchema,
-            v.object({ type: v.literal('LiveSpecificWebSearchParam') }),
+            v.object({ type: v.literal('web_search') }),
           ]),
           v.intersect([
             LiveSpecificWebSearchPreviewParamSchema,
-            v.object({ type: v.literal('LiveSpecificWebSearchPreviewParam') }),
+            v.object({ type: v.literal('web_search_preview') }),
           ]),
           v.intersect([
             LiveSpecificImageGenParamSchema,
-            v.object({ type: v.literal('LiveSpecificImageGenParam') }),
+            v.object({ type: v.literal('image_generation') }),
           ]),
-          v.intersect([
-            LiveSpecificComputerParamSchema,
-            v.object({ type: v.literal('LiveSpecificComputerParam') }),
-          ]),
+          v.intersect([LiveSpecificComputerParamSchema, v.object({ type: v.literal('computer') })]),
           v.intersect([
             LiveSpecificCodeInterpreterParamSchema,
-            v.object({ type: v.literal('LiveSpecificCodeInterpreterParam') }),
+            v.object({ type: v.literal('code_interpreter') }),
           ]),
           v.intersect([
             LiveSpecificProgrammaticToolCallingParamSchema,
-            v.object({ type: v.literal('LiveSpecificProgrammaticToolCallingParam') }),
+            v.object({ type: v.literal('programmatic_tool_calling') }),
           ]),
           v.intersect([
             LiveSpecificFunctionShellParamSchema,
-            v.object({ type: v.literal('LiveSpecificFunctionShellParam') }),
+            v.object({ type: v.literal('shell') }),
           ]),
-          v.intersect([
-            LiveSpecificCustomToolParamSchema,
-            v.object({ type: v.literal('LiveSpecificCustomToolParam') }),
-          ]),
+          v.intersect([LiveSpecificCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
           v.intersect([
             LiveSpecificApplyPatchParamSchema,
-            v.object({ type: v.literal('LiveSpecificApplyPatchParam') }),
+            v.object({ type: v.literal('apply_patch') }),
           ]),
         ]),
       ),
@@ -19998,55 +19927,49 @@ export const LiveResponsesDelegationSettingsInputParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveFunctionToolInputParamSchema,
-              v.object({ type: v.literal('LiveFunctionToolInputParam') }),
+              v.object({ type: v.literal('function') }),
             ]),
             v.intersect([
               LiveWebSearchToolInputParamSchema,
-              v.object({ type: v.literal('LiveWebSearchToolInputParam') }),
+              v.object({ type: v.literal('web_search') }),
             ]),
             v.intersect([
               LiveFileSearchToolInputParamSchema,
-              v.object({ type: v.literal('LiveFileSearchToolInputParam') }),
+              v.object({ type: v.literal('file_search') }),
             ]),
             v.intersect([
               LiveCodeInterpreterToolInputParamSchema,
-              v.object({ type: v.literal('LiveCodeInterpreterToolInputParam') }),
+              v.object({ type: v.literal('code_interpreter') }),
             ]),
             v.intersect([
               LiveHostedShellToolInputParamSchema,
-              v.object({ type: v.literal('LiveHostedShellToolInputParam') }),
+              v.object({ type: v.literal('shell') }),
             ]),
             v.intersect([
               LiveImageGenerationToolInputParamSchema,
-              v.object({ type: v.literal('LiveImageGenerationToolInputParam') }),
+              v.object({ type: v.literal('image_generation') }),
             ]),
-            v.intersect([
-              LiveMCPToolInputParamSchema,
-              v.object({ type: v.literal('LiveMCPToolInputParam') }),
-            ]),
-            v.intersect([
-              LiveCustomToolInputParamSchema,
-              v.object({ type: v.literal('LiveCustomToolInputParam') }),
-            ]),
+            v.intersect([LiveMCPToolInputParamSchema, v.object({ type: v.literal('mcp') })]),
+            v.intersect([LiveCustomToolInputParamSchema, v.object({ type: v.literal('custom') })]),
             v.intersect([
               LiveNamespaceToolInputParamSchema,
-              v.object({ type: v.literal('LiveNamespaceToolInputParam') }),
+              v.object({ type: v.literal('namespace') }),
             ]),
             v.intersect([
               LiveToolSearchToolInputParamSchema,
-              v.object({ type: v.literal('LiveToolSearchToolInputParam') }),
+              v.object({ type: v.literal('tool_search') }),
             ]),
             v.intersect([
               LiveProgrammaticToolInputParamSchema,
-              v.object({ type: v.literal('LiveProgrammaticToolInputParam') }),
+              v.object({ type: v.literal('programmatic_tool_calling') }),
             ]),
             v.intersect([
               LiveComputerToolInputParamSchema,
-              v.object({ type: v.literal('LiveComputerToolInputParam') }),
+              v.object({ type: v.literal('computer') }),
             ]),
             v.intersect([
               LiveApplyPatchToolInputParamSchema,
-              v.object({ type: v.literal('LiveApplyPatchToolInputParam') }),
+              v.object({ type: v.literal('apply_patch') }),
             ]),
           ]),
         ),
@@ -20062,51 +19985,48 @@ export const LiveResponsesDelegationSettingsInputParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveFunctionToolChoiceParamSchema,
-              v.object({ type: v.literal('LiveFunctionToolChoiceParam') }),
+              v.object({ type: v.literal('function') }),
             ]),
-            v.intersect([
-              LiveMCPToolChoiceParamSchema,
-              v.object({ type: v.literal('LiveMCPToolChoiceParam') }),
-            ]),
+            v.intersect([LiveMCPToolChoiceParamSchema, v.object({ type: v.literal('mcp') })]),
             v.intersect([
               LiveSpecificFileSearchParamSchema,
-              v.object({ type: v.literal('LiveSpecificFileSearchParam') }),
+              v.object({ type: v.literal('file_search') }),
             ]),
             v.intersect([
               LiveSpecificWebSearchParamSchema,
-              v.object({ type: v.literal('LiveSpecificWebSearchParam') }),
+              v.object({ type: v.literal('web_search') }),
             ]),
             v.intersect([
               LiveSpecificWebSearchPreviewParamSchema,
-              v.object({ type: v.literal('LiveSpecificWebSearchPreviewParam') }),
+              v.object({ type: v.literal('web_search_preview') }),
             ]),
             v.intersect([
               LiveSpecificImageGenParamSchema,
-              v.object({ type: v.literal('LiveSpecificImageGenParam') }),
+              v.object({ type: v.literal('image_generation') }),
             ]),
             v.intersect([
               LiveSpecificComputerParamSchema,
-              v.object({ type: v.literal('LiveSpecificComputerParam') }),
+              v.object({ type: v.literal('computer') }),
             ]),
             v.intersect([
               LiveSpecificCodeInterpreterParamSchema,
-              v.object({ type: v.literal('LiveSpecificCodeInterpreterParam') }),
+              v.object({ type: v.literal('code_interpreter') }),
             ]),
             v.intersect([
               LiveSpecificProgrammaticToolCallingParamSchema,
-              v.object({ type: v.literal('LiveSpecificProgrammaticToolCallingParam') }),
+              v.object({ type: v.literal('programmatic_tool_calling') }),
             ]),
             v.intersect([
               LiveSpecificFunctionShellParamSchema,
-              v.object({ type: v.literal('LiveSpecificFunctionShellParam') }),
+              v.object({ type: v.literal('shell') }),
             ]),
             v.intersect([
               LiveSpecificCustomToolParamSchema,
-              v.object({ type: v.literal('LiveSpecificCustomToolParam') }),
+              v.object({ type: v.literal('custom') }),
             ]),
             v.intersect([
               LiveSpecificApplyPatchParamSchema,
-              v.object({ type: v.literal('LiveSpecificApplyPatchParam') }),
+              v.object({ type: v.literal('apply_patch') }),
             ]),
           ]),
           LiveAllowedToolsChoiceParamSchema,
@@ -20200,7 +20120,7 @@ export const LiveDecisionInputImageParamSchema = v.object({
 
 export type LiveDecisionInputImageParam = v.InferOutput<typeof LiveDecisionInputImageParamSchema>
 
-export const LiveDecisionJsonObjectSchema = v.any()
+export const LiveDecisionJsonObjectSchema = v.looseObject({})
 
 export type LiveDecisionJsonObject = v.InferOutput<typeof LiveDecisionJsonObjectSchema>
 
@@ -20228,15 +20148,15 @@ export const LiveDecisionChoiceQuestionParamSchema = v.object({
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
           v.intersect([
             LiveDecisionInputJsonParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+            v.object({ type: v.literal('input_json') }),
           ]),
         ]),
       ),
@@ -20260,15 +20180,15 @@ export const LiveDecisionPredicateQuestionParamSchema = v.object({
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
           v.intersect([
             LiveDecisionInputJsonParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+            v.object({ type: v.literal('input_json') }),
           ]),
         ]),
       ),
@@ -20298,15 +20218,15 @@ export const LiveDecisionScoreQuestionParamSchema = v.object({
         v.union([
           v.intersect([
             LiveDecisionInputTextParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+            v.object({ type: v.literal('input_text') }),
           ]),
           v.intersect([
             LiveDecisionInputImageParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+            v.object({ type: v.literal('input_image') }),
           ]),
           v.intersect([
             LiveDecisionInputJsonParamSchema,
-            v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+            v.object({ type: v.literal('input_json') }),
           ]),
         ]),
       ),
@@ -20321,18 +20241,12 @@ export type LiveDecisionScoreQuestionParam = v.InferOutput<
 >
 
 export const LiveDecisionQuestionSchema = v.union([
-  v.intersect([
-    LiveDecisionChoiceQuestionParamSchema,
-    v.object({ type: v.literal('LiveDecisionChoiceQuestionParam') }),
-  ]),
+  v.intersect([LiveDecisionChoiceQuestionParamSchema, v.object({ type: v.literal('choice') })]),
   v.intersect([
     LiveDecisionPredicateQuestionParamSchema,
-    v.object({ type: v.literal('LiveDecisionPredicateQuestionParam') }),
+    v.object({ type: v.literal('predicate') }),
   ]),
-  v.intersect([
-    LiveDecisionScoreQuestionParamSchema,
-    v.object({ type: v.literal('LiveDecisionScoreQuestionParam') }),
-  ]),
+  v.intersect([LiveDecisionScoreQuestionParamSchema, v.object({ type: v.literal('score') })]),
 ])
 
 export type LiveDecisionQuestion = v.InferOutput<typeof LiveDecisionQuestionSchema>
@@ -20367,18 +20281,9 @@ export type LiveDecisionsDelegationParam = v.InferOutput<typeof LiveDecisionsDel
 export const DelegationSchema = v.union([
   v.pipe(
     v.union([
-      v.intersect([
-        LiveClientDelegationParamSchema,
-        v.object({ type: v.literal('LiveClientDelegationParam') }),
-      ]),
-      v.intersect([
-        LiveResponsesDelegationParamSchema,
-        v.object({ type: v.literal('LiveResponsesDelegationParam') }),
-      ]),
-      v.intersect([
-        LiveDecisionsDelegationParamSchema,
-        v.object({ type: v.literal('LiveDecisionsDelegationParam') }),
-      ]),
+      v.intersect([LiveClientDelegationParamSchema, v.object({ type: v.literal('client') })]),
+      v.intersect([LiveResponsesDelegationParamSchema, v.object({ type: v.literal('responses') })]),
+      v.intersect([LiveDecisionsDelegationParamSchema, v.object({ type: v.literal('decisions') })]),
     ]),
     v.description(
       'Who handles tasks delegated by the Live model. Omitted or null selects your application; use `responses` or `decisions` to delegate to the corresponding API.',
@@ -20634,11 +20539,11 @@ export const LiveInitialAssistantMessageItemParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveInitialTextContentPartParamSchema,
-              v.object({ type: v.literal('LiveInitialTextContentPartParam') }),
+              v.object({ type: v.literal('text') }),
             ]),
             v.intersect([
               LiveInitialOutputTextContentPartParamSchema,
-              v.object({ type: v.literal('LiveInitialOutputTextContentPartParam') }),
+              v.object({ type: v.literal('output_text') }),
             ]),
           ]),
         ),
@@ -20660,15 +20565,12 @@ export const LiveInitialItemSchema = v.pipe(
   v.union([
     v.intersect([
       LiveInitialDeveloperMessageItemParamSchema,
-      v.object({ role: v.literal('LiveInitialDeveloperMessageItemParam') }),
+      v.object({ role: v.literal('developer') }),
     ]),
-    v.intersect([
-      LiveInitialUserMessageItemParamSchema,
-      v.object({ role: v.literal('LiveInitialUserMessageItemParam') }),
-    ]),
+    v.intersect([LiveInitialUserMessageItemParamSchema, v.object({ role: v.literal('user') })]),
     v.intersect([
       LiveInitialAssistantMessageItemParamSchema,
-      v.object({ role: v.literal('LiveInitialAssistantMessageItemParam') }),
+      v.object({ role: v.literal('assistant') }),
     ]),
   ]),
   v.description(
@@ -20828,17 +20730,14 @@ export type LiveSessionAudioFormatPCMAParam = v.InferOutput<
 
 export const LiveAudioFormatSchema = v.pipe(
   v.union([
-    v.intersect([
-      LiveSessionAudioFormatPCMParamSchema,
-      v.object({ type: v.literal('LiveSessionAudioFormatPCMParam') }),
-    ]),
+    v.intersect([LiveSessionAudioFormatPCMParamSchema, v.object({ type: v.literal('audio/pcm') })]),
     v.intersect([
       LiveSessionAudioFormatPCMUParamSchema,
-      v.object({ type: v.literal('LiveSessionAudioFormatPCMUParam') }),
+      v.object({ type: v.literal('audio/pcmu') }),
     ]),
     v.intersect([
       LiveSessionAudioFormatPCMAParamSchema,
-      v.object({ type: v.literal('LiveSessionAudioFormatPCMAParam') }),
+      v.object({ type: v.literal('audio/pcma') }),
     ]),
   ]),
   v.description(
@@ -20995,17 +20894,14 @@ export const LiveSessionCreateParamsSchema = v.pipe(
       v.union([
         v.pipe(
           v.union([
-            v.intersect([
-              LiveClientDelegationParamSchema,
-              v.object({ type: v.literal('LiveClientDelegationParam') }),
-            ]),
+            v.intersect([LiveClientDelegationParamSchema, v.object({ type: v.literal('client') })]),
             v.intersect([
               LiveResponsesDelegationParamSchema,
-              v.object({ type: v.literal('LiveResponsesDelegationParam') }),
+              v.object({ type: v.literal('responses') }),
             ]),
             v.intersect([
               LiveDecisionsDelegationParamSchema,
-              v.object({ type: v.literal('LiveDecisionsDelegationParam') }),
+              v.object({ type: v.literal('decisions') }),
             ]),
           ]),
           v.description(
@@ -21144,55 +21040,49 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveFunctionToolInputParamSchema,
-              v.object({ type: v.literal('LiveFunctionToolInputParam') }),
+              v.object({ type: v.literal('function') }),
             ]),
             v.intersect([
               LiveWebSearchToolInputParamSchema,
-              v.object({ type: v.literal('LiveWebSearchToolInputParam') }),
+              v.object({ type: v.literal('web_search') }),
             ]),
             v.intersect([
               LiveFileSearchToolInputParamSchema,
-              v.object({ type: v.literal('LiveFileSearchToolInputParam') }),
+              v.object({ type: v.literal('file_search') }),
             ]),
             v.intersect([
               LiveCodeInterpreterToolInputParamSchema,
-              v.object({ type: v.literal('LiveCodeInterpreterToolInputParam') }),
+              v.object({ type: v.literal('code_interpreter') }),
             ]),
             v.intersect([
               LiveHostedShellToolInputParamSchema,
-              v.object({ type: v.literal('LiveHostedShellToolInputParam') }),
+              v.object({ type: v.literal('shell') }),
             ]),
             v.intersect([
               LiveImageGenerationToolInputParamSchema,
-              v.object({ type: v.literal('LiveImageGenerationToolInputParam') }),
+              v.object({ type: v.literal('image_generation') }),
             ]),
-            v.intersect([
-              LiveMCPToolInputParamSchema,
-              v.object({ type: v.literal('LiveMCPToolInputParam') }),
-            ]),
-            v.intersect([
-              LiveCustomToolInputParamSchema,
-              v.object({ type: v.literal('LiveCustomToolInputParam') }),
-            ]),
+            v.intersect([LiveMCPToolInputParamSchema, v.object({ type: v.literal('mcp') })]),
+            v.intersect([LiveCustomToolInputParamSchema, v.object({ type: v.literal('custom') })]),
             v.intersect([
               LiveNamespaceToolInputParamSchema,
-              v.object({ type: v.literal('LiveNamespaceToolInputParam') }),
+              v.object({ type: v.literal('namespace') }),
             ]),
             v.intersect([
               LiveToolSearchToolInputParamSchema,
-              v.object({ type: v.literal('LiveToolSearchToolInputParam') }),
+              v.object({ type: v.literal('tool_search') }),
             ]),
             v.intersect([
               LiveProgrammaticToolInputParamSchema,
-              v.object({ type: v.literal('LiveProgrammaticToolInputParam') }),
+              v.object({ type: v.literal('programmatic_tool_calling') }),
             ]),
             v.intersect([
               LiveComputerToolInputParamSchema,
-              v.object({ type: v.literal('LiveComputerToolInputParam') }),
+              v.object({ type: v.literal('computer') }),
             ]),
             v.intersect([
               LiveApplyPatchToolInputParamSchema,
-              v.object({ type: v.literal('LiveApplyPatchToolInputParam') }),
+              v.object({ type: v.literal('apply_patch') }),
             ]),
           ]),
         ),
@@ -21206,51 +21096,48 @@ export const LiveResponsesDelegationSettingsUpdateInputParamSchema = v.pipe(
           v.union([
             v.intersect([
               LiveFunctionToolChoiceParamSchema,
-              v.object({ type: v.literal('LiveFunctionToolChoiceParam') }),
+              v.object({ type: v.literal('function') }),
             ]),
-            v.intersect([
-              LiveMCPToolChoiceParamSchema,
-              v.object({ type: v.literal('LiveMCPToolChoiceParam') }),
-            ]),
+            v.intersect([LiveMCPToolChoiceParamSchema, v.object({ type: v.literal('mcp') })]),
             v.intersect([
               LiveSpecificFileSearchParamSchema,
-              v.object({ type: v.literal('LiveSpecificFileSearchParam') }),
+              v.object({ type: v.literal('file_search') }),
             ]),
             v.intersect([
               LiveSpecificWebSearchParamSchema,
-              v.object({ type: v.literal('LiveSpecificWebSearchParam') }),
+              v.object({ type: v.literal('web_search') }),
             ]),
             v.intersect([
               LiveSpecificWebSearchPreviewParamSchema,
-              v.object({ type: v.literal('LiveSpecificWebSearchPreviewParam') }),
+              v.object({ type: v.literal('web_search_preview') }),
             ]),
             v.intersect([
               LiveSpecificImageGenParamSchema,
-              v.object({ type: v.literal('LiveSpecificImageGenParam') }),
+              v.object({ type: v.literal('image_generation') }),
             ]),
             v.intersect([
               LiveSpecificComputerParamSchema,
-              v.object({ type: v.literal('LiveSpecificComputerParam') }),
+              v.object({ type: v.literal('computer') }),
             ]),
             v.intersect([
               LiveSpecificCodeInterpreterParamSchema,
-              v.object({ type: v.literal('LiveSpecificCodeInterpreterParam') }),
+              v.object({ type: v.literal('code_interpreter') }),
             ]),
             v.intersect([
               LiveSpecificProgrammaticToolCallingParamSchema,
-              v.object({ type: v.literal('LiveSpecificProgrammaticToolCallingParam') }),
+              v.object({ type: v.literal('programmatic_tool_calling') }),
             ]),
             v.intersect([
               LiveSpecificFunctionShellParamSchema,
-              v.object({ type: v.literal('LiveSpecificFunctionShellParam') }),
+              v.object({ type: v.literal('shell') }),
             ]),
             v.intersect([
               LiveSpecificCustomToolParamSchema,
-              v.object({ type: v.literal('LiveSpecificCustomToolParam') }),
+              v.object({ type: v.literal('custom') }),
             ]),
             v.intersect([
               LiveSpecificApplyPatchParamSchema,
-              v.object({ type: v.literal('LiveSpecificApplyPatchParam') }),
+              v.object({ type: v.literal('apply_patch') }),
             ]),
           ]),
           LiveAllowedToolsChoiceParamSchema,
@@ -21350,17 +21237,14 @@ export const LiveSessionUpdateParamsSchema = v.pipe(
       delegation: v.union([
         v.pipe(
           v.union([
-            v.intersect([
-              LiveClientDelegationParamSchema,
-              v.object({ type: v.literal('LiveClientDelegationParam') }),
-            ]),
+            v.intersect([LiveClientDelegationParamSchema, v.object({ type: v.literal('client') })]),
             v.intersect([
               LiveResponsesDelegationUpdateParamSchema,
-              v.object({ type: v.literal('LiveResponsesDelegationUpdateParam') }),
+              v.object({ type: v.literal('responses') }),
             ]),
             v.intersect([
               LiveDecisionsDelegationUpdateParamSchema,
-              v.object({ type: v.literal('LiveDecisionsDelegationUpdateParam') }),
+              v.object({ type: v.literal('decisions') }),
             ]),
           ]),
           v.description(
@@ -21770,15 +21654,15 @@ export const LiveDecisionUserMessageParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionUserInputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionUserInputTextParam') }),
+          v.object({ type: v.literal('input_text') }),
         ]),
         v.intersect([
           LiveDecisionUserInputImageParamSchema,
-          v.object({ type: v.literal('LiveDecisionUserInputImageParam') }),
+          v.object({ type: v.literal('input_image') }),
         ]),
         v.intersect([
           LiveDecisionInputJsonParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+          v.object({ type: v.literal('input_json') }),
         ]),
       ]),
     ),
@@ -21861,12 +21745,9 @@ export const LiveDecisionAssistantMessageParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionOutputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionOutputTextParam') }),
+          v.object({ type: v.literal('output_text') }),
         ]),
-        v.intersect([
-          LiveDecisionRefusalParamSchema,
-          v.object({ type: v.literal('LiveDecisionRefusalParam') }),
-        ]),
+        v.intersect([LiveDecisionRefusalParamSchema, v.object({ type: v.literal('refusal') })]),
       ]),
     ),
   ]),
@@ -21947,11 +21828,11 @@ export const LiveDecisionFunctionCallOutputParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionInputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+          v.object({ type: v.literal('input_text') }),
         ]),
         v.intersect([
           LiveDecisionInputImageParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+          v.object({ type: v.literal('input_image') }),
         ]),
       ]),
     ),
@@ -22014,11 +21895,11 @@ export const LiveDecisionCustomToolCallOutputParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionInputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+          v.object({ type: v.literal('input_text') }),
         ]),
         v.intersect([
           LiveDecisionInputImageParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+          v.object({ type: v.literal('input_image') }),
         ]),
       ]),
     ),
@@ -22031,38 +21912,32 @@ export type LiveDecisionCustomToolCallOutputParam = v.InferOutput<
 
 export const LiveDecisionInputItemParamSchema = v.union([
   v.union([
-    v.intersect([
-      LiveDecisionUserMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionUserMessageParam') }),
-    ]),
+    v.intersect([LiveDecisionUserMessageParamSchema, v.object({ role: v.literal('user') })]),
     v.intersect([
       LiveDecisionDeveloperMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionDeveloperMessageParam') }),
+      v.object({ role: v.literal('developer') }),
     ]),
-    v.intersect([
-      LiveDecisionSystemMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionSystemMessageParam') }),
-    ]),
+    v.intersect([LiveDecisionSystemMessageParamSchema, v.object({ role: v.literal('system') })]),
     v.intersect([
       LiveDecisionAssistantMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionAssistantMessageParam') }),
+      v.object({ role: v.literal('assistant') }),
     ]),
   ]),
   v.intersect([
     LiveDecisionFunctionCallParamSchema,
-    v.object({ type: v.literal('LiveDecisionFunctionCallParam') }),
+    v.object({ type: v.literal('function_call') }),
   ]),
   v.intersect([
     LiveDecisionFunctionCallOutputParamSchema,
-    v.object({ type: v.literal('LiveDecisionFunctionCallOutputParam') }),
+    v.object({ type: v.literal('function_call_output') }),
   ]),
   v.intersect([
     LiveDecisionCustomToolCallParamSchema,
-    v.object({ type: v.literal('LiveDecisionCustomToolCallParam') }),
+    v.object({ type: v.literal('custom_tool_call') }),
   ]),
   v.intersect([
     LiveDecisionCustomToolCallOutputParamSchema,
-    v.object({ type: v.literal('LiveDecisionCustomToolCallOutputParam') }),
+    v.object({ type: v.literal('custom_tool_call_output') }),
   ]),
 ])
 
@@ -22230,66 +22105,51 @@ export type LiveSessionCloseParam = v.InferOutput<typeof LiveSessionCloseParamSc
 
 export const LiveClientEventSchema = v.pipe(
   v.union([
-    v.intersect([
-      LiveSessionStartEventSchema,
-      v.object({ type: v.literal('LiveSessionStartEvent') }),
-    ]),
-    v.intersect([
-      LiveSessionUpdateParamSchema,
-      v.object({ type: v.literal('LiveSessionUpdateParam') }),
-    ]),
+    v.intersect([LiveSessionStartEventSchema, v.object({ type: v.literal('session.start') })]),
+    v.intersect([LiveSessionUpdateParamSchema, v.object({ type: v.literal('session.update') })]),
     v.intersect([
       LiveInputAudioAppendEventSchema,
-      v.object({ type: v.literal('LiveInputAudioAppendEvent') }),
+      v.object({ type: v.literal('session.input_audio.append') }),
     ]),
     v.intersect([
       LiveInputAudioMuteParamSchema,
-      v.object({ type: v.literal('LiveInputAudioMuteParam') }),
+      v.object({ type: v.literal('session.input_audio.mute') }),
     ]),
     v.intersect([
       LiveInputAudioUnmuteParamSchema,
-      v.object({ type: v.literal('LiveInputAudioUnmuteParam') }),
+      v.object({ type: v.literal('session.input_audio.unmute') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayParamSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlayParam') }),
+      v.object({ type: v.literal('session.output_audio.fixture.play') }),
     ]),
     v.intersect([
       LiveInstructionsAppendParamSchema,
-      v.object({ type: v.literal('LiveInstructionsAppendParam') }),
+      v.object({ type: v.literal('session.instructions.append') }),
     ]),
     v.intersect([
       LiveThinkingAppendParamSchema,
-      v.object({ type: v.literal('LiveThinkingAppendParam') }),
+      v.object({ type: v.literal('session.thinking.append') }),
     ]),
     v.intersect([
       LiveCommentaryAppendParamSchema,
-      v.object({ type: v.literal('LiveCommentaryAppendParam') }),
+      v.object({ type: v.literal('session.commentary.append') }),
     ]),
-    v.intersect([
-      LiveDecisionCreateParamSchema,
-      v.object({ type: v.literal('LiveDecisionCreateParam') }),
-    ]),
+    v.intersect([LiveDecisionCreateParamSchema, v.object({ type: v.literal('decision.create') })]),
     v.intersect([
       LiveDecisionItemCreateParamSchema,
-      v.object({ type: v.literal('LiveDecisionItemCreateParam') }),
+      v.object({ type: v.literal('decision.item.create') }),
     ]),
     v.intersect([
       LiveDecisionItemDeleteParamSchema,
-      v.object({ type: v.literal('LiveDecisionItemDeleteParam') }),
+      v.object({ type: v.literal('decision.item.delete') }),
     ]),
     v.intersect([
       LiveResponseItemCreateParamSchema,
-      v.object({ type: v.literal('LiveResponseItemCreateParam') }),
+      v.object({ type: v.literal('response.item.create') }),
     ]),
-    v.intersect([
-      LiveResponseCreateParamSchema,
-      v.object({ type: v.literal('LiveResponseCreateParam') }),
-    ]),
-    v.intersect([
-      LiveSessionCloseParamSchema,
-      v.object({ type: v.literal('LiveSessionCloseParam') }),
-    ]),
+    v.intersect([LiveResponseCreateParamSchema, v.object({ type: v.literal('response.create') })]),
+    v.intersect([LiveSessionCloseParamSchema, v.object({ type: v.literal('session.close') })]),
   ]),
   v.description(
     'Client events for Live. Initialize a primary WebSocket with session.start and wait for session.started. WebRTC creation already starts the session. Audio append is primary WebSocket-only. See the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting) before writing frontend instructions and delegation policies.',
@@ -22515,66 +22375,51 @@ export type LiveForkSessionStartEvent = v.InferOutput<typeof LiveForkSessionStar
 
 export const LiveForkClientEventSchema = v.pipe(
   v.union([
-    v.intersect([
-      LiveForkSessionStartEventSchema,
-      v.object({ type: v.literal('LiveForkSessionStartEvent') }),
-    ]),
-    v.intersect([
-      LiveSessionUpdateParamSchema,
-      v.object({ type: v.literal('LiveSessionUpdateParam') }),
-    ]),
+    v.intersect([LiveForkSessionStartEventSchema, v.object({ type: v.literal('session.start') })]),
+    v.intersect([LiveSessionUpdateParamSchema, v.object({ type: v.literal('session.update') })]),
     v.intersect([
       LiveInputAudioAppendEventSchema,
-      v.object({ type: v.literal('LiveInputAudioAppendEvent') }),
+      v.object({ type: v.literal('session.input_audio.append') }),
     ]),
     v.intersect([
       LiveInputAudioMuteParamSchema,
-      v.object({ type: v.literal('LiveInputAudioMuteParam') }),
+      v.object({ type: v.literal('session.input_audio.mute') }),
     ]),
     v.intersect([
       LiveInputAudioUnmuteParamSchema,
-      v.object({ type: v.literal('LiveInputAudioUnmuteParam') }),
+      v.object({ type: v.literal('session.input_audio.unmute') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayParamSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlayParam') }),
+      v.object({ type: v.literal('session.output_audio.fixture.play') }),
     ]),
     v.intersect([
       LiveInstructionsAppendParamSchema,
-      v.object({ type: v.literal('LiveInstructionsAppendParam') }),
+      v.object({ type: v.literal('session.instructions.append') }),
     ]),
     v.intersect([
       LiveThinkingAppendParamSchema,
-      v.object({ type: v.literal('LiveThinkingAppendParam') }),
+      v.object({ type: v.literal('session.thinking.append') }),
     ]),
     v.intersect([
       LiveCommentaryAppendParamSchema,
-      v.object({ type: v.literal('LiveCommentaryAppendParam') }),
+      v.object({ type: v.literal('session.commentary.append') }),
     ]),
-    v.intersect([
-      LiveDecisionCreateParamSchema,
-      v.object({ type: v.literal('LiveDecisionCreateParam') }),
-    ]),
+    v.intersect([LiveDecisionCreateParamSchema, v.object({ type: v.literal('decision.create') })]),
     v.intersect([
       LiveDecisionItemCreateParamSchema,
-      v.object({ type: v.literal('LiveDecisionItemCreateParam') }),
+      v.object({ type: v.literal('decision.item.create') }),
     ]),
     v.intersect([
       LiveDecisionItemDeleteParamSchema,
-      v.object({ type: v.literal('LiveDecisionItemDeleteParam') }),
+      v.object({ type: v.literal('decision.item.delete') }),
     ]),
     v.intersect([
       LiveResponseItemCreateParamSchema,
-      v.object({ type: v.literal('LiveResponseItemCreateParam') }),
+      v.object({ type: v.literal('response.item.create') }),
     ]),
-    v.intersect([
-      LiveResponseCreateParamSchema,
-      v.object({ type: v.literal('LiveResponseCreateParam') }),
-    ]),
-    v.intersect([
-      LiveSessionCloseParamSchema,
-      v.object({ type: v.literal('LiveSessionCloseParam') }),
-    ]),
+    v.intersect([LiveResponseCreateParamSchema, v.object({ type: v.literal('response.create') })]),
+    v.intersect([LiveSessionCloseParamSchema, v.object({ type: v.literal('session.close') })]),
   ]),
   v.description(
     'Client events for a Live fork WebSocket. First send session.start with an overrides object (which may be empty), then wait for session.started before sending other commands. The model and conversation are inherited from the stored session.',
@@ -22687,17 +22532,14 @@ export const LiveSessionResourceParamSchema = v.pipe(
       v.union([
         v.pipe(
           v.union([
-            v.intersect([
-              LiveClientDelegationParamSchema,
-              v.object({ type: v.literal('LiveClientDelegationParam') }),
-            ]),
+            v.intersect([LiveClientDelegationParamSchema, v.object({ type: v.literal('client') })]),
             v.intersect([
               LiveResponsesDelegationParamSchema,
-              v.object({ type: v.literal('LiveResponsesDelegationParam') }),
+              v.object({ type: v.literal('responses') }),
             ]),
             v.intersect([
               LiveDecisionsDelegationParamSchema,
-              v.object({ type: v.literal('LiveDecisionsDelegationParam') }),
+              v.object({ type: v.literal('decisions') }),
             ]),
           ]),
           v.description(
@@ -23685,15 +23527,15 @@ export const LiveDecisionStoredUserMessageParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionUserInputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionUserInputTextParam') }),
+          v.object({ type: v.literal('input_text') }),
         ]),
         v.intersect([
           LiveDecisionUserInputImageParamSchema,
-          v.object({ type: v.literal('LiveDecisionUserInputImageParam') }),
+          v.object({ type: v.literal('input_image') }),
         ]),
         v.intersect([
           LiveDecisionInputJsonParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputJsonParam') }),
+          v.object({ type: v.literal('input_json') }),
         ]),
       ]),
     ),
@@ -23751,12 +23593,9 @@ export const LiveDecisionStoredAssistantMessageParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionOutputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionOutputTextParam') }),
+          v.object({ type: v.literal('output_text') }),
         ]),
-        v.intersect([
-          LiveDecisionRefusalParamSchema,
-          v.object({ type: v.literal('LiveDecisionRefusalParam') }),
-        ]),
+        v.intersect([LiveDecisionRefusalParamSchema, v.object({ type: v.literal('refusal') })]),
       ]),
     ),
   ]),
@@ -23825,11 +23664,11 @@ export const LiveDecisionStoredFunctionCallOutputParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionInputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+          v.object({ type: v.literal('input_text') }),
         ]),
         v.intersect([
           LiveDecisionInputImageParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+          v.object({ type: v.literal('input_image') }),
         ]),
       ]),
     ),
@@ -23888,11 +23727,11 @@ export const LiveDecisionStoredCustomToolCallOutputParamSchema = v.object({
       v.union([
         v.intersect([
           LiveDecisionInputTextParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputTextParam') }),
+          v.object({ type: v.literal('input_text') }),
         ]),
         v.intersect([
           LiveDecisionInputImageParamSchema,
-          v.object({ type: v.literal('LiveDecisionInputImageParam') }),
+          v.object({ type: v.literal('input_image') }),
         ]),
       ]),
     ),
@@ -23905,38 +23744,35 @@ export type LiveDecisionStoredCustomToolCallOutputParam = v.InferOutput<
 
 export const LiveDecisionStoredInputItemParamSchema = v.union([
   v.union([
-    v.intersect([
-      LiveDecisionStoredUserMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionStoredUserMessageParam') }),
-    ]),
+    v.intersect([LiveDecisionStoredUserMessageParamSchema, v.object({ role: v.literal('user') })]),
     v.intersect([
       LiveDecisionStoredDeveloperMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionStoredDeveloperMessageParam') }),
+      v.object({ role: v.literal('developer') }),
     ]),
     v.intersect([
       LiveDecisionStoredSystemMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionStoredSystemMessageParam') }),
+      v.object({ role: v.literal('system') }),
     ]),
     v.intersect([
       LiveDecisionStoredAssistantMessageParamSchema,
-      v.object({ role: v.literal('LiveDecisionStoredAssistantMessageParam') }),
+      v.object({ role: v.literal('assistant') }),
     ]),
   ]),
   v.intersect([
     LiveDecisionStoredFunctionCallParamSchema,
-    v.object({ type: v.literal('LiveDecisionStoredFunctionCallParam') }),
+    v.object({ type: v.literal('function_call') }),
   ]),
   v.intersect([
     LiveDecisionStoredFunctionCallOutputParamSchema,
-    v.object({ type: v.literal('LiveDecisionStoredFunctionCallOutputParam') }),
+    v.object({ type: v.literal('function_call_output') }),
   ]),
   v.intersect([
     LiveDecisionStoredCustomToolCallParamSchema,
-    v.object({ type: v.literal('LiveDecisionStoredCustomToolCallParam') }),
+    v.object({ type: v.literal('custom_tool_call') }),
   ]),
   v.intersect([
     LiveDecisionStoredCustomToolCallOutputParamSchema,
-    v.object({ type: v.literal('LiveDecisionStoredCustomToolCallOutputParam') }),
+    v.object({ type: v.literal('custom_tool_call_output') }),
   ]),
 ])
 
@@ -24447,89 +24283,86 @@ export type LiveTransportFailed = v.InferOutput<typeof LiveTransportFailedSchema
 
 export const LiveServerEvent2Schema = v.pipe(
   v.union([
-    v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('LiveSessionStarted') })]),
-    v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('LiveSessionUpdated') })]),
-    v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('LiveSessionResumed') })]),
-    v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('LiveSessionPaused') })]),
-    v.intersect([LiveInputAudioMutedSchema, v.object({ type: v.literal('LiveInputAudioMuted') })]),
+    v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('session.started') })]),
+    v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('session.updated') })]),
+    v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('session.resumed') })]),
+    v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('session.paused') })]),
+    v.intersect([
+      LiveInputAudioMutedSchema,
+      v.object({ type: v.literal('session.input_audio.muted') }),
+    ]),
     v.intersect([
       LiveInputAudioUnmutedSchema,
-      v.object({ type: v.literal('LiveInputAudioUnmuted') }),
+      v.object({ type: v.literal('session.input_audio.unmuted') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayingSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlaying') }),
+      v.object({ type: v.literal('session.output_audio.fixture.playing') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayedSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlayed') }),
+      v.object({ type: v.literal('session.output_audio.fixture.played') }),
     ]),
     v.intersect([
       LiveInstructionsAppendedSchema,
-      v.object({ type: v.literal('LiveInstructionsAppended') }),
+      v.object({ type: v.literal('session.instructions.appended') }),
     ]),
     v.intersect([
       LiveThinkingAppendedSchema,
-      v.object({ type: v.literal('LiveThinkingAppended') }),
+      v.object({ type: v.literal('session.thinking.appended') }),
     ]),
     v.intersect([
       LiveCommentaryAppendedSchema,
-      v.object({ type: v.literal('LiveCommentaryAppended') }),
+      v.object({ type: v.literal('session.commentary.appended') }),
     ]),
     v.intersect([
       LiveInputAudioAppendSchema,
-      v.object({ type: v.literal('LiveInputAudioAppend') }),
+      v.object({ type: v.literal('session.input_audio.append') }),
     ]),
     v.intersect([
       LiveOutputAudioDeltaSchema,
-      v.object({ type: v.literal('LiveOutputAudioDelta') }),
+      v.object({ type: v.literal('session.output_audio.delta') }),
     ]),
     v.intersect([
       LiveInputTranscriptDeltaSchema,
-      v.object({ type: v.literal('LiveInputTranscriptDelta') }),
+      v.object({ type: v.literal('session.input_transcript.delta') }),
     ]),
     v.intersect([
       LiveOutputTranscriptDeltaSchema,
-      v.object({ type: v.literal('LiveOutputTranscriptDelta') }),
+      v.object({ type: v.literal('session.output_transcript.delta') }),
     ]),
     v.intersect([
       LiveDelegationCreatedSchema,
-      v.object({ type: v.literal('LiveDelegationCreated') }),
+      v.object({ type: v.literal('session.delegation.created') }),
     ]),
-    v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('LiveDecisionEvent') })]),
+    v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('decision.event') })]),
     v.intersect([
       LiveDecisionItemCreatedSchema,
-      v.object({ type: v.literal('LiveDecisionItemCreated') }),
+      v.object({ type: v.literal('decision.item.created') }),
     ]),
     v.intersect([
       LiveDecisionItemDeletedSchema,
-      v.object({ type: v.literal('LiveDecisionItemDeleted') }),
+      v.object({ type: v.literal('decision.item.deleted') }),
     ]),
-    v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('LiveResponseEvent') })]),
+    v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('response.event') })]),
     v.intersect([
       LiveSessionUsageUpdatedSchema,
-      v.object({ type: v.literal('LiveSessionUsageUpdated') }),
+      v.object({ type: v.literal('session.usage.updated') }),
     ]),
-    v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('LiveSessionClosed') })]),
-    v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('LiveErrorEvent') })]),
-    v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('LiveInfoEvent') })]),
+    v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('session.closed') })]),
+    v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('error') })]),
+    v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('info') })]),
     v.intersect([
       LiveTransportDTMFReceivedSchema,
-      v.object({ type: v.literal('LiveTransportDTMFReceived') }),
+      v.object({ type: v.literal('transport.dtmf.received') }),
     ]),
     v.intersect([
       LiveTransportDTMFSentSchema,
-      v.object({ type: v.literal('LiveTransportDTMFSent') }),
+      v.object({ type: v.literal('transport.dtmf.sent') }),
     ]),
-    v.intersect([
-      LiveTransportRingingSchema,
-      v.object({ type: v.literal('LiveTransportRinging') }),
-    ]),
-    v.intersect([
-      LiveTransportAnsweredSchema,
-      v.object({ type: v.literal('LiveTransportAnswered') }),
-    ]),
-    v.intersect([LiveTransportFailedSchema, v.object({ type: v.literal('LiveTransportFailed') })]),
+    v.intersect([LiveTransportRingingSchema, v.object({ type: v.literal('transport.ringing') })]),
+    v.intersect([LiveTransportAnsweredSchema, v.object({ type: v.literal('transport.answered') })]),
+    v.intersect([LiveTransportFailedSchema, v.object({ type: v.literal('transport.failed') })]),
   ]),
   v.description('An event sent by the Live API on a primary WebSocket or sideband connection.'),
 )
@@ -24647,11 +24480,8 @@ export const LiveSessionCreateRequestSchema = v.pipe(
     ),
     transport: v.pipe(
       v.union([
-        v.intersect([
-          LiveWebRTCTransportSchema,
-          v.object({ type: v.literal('LiveWebRTCTransport') }),
-        ]),
-        v.intersect([LiveSIPTransportSchema, v.object({ type: v.literal('LiveSIPTransport') })]),
+        v.intersect([LiveWebRTCTransportSchema, v.object({ type: v.literal('webrtc') })]),
+        v.intersect([LiveSIPTransportSchema, v.object({ type: v.literal('sip') })]),
       ]),
       v.description(
         'WebRTC transport with an SDP offer, or SIP transport with a destination and per-call trunk credentials.',
@@ -24686,10 +24516,7 @@ export const LiveSessionCreateResponseSchema = v.pipe(
     session: SessionSchema,
     transport: v.pipe(
       v.union([
-        v.intersect([
-          LiveWebRTCTransportSchema,
-          v.object({ type: v.literal('LiveWebRTCTransport') }),
-        ]),
+        v.intersect([LiveWebRTCTransportSchema, v.object({ type: v.literal('webrtc') })]),
         v.pipe(
           v.object({
             type: v.pipe(
@@ -24741,62 +24568,50 @@ export type LiveTransportDTMFSendParam = v.InferOutput<typeof LiveTransportDTMFS
 
 export const LiveSidebandClientEventSchema = v.pipe(
   v.union([
-    v.intersect([
-      LiveSessionUpdateParamSchema,
-      v.object({ type: v.literal('LiveSessionUpdateParam') }),
-    ]),
+    v.intersect([LiveSessionUpdateParamSchema, v.object({ type: v.literal('session.update') })]),
     v.intersect([
       LiveInputAudioMuteParamSchema,
-      v.object({ type: v.literal('LiveInputAudioMuteParam') }),
+      v.object({ type: v.literal('session.input_audio.mute') }),
     ]),
     v.intersect([
       LiveInputAudioUnmuteParamSchema,
-      v.object({ type: v.literal('LiveInputAudioUnmuteParam') }),
+      v.object({ type: v.literal('session.input_audio.unmute') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayParamSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlayParam') }),
+      v.object({ type: v.literal('session.output_audio.fixture.play') }),
     ]),
     v.intersect([
       LiveTransportDTMFSendParamSchema,
-      v.object({ type: v.literal('LiveTransportDTMFSendParam') }),
+      v.object({ type: v.literal('transport.dtmf.send') }),
     ]),
     v.intersect([
       LiveInstructionsAppendParamSchema,
-      v.object({ type: v.literal('LiveInstructionsAppendParam') }),
+      v.object({ type: v.literal('session.instructions.append') }),
     ]),
     v.intersect([
       LiveThinkingAppendParamSchema,
-      v.object({ type: v.literal('LiveThinkingAppendParam') }),
+      v.object({ type: v.literal('session.thinking.append') }),
     ]),
     v.intersect([
       LiveCommentaryAppendParamSchema,
-      v.object({ type: v.literal('LiveCommentaryAppendParam') }),
+      v.object({ type: v.literal('session.commentary.append') }),
     ]),
-    v.intersect([
-      LiveDecisionCreateParamSchema,
-      v.object({ type: v.literal('LiveDecisionCreateParam') }),
-    ]),
+    v.intersect([LiveDecisionCreateParamSchema, v.object({ type: v.literal('decision.create') })]),
     v.intersect([
       LiveDecisionItemCreateParamSchema,
-      v.object({ type: v.literal('LiveDecisionItemCreateParam') }),
+      v.object({ type: v.literal('decision.item.create') }),
     ]),
     v.intersect([
       LiveDecisionItemDeleteParamSchema,
-      v.object({ type: v.literal('LiveDecisionItemDeleteParam') }),
+      v.object({ type: v.literal('decision.item.delete') }),
     ]),
     v.intersect([
       LiveResponseItemCreateParamSchema,
-      v.object({ type: v.literal('LiveResponseItemCreateParam') }),
+      v.object({ type: v.literal('response.item.create') }),
     ]),
-    v.intersect([
-      LiveResponseCreateParamSchema,
-      v.object({ type: v.literal('LiveResponseCreateParam') }),
-    ]),
-    v.intersect([
-      LiveSessionCloseParamSchema,
-      v.object({ type: v.literal('LiveSessionCloseParam') }),
-    ]),
+    v.intersect([LiveResponseCreateParamSchema, v.object({ type: v.literal('response.create') })]),
+    v.intersect([LiveSessionCloseParamSchema, v.object({ type: v.literal('session.close') })]),
   ]),
   v.description(
     'Client events accepted by an attached Live sideband WebSocket. The session has already started. Send input audio over the primary connection.',
@@ -24837,81 +24652,78 @@ export type LiveSidebandPathParams = v.InferOutput<typeof LiveSidebandPathParams
 
 export const LiveSidebandServerEventSchema = v.pipe(
   v.union([
-    v.intersect([
-      LiveTransportRingingSchema,
-      v.object({ type: v.literal('LiveTransportRinging') }),
-    ]),
-    v.intersect([
-      LiveTransportAnsweredSchema,
-      v.object({ type: v.literal('LiveTransportAnswered') }),
-    ]),
-    v.intersect([LiveTransportFailedSchema, v.object({ type: v.literal('LiveTransportFailed') })]),
+    v.intersect([LiveTransportRingingSchema, v.object({ type: v.literal('transport.ringing') })]),
+    v.intersect([LiveTransportAnsweredSchema, v.object({ type: v.literal('transport.answered') })]),
+    v.intersect([LiveTransportFailedSchema, v.object({ type: v.literal('transport.failed') })]),
     v.intersect([
       LiveTransportDTMFReceivedSchema,
-      v.object({ type: v.literal('LiveTransportDTMFReceived') }),
+      v.object({ type: v.literal('transport.dtmf.received') }),
     ]),
     v.intersect([
       LiveTransportDTMFSentSchema,
-      v.object({ type: v.literal('LiveTransportDTMFSent') }),
+      v.object({ type: v.literal('transport.dtmf.sent') }),
     ]),
-    v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('LiveSessionStarted') })]),
-    v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('LiveSessionUpdated') })]),
-    v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('LiveSessionResumed') })]),
-    v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('LiveSessionPaused') })]),
-    v.intersect([LiveInputAudioMutedSchema, v.object({ type: v.literal('LiveInputAudioMuted') })]),
+    v.intersect([LiveSessionStartedSchema, v.object({ type: v.literal('session.started') })]),
+    v.intersect([LiveSessionUpdatedSchema, v.object({ type: v.literal('session.updated') })]),
+    v.intersect([LiveSessionResumedSchema, v.object({ type: v.literal('session.resumed') })]),
+    v.intersect([LiveSessionPausedSchema, v.object({ type: v.literal('session.paused') })]),
+    v.intersect([
+      LiveInputAudioMutedSchema,
+      v.object({ type: v.literal('session.input_audio.muted') }),
+    ]),
     v.intersect([
       LiveInputAudioUnmutedSchema,
-      v.object({ type: v.literal('LiveInputAudioUnmuted') }),
+      v.object({ type: v.literal('session.input_audio.unmuted') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayingSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlaying') }),
+      v.object({ type: v.literal('session.output_audio.fixture.playing') }),
     ]),
     v.intersect([
       LiveOutputAudioFixturePlayedSchema,
-      v.object({ type: v.literal('LiveOutputAudioFixturePlayed') }),
+      v.object({ type: v.literal('session.output_audio.fixture.played') }),
     ]),
     v.intersect([
       LiveInstructionsAppendedSchema,
-      v.object({ type: v.literal('LiveInstructionsAppended') }),
+      v.object({ type: v.literal('session.instructions.appended') }),
     ]),
     v.intersect([
       LiveThinkingAppendedSchema,
-      v.object({ type: v.literal('LiveThinkingAppended') }),
+      v.object({ type: v.literal('session.thinking.appended') }),
     ]),
     v.intersect([
       LiveCommentaryAppendedSchema,
-      v.object({ type: v.literal('LiveCommentaryAppended') }),
+      v.object({ type: v.literal('session.commentary.appended') }),
     ]),
     v.intersect([
       LiveInputTranscriptDeltaSchema,
-      v.object({ type: v.literal('LiveInputTranscriptDelta') }),
+      v.object({ type: v.literal('session.input_transcript.delta') }),
     ]),
     v.intersect([
       LiveOutputTranscriptDeltaSchema,
-      v.object({ type: v.literal('LiveOutputTranscriptDelta') }),
+      v.object({ type: v.literal('session.output_transcript.delta') }),
     ]),
     v.intersect([
       LiveDelegationCreatedSchema,
-      v.object({ type: v.literal('LiveDelegationCreated') }),
+      v.object({ type: v.literal('session.delegation.created') }),
     ]),
-    v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('LiveDecisionEvent') })]),
+    v.intersect([LiveDecisionEventSchema, v.object({ type: v.literal('decision.event') })]),
     v.intersect([
       LiveDecisionItemCreatedSchema,
-      v.object({ type: v.literal('LiveDecisionItemCreated') }),
+      v.object({ type: v.literal('decision.item.created') }),
     ]),
     v.intersect([
       LiveDecisionItemDeletedSchema,
-      v.object({ type: v.literal('LiveDecisionItemDeleted') }),
+      v.object({ type: v.literal('decision.item.deleted') }),
     ]),
-    v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('LiveResponseEvent') })]),
+    v.intersect([LiveResponseEventSchema, v.object({ type: v.literal('response.event') })]),
     v.intersect([
       LiveSessionUsageUpdatedSchema,
-      v.object({ type: v.literal('LiveSessionUsageUpdated') }),
+      v.object({ type: v.literal('session.usage.updated') }),
     ]),
-    v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('LiveSessionClosed') })]),
-    v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('LiveErrorEvent') })]),
-    v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('LiveInfoEvent') })]),
+    v.intersect([LiveSessionClosedSchema, v.object({ type: v.literal('session.closed') })]),
+    v.intersect([LiveErrorEventSchema, v.object({ type: v.literal('error') })]),
+    v.intersect([LiveInfoEventSchema, v.object({ type: v.literal('info') })]),
   ]),
   v.description(
     'Server events received by an attached Live sideband WebSocket. Audio deltas are delivered over the primary connection.',
@@ -25286,54 +25098,51 @@ export const OutputAudioSchema = v.pipe(
 export type OutputAudio = v.InferOutput<typeof OutputAudioSchema>
 
 export const OutputItemSchema = v.union([
-  v.intersect([OutputMessageSchema, v.object({ type: v.literal('OutputMessage') })]),
-  v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-  v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('FunctionToolCall') })]),
+  v.intersect([OutputMessageSchema, v.object({ type: v.literal('message') })]),
+  v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+  v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
   v.intersect([
     FunctionToolCallOutputResourceSchema,
     v.object({ type: v.literal('FunctionToolCallOutputResource') }),
   ]),
-  v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-  v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+  v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+  v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
   v.intersect([
     ComputerToolCallOutputResourceSchema,
     v.object({ type: v.literal('ComputerToolCallOutputResource') }),
   ]),
-  v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-  v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-  v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-  v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-  v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-  v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
-  v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
-  v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
+  v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+  v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+  v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+  v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+  v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+  v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
+  v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
+  v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
   v.intersect([
     CodeInterpreterToolCallSchema,
-    v.object({ type: v.literal('CodeInterpreterToolCall') }),
+    v.object({ type: v.literal('code_interpreter_call') }),
   ]),
-  v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('LocalShellToolCall') })]),
+  v.intersect([LocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
   v.intersect([
     LocalShellToolCallOutputSchema,
-    v.object({ type: v.literal('LocalShellToolCallOutput') }),
+    v.object({ type: v.literal('local_shell_call_output') }),
   ]),
-  v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
-  v.intersect([
-    FunctionShellCallOutputSchema,
-    v.object({ type: v.literal('FunctionShellCallOutput') }),
-  ]),
-  v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+  v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
+  v.intersect([FunctionShellCallOutputSchema, v.object({ type: v.literal('shell_call_output') })]),
+  v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
   v.intersect([
     ApplyPatchToolCallOutputSchema,
-    v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+    v.object({ type: v.literal('apply_patch_call_output') }),
   ]),
-  v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
-  v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-  v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+  v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+  v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+  v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('mcp_approval_request') })]),
   v.intersect([
     MCPApprovalResponseResourceSchema,
-    v.object({ type: v.literal('MCPApprovalResponseResource') }),
+    v.object({ type: v.literal('mcp_approval_response') }),
   ]),
-  v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+  v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
   v.intersect([
     CustomToolCallOutputResourceSchema,
     v.object({ type: v.literal('CustomToolCallOutputResource') }),
@@ -33098,19 +32907,16 @@ export const PromptCacheDiagnosticsSchema = v.pipe(
   v.union([
     v.intersect([
       PromptCacheMissDiagnosticsBodySchema,
-      v.object({ type: v.literal('PromptCacheMissDiagnosticsBody') }),
+      v.object({ type: v.literal('cache_miss') }),
     ]),
-    v.intersect([
-      PromptCacheHitDiagnosticsBodySchema,
-      v.object({ type: v.literal('PromptCacheHitDiagnosticsBody') }),
-    ]),
+    v.intersect([PromptCacheHitDiagnosticsBodySchema, v.object({ type: v.literal('cache_hit') })]),
     v.intersect([
       PromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-      v.object({ type: v.literal('PromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+      v.object({ type: v.literal('comparison_response_not_found') }),
     ]),
     v.intersect([
       PromptCacheUnavailableDiagnosticsBodySchema,
-      v.object({ type: v.literal('PromptCacheUnavailableDiagnosticsBody') }),
+      v.object({ type: v.literal('unavailable') }),
     ]),
   ]),
   v.description('Prompt cache diagnostics requested for this response.'),
@@ -33138,12 +32944,9 @@ export const ModerationSchema = v.pipe(
       v.union([
         v.intersect([
           ModerationResultBodySchema,
-          v.object({ type: v.literal('ModerationResultBody') }),
+          v.object({ type: v.literal('moderation_result') }),
         ]),
-        v.intersect([
-          ModerationErrorBodySchema,
-          v.object({ type: v.literal('ModerationErrorBody') }),
-        ]),
+        v.intersect([ModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
       ]),
       v.description('Moderation for the response input.'),
     ),
@@ -33151,12 +32954,9 @@ export const ModerationSchema = v.pipe(
       v.union([
         v.intersect([
           ModerationResultBodySchema,
-          v.object({ type: v.literal('ModerationResultBody') }),
+          v.object({ type: v.literal('moderation_result') }),
         ]),
-        v.intersect([
-          ModerationErrorBodySchema,
-          v.object({ type: v.literal('ModerationErrorBody') }),
-        ]),
+        v.intersect([ModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
       ]),
       v.description('Moderation for the response output.'),
     ),
@@ -33331,8 +33131,8 @@ export const ResponseSchema = v.pipe(
         ),
       }),
       v.check((input) =>
-        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-          (key) => key in input,
+        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+          Object.hasOwn(input, key),
         ),
       ),
     ),
@@ -33432,7 +33232,7 @@ export const ResponseAudioDoneEventSchema = v.pipe(
         v.description('The sequence number of the delta.\n'),
       ),
     }),
-    v.check((input) => ['response_id'].every((key) => key in input)),
+    v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Emitted when the audio response is complete.'),
 )
@@ -33452,7 +33252,7 @@ export const ResponseAudioTranscriptDeltaEventSchema = v.pipe(
         v.description('The sequence number of this event.'),
       ),
     }),
-    v.check((input) => ['response_id'].every((key) => key in input)),
+    v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Emitted when there is a partial transcript of audio.'),
 )
@@ -33473,7 +33273,7 @@ export const ResponseAudioTranscriptDoneEventSchema = v.pipe(
         v.description('The sequence number of this event.'),
       ),
     }),
-    v.check((input) => ['response_id'].every((key) => key in input)),
+    v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Emitted when the full audio transcript is completed.'),
 )
@@ -34881,18 +34681,12 @@ export const UserMessageItemParamSchema = v.object({
       v.array(
         v.pipe(
           v.union([
-            v.intersect([
-              InputTextContentParamSchema,
-              v.object({ type: v.literal('InputTextContentParam') }),
-            ]),
+            v.intersect([InputTextContentParamSchema, v.object({ type: v.literal('input_text') })]),
             v.intersect([
               InputImageContentParamAutoParamSchema,
-              v.object({ type: v.literal('InputImageContentParamAutoParam') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
-            v.intersect([
-              InputFileContentParamSchema,
-              v.object({ type: v.literal('InputFileContentParam') }),
-            ]),
+            v.intersect([InputFileContentParamSchema, v.object({ type: v.literal('input_file') })]),
           ]),
           v.description('A piece of message content, such as text, an image, or a file.'),
         ),
@@ -37720,42 +37514,48 @@ export const UsageTimeBucketSchema = v.object({
     v.union([
       v.intersect([
         UsageCompletionsResultSchema,
-        v.object({ object: v.literal('UsageCompletionsResult') }),
+        v.object({ object: v.literal('organization.usage.completions.result') }),
       ]),
       v.intersect([
         UsageEmbeddingsResultSchema,
-        v.object({ object: v.literal('UsageEmbeddingsResult') }),
+        v.object({ object: v.literal('organization.usage.embeddings.result') }),
       ]),
       v.intersect([
         UsageModerationsResultSchema,
-        v.object({ object: v.literal('UsageModerationsResult') }),
+        v.object({ object: v.literal('organization.usage.moderations.result') }),
       ]),
-      v.intersect([UsageImagesResultSchema, v.object({ object: v.literal('UsageImagesResult') })]),
+      v.intersect([
+        UsageImagesResultSchema,
+        v.object({ object: v.literal('organization.usage.images.result') }),
+      ]),
       v.intersect([
         UsageAudioSpeechesResultSchema,
-        v.object({ object: v.literal('UsageAudioSpeechesResult') }),
+        v.object({ object: v.literal('organization.usage.audio_speeches.result') }),
       ]),
       v.intersect([
         UsageAudioTranscriptionsResultSchema,
-        v.object({ object: v.literal('UsageAudioTranscriptionsResult') }),
+        v.object({ object: v.literal('organization.usage.audio_transcriptions.result') }),
       ]),
       v.intersect([
         UsageVectorStoresResultSchema,
-        v.object({ object: v.literal('UsageVectorStoresResult') }),
+        v.object({ object: v.literal('organization.usage.vector_stores.result') }),
       ]),
       v.intersect([
         UsageCodeInterpreterSessionsResultSchema,
-        v.object({ object: v.literal('UsageCodeInterpreterSessionsResult') }),
+        v.object({ object: v.literal('organization.usage.code_interpreter_sessions.result') }),
       ]),
       v.intersect([
         UsageFileSearchCallsResultSchema,
-        v.object({ object: v.literal('UsageFileSearchCallsResult') }),
+        v.object({ object: v.literal('organization.usage.file_searches.result') }),
       ]),
       v.intersect([
         UsageWebSearchCallsResultSchema,
-        v.object({ object: v.literal('UsageWebSearchCallsResult') }),
+        v.object({ object: v.literal('organization.usage.web_searches.result') }),
       ]),
-      v.intersect([CostsResultSchema, v.object({ object: v.literal('CostsResult') })]),
+      v.intersect([
+        CostsResultSchema,
+        v.object({ object: v.literal('organization.costs.result') }),
+      ]),
     ]),
   ),
 })
@@ -39649,13 +39449,10 @@ export const OciExternalKeyParamsSchema = v.object({
 export type OciExternalKeyParams = v.InferOutput<typeof OciExternalKeyParamsSchema>
 
 export const V1OrganizationExternalKeysPostRequestSchema = v.union([
-  v.intersect([AwsExternalKeyParamsSchema, v.object({ type: v.literal('AwsExternalKeyParams') })]),
-  v.intersect([GcpExternalKeyParamsSchema, v.object({ type: v.literal('GcpExternalKeyParams') })]),
-  v.intersect([
-    AzureExternalKeyParamsSchema,
-    v.object({ type: v.literal('AzureExternalKeyParams') }),
-  ]),
-  v.intersect([OciExternalKeyParamsSchema, v.object({ type: v.literal('OciExternalKeyParams') })]),
+  v.intersect([AwsExternalKeyParamsSchema, v.object({ type: v.literal('aws') })]),
+  v.intersect([GcpExternalKeyParamsSchema, v.object({ type: v.literal('gcp') })]),
+  v.intersect([AzureExternalKeyParamsSchema, v.object({ type: v.literal('azure') })]),
+  v.intersect([OciExternalKeyParamsSchema, v.object({ type: v.literal('oci') })]),
 ])
 
 export type V1OrganizationExternalKeysPostRequest = v.InferOutput<
@@ -40225,22 +40022,13 @@ export const ExternalStorageResponseSchema = v.object({
   id: v.string(),
   project_id: v.string(),
   provider: v.union([
-    v.intersect([
-      AwsExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('AwsExternalStorageProviderResponse') }),
-    ]),
+    v.intersect([AwsExternalStorageProviderResponseSchema, v.object({ type: v.literal('aws') })]),
     v.intersect([
       AzureExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('AzureExternalStorageProviderResponse') }),
+      v.object({ type: v.literal('azure') }),
     ]),
-    v.intersect([
-      GcpExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('GcpExternalStorageProviderResponse') }),
-    ]),
-    v.intersect([
-      OciExternalStorageProviderResponseSchema,
-      v.object({ type: v.literal('OciExternalStorageProviderResponse') }),
-    ]),
+    v.intersect([GcpExternalStorageProviderResponseSchema, v.object({ type: v.literal('gcp') })]),
+    v.intersect([OciExternalStorageProviderResponseSchema, v.object({ type: v.literal('oci') })]),
   ]),
   geography: v.string(),
   status: ExternalStorageStatusSchema,
@@ -40308,22 +40096,10 @@ export type OciExternalStorageProviderParams = v.InferOutput<
 export const CreateExternalStorageBodySchema = v.object({
   project_id: v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
   provider: v.union([
-    v.intersect([
-      AwsExternalStorageProviderParamsSchema,
-      v.object({ type: v.literal('AwsExternalStorageProviderParams') }),
-    ]),
-    v.intersect([
-      AzureExternalStorageProviderParamsSchema,
-      v.object({ type: v.literal('AzureExternalStorageProviderParams') }),
-    ]),
-    v.intersect([
-      GcpExternalStorageProviderParamsSchema,
-      v.object({ type: v.literal('GcpExternalStorageProviderParams') }),
-    ]),
-    v.intersect([
-      OciExternalStorageProviderParamsSchema,
-      v.object({ type: v.literal('OciExternalStorageProviderParams') }),
-    ]),
+    v.intersect([AwsExternalStorageProviderParamsSchema, v.object({ type: v.literal('aws') })]),
+    v.intersect([AzureExternalStorageProviderParamsSchema, v.object({ type: v.literal('azure') })]),
+    v.intersect([GcpExternalStorageProviderParamsSchema, v.object({ type: v.literal('gcp') })]),
+    v.intersect([OciExternalStorageProviderParamsSchema, v.object({ type: v.literal('oci') })]),
   ]),
 })
 
@@ -40801,21 +40577,18 @@ export const HealthAlertResourceSchema = v.object({
   dimensions: AlertDimensionsSchema,
   window: AlertWindowSchema,
   measurement: v.union([
-    v.intersect([
-      ErrorRateMeasurementSchema,
-      v.object({ type: v.literal('ErrorRateMeasurement') }),
-    ]),
+    v.intersect([ErrorRateMeasurementSchema, v.object({ type: v.literal('error_rate') })]),
     v.intersect([
       PromptCacheHitRateMeasurementSchema,
-      v.object({ type: v.literal('PromptCacheHitRateMeasurement') }),
+      v.object({ type: v.literal('prompt_cache_hit_rate') }),
     ]),
     v.intersect([
       RateLimitUtilizationMeasurementSchema,
-      v.object({ type: v.literal('RateLimitUtilizationMeasurement') }),
+      v.object({ type: v.literal('rate_limit_utilization') }),
     ]),
     v.intersect([
       ServiceTierFallbackRateMeasurementSchema,
-      v.object({ type: v.literal('ServiceTierFallbackRateMeasurement') }),
+      v.object({ type: v.literal('service_tier_fallback_rate') }),
     ]),
   ]),
 })
@@ -40916,18 +40689,18 @@ export const HealthAlertRuleResourceSchema = v.object({
   name: v.string(),
   enabled: v.boolean(),
   condition: v.union([
-    v.intersect([ErrorRateConditionSchema, v.object({ type: v.literal('ErrorRateCondition') })]),
+    v.intersect([ErrorRateConditionSchema, v.object({ type: v.literal('error_rate') })]),
     v.intersect([
       PromptCacheHitRateConditionSchema,
-      v.object({ type: v.literal('PromptCacheHitRateCondition') }),
+      v.object({ type: v.literal('prompt_cache_hit_rate') }),
     ]),
     v.intersect([
       RateLimitUtilizationConditionSchema,
-      v.object({ type: v.literal('RateLimitUtilizationCondition') }),
+      v.object({ type: v.literal('rate_limit_utilization') }),
     ]),
     v.intersect([
       ServiceTierFallbackConditionSchema,
-      v.object({ type: v.literal('ServiceTierFallbackCondition') }),
+      v.object({ type: v.literal('service_tier_fallback_rate') }),
     ]),
   ]),
   filters: AlertRuleFiltersSchema,
@@ -41057,21 +40830,18 @@ export type AlertRuleNotificationsParams = v.InferOutput<typeof AlertRuleNotific
 export const CreateHealthAlertRuleBodySchema = v.object({
   name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
   condition: v.union([
-    v.intersect([
-      ErrorRateConditionParamsSchema,
-      v.object({ type: v.literal('ErrorRateConditionParams') }),
-    ]),
+    v.intersect([ErrorRateConditionParamsSchema, v.object({ type: v.literal('error_rate') })]),
     v.intersect([
       PromptCacheHitRateConditionParamsSchema,
-      v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+      v.object({ type: v.literal('prompt_cache_hit_rate') }),
     ]),
     v.intersect([
       RateLimitUtilizationConditionParamsSchema,
-      v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+      v.object({ type: v.literal('rate_limit_utilization') }),
     ]),
     v.intersect([
       ServiceTierFallbackConditionParamsSchema,
-      v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+      v.object({ type: v.literal('service_tier_fallback_rate') }),
     ]),
   ]),
   enabled: v.optional(v.union([v.boolean(), v.null()])),
@@ -41117,21 +40887,18 @@ export const UpdateHealthAlertRuleBodySchema = v.object({
   condition: v.optional(
     v.pipe(
       v.union([
-        v.intersect([
-          ErrorRateConditionParamsSchema,
-          v.object({ type: v.literal('ErrorRateConditionParams') }),
-        ]),
+        v.intersect([ErrorRateConditionParamsSchema, v.object({ type: v.literal('error_rate') })]),
         v.intersect([
           PromptCacheHitRateConditionParamsSchema,
-          v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+          v.object({ type: v.literal('prompt_cache_hit_rate') }),
         ]),
         v.intersect([
           RateLimitUtilizationConditionParamsSchema,
-          v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+          v.object({ type: v.literal('rate_limit_utilization') }),
         ]),
         v.intersect([
           ServiceTierFallbackConditionParamsSchema,
-          v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+          v.object({ type: v.literal('service_tier_fallback_rate') }),
         ]),
       ]),
       v.description(
@@ -41272,14 +41039,8 @@ export const ProvenanceResourceSchema = v.object({
   results: v.pipe(
     v.array(
       v.union([
-        v.intersect([
-          C2PAProvenanceResultSchema,
-          v.object({ type: v.literal('C2PAProvenanceResult') }),
-        ]),
-        v.intersect([
-          SynthIDProvenanceResultSchema,
-          v.object({ type: v.literal('SynthIDProvenanceResult') }),
-        ]),
+        v.intersect([C2PAProvenanceResultSchema, v.object({ type: v.literal('c2pa') })]),
+        v.intersect([SynthIDProvenanceResultSchema, v.object({ type: v.literal('synthid') })]),
       ]),
     ),
     v.description(
@@ -41947,60 +41708,60 @@ export type CompactResponseMethodPublicBody = v.InferOutput<
 
 export const ItemFieldSchema = v.pipe(
   v.union([
-    v.intersect([MessageSchema, v.object({ type: v.literal('Message') })]),
-    v.intersect([ProgramSchema, v.object({ type: v.literal('Program') })]),
-    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('ProgramOutput') })]),
-    v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('FunctionToolCall') })]),
-    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('ToolSearchCall') })]),
-    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('ToolSearchOutput') })]),
-    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('AdditionalTools') })]),
+    v.intersect([MessageSchema, v.object({ type: v.literal('message') })]),
+    v.intersect([ProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([ProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([FunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
+    v.intersect([ToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([ToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([AdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
     v.intersect([
       FunctionToolCallOutputSchema,
-      v.object({ type: v.literal('FunctionToolCallOutput') }),
+      v.object({ type: v.literal('function_call_output') }),
     ]),
-    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('FileSearchToolCall') })]),
-    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('WebSearchToolCall') })]),
-    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('ImageGenToolCall') })]),
-    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('ComputerToolCall') })]),
+    v.intersect([FileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([WebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+    v.intersect([ImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
+    v.intersect([ComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       ComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('ComputerToolCallOutputResource') }),
     ]),
-    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('ReasoningItem') })]),
-    v.intersect([CompactionBodySchema, v.object({ type: v.literal('CompactionBody') })]),
+    v.intersect([ReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([CompactionBodySchema, v.object({ type: v.literal('compaction') })]),
     v.intersect([
       CodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('CodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
     v.intersect([
       v.pipe(LocalShellToolCallSchema, v.metadata({ deprecated: true })),
-      v.object({ type: v.literal('LocalShellToolCall') }),
+      v.object({ type: v.literal('local_shell_call') }),
     ]),
     v.intersect([
       v.pipe(LocalShellToolCallOutputSchema, v.metadata({ deprecated: true })),
-      v.object({ type: v.literal('LocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('FunctionShellCall') })]),
+    v.intersect([FunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       FunctionShellCallOutputSchema,
-      v.object({ type: v.literal('FunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('ApplyPatchToolCall') })]),
+    v.intersect([ApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       ApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('ApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('MCPListTools') })]),
-    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('MCPApprovalRequest') })]),
+    v.intersect([MCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
+    v.intersect([MCPApprovalRequestSchema, v.object({ type: v.literal('mcp_approval_request') })]),
     v.intersect([
       MCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('MCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('MCPToolCall') })]),
-    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('CustomToolCall') })]),
+    v.intersect([MCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+    v.intersect([CustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     v.intersect([
       CustomToolCallOutputSchema,
-      v.object({ type: v.literal('CustomToolCallOutput') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
   ]),
   v.description(
@@ -42442,14 +42203,23 @@ export const WorkflowParamSchema = v.pipe(
     ),
     state_variables: v.optional(
       v.pipe(
-        v.record(
-          v.string(),
-          v.union([
-            v.pipe(v.string(), v.maxCodePoints(10485760)),
-            v.pipe(v.number(), v.integer()),
-            v.boolean(),
-            v.number(),
-          ]),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length <= 64),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(
+                  v.union([
+                    v.pipe(v.string(), v.maxCodePoints(10485760)),
+                    v.pipe(v.number(), v.integer()),
+                    v.boolean(),
+                    v.number(),
+                  ]),
+                  value,
+                ).success,
+            ),
+          ),
         ),
         v.description(
           'State variables forwarded to the workflow. Keys may be up to 64 characters, values must be primitive types, and the map defaults to an empty object.',
@@ -42739,13 +42509,10 @@ export const UserMessageItemSchema = v.pipe(
       v.array(
         v.pipe(
           v.union([
-            v.intersect([
-              UserMessageInputTextSchema,
-              v.object({ type: v.literal('UserMessageInputText') }),
-            ]),
+            v.intersect([UserMessageInputTextSchema, v.object({ type: v.literal('input_text') })]),
             v.intersect([
               UserMessageQuotedTextSchema,
-              v.object({ type: v.literal('UserMessageQuotedText') }),
+              v.object({ type: v.literal('quoted_text') }),
             ]),
           ]),
           v.description('Content blocks that comprise a user message.'),
@@ -42836,8 +42603,8 @@ export const ResponseOutputTextSchema = v.pipe(
       v.array(
         v.pipe(
           v.union([
-            v.intersect([FileAnnotationSchema, v.object({ type: v.literal('FileAnnotation') })]),
-            v.intersect([UrlAnnotationSchema, v.object({ type: v.literal('UrlAnnotation') })]),
+            v.intersect([FileAnnotationSchema, v.object({ type: v.literal('file') })]),
+            v.intersect([UrlAnnotationSchema, v.object({ type: v.literal('url') })]),
           ]),
           v.description('Annotation object describing a cited source.'),
         ),
@@ -43034,12 +42801,18 @@ export const TaskGroupItemSchema = v.pipe(
 export type TaskGroupItem = v.InferOutput<typeof TaskGroupItemSchema>
 
 export const ThreadItemSchema = v.union([
-  v.intersect([UserMessageItemSchema, v.object({ type: v.literal('UserMessageItem') })]),
-  v.intersect([AssistantMessageItemSchema, v.object({ type: v.literal('AssistantMessageItem') })]),
-  v.intersect([WidgetMessageItemSchema, v.object({ type: v.literal('WidgetMessageItem') })]),
-  v.intersect([ClientToolCallItemSchema, v.object({ type: v.literal('ClientToolCallItem') })]),
-  v.intersect([TaskItemSchema, v.object({ type: v.literal('TaskItem') })]),
-  v.intersect([TaskGroupItemSchema, v.object({ type: v.literal('TaskGroupItem') })]),
+  v.intersect([UserMessageItemSchema, v.object({ type: v.literal('chatkit.user_message') })]),
+  v.intersect([
+    AssistantMessageItemSchema,
+    v.object({ type: v.literal('chatkit.assistant_message') }),
+  ]),
+  v.intersect([WidgetMessageItemSchema, v.object({ type: v.literal('chatkit.widget') })]),
+  v.intersect([
+    ClientToolCallItemSchema,
+    v.object({ type: v.literal('chatkit.client_tool_call') }),
+  ]),
+  v.intersect([TaskItemSchema, v.object({ type: v.literal('chatkit.task') })]),
+  v.intersect([TaskGroupItemSchema, v.object({ type: v.literal('chatkit.task_group') })]),
 ])
 
 export type ThreadItem = v.InferOutput<typeof ThreadItemSchema>
@@ -43142,9 +42915,9 @@ export const ThreadResourceSchema = v.pipe(
     ]),
     status: v.pipe(
       v.union([
-        v.intersect([ActiveStatusSchema, v.object({ type: v.literal('ActiveStatus') })]),
-        v.intersect([LockedStatusSchema, v.object({ type: v.literal('LockedStatus') })]),
-        v.intersect([ClosedStatusSchema, v.object({ type: v.literal('ClosedStatus') })]),
+        v.intersect([ActiveStatusSchema, v.object({ type: v.literal('active') })]),
+        v.intersect([LockedStatusSchema, v.object({ type: v.literal('locked') })]),
+        v.intersect([ClosedStatusSchema, v.object({ type: v.literal('closed') })]),
       ]),
       v.description(
         'Current status for the thread. Defaults to `active` for newly created threads.',
@@ -43281,8 +43054,31 @@ export const DecisionInputJsonSchema = v.pipe(
   v.strictObject({
     type: v.optional(v.literal('input_json'), 'input_json'),
     data: v.union([
-      v.record(v.string(), v.union([v.any(), v.null()])),
-      v.pipe(v.array(v.record(v.string(), v.union([v.any(), v.null()]))), v.minLength(0)),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.union([v.any(), v.null()]), value).success,
+          ),
+        ),
+      ),
+      v.pipe(
+        v.array(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) => v.safeParse(v.union([v.any(), v.null()]), value).success,
+              ),
+            ),
+          ),
+        ),
+        v.minLength(0),
+      ),
     ]),
   }),
   v.description(
@@ -43818,7 +43614,14 @@ export const TextFormatResourceJsonSchemaSchema = v.pipe(
       v.description('The type of the object. Always `json_schema`.'),
     ),
     schema: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description('The JSON Schema that generated text must match.'),
     ),
   }),
@@ -43882,7 +43685,14 @@ export const AgentToolResourceFunctionSchema = v.pipe(
       v.description('A description of what the function does.'),
     ),
     parameters: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description("A JSON Schema object describing the function's arguments."),
     ),
     defer_loading: v.pipe(
@@ -44001,7 +43811,14 @@ export const AgentToolResourceMcpSchema = v.pipe(
       v.description('The transport used to connect to the MCP server.'),
     ),
     request_metadata: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description('Metadata included with requests to this MCP server.'),
     ),
     allowed_tools: v.pipe(
@@ -44673,7 +44490,16 @@ export const AutomationTargetResourceNewSessionSchema = v.strictObject({
     v.description('Vaults made available to each new session.'),
   ),
   metadata: v.pipe(
-    v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+    v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length >= 0),
+      v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+      v.check((input) =>
+        Object.values(input).every(
+          (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+        ),
+      ),
+    ),
     v.description('Metadata attached to each new session.'),
   ),
 })
@@ -44799,7 +44625,16 @@ export const AutomationResourcePeriodicSchema = v.pipe(
       v.description('The session configuration or existing session receiving invocations.'),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Custom string key-value pairs attached to the automation.'),
     ),
     created_by: v.pipe(
@@ -44865,7 +44700,16 @@ export const AutomationResourceOnceSchema = v.pipe(
       v.description('The session configuration or existing session receiving invocations.'),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Custom string key-value pairs attached to the automation.'),
     ),
     created_by: v.pipe(
@@ -45012,7 +44856,19 @@ export const TextFormatParamJsonSchemaSchema = v.pipe(
       v.description('The type of the object. Always `json_schema`.'),
     ),
     schema: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 1024),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 256),
+        ),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description('The JSON Schema that generated text must match.'),
     ),
   }),
@@ -45122,7 +44978,19 @@ export const AgentToolConfigParamFunctionSchema = v.pipe(
       v.description('A description of what the function does.'),
     ),
     parameters: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 1024),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 256),
+        ),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description("A JSON Schema object describing the function's arguments."),
     ),
     defer_loading: v.pipe(
@@ -45194,7 +45062,25 @@ export const McpTransportConfigParamHttpSchema = v.pipe(
     headers: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Additional HTTP headers sent to the MCP server.'),
       ),
@@ -45234,7 +45120,25 @@ export const McpTransportConfigParamStdioSchema = v.pipe(
     env: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Environment variables set for the MCP server process.'),
       ),
@@ -45300,7 +45204,21 @@ export const AgentToolConfigParamMcpSchema = v.pipe(
     ),
     request_metadata: v.optional(
       v.pipe(
-        v.nullable(v.record(v.string(), v.any())),
+        v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+            ),
+          ),
+        ),
         v.description('Metadata included with requests to this MCP server.'),
       ),
     ),
@@ -45897,7 +45815,25 @@ export const EnvironmentParamOpenaiHostedSchema = v.pipe(
     env: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Environment variables made available to the agent.'),
       ),
@@ -46134,7 +46070,23 @@ export const AutomationTargetParamNewSessionSchema = v.pipe(
     metadata: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
         v.description('Metadata attached to each new session.'),
       ),
@@ -46196,7 +46148,23 @@ export const CreateAutomationParamsPeriodicSchema = v.strictObject({
   ),
   target: AutomationTargetParamSchema,
   metadata: v.optional(
-    v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+    v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length >= 0),
+      v.check((input) => Object.keys(input).length <= 16),
+      v.check(
+        (input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(input).every((key) => Array.from(key).length <= 64),
+      ),
+      v.check((input) =>
+        Object.values(input).every(
+          (value) =>
+            v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+              .success,
+        ),
+      ),
+    ),
   ),
   expression: v.pipe(
     v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
@@ -46223,7 +46191,23 @@ export const CreateAutomationParamsOnceSchema = v.strictObject({
   ),
   target: AutomationTargetParamSchema,
   metadata: v.optional(
-    v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+    v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length >= 0),
+      v.check((input) => Object.keys(input).length <= 16),
+      v.check(
+        (input) =>
+          Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+          Object.keys(input).every((key) => Array.from(key).length <= 64),
+      ),
+      v.check((input) =>
+        Object.values(input).every(
+          (value) =>
+            v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+              .success,
+        ),
+      ),
+    ),
   ),
   run_at: v.pipe(
     v.pipe(
@@ -46261,7 +46245,23 @@ export const UpdateAutomationParamsSchema = v.pipe(
         v.description('Replaces the complete target, retaining its type and any creator session.'),
       ),
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 16),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                  .success,
+            ),
+          ),
+        ),
         v.description('Replaces all metadata; omit to leave unchanged.'),
       ),
       expression: v.pipe(
@@ -46717,7 +46717,25 @@ export const CreateEnvironmentParamOpenaiHostedSchema = v.pipe(
     env: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Environment variables made available to the agent.'),
       ),
@@ -48351,7 +48369,14 @@ export const PersistedAgentToolResourceFunctionSchema = v.pipe(
       v.description('A description of what the function does.'),
     ),
     parameters: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description("A JSON Schema object describing the function's arguments."),
     ),
     defer_loading: v.pipe(
@@ -48415,7 +48440,16 @@ export const PersistedMcpTransportResourceHttpSchema = v.pipe(
       v.description('The URL of the MCP server.'),
     ),
     headers: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Non-secret HTTP headers sent to the MCP server.'),
     ),
   }),
@@ -48487,7 +48521,14 @@ export const PersistedAgentToolResourceMcpSchema = v.pipe(
       v.description('The credential-free transport used to connect to the MCP server.'),
     ),
     request_metadata: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description('Metadata included with requests to this MCP server.'),
     ),
     allowed_tools: v.pipe(
@@ -48652,7 +48693,16 @@ export const AgentResourceSchema = v.pipe(
       v.description('A human-readable name for the agent, or null if it is unnamed.'),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Custom string key-value pairs attached to the agent.'),
     ),
     model: v.pipe(
@@ -48759,7 +48809,19 @@ export const PersistedAgentToolConfigParamFunctionSchema = v.pipe(
       v.description('A description of what the function does.'),
     ),
     parameters: v.pipe(
-      v.record(v.string(), v.any()),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 1024),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 256),
+        ),
+        v.check((input) =>
+          Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+        ),
+      ),
       v.description("A JSON Schema object describing the function's arguments."),
     ),
     defer_loading: v.pipe(
@@ -48827,7 +48889,25 @@ export const PersistedMcpTransportConfigParamHttpSchema = v.pipe(
     headers: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Non-secret HTTP headers sent to the MCP server.'),
       ),
@@ -48930,7 +49010,21 @@ export const PersistedAgentToolConfigParamMcpSchema = v.pipe(
     ),
     request_metadata: v.optional(
       v.pipe(
-        v.nullable(v.record(v.string(), v.any())),
+        v.nullable(
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+            ),
+          ),
+        ),
         v.description('Metadata included with requests to this MCP server.'),
       ),
     ),
@@ -49090,7 +49184,23 @@ export const CreateAgentParamsSchema = v.pipe(
     metadata: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
         v.description(
           'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map.',
@@ -49226,7 +49336,23 @@ export const UpdateAgentParamsSchema = v.pipe(
     metadata: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
         v.description(
           'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -49405,7 +49531,25 @@ export const CreateEnvironmentTemplateParamsSchema = v.pipe(
       ),
       env: v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Environment variables made available to the agent.'),
       ),
@@ -49481,7 +49625,25 @@ export const UpdateEnvironmentTemplateParamsSchema = v.pipe(
       ),
       env: v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description('Replacement confidential environment values.'),
       ),
@@ -50022,7 +50184,16 @@ export const SessionResourceSchema = v.pipe(
       ),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Custom string key-value pairs attached to the session.'),
     ),
     id: v.pipe(v.pipe(v.string(), v.minCodePoints(0)), v.description('The ID of the session.')),
@@ -50231,7 +50402,23 @@ export const CreateAgentSessionParamsSchema = v.pipe(
     metadata: v.optional(
       v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
         v.description(
           'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map.',
@@ -52194,7 +52381,23 @@ export const UpdateAgentSessionParamsSchema = v.pipe(
       ),
       metadata: v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
         ),
         v.description(
           'Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -52666,7 +52869,14 @@ export const SessionTurnTraceResourceSchema = v.strictObject({
     v.description('The Unix timestamp in seconds when the root turn was created.'),
   ),
   otlp: v.pipe(
-    v.record(v.string(), v.any()),
+    v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length >= 0),
+      v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+      v.check((input) =>
+        Object.values(input).every((value) => v.safeParse(v.any(), value).success),
+      ),
+    ),
     v.description(
       'An OTLP JSON ExportTraceServiceRequest containing resourceSpans. Only currently published data is returned; later trace updates are not awaited.',
     ),
@@ -52734,7 +52944,16 @@ export const VaultResourceSchema = v.pipe(
       v.description('The human-readable name of the vault, if set.'),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description(
         'Key-value pairs associated with the vault, such as an application or team identifier.',
       ),
@@ -52799,7 +53018,25 @@ export const CreateVaultParamsSchema = v.pipe(
       ),
       metadata: v.pipe(
         v.nullable(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 1024),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 256),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(
+                    v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)),
+                    value,
+                  ).success,
+              ),
+            ),
+          ),
         ),
         v.description(
           'Key-value pairs to associate with the vault, such as an application or team identifier.',
@@ -52816,7 +53053,23 @@ export const UpdateVaultParamsSchema = v.pipe(
   v.partial(
     v.strictObject({
       metadata: v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 16),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                  .success,
+            ),
+          ),
+        ),
         v.description(
           'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
         ),
@@ -53119,7 +53372,16 @@ export const VaultCredentialResourceSchema = v.pipe(
       v.description('The authentication method and non-secret configuration of the credential.'),
     ),
     metadata: v.pipe(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).every((key) => Array.from(key).length >= 0)),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) => v.safeParse(v.pipe(v.string(), v.minCodePoints(0)), value).success,
+          ),
+        ),
+      ),
       v.description('Application-defined key-value pairs associated with this credential.'),
     ),
     created_at: v.pipe(
@@ -53488,7 +53750,23 @@ export const CreateVaultCredentialParamsSchema = v.pipe(
     ),
     metadata: v.optional(
       v.pipe(
-        v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+        v.pipe(
+          v.partial(v.looseObject({})),
+          v.check((input) => Object.keys(input).length >= 0),
+          v.check((input) => Object.keys(input).length <= 16),
+          v.check(
+            (input) =>
+              Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(input).every((key) => Array.from(key).length <= 64),
+          ),
+          v.check((input) =>
+            Object.values(input).every(
+              (value) =>
+                v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                  .success,
+            ),
+          ),
+        ),
         v.description(
           'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
         ),
@@ -53703,7 +53981,23 @@ export const RotateVaultCredentialParamsSchema = v.pipe(
           v.description("Replacement values for the credential's existing authentication method."),
         ),
         metadata: v.pipe(
-          v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+          v.pipe(
+            v.partial(v.looseObject({})),
+            v.check((input) => Object.keys(input).length >= 0),
+            v.check((input) => Object.keys(input).length <= 16),
+            v.check(
+              (input) =>
+                Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(input).every((key) => Array.from(key).length <= 64),
+            ),
+            v.check((input) =>
+              Object.values(input).every(
+                (value) =>
+                  v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                    .success,
+              ),
+            ),
+          ),
           v.description(
             'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
           ),
@@ -54147,12 +54441,9 @@ export const BetaInputFileContentSchema = v.pipe(
 export type BetaInputFileContent = v.InferOutput<typeof BetaInputFileContentSchema>
 
 export const BetaInputContentSchema = v.union([
-  v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('BetaInputTextContent') })]),
-  v.intersect([
-    BetaInputImageContentSchema,
-    v.object({ type: v.literal('BetaInputImageContent') }),
-  ]),
-  v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('BetaInputFileContent') })]),
+  v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+  v.intersect([BetaInputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+  v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
 ])
 
 export type BetaInputContent = v.InferOutput<typeof BetaInputContentSchema>
@@ -54339,16 +54630,13 @@ export type BetaFilePath = v.InferOutput<typeof BetaFilePathSchema>
 
 export const BetaAnnotationSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaFileCitationBodySchema,
-      v.object({ type: v.literal('BetaFileCitationBody') }),
-    ]),
-    v.intersect([BetaUrlCitationBodySchema, v.object({ type: v.literal('BetaUrlCitationBody') })]),
+    v.intersect([BetaFileCitationBodySchema, v.object({ type: v.literal('file_citation') })]),
+    v.intersect([BetaUrlCitationBodySchema, v.object({ type: v.literal('url_citation') })]),
     v.intersect([
       BetaContainerFileCitationBodySchema,
-      v.object({ type: v.literal('BetaContainerFileCitationBody') }),
+      v.object({ type: v.literal('container_file_citation') }),
     ]),
-    v.intersect([BetaFilePathSchema, v.object({ type: v.literal('BetaFilePath') })]),
+    v.intersect([BetaFilePathSchema, v.object({ type: v.literal('file_path') })]),
   ]),
   v.description('An annotation that applies to a span of output text.'),
 )
@@ -54410,11 +54698,8 @@ export const BetaRefusalContentSchema = v.pipe(
 export type BetaRefusalContent = v.InferOutput<typeof BetaRefusalContentSchema>
 
 export const BetaOutputMessageContentSchema = v.union([
-  v.intersect([
-    BetaOutputTextContentSchema,
-    v.object({ type: v.literal('BetaOutputTextContent') }),
-  ]),
-  v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('BetaRefusalContent') })]),
+  v.intersect([BetaOutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+  v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
 ])
 
 export type BetaOutputMessageContent = v.InferOutput<typeof BetaOutputMessageContentSchema>
@@ -54455,9 +54740,19 @@ export type BetaOutputMessage = v.InferOutput<typeof BetaOutputMessageSchema>
 
 export const BetaVectorStoreFileAttributesSchema = v.union([
   v.pipe(
-    v.record(
-      v.string(),
-      v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+    v.pipe(
+      v.partial(v.looseObject({})),
+      v.check((input) => Object.keys(input).length <= 16),
+      v.check((input) => Object.keys(input).every((key) => Array.from(key).length <= 64)),
+      v.check((input) =>
+        Object.values(input).every(
+          (value) =>
+            v.safeParse(
+              v.union([v.pipe(v.string(), v.maxCodePoints(512)), v.number(), v.boolean()]),
+              value,
+            ).success,
+        ),
+      ),
     ),
     v.description(
       'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat, and querying for objects via API or the dashboard. Keys are strings\nwith a maximum length of 64 characters. Values are strings with a maximum\nlength of 512 characters, booleans, or numbers.\n',
@@ -54751,18 +55046,15 @@ export const BetaWaitParamSchema = v.pipe(
 export type BetaWaitParam = v.InferOutput<typeof BetaWaitParamSchema>
 
 export const BetaComputerActionSchema = v.union([
-  v.intersect([BetaClickParamSchema, v.object({ type: v.literal('BetaClickParam') })]),
-  v.intersect([
-    BetaDoubleClickActionSchema,
-    v.object({ type: v.literal('BetaDoubleClickAction') }),
-  ]),
-  v.intersect([BetaDragParamSchema, v.object({ type: v.literal('BetaDragParam') })]),
-  v.intersect([BetaKeyPressActionSchema, v.object({ type: v.literal('BetaKeyPressAction') })]),
-  v.intersect([BetaMoveParamSchema, v.object({ type: v.literal('BetaMoveParam') })]),
-  v.intersect([BetaScreenshotParamSchema, v.object({ type: v.literal('BetaScreenshotParam') })]),
-  v.intersect([BetaScrollParamSchema, v.object({ type: v.literal('BetaScrollParam') })]),
-  v.intersect([BetaTypeParamSchema, v.object({ type: v.literal('BetaTypeParam') })]),
-  v.intersect([BetaWaitParamSchema, v.object({ type: v.literal('BetaWaitParam') })]),
+  v.intersect([BetaClickParamSchema, v.object({ type: v.literal('click') })]),
+  v.intersect([BetaDoubleClickActionSchema, v.object({ type: v.literal('double_click') })]),
+  v.intersect([BetaDragParamSchema, v.object({ type: v.literal('drag') })]),
+  v.intersect([BetaKeyPressActionSchema, v.object({ type: v.literal('keypress') })]),
+  v.intersect([BetaMoveParamSchema, v.object({ type: v.literal('move') })]),
+  v.intersect([BetaScreenshotParamSchema, v.object({ type: v.literal('screenshot') })]),
+  v.intersect([BetaScrollParamSchema, v.object({ type: v.literal('scroll') })]),
+  v.intersect([BetaTypeParamSchema, v.object({ type: v.literal('type') })]),
+  v.intersect([BetaWaitParamSchema, v.object({ type: v.literal('wait') })]),
 ])
 
 export type BetaComputerAction = v.InferOutput<typeof BetaComputerActionSchema>
@@ -55032,17 +55324,14 @@ export const BetaWebSearchToolCallSchema = v.pipe(
     action: v.optional(
       v.pipe(
         v.union([
-          v.intersect([
-            BetaWebSearchActionSearchSchema,
-            v.object({ type: v.literal('BetaWebSearchActionSearch') }),
-          ]),
+          v.intersect([BetaWebSearchActionSearchSchema, v.object({ type: v.literal('search') })]),
           v.intersect([
             BetaWebSearchActionOpenPageSchema,
-            v.object({ type: v.literal('BetaWebSearchActionOpenPage') }),
+            v.object({ type: v.literal('open_page') }),
           ]),
           v.intersect([
             BetaWebSearchActionFindSchema,
-            v.object({ type: v.literal('BetaWebSearchActionFind') }),
+            v.object({ type: v.literal('find_in_page') }),
           ]),
         ]),
         v.description(
@@ -55076,14 +55365,8 @@ export type BetaProgramToolCallCaller = v.InferOutput<typeof BetaProgramToolCall
 
 export const BetaToolCallCallerSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaDirectToolCallCallerSchema,
-      v.object({ type: v.literal('BetaDirectToolCallCaller') }),
-    ]),
-    v.intersect([
-      BetaProgramToolCallCallerSchema,
-      v.object({ type: v.literal('BetaProgramToolCallCaller') }),
-    ]),
+    v.intersect([BetaDirectToolCallCallerSchema, v.object({ type: v.literal('direct') })]),
+    v.intersect([BetaProgramToolCallCallerSchema, v.object({ type: v.literal('program') })]),
   ]),
   v.description('The execution context that produced this tool call.'),
 )
@@ -55316,14 +55599,8 @@ export type BetaProgramToolCallCallerParam = v.InferOutput<
 
 export const BetaToolCallCallerParamSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaDirectToolCallCallerParamSchema,
-      v.object({ type: v.literal('BetaDirectToolCallCallerParam') }),
-    ]),
-    v.intersect([
-      BetaProgramToolCallCallerParamSchema,
-      v.object({ type: v.literal('BetaProgramToolCallCallerParam') }),
-    ]),
+    v.intersect([BetaDirectToolCallCallerParamSchema, v.object({ type: v.literal('direct') })]),
+    v.intersect([BetaProgramToolCallCallerParamSchema, v.object({ type: v.literal('program') })]),
   ]),
   v.description('The execution context that produced this tool call.'),
 )
@@ -55375,15 +55652,15 @@ export const BetaFunctionCallOutputItemParamSchema = v.pipe(
               v.union([
                 v.intersect([
                   BetaInputTextContentParamSchema,
-                  v.object({ type: v.literal('BetaInputTextContentParam') }),
+                  v.object({ type: v.literal('input_text') }),
                 ]),
                 v.intersect([
                   BetaInputImageContentParamAutoParamSchema,
-                  v.object({ type: v.literal('BetaInputImageContentParamAutoParam') }),
+                  v.object({ type: v.literal('input_image') }),
                 ]),
                 v.intersect([
                   BetaInputFileContentParamSchema,
-                  v.object({ type: v.literal('BetaInputFileContentParam') }),
+                  v.object({ type: v.literal('input_file') }),
                 ]),
               ]),
               v.description('A piece of message content, such as text, an image, or a file.'),
@@ -55490,15 +55767,15 @@ export const BetaAgentMessageItemParamSchema = v.pipe(
           v.union([
             v.intersect([
               BetaInputTextContentParamSchema,
-              v.object({ type: v.literal('BetaInputTextContentParam') }),
+              v.object({ type: v.literal('input_text') }),
             ]),
             v.intersect([
               BetaInputImageContentParamAutoParamSchema,
-              v.object({ type: v.literal('BetaInputImageContentParamAutoParam') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               BetaEncryptedContentParamSchema,
-              v.object({ type: v.literal('BetaEncryptedContentParam') }),
+              v.object({ type: v.literal('encrypted_content') }),
             ]),
           ]),
           v.description('A plaintext, image, or encrypted agent message content part.'),
@@ -55637,15 +55914,12 @@ export const BetaOutputTextContentParamSchema = v.object({
         v.union([
           v.intersect([
             BetaFileCitationParamSchema,
-            v.object({ type: v.literal('BetaFileCitationParam') }),
+            v.object({ type: v.literal('file_citation') }),
           ]),
-          v.intersect([
-            BetaUrlCitationParamSchema,
-            v.object({ type: v.literal('BetaUrlCitationParam') }),
-          ]),
+          v.intersect([BetaUrlCitationParamSchema, v.object({ type: v.literal('url_citation') })]),
           v.intersect([
             BetaContainerFileCitationParamSchema,
-            v.object({ type: v.literal('BetaContainerFileCitationParam') }),
+            v.object({ type: v.literal('container_file_citation') }),
           ]),
         ]),
       ),
@@ -55905,11 +56179,11 @@ export const BetaCompoundFilterSchema: v.GenericSchema<BetaCompoundFilterType> =
         v.union([
           v.intersect([
             BetaComparisonFilterSchema,
-            v.object({ type: v.literal('BetaComparisonFilter') }),
+            v.object({ type: v.picklist(['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'in', 'nin']) }),
           ]),
           v.intersect([
             v.lazy(() => BetaCompoundFilterSchema),
-            v.object({ type: v.literal('BetaCompoundFilter') }),
+            v.object({ type: v.picklist(['and', 'or']) }),
           ]),
         ]),
       ),
@@ -56355,11 +56629,11 @@ export const BetaAutoCodeInterpreterToolParamSchema = v.pipe(
         v.union([
           v.intersect([
             BetaContainerNetworkPolicyDisabledParamSchema,
-            v.object({ type: v.literal('BetaContainerNetworkPolicyDisabledParam') }),
+            v.object({ type: v.literal('disabled') }),
           ]),
           v.intersect([
             BetaContainerNetworkPolicyAllowlistParamSchema,
-            v.object({ type: v.literal('BetaContainerNetworkPolicyAllowlistParam') }),
+            v.object({ type: v.literal('allowlist') }),
           ]),
         ]),
         v.description('Network access policy for the container.'),
@@ -56693,11 +56967,11 @@ export const BetaContainerAutoParamSchema = v.object({
       v.union([
         v.intersect([
           BetaContainerNetworkPolicyDisabledParamSchema,
-          v.object({ type: v.literal('BetaContainerNetworkPolicyDisabledParam') }),
+          v.object({ type: v.literal('disabled') }),
         ]),
         v.intersect([
           BetaContainerNetworkPolicyAllowlistParamSchema,
-          v.object({ type: v.literal('BetaContainerNetworkPolicyAllowlistParam') }),
+          v.object({ type: v.literal('allowlist') }),
         ]),
       ]),
       v.description('Network access policy for the container.'),
@@ -56710,12 +56984,9 @@ export const BetaContainerAutoParamSchema = v.object({
           v.union([
             v.intersect([
               BetaSkillReferenceParamSchema,
-              v.object({ type: v.literal('BetaSkillReferenceParam') }),
+              v.object({ type: v.literal('skill_reference') }),
             ]),
-            v.intersect([
-              BetaInlineSkillParamSchema,
-              v.object({ type: v.literal('BetaInlineSkillParam') }),
-            ]),
+            v.intersect([BetaInlineSkillParamSchema, v.object({ type: v.literal('inline') })]),
           ]),
         ),
         v.maxLength(200),
@@ -56777,15 +57048,12 @@ export const BetaFunctionShellToolParamSchema = v.pipe(
         v.union([
           v.intersect([
             BetaContainerAutoParamSchema,
-            v.object({ type: v.literal('BetaContainerAutoParam') }),
+            v.object({ type: v.literal('container_auto') }),
           ]),
-          v.intersect([
-            BetaLocalEnvironmentParamSchema,
-            v.object({ type: v.literal('BetaLocalEnvironmentParam') }),
-          ]),
+          v.intersect([BetaLocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
           v.intersect([
             BetaContainerReferenceParamSchema,
-            v.object({ type: v.literal('BetaContainerReferenceParam') }),
+            v.object({ type: v.literal('container_reference') }),
           ]),
         ]),
         v.null(),
@@ -56866,13 +57134,10 @@ export const BetaCustomToolParamSchema = v.pipe(
     format: v.optional(
       v.pipe(
         v.union([
-          v.intersect([
-            BetaCustomTextFormatParamSchema,
-            v.object({ type: v.literal('BetaCustomTextFormatParam') }),
-          ]),
+          v.intersect([BetaCustomTextFormatParamSchema, v.object({ type: v.literal('text') })]),
           v.intersect([
             BetaCustomGrammarFormatParamSchema,
-            v.object({ type: v.literal('BetaCustomGrammarFormatParam') }),
+            v.object({ type: v.literal('grammar') }),
           ]),
         ]),
         v.description('The input format for the custom tool. Default is unconstrained text.'),
@@ -56986,12 +57251,9 @@ export const BetaToolSearchOutputNamespaceToolParamSchema = v.pipe(
             v.union([
               v.intersect([
                 BetaToolSearchOutputFunctionToolParamSchema,
-                v.object({ type: v.literal('BetaToolSearchOutputFunctionToolParam') }),
+                v.object({ type: v.literal('function') }),
               ]),
-              v.intersect([
-                BetaCustomToolParamSchema,
-                v.object({ type: v.literal('BetaCustomToolParam') }),
-              ]),
+              v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
             ]),
             v.description('A function or custom tool loaded into a namespace by tool search.'),
           ),
@@ -57163,49 +57425,37 @@ export type BetaApplyPatchToolParam = v.InferOutput<typeof BetaApplyPatchToolPar
 
 export const BetaToolSearchOutputToolSchema = v.pipe(
   v.union([
-    v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('BetaFunctionTool') })]),
-    v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('BetaFileSearchTool') })]),
-    v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('BetaComputerTool') })]),
+    v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('function') })]),
+    v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+    v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('computer') })]),
     v.intersect([
       BetaComputerUsePreviewToolSchema,
-      v.object({ type: v.literal('BetaComputerUsePreviewTool') }),
+      v.object({ type: v.literal('computer_use_preview') }),
     ]),
-    v.intersect([BetaWebSearchToolSchema, v.object({ type: v.literal('BetaWebSearchTool') })]),
-    v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('BetaMCPTool') })]),
     v.intersect([
-      BetaCodeInterpreterToolSchema,
-      v.object({ type: v.literal('BetaCodeInterpreterTool') }),
+      BetaWebSearchToolSchema,
+      v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
     ]),
+    v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('mcp') })]),
+    v.intersect([BetaCodeInterpreterToolSchema, v.object({ type: v.literal('code_interpreter') })]),
     v.intersect([
       BetaProgrammaticToolCallingParamSchema,
-      v.object({ type: v.literal('BetaProgrammaticToolCallingParam') }),
+      v.object({ type: v.literal('programmatic_tool_calling') }),
     ]),
-    v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('BetaImageGenTool') })]),
-    v.intersect([
-      BetaLocalShellToolParamSchema,
-      v.object({ type: v.literal('BetaLocalShellToolParam') }),
-    ]),
-    v.intersect([
-      BetaFunctionShellToolParamSchema,
-      v.object({ type: v.literal('BetaFunctionShellToolParam') }),
-    ]),
-    v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('BetaCustomToolParam') })]),
+    v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+    v.intersect([BetaLocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+    v.intersect([BetaFunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+    v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
     v.intersect([
       BetaToolSearchOutputNamespaceToolParamSchema,
-      v.object({ type: v.literal('BetaToolSearchOutputNamespaceToolParam') }),
+      v.object({ type: v.literal('namespace') }),
     ]),
-    v.intersect([
-      BetaToolSearchToolParamSchema,
-      v.object({ type: v.literal('BetaToolSearchToolParam') }),
-    ]),
+    v.intersect([BetaToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
     v.intersect([
       BetaWebSearchPreviewToolSchema,
-      v.object({ type: v.literal('BetaWebSearchPreviewTool') }),
+      v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ]),
-    v.intersect([
-      BetaApplyPatchToolParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolParam') }),
-    ]),
+    v.intersect([BetaApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
   ]),
   v.description('A tool definition returned by a tool search output.\n'),
 )
@@ -57340,14 +57590,8 @@ export const BetaNamespaceToolParamSchema = v.pipe(
         v.array(
           v.pipe(
             v.union([
-              v.intersect([
-                BetaFunctionToolParamSchema,
-                v.object({ type: v.literal('BetaFunctionToolParam') }),
-              ]),
-              v.intersect([
-                BetaCustomToolParamSchema,
-                v.object({ type: v.literal('BetaCustomToolParam') }),
-              ]),
+              v.intersect([BetaFunctionToolParamSchema, v.object({ type: v.literal('function') })]),
+              v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
             ]),
             v.description('A function or custom tool that belongs to a namespace.'),
           ),
@@ -57364,49 +57608,34 @@ export type BetaNamespaceToolParam = v.InferOutput<typeof BetaNamespaceToolParam
 
 export const BetaToolSchema = v.pipe(
   v.union([
-    v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('BetaFunctionTool') })]),
-    v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('BetaFileSearchTool') })]),
-    v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('BetaComputerTool') })]),
+    v.intersect([BetaFunctionToolSchema, v.object({ type: v.literal('function') })]),
+    v.intersect([BetaFileSearchToolSchema, v.object({ type: v.literal('file_search') })]),
+    v.intersect([BetaComputerToolSchema, v.object({ type: v.literal('computer') })]),
     v.intersect([
       BetaComputerUsePreviewToolSchema,
-      v.object({ type: v.literal('BetaComputerUsePreviewTool') }),
+      v.object({ type: v.literal('computer_use_preview') }),
     ]),
-    v.intersect([BetaWebSearchToolSchema, v.object({ type: v.literal('BetaWebSearchTool') })]),
-    v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('BetaMCPTool') })]),
     v.intersect([
-      BetaCodeInterpreterToolSchema,
-      v.object({ type: v.literal('BetaCodeInterpreterTool') }),
+      BetaWebSearchToolSchema,
+      v.object({ type: v.picklist(['web_search', 'web_search_2025_08_26']) }),
     ]),
+    v.intersect([BetaMCPToolSchema, v.object({ type: v.literal('mcp') })]),
+    v.intersect([BetaCodeInterpreterToolSchema, v.object({ type: v.literal('code_interpreter') })]),
     v.intersect([
       BetaProgrammaticToolCallingParamSchema,
-      v.object({ type: v.literal('BetaProgrammaticToolCallingParam') }),
+      v.object({ type: v.literal('programmatic_tool_calling') }),
     ]),
-    v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('BetaImageGenTool') })]),
-    v.intersect([
-      BetaLocalShellToolParamSchema,
-      v.object({ type: v.literal('BetaLocalShellToolParam') }),
-    ]),
-    v.intersect([
-      BetaFunctionShellToolParamSchema,
-      v.object({ type: v.literal('BetaFunctionShellToolParam') }),
-    ]),
-    v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('BetaCustomToolParam') })]),
-    v.intersect([
-      BetaNamespaceToolParamSchema,
-      v.object({ type: v.literal('BetaNamespaceToolParam') }),
-    ]),
-    v.intersect([
-      BetaToolSearchToolParamSchema,
-      v.object({ type: v.literal('BetaToolSearchToolParam') }),
-    ]),
+    v.intersect([BetaImageGenToolSchema, v.object({ type: v.literal('image_generation') })]),
+    v.intersect([BetaLocalShellToolParamSchema, v.object({ type: v.literal('local_shell') })]),
+    v.intersect([BetaFunctionShellToolParamSchema, v.object({ type: v.literal('shell') })]),
+    v.intersect([BetaCustomToolParamSchema, v.object({ type: v.literal('custom') })]),
+    v.intersect([BetaNamespaceToolParamSchema, v.object({ type: v.literal('namespace') })]),
+    v.intersect([BetaToolSearchToolParamSchema, v.object({ type: v.literal('tool_search') })]),
     v.intersect([
       BetaWebSearchPreviewToolSchema,
-      v.object({ type: v.literal('BetaWebSearchPreviewTool') }),
+      v.object({ type: v.picklist(['web_search_preview', 'web_search_preview_2025_03_11']) }),
     ]),
-    v.intersect([
-      BetaApplyPatchToolParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolParam') }),
-    ]),
+    v.intersect([BetaApplyPatchToolParamSchema, v.object({ type: v.literal('apply_patch') })]),
   ]),
   v.description('A tool that can be used to generate a response.\n'),
 )
@@ -57471,7 +57700,7 @@ export const BetaResponseFormatTextSchema = v.pipe(
 export type BetaResponseFormatText = v.InferOutput<typeof BetaResponseFormatTextSchema>
 
 export const BetaResponseFormatJsonSchemaSchemaSchema = v.pipe(
-  v.any(),
+  v.looseObject({}),
   v.description(
     'The schema for the response format, described as a JSON Schema object.\nLearn how to build JSON schemas [here](https://json-schema.org/).\n',
   ),
@@ -57565,13 +57794,10 @@ export const BetaResponseConfigurationUpdateItemParamSchema = v.pipe(
         v.object({
           format: v.pipe(
             v.union([
-              v.intersect([
-                BetaResponseFormatTextSchema,
-                v.object({ type: v.literal('BetaResponseFormatText') }),
-              ]),
+              v.intersect([BetaResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
               v.intersect([
                 BetaTextResponseFormatJsonSchemaSchema,
-                v.object({ type: v.literal('BetaTextResponseFormatJsonSchema') }),
+                v.object({ type: v.literal('json_schema') }),
               ]),
             ]),
             v.description(
@@ -57910,11 +58136,11 @@ export const BetaCodeInterpreterToolCallSchema = v.pipe(
           v.union([
             v.intersect([
               BetaCodeInterpreterOutputLogsSchema,
-              v.object({ type: v.literal('BetaCodeInterpreterOutputLogs') }),
+              v.object({ type: v.literal('logs') }),
             ]),
             v.intersect([
               BetaCodeInterpreterOutputImageSchema,
-              v.object({ type: v.literal('BetaCodeInterpreterOutputImage') }),
+              v.object({ type: v.literal('image') }),
             ]),
           ]),
         ),
@@ -58031,7 +58257,7 @@ export const BetaLocalShellToolCallOutputSchema = v.pipe(
         ]),
       ),
     }),
-    v.check((input) => ['call_id'].every((key) => key in input)),
+    v.check((input) => ['call_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('The output of a local shell tool call.\n'),
 )
@@ -58137,13 +58363,10 @@ export const BetaFunctionShellCallItemParamSchema = v.pipe(
       v.union([
         v.pipe(
           v.union([
-            v.intersect([
-              BetaLocalEnvironmentParamSchema,
-              v.object({ type: v.literal('BetaLocalEnvironmentParam') }),
-            ]),
+            v.intersect([BetaLocalEnvironmentParamSchema, v.object({ type: v.literal('local') })]),
             v.intersect([
               BetaContainerReferenceParamSchema,
-              v.object({ type: v.literal('BetaContainerReferenceParam') }),
+              v.object({ type: v.literal('container_reference') }),
             ]),
           ]),
           v.description('The environment to execute the shell commands in.'),
@@ -58195,11 +58418,11 @@ export const BetaFunctionShellCallOutputOutcomeParamSchema = v.pipe(
   v.union([
     v.intersect([
       BetaFunctionShellCallOutputTimeoutOutcomeParamSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallOutputTimeoutOutcomeParam') }),
+      v.object({ type: v.literal('timeout') }),
     ]),
     v.intersect([
       BetaFunctionShellCallOutputExitOutcomeParamSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallOutputExitOutcomeParam') }),
+      v.object({ type: v.literal('exit') }),
     ]),
   ]),
   v.description('The exit or timeout outcome associated with this shell call.'),
@@ -58377,15 +58600,15 @@ export const BetaApplyPatchOperationParamSchema = v.pipe(
   v.union([
     v.intersect([
       BetaApplyPatchCreateFileOperationParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchCreateFileOperationParam') }),
+      v.object({ type: v.literal('create_file') }),
     ]),
     v.intersect([
       BetaApplyPatchDeleteFileOperationParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchDeleteFileOperationParam') }),
+      v.object({ type: v.literal('delete_file') }),
     ]),
     v.intersect([
       BetaApplyPatchUpdateFileOperationParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchUpdateFileOperationParam') }),
+      v.object({ type: v.literal('update_file') }),
     ]),
   ]),
   v.description(
@@ -58633,7 +58856,7 @@ export const BetaMCPApprovalResponseSchema = v.pipe(
         ]),
       ),
     }),
-    v.check((input) => ['request_id'].every((key) => key in input)),
+    v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('A response to an MCP approval request.\n'),
 )
@@ -58664,12 +58887,12 @@ export const BetaHTTPErrorSchema = v.object({
 export type BetaHTTPError = v.InferOutput<typeof BetaHTTPErrorSchema>
 
 export const BetaMCPToolCallErrorSchema = v.union([
-  v.intersect([BetaMCPProtocolErrorSchema, v.object({ type: v.literal('BetaMCPProtocolError') })]),
+  v.intersect([BetaMCPProtocolErrorSchema, v.object({ type: v.literal('mcp_protocol_error') })]),
   v.intersect([
     BetaMCPToolExecutionErrorSchema,
-    v.object({ type: v.literal('BetaMCPToolExecutionError') }),
+    v.object({ type: v.literal('mcp_tool_execution_error') }),
   ]),
-  v.intersect([BetaHTTPErrorSchema, v.object({ type: v.literal('BetaHTTPError') })]),
+  v.intersect([BetaHTTPErrorSchema, v.object({ type: v.literal('http_error') })]),
 ])
 
 export type BetaMCPToolCallError = v.InferOutput<typeof BetaMCPToolCallErrorSchema>
@@ -58741,12 +58964,9 @@ export const BetaMCPToolCallSchema = v.pipe(
 export type BetaMCPToolCall = v.InferOutput<typeof BetaMCPToolCallSchema>
 
 export const BetaFunctionAndCustomToolCallOutputSchema = v.union([
-  v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('BetaInputTextContent') })]),
-  v.intersect([
-    BetaInputImageContentSchema,
-    v.object({ type: v.literal('BetaInputImageContent') }),
-  ]),
-  v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('BetaInputFileContent') })]),
+  v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+  v.intersect([BetaInputImageContentSchema, v.object({ type: v.literal('input_image') })]),
+  v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
 ])
 
 export type BetaFunctionAndCustomToolCallOutput = v.InferOutput<
@@ -58840,110 +59060,92 @@ export const BetaItemSchema = v.pipe(
   v.union([
     v.intersect([BetaInputMessageSchema, v.object({ type: v.literal('BetaInputMessage') })]),
     v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('BetaOutputMessage') })]),
-    v.intersect([
-      BetaFileSearchToolCallSchema,
-      v.object({ type: v.literal('BetaFileSearchToolCall') }),
-    ]),
-    v.intersect([
-      BetaComputerToolCallSchema,
-      v.object({ type: v.literal('BetaComputerToolCall') }),
-    ]),
+    v.intersect([BetaFileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       BetaComputerCallOutputItemParamSchema,
-      v.object({ type: v.literal('BetaComputerCallOutputItemParam') }),
+      v.object({ type: v.literal('computer_call_output') }),
     ]),
-    v.intersect([
-      BetaWebSearchToolCallSchema,
-      v.object({ type: v.literal('BetaWebSearchToolCall') }),
-    ]),
-    v.intersect([
-      BetaFunctionToolCallSchema,
-      v.object({ type: v.literal('BetaFunctionToolCall') }),
-    ]),
+    v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+    v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
     v.intersect([
       BetaFunctionCallOutputItemParamSchema,
-      v.object({ type: v.literal('BetaFunctionCallOutputItemParam') }),
+      v.object({ type: v.literal('function_call_output') }),
     ]),
-    v.intersect([
-      BetaAgentMessageItemParamSchema,
-      v.object({ type: v.literal('BetaAgentMessageItemParam') }),
-    ]),
+    v.intersect([BetaAgentMessageItemParamSchema, v.object({ type: v.literal('agent_message') })]),
     v.intersect([
       BetaMultiAgentCallItemParamSchema,
-      v.object({ type: v.literal('BetaMultiAgentCallItemParam') }),
+      v.object({ type: v.literal('multi_agent_call') }),
     ]),
     v.intersect([
       BetaMultiAgentCallOutputItemParamSchema,
-      v.object({ type: v.literal('BetaMultiAgentCallOutputItemParam') }),
+      v.object({ type: v.literal('multi_agent_call_output') }),
     ]),
     v.intersect([
       BetaToolSearchCallItemParamSchema,
-      v.object({ type: v.literal('BetaToolSearchCallItemParam') }),
+      v.object({ type: v.literal('tool_search_call') }),
     ]),
     v.intersect([
       BetaToolSearchOutputItemParamSchema,
-      v.object({ type: v.literal('BetaToolSearchOutputItemParam') }),
+      v.object({ type: v.literal('tool_search_output') }),
     ]),
     v.intersect([
       BetaAdditionalToolsItemParamSchema,
-      v.object({ type: v.literal('BetaAdditionalToolsItemParam') }),
+      v.object({ type: v.literal('additional_tools') }),
     ]),
     v.intersect([
       BetaResponseConfigurationUpdateItemParamSchema,
-      v.object({ type: v.literal('BetaResponseConfigurationUpdateItemParam') }),
+      v.object({ type: v.literal('configuration_update') }),
     ]),
-    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
+    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
     v.intersect([
       BetaCompactionSummaryItemParamSchema,
-      v.object({ type: v.literal('BetaCompactionSummaryItemParam') }),
+      v.object({ type: v.literal('compaction') }),
     ]),
     v.intersect([
       BetaImageGenToolCallSchema,
-      v.object({ type: v.literal('BetaImageGenToolCall') }),
+      v.object({ type: v.literal('image_generation_call') }),
     ]),
     v.intersect([
       BetaCodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([
-      BetaLocalShellToolCallSchema,
-      v.object({ type: v.literal('BetaLocalShellToolCall') }),
-    ]),
+    v.intersect([BetaLocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       BetaLocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
     v.intersect([
       BetaFunctionShellCallItemParamSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallItemParam') }),
+      v.object({ type: v.literal('shell_call') }),
     ]),
     v.intersect([
       BetaFunctionShellCallOutputItemParamSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallOutputItemParam') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
     v.intersect([
       BetaApplyPatchToolCallItemParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCallItemParam') }),
+      v.object({ type: v.literal('apply_patch_call') }),
     ]),
     v.intersect([
       BetaApplyPatchToolCallOutputItemParamSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCallOutputItemParam') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
     v.intersect([
       BetaMCPApprovalRequestSchema,
-      v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+      v.object({ type: v.literal('mcp_approval_request') }),
     ]),
     v.intersect([
       BetaMCPApprovalResponseSchema,
-      v.object({ type: v.literal('BetaMCPApprovalResponse') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
+    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
     v.intersect([
       BetaCustomToolCallOutputSchema,
-      v.object({ type: v.literal('BetaCustomToolCallOutput') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
-    v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('BetaCustomToolCall') })]),
+    v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
   ]),
   v.description('Content item used to generate a response.\n'),
 )
@@ -59073,7 +59275,7 @@ export const BetaProgramOutputItemParamSchema = v.object({
 export type BetaProgramOutputItemParam = v.InferOutput<typeof BetaProgramOutputItemParamSchema>
 
 export const BetaInputItemSchema = v.union([
-  v.intersect([BetaEasyInputMessageSchema, v.object({ type: v.literal('BetaEasyInputMessage') })]),
+  v.intersect([BetaEasyInputMessageSchema, v.object({ type: v.literal('message') })]),
   v.intersect([
     v.pipe(
       BetaItemSchema,
@@ -59085,17 +59287,14 @@ export const BetaInputItemSchema = v.union([
   ]),
   v.intersect([
     BetaCompactionTriggerItemParamSchema,
-    v.object({ type: v.literal('BetaCompactionTriggerItemParam') }),
+    v.object({ type: v.literal('compaction_trigger') }),
   ]),
   v.intersect([
     BetaItemReferenceParamSchema,
     v.object({ type: v.literal('BetaItemReferenceParam') }),
   ]),
-  v.intersect([BetaProgramItemParamSchema, v.object({ type: v.literal('BetaProgramItemParam') })]),
-  v.intersect([
-    BetaProgramOutputItemParamSchema,
-    v.object({ type: v.literal('BetaProgramOutputItemParam') }),
-  ]),
+  v.intersect([BetaProgramItemParamSchema, v.object({ type: v.literal('program') })]),
+  v.intersect([BetaProgramOutputItemParamSchema, v.object({ type: v.literal('program_output') })]),
 ])
 
 export type BetaInputItem = v.InferOutput<typeof BetaInputItemSchema>
@@ -59116,18 +59315,12 @@ export type BetaResponseFormatJsonObject = v.InferOutput<typeof BetaResponseForm
 
 export const BetaTextResponseFormatConfigurationSchema = v.pipe(
   v.union([
-    v.intersect([
-      BetaResponseFormatTextSchema,
-      v.object({ type: v.literal('BetaResponseFormatText') }),
-    ]),
+    v.intersect([BetaResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
     v.intersect([
       BetaTextResponseFormatJsonSchemaSchema,
-      v.object({ type: v.literal('BetaTextResponseFormatJsonSchema') }),
+      v.object({ type: v.literal('json_schema') }),
     ]),
-    v.intersect([
-      BetaResponseFormatJsonObjectSchema,
-      v.object({ type: v.literal('BetaResponseFormatJsonObject') }),
-    ]),
+    v.intersect([BetaResponseFormatJsonObjectSchema, v.object({ type: v.literal('json_object') })]),
   ]),
   v.description(
     'An object specifying the format that the model must output.\n\nConfiguring `{ "type": "json_schema" }` enables Structured Outputs,\nwhich ensures the model will match your supplied JSON schema. Learn more in the\n[Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).\n\nThe default format is `{ "type": "text" }` with no additional options.\n\n**Not recommended for gpt-4o and newer models:**\n\nSetting to `{ "type": "json_object" }` enables the older JSON mode, which\nensures the message the model generates is valid JSON. Using `json_schema`\nis preferred for models that support it.\n',
@@ -59272,7 +59465,7 @@ export const BetaToolChoiceAllowedSchema = v.pipe(
     tools: v.pipe(
       v.array(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description('A tool definition that the model should be allowed to call.\n'),
         ),
       ),
@@ -59893,7 +60086,7 @@ export const BetaInputMessageResourceSchema = v.intersect([
     v.looseObject({
       id: v.pipe(v.string(), v.description('The unique ID of the message input.\n')),
     }),
-    v.check((input) => ['type'].every((key) => key in input)),
+    v.check((input) => ['type'].every((key) => Object.hasOwn(input, key))),
   ),
 ])
 
@@ -59957,7 +60150,7 @@ export const BetaComputerToolCallOutputResourceSchema = v.intersect([
         v.pipe(v.string(), v.description('The identifier of the actor that created the item.\n')),
       ),
     }),
-    v.check((input) => ['id'].every((key) => key in input)),
+    v.check((input) => ['id'].every((key) => Object.hasOwn(input, key))),
   ),
 ])
 
@@ -60147,42 +60340,27 @@ export const BetaAgentMessageSchema = v.object({
     v.array(
       v.pipe(
         v.union([
-          v.intersect([
-            BetaInputTextContentSchema,
-            v.object({ type: v.literal('BetaInputTextContent') }),
-          ]),
-          v.intersect([
-            BetaOutputTextContentSchema,
-            v.object({ type: v.literal('BetaOutputTextContent') }),
-          ]),
-          v.intersect([BetaTextContentSchema, v.object({ type: v.literal('BetaTextContent') })]),
+          v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
+          v.intersect([BetaOutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+          v.intersect([BetaTextContentSchema, v.object({ type: v.literal('text') })]),
           v.intersect([
             BetaSummaryTextContentSchema,
-            v.object({ type: v.literal('BetaSummaryTextContent') }),
+            v.object({ type: v.literal('summary_text') }),
           ]),
           v.intersect([
             BetaReasoningTextContentSchema,
-            v.object({ type: v.literal('BetaReasoningTextContent') }),
+            v.object({ type: v.literal('reasoning_text') }),
           ]),
-          v.intersect([
-            BetaRefusalContentSchema,
-            v.object({ type: v.literal('BetaRefusalContent') }),
-          ]),
-          v.intersect([
-            BetaInputImageContentSchema,
-            v.object({ type: v.literal('BetaInputImageContent') }),
-          ]),
+          v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+          v.intersect([BetaInputImageContentSchema, v.object({ type: v.literal('input_image') })]),
           v.intersect([
             BetaComputerScreenshotContentSchema,
-            v.object({ type: v.literal('BetaComputerScreenshotContent') }),
+            v.object({ type: v.literal('computer_screenshot') }),
           ]),
-          v.intersect([
-            BetaInputFileContentSchema,
-            v.object({ type: v.literal('BetaInputFileContent') }),
-          ]),
+          v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
           v.intersect([
             BetaEncryptedContentSchema,
-            v.object({ type: v.literal('BetaEncryptedContent') }),
+            v.object({ type: v.literal('encrypted_content') }),
           ]),
         ]),
         v.description('A content part that makes up an input or output item.'),
@@ -60381,13 +60559,10 @@ export const BetaResponseConfigurationUpdateSchema = v.pipe(
         v.object({
           format: v.pipe(
             v.union([
-              v.intersect([
-                BetaResponseFormatTextSchema,
-                v.object({ type: v.literal('BetaResponseFormatText') }),
-              ]),
+              v.intersect([BetaResponseFormatTextSchema, v.object({ type: v.literal('text') })]),
               v.intersect([
                 BetaTextResponseFormatJsonSchemaSchema,
-                v.object({ type: v.literal('BetaTextResponseFormatJsonSchema') }),
+                v.object({ type: v.literal('json_schema') }),
               ]),
             ]),
             v.description(
@@ -60576,13 +60751,10 @@ export const BetaFunctionShellCallSchema = v.pipe(
     ),
     environment: v.union([
       v.union([
-        v.intersect([
-          BetaLocalEnvironmentResourceSchema,
-          v.object({ type: v.literal('BetaLocalEnvironmentResource') }),
-        ]),
+        v.intersect([BetaLocalEnvironmentResourceSchema, v.object({ type: v.literal('local') })]),
         v.intersect([
           BetaContainerReferenceResourceSchema,
-          v.object({ type: v.literal('BetaContainerReferenceResource') }),
+          v.object({ type: v.literal('container_reference') }),
         ]),
       ]),
       v.null(),
@@ -60646,11 +60818,11 @@ export const BetaFunctionShellCallOutputContentSchema = v.pipe(
       v.union([
         v.intersect([
           BetaFunctionShellCallOutputTimeoutOutcomeSchema,
-          v.object({ type: v.literal('BetaFunctionShellCallOutputTimeoutOutcome') }),
+          v.object({ type: v.literal('timeout') }),
         ]),
         v.intersect([
           BetaFunctionShellCallOutputExitOutcomeSchema,
-          v.object({ type: v.literal('BetaFunctionShellCallOutputExitOutcome') }),
+          v.object({ type: v.literal('exit') }),
         ]),
       ]),
       v.description(
@@ -60813,15 +60985,15 @@ export const BetaApplyPatchToolCallSchema = v.pipe(
       v.union([
         v.intersect([
           BetaApplyPatchCreateFileOperationSchema,
-          v.object({ type: v.literal('BetaApplyPatchCreateFileOperation') }),
+          v.object({ type: v.literal('create_file') }),
         ]),
         v.intersect([
           BetaApplyPatchDeleteFileOperationSchema,
-          v.object({ type: v.literal('BetaApplyPatchDeleteFileOperation') }),
+          v.object({ type: v.literal('delete_file') }),
         ]),
         v.intersect([
           BetaApplyPatchUpdateFileOperationSchema,
-          v.object({ type: v.literal('BetaApplyPatchUpdateFileOperation') }),
+          v.object({ type: v.literal('update_file') }),
         ]),
       ]),
       v.description(
@@ -60921,7 +61093,7 @@ export const BetaMCPApprovalResponseResourceSchema = v.pipe(
         ]),
       ),
     }),
-    v.check((input) => ['request_id'].every((key) => key in input)),
+    v.check((input) => ['request_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('A response to an MCP approval request.\n'),
 )
@@ -60974,23 +61146,14 @@ export const BetaItemResourceSchema = v.pipe(
       BetaInputMessageResourceSchema,
       v.object({ type: v.literal('BetaInputMessageResource') }),
     ]),
-    v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('BetaOutputMessage') })]),
-    v.intersect([
-      BetaFileSearchToolCallSchema,
-      v.object({ type: v.literal('BetaFileSearchToolCall') }),
-    ]),
-    v.intersect([
-      BetaComputerToolCallSchema,
-      v.object({ type: v.literal('BetaComputerToolCall') }),
-    ]),
+    v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('message') })]),
+    v.intersect([BetaFileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       BetaComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('BetaComputerToolCallOutputResource') }),
     ]),
-    v.intersect([
-      BetaWebSearchToolCallSchema,
-      v.object({ type: v.literal('BetaWebSearchToolCall') }),
-    ]),
+    v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
     v.intersect([
       BetaFunctionToolCallResourceSchema,
       v.object({ type: v.literal('BetaFunctionToolCallResource') }),
@@ -60999,68 +61162,56 @@ export const BetaItemResourceSchema = v.pipe(
       BetaFunctionToolCallOutputResourceSchema,
       v.object({ type: v.literal('BetaFunctionToolCallOutputResource') }),
     ]),
-    v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('BetaAgentMessage') })]),
-    v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('BetaMultiAgentCall') })]),
+    v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('agent_message') })]),
+    v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('multi_agent_call') })]),
     v.intersect([
       BetaMultiAgentCallOutputSchema,
-      v.object({ type: v.literal('BetaMultiAgentCallOutput') }),
+      v.object({ type: v.literal('multi_agent_call_output') }),
     ]),
-    v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('BetaToolSearchCall') })]),
-    v.intersect([
-      BetaToolSearchOutputSchema,
-      v.object({ type: v.literal('BetaToolSearchOutput') }),
-    ]),
-    v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('BetaAdditionalTools') })]),
+    v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([BetaToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
     v.intersect([
       BetaResponseConfigurationUpdateSchema,
-      v.object({ type: v.literal('BetaResponseConfigurationUpdate') }),
+      v.object({ type: v.literal('configuration_update') }),
     ]),
-    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
-    v.intersect([BetaProgramSchema, v.object({ type: v.literal('BetaProgram') })]),
-    v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('BetaProgramOutput') })]),
-    v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('BetaCompactionBody') })]),
+    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([BetaProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('compaction') })]),
     v.intersect([
       BetaImageGenToolCallSchema,
-      v.object({ type: v.literal('BetaImageGenToolCall') }),
+      v.object({ type: v.literal('image_generation_call') }),
     ]),
     v.intersect([
       BetaCodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
-    v.intersect([
-      BetaLocalShellToolCallSchema,
-      v.object({ type: v.literal('BetaLocalShellToolCall') }),
-    ]),
+    v.intersect([BetaLocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
     v.intersect([
       BetaLocalShellToolCallOutputSchema,
-      v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([
-      BetaFunctionShellCallSchema,
-      v.object({ type: v.literal('BetaFunctionShellCall') }),
-    ]),
+    v.intersect([BetaFunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       BetaFunctionShellCallOutputSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([
-      BetaApplyPatchToolCallSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCall') }),
-    ]),
+    v.intersect([BetaApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       BetaApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
     v.intersect([
       BetaMCPApprovalRequestSchema,
-      v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+      v.object({ type: v.literal('mcp_approval_request') }),
     ]),
     v.intersect([
       BetaMCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('BetaMCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
+    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
     v.intersect([
       BetaCustomToolCallResourceSchema,
       v.object({ type: v.literal('BetaCustomToolCallResource') }),
@@ -61143,42 +61294,33 @@ export const BetaMessageSchema = v.pipe(
       v.array(
         v.pipe(
           v.union([
-            v.intersect([
-              BetaInputTextContentSchema,
-              v.object({ type: v.literal('BetaInputTextContent') }),
-            ]),
+            v.intersect([BetaInputTextContentSchema, v.object({ type: v.literal('input_text') })]),
             v.intersect([
               BetaOutputTextContentSchema,
-              v.object({ type: v.literal('BetaOutputTextContent') }),
+              v.object({ type: v.literal('output_text') }),
             ]),
-            v.intersect([BetaTextContentSchema, v.object({ type: v.literal('BetaTextContent') })]),
+            v.intersect([BetaTextContentSchema, v.object({ type: v.literal('text') })]),
             v.intersect([
               BetaSummaryTextContentSchema,
-              v.object({ type: v.literal('BetaSummaryTextContent') }),
+              v.object({ type: v.literal('summary_text') }),
             ]),
             v.intersect([
               BetaReasoningTextContentSchema,
-              v.object({ type: v.literal('BetaReasoningTextContent') }),
+              v.object({ type: v.literal('reasoning_text') }),
             ]),
-            v.intersect([
-              BetaRefusalContentSchema,
-              v.object({ type: v.literal('BetaRefusalContent') }),
-            ]),
+            v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
             v.intersect([
               BetaInputImageContentSchema,
-              v.object({ type: v.literal('BetaInputImageContent') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               BetaComputerScreenshotContentSchema,
-              v.object({ type: v.literal('BetaComputerScreenshotContent') }),
+              v.object({ type: v.literal('computer_screenshot') }),
             ]),
-            v.intersect([
-              BetaInputFileContentSchema,
-              v.object({ type: v.literal('BetaInputFileContent') }),
-            ]),
+            v.intersect([BetaInputFileContentSchema, v.object({ type: v.literal('input_file') })]),
             v.intersect([
               BetaEncryptedContentSchema,
-              v.object({ type: v.literal('BetaEncryptedContent') }),
+              v.object({ type: v.literal('encrypted_content') }),
             ]),
           ]),
           v.description('A content part that makes up an input or output item.'),
@@ -61205,93 +61347,72 @@ export type BetaMessage = v.InferOutput<typeof BetaMessageSchema>
 
 export const BetaItemFieldSchema = v.pipe(
   v.union([
-    v.intersect([BetaMessageSchema, v.object({ type: v.literal('BetaMessage') })]),
-    v.intersect([BetaProgramSchema, v.object({ type: v.literal('BetaProgram') })]),
-    v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('BetaProgramOutput') })]),
-    v.intersect([
-      BetaFunctionToolCallSchema,
-      v.object({ type: v.literal('BetaFunctionToolCall') }),
-    ]),
-    v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('BetaMultiAgentCall') })]),
+    v.intersect([BetaMessageSchema, v.object({ type: v.literal('message') })]),
+    v.intersect([BetaProgramSchema, v.object({ type: v.literal('program') })]),
+    v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+    v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
+    v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('multi_agent_call') })]),
     v.intersect([
       BetaMultiAgentCallOutputSchema,
-      v.object({ type: v.literal('BetaMultiAgentCallOutput') }),
+      v.object({ type: v.literal('multi_agent_call_output') }),
     ]),
-    v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('BetaToolSearchCall') })]),
-    v.intersect([
-      BetaToolSearchOutputSchema,
-      v.object({ type: v.literal('BetaToolSearchOutput') }),
-    ]),
-    v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('BetaAdditionalTools') })]),
-    v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('BetaAgentMessage') })]),
+    v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+    v.intersect([BetaToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+    v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
+    v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('agent_message') })]),
     v.intersect([
       BetaFunctionToolCallOutputSchema,
-      v.object({ type: v.literal('BetaFunctionToolCallOutput') }),
+      v.object({ type: v.literal('function_call_output') }),
     ]),
-    v.intersect([
-      BetaFileSearchToolCallSchema,
-      v.object({ type: v.literal('BetaFileSearchToolCall') }),
-    ]),
-    v.intersect([
-      BetaWebSearchToolCallSchema,
-      v.object({ type: v.literal('BetaWebSearchToolCall') }),
-    ]),
+    v.intersect([BetaFileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+    v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
     v.intersect([
       BetaImageGenToolCallSchema,
-      v.object({ type: v.literal('BetaImageGenToolCall') }),
+      v.object({ type: v.literal('image_generation_call') }),
     ]),
-    v.intersect([
-      BetaComputerToolCallSchema,
-      v.object({ type: v.literal('BetaComputerToolCall') }),
-    ]),
+    v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
     v.intersect([
       BetaComputerToolCallOutputResourceSchema,
       v.object({ type: v.literal('BetaComputerToolCallOutputResource') }),
     ]),
-    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
-    v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('BetaCompactionBody') })]),
+    v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+    v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('compaction') })]),
     v.intersect([
       BetaCodeInterpreterToolCallSchema,
-      v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+      v.object({ type: v.literal('code_interpreter_call') }),
     ]),
     v.intersect([
       v.pipe(BetaLocalShellToolCallSchema, v.metadata({ deprecated: true })),
-      v.object({ type: v.literal('BetaLocalShellToolCall') }),
+      v.object({ type: v.literal('local_shell_call') }),
     ]),
     v.intersect([
       v.pipe(BetaLocalShellToolCallOutputSchema, v.metadata({ deprecated: true })),
-      v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+      v.object({ type: v.literal('local_shell_call_output') }),
     ]),
-    v.intersect([
-      BetaFunctionShellCallSchema,
-      v.object({ type: v.literal('BetaFunctionShellCall') }),
-    ]),
+    v.intersect([BetaFunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
     v.intersect([
       BetaFunctionShellCallOutputSchema,
-      v.object({ type: v.literal('BetaFunctionShellCallOutput') }),
+      v.object({ type: v.literal('shell_call_output') }),
     ]),
-    v.intersect([
-      BetaApplyPatchToolCallSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCall') }),
-    ]),
+    v.intersect([BetaApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
     v.intersect([
       BetaApplyPatchToolCallOutputSchema,
-      v.object({ type: v.literal('BetaApplyPatchToolCallOutput') }),
+      v.object({ type: v.literal('apply_patch_call_output') }),
     ]),
-    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+    v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
     v.intersect([
       BetaMCPApprovalRequestSchema,
-      v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+      v.object({ type: v.literal('mcp_approval_request') }),
     ]),
     v.intersect([
       BetaMCPApprovalResponseResourceSchema,
-      v.object({ type: v.literal('BetaMCPApprovalResponseResource') }),
+      v.object({ type: v.literal('mcp_approval_response') }),
     ]),
-    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
-    v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('BetaCustomToolCall') })]),
+    v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+    v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
     v.intersect([
       BetaCustomToolCallOutputSchema,
-      v.object({ type: v.literal('BetaCustomToolCallOutput') }),
+      v.object({ type: v.literal('custom_tool_call_output') }),
     ]),
   ]),
   v.description(
@@ -61795,78 +61916,63 @@ export type BetaReasoningInputTransformation = v.InferOutput<
 >
 
 export const BetaOutputItemSchema = v.union([
-  v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('BetaOutputMessage') })]),
-  v.intersect([
-    BetaFileSearchToolCallSchema,
-    v.object({ type: v.literal('BetaFileSearchToolCall') }),
-  ]),
-  v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('BetaFunctionToolCall') })]),
+  v.intersect([BetaOutputMessageSchema, v.object({ type: v.literal('message') })]),
+  v.intersect([BetaFileSearchToolCallSchema, v.object({ type: v.literal('file_search_call') })]),
+  v.intersect([BetaFunctionToolCallSchema, v.object({ type: v.literal('function_call') })]),
   v.intersect([
     BetaFunctionToolCallOutputResourceSchema,
     v.object({ type: v.literal('BetaFunctionToolCallOutputResource') }),
   ]),
-  v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('BetaAgentMessage') })]),
-  v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('BetaMultiAgentCall') })]),
+  v.intersect([BetaAgentMessageSchema, v.object({ type: v.literal('agent_message') })]),
+  v.intersect([BetaMultiAgentCallSchema, v.object({ type: v.literal('multi_agent_call') })]),
   v.intersect([
     BetaMultiAgentCallOutputSchema,
-    v.object({ type: v.literal('BetaMultiAgentCallOutput') }),
+    v.object({ type: v.literal('multi_agent_call_output') }),
   ]),
-  v.intersect([
-    BetaWebSearchToolCallSchema,
-    v.object({ type: v.literal('BetaWebSearchToolCall') }),
-  ]),
-  v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('BetaComputerToolCall') })]),
+  v.intersect([BetaWebSearchToolCallSchema, v.object({ type: v.literal('web_search_call') })]),
+  v.intersect([BetaComputerToolCallSchema, v.object({ type: v.literal('computer_call') })]),
   v.intersect([
     BetaComputerToolCallOutputResourceSchema,
     v.object({ type: v.literal('BetaComputerToolCallOutputResource') }),
   ]),
-  v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('BetaReasoningItem') })]),
-  v.intersect([BetaProgramSchema, v.object({ type: v.literal('BetaProgram') })]),
-  v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('BetaProgramOutput') })]),
-  v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('BetaToolSearchCall') })]),
-  v.intersect([BetaToolSearchOutputSchema, v.object({ type: v.literal('BetaToolSearchOutput') })]),
-  v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('BetaAdditionalTools') })]),
-  v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('BetaCompactionBody') })]),
-  v.intersect([BetaImageGenToolCallSchema, v.object({ type: v.literal('BetaImageGenToolCall') })]),
+  v.intersect([BetaReasoningItemSchema, v.object({ type: v.literal('reasoning') })]),
+  v.intersect([BetaProgramSchema, v.object({ type: v.literal('program') })]),
+  v.intersect([BetaProgramOutputSchema, v.object({ type: v.literal('program_output') })]),
+  v.intersect([BetaToolSearchCallSchema, v.object({ type: v.literal('tool_search_call') })]),
+  v.intersect([BetaToolSearchOutputSchema, v.object({ type: v.literal('tool_search_output') })]),
+  v.intersect([BetaAdditionalToolsSchema, v.object({ type: v.literal('additional_tools') })]),
+  v.intersect([BetaCompactionBodySchema, v.object({ type: v.literal('compaction') })]),
+  v.intersect([BetaImageGenToolCallSchema, v.object({ type: v.literal('image_generation_call') })]),
   v.intersect([
     BetaCodeInterpreterToolCallSchema,
-    v.object({ type: v.literal('BetaCodeInterpreterToolCall') }),
+    v.object({ type: v.literal('code_interpreter_call') }),
   ]),
-  v.intersect([
-    BetaLocalShellToolCallSchema,
-    v.object({ type: v.literal('BetaLocalShellToolCall') }),
-  ]),
+  v.intersect([BetaLocalShellToolCallSchema, v.object({ type: v.literal('local_shell_call') })]),
   v.intersect([
     BetaLocalShellToolCallOutputSchema,
-    v.object({ type: v.literal('BetaLocalShellToolCallOutput') }),
+    v.object({ type: v.literal('local_shell_call_output') }),
   ]),
-  v.intersect([
-    BetaFunctionShellCallSchema,
-    v.object({ type: v.literal('BetaFunctionShellCall') }),
-  ]),
+  v.intersect([BetaFunctionShellCallSchema, v.object({ type: v.literal('shell_call') })]),
   v.intersect([
     BetaFunctionShellCallOutputSchema,
-    v.object({ type: v.literal('BetaFunctionShellCallOutput') }),
+    v.object({ type: v.literal('shell_call_output') }),
   ]),
-  v.intersect([
-    BetaApplyPatchToolCallSchema,
-    v.object({ type: v.literal('BetaApplyPatchToolCall') }),
-  ]),
+  v.intersect([BetaApplyPatchToolCallSchema, v.object({ type: v.literal('apply_patch_call') })]),
   v.intersect([
     BetaApplyPatchToolCallOutputSchema,
-    v.object({ type: v.literal('BetaApplyPatchToolCallOutput') }),
+    v.object({ type: v.literal('apply_patch_call_output') }),
   ]),
-  v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('BetaMCPToolCall') })]),
-  v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('BetaMCPListTools') })]),
+  v.intersect([BetaMCPToolCallSchema, v.object({ type: v.literal('mcp_call') })]),
+  v.intersect([BetaMCPListToolsSchema, v.object({ type: v.literal('mcp_list_tools') })]),
   v.intersect([
     BetaMCPApprovalRequestSchema,
-    v.object({ type: v.literal('BetaMCPApprovalRequest') }),
+    v.object({ type: v.literal('mcp_approval_request') }),
   ]),
   v.intersect([
     BetaMCPApprovalResponseResourceSchema,
-    v.object({ type: v.literal('BetaMCPApprovalResponseResource') }),
+    v.object({ type: v.literal('mcp_approval_response') }),
   ]),
-  v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('BetaCustomToolCall') })]),
+  v.intersect([BetaCustomToolCallSchema, v.object({ type: v.literal('custom_tool_call') })]),
   v.intersect([
     BetaCustomToolCallOutputResourceSchema,
     v.object({ type: v.literal('BetaCustomToolCallOutputResource') }),
@@ -62065,19 +62171,19 @@ export const BetaPromptCacheDiagnosticsSchema = v.pipe(
   v.union([
     v.intersect([
       BetaPromptCacheMissDiagnosticsBodySchema,
-      v.object({ type: v.literal('BetaPromptCacheMissDiagnosticsBody') }),
+      v.object({ type: v.literal('cache_miss') }),
     ]),
     v.intersect([
       BetaPromptCacheHitDiagnosticsBodySchema,
-      v.object({ type: v.literal('BetaPromptCacheHitDiagnosticsBody') }),
+      v.object({ type: v.literal('cache_hit') }),
     ]),
     v.intersect([
       BetaPromptCacheComparisonResponseNotFoundDiagnosticsBodySchema,
-      v.object({ type: v.literal('BetaPromptCacheComparisonResponseNotFoundDiagnosticsBody') }),
+      v.object({ type: v.literal('comparison_response_not_found') }),
     ]),
     v.intersect([
       BetaPromptCacheUnavailableDiagnosticsBodySchema,
-      v.object({ type: v.literal('BetaPromptCacheUnavailableDiagnosticsBody') }),
+      v.object({ type: v.literal('unavailable') }),
     ]),
   ]),
   v.description('Prompt cache diagnostics requested for this response.'),
@@ -62142,12 +62248,9 @@ export const BetaModerationSchema = v.pipe(
       v.union([
         v.intersect([
           BetaModerationResultBodySchema,
-          v.object({ type: v.literal('BetaModerationResultBody') }),
+          v.object({ type: v.literal('moderation_result') }),
         ]),
-        v.intersect([
-          BetaModerationErrorBodySchema,
-          v.object({ type: v.literal('BetaModerationErrorBody') }),
-        ]),
+        v.intersect([BetaModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
       ]),
       v.description('Moderation for the response input.'),
     ),
@@ -62155,12 +62258,9 @@ export const BetaModerationSchema = v.pipe(
       v.union([
         v.intersect([
           BetaModerationResultBodySchema,
-          v.object({ type: v.literal('BetaModerationResultBody') }),
+          v.object({ type: v.literal('moderation_result') }),
         ]),
-        v.intersect([
-          BetaModerationErrorBodySchema,
-          v.object({ type: v.literal('BetaModerationErrorBody') }),
-        ]),
+        v.intersect([BetaModerationErrorBodySchema, v.object({ type: v.literal('error') })]),
       ]),
       v.description('Moderation for the response output.'),
     ),
@@ -62335,8 +62435,8 @@ export const BetaResponseSchema = v.pipe(
         ),
       }),
       v.check((input) =>
-        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every(
-          (key) => key in input,
+        ['model', 'tools', 'metadata', 'tool_choice', 'temperature', 'top_p'].every((key) =>
+          Object.hasOwn(input, key),
         ),
       ),
     ),
@@ -63808,15 +63908,9 @@ export const BetaResponseCreatedEventSchema = v.pipe(
 export type BetaResponseCreatedEvent = v.InferOutput<typeof BetaResponseCreatedEventSchema>
 
 export const BetaOutputContentSchema = v.union([
-  v.intersect([
-    BetaOutputTextContentSchema,
-    v.object({ type: v.literal('BetaOutputTextContent') }),
-  ]),
-  v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('BetaRefusalContent') })]),
-  v.intersect([
-    BetaReasoningTextContentSchema,
-    v.object({ type: v.literal('BetaReasoningTextContent') }),
-  ]),
+  v.intersect([BetaOutputTextContentSchema, v.object({ type: v.literal('output_text') })]),
+  v.intersect([BetaRefusalContentSchema, v.object({ type: v.literal('refusal') })]),
+  v.intersect([BetaReasoningTextContentSchema, v.object({ type: v.literal('reasoning_text') })]),
 ])
 
 export type BetaOutputContent = v.InferOutput<typeof BetaOutputContentSchema>
@@ -64145,7 +64239,7 @@ export const BetaResponseAudioTranscriptDoneEventSchema = v.pipe(
         v.description('The sequence number of this event.'),
       ),
     }),
-    v.check((input) => ['response_id'].every((key) => key in input)),
+    v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Emitted when the full audio transcript is completed.'),
 )
@@ -64173,7 +64267,7 @@ export const BetaResponseAudioTranscriptDeltaEventSchema = v.pipe(
         v.description('The sequence number of this event.'),
       ),
     }),
-    v.check((input) => ['response_id'].every((key) => key in input)),
+    v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Emitted when there is a partial transcript of audio.'),
 )
@@ -64200,7 +64294,7 @@ export const BetaResponseAudioDoneEventSchema = v.pipe(
         v.description('The sequence number of the delta.\n'),
       ),
     }),
-    v.check((input) => ['response_id'].every((key) => key in input)),
+    v.check((input) => ['response_id'].every((key) => Object.hasOwn(input, key))),
   ),
   v.description('Emitted when the audio response is complete.'),
 )
@@ -64406,15 +64500,15 @@ export const BetaUserMessageItemParamSchema = v.object({
           v.union([
             v.intersect([
               BetaInputTextContentParamSchema,
-              v.object({ type: v.literal('BetaInputTextContentParam') }),
+              v.object({ type: v.literal('input_text') }),
             ]),
             v.intersect([
               BetaInputImageContentParamAutoParamSchema,
-              v.object({ type: v.literal('BetaInputImageContentParamAutoParam') }),
+              v.object({ type: v.literal('input_image') }),
             ]),
             v.intersect([
               BetaInputFileContentParamSchema,
-              v.object({ type: v.literal('BetaInputFileContentParam') }),
+              v.object({ type: v.literal('input_file') }),
             ]),
           ]),
           v.description('A piece of message content, such as text, an image, or a file.'),
@@ -66611,6 +66705,13 @@ export const postAudioTranscriptionsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            description:
+              'Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`.\n',
+            type: 'array',
+            minItems: 1,
+            items: { type: 'string' },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
           v.minLength(1),
@@ -66624,6 +66725,12 @@ export const postAudioTranscriptionsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            description:
+              'Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`.\n',
+            type: 'array',
+            items: { type: 'string' },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
         ),
@@ -66646,7 +66753,11 @@ export const postAudioTranscriptionsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({
+            type: 'number',
+            description:
+              'The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -66674,6 +66785,12 @@ export const postAudioTranscriptionsHandler = defineHandler({
       v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            description:
+              'The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency.\nThis option is not available for `gpt-4o-transcribe-diarize`.\n',
+            type: 'array',
+            items: { type: 'string', enum: ['word', 'segment'] },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.picklist(['word', 'segment'])),
         ),
@@ -66682,10 +66799,22 @@ export const postAudioTranscriptionsHandler = defineHandler({
       v.description(
         'The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency.\nThis option is not available for `gpt-4o-transcribe-diarize`.\n',
       ),
+      v.metadata({ default: ['segment'] }),
     ),
     stream: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description:
+                'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
+              type: 'boolean',
+              default: false,
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
@@ -66693,17 +66822,27 @@ export const postAudioTranscriptionsHandler = defineHandler({
               v.optional(
                 v.pipe(
                   v.string(),
-                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  v.metadata({
+                    description:
+                      'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
+                    type: 'boolean',
+                  }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                  ),
                 ),
                 'false',
               ),
               v.description(
                 'If set to true, the model response data will be streamed to the client\nas it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).\nSee the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming)\nfor more information.\n\nNote: Streaming is not supported for the `whisper-1` model and will be ignored.\n',
               ),
+              v.metadata({ default: false }),
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -66712,90 +66851,209 @@ export const postAudioTranscriptionsHandler = defineHandler({
       ),
     ),
     chunking_strategy: v.optional(
-      v.union([
-        v.pipe(
-          v.union([
+      v.pipe(
+        v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description:
+                'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+              anyOf: [
+                {
+                  type: 'string',
+                  const: 'auto',
+                  default: 'auto',
+                  description:
+                    'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
+                },
+                {
+                  type: 'object',
+                  additionalProperties: false,
+                  required: ['type'],
+                  properties: {
+                    type: {
+                      type: 'string',
+                      enum: ['server_vad'],
+                      description:
+                        'Must be set to `server_vad` to enable manual chunking using server side VAD.',
+                    },
+                    prefix_padding_ms: {
+                      type: 'integer',
+                      default: 300,
+                      description:
+                        'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                    },
+                    silence_duration_ms: {
+                      type: 'integer',
+                      default: 200,
+                      description:
+                        'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                    },
+                    threshold: {
+                      type: 'number',
+                      default: 0.5,
+                      description:
+                        'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                    },
+                  },
+                },
+              ],
+            },
+            { type: 'null' },
+          ],
+        }),
+        v.union([
+          v.pipe(
             v.pipe(
-              v.optional(v.literal('auto'), 'auto'),
-              v.description(
-                'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
-              ),
+              v.unknown(),
+              v.metadata({
+                description:
+                  'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+                anyOf: [
+                  {
+                    type: 'string',
+                    const: 'auto',
+                    default: 'auto',
+                    description:
+                      'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
+                  },
+                  {
+                    type: 'object',
+                    additionalProperties: false,
+                    required: ['type'],
+                    properties: {
+                      type: {
+                        type: 'string',
+                        enum: ['server_vad'],
+                        description:
+                          'Must be set to `server_vad` to enable manual chunking using server side VAD.',
+                      },
+                      prefix_padding_ms: {
+                        type: 'integer',
+                        default: 300,
+                        description:
+                          'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                      },
+                      silence_duration_ms: {
+                        type: 'integer',
+                        default: 200,
+                        description:
+                          'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                      },
+                      threshold: {
+                        type: 'number',
+                        default: 0.5,
+                        description:
+                          'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                      },
+                    },
+                  },
+                ],
+              }),
+              v.union([
+                v.pipe(
+                  v.optional(v.literal('auto'), 'auto'),
+                  v.description(
+                    'Automatically set chunking parameters based on the audio. Must be set to `"auto"`.\n',
+                  ),
+                ),
+                v.strictObject({
+                  type: v.pipe(
+                    v.literal('server_vad'),
+                    v.description(
+                      'Must be set to `server_vad` to enable manual chunking using server side VAD.',
+                    ),
+                  ),
+                  prefix_padding_ms: v.pipe(
+                    v.optional(
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({
+                          type: 'integer',
+                          description:
+                            'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                        }),
+                        v.transform((input) => Number(input)),
+                        v.number(),
+                        v.safeInteger(),
+                      ),
+                      '300',
+                    ),
+                    v.description(
+                      'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
+                    ),
+                    v.metadata({ default: 300 }),
+                  ),
+                  silence_duration_ms: v.pipe(
+                    v.optional(
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({
+                          type: 'integer',
+                          description:
+                            'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                        }),
+                        v.transform((input) => Number(input)),
+                        v.number(),
+                        v.safeInteger(),
+                      ),
+                      '200',
+                    ),
+                    v.description(
+                      'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
+                    ),
+                    v.metadata({ default: 200 }),
+                  ),
+                  threshold: v.pipe(
+                    v.optional(
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                        v.metadata({
+                          type: 'number',
+                          description:
+                            'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                        }),
+                        v.transform((input) => Number(input)),
+                        v.number(),
+                        v.finite(),
+                      ),
+                      '0.5',
+                    ),
+                    v.description(
+                      'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
+                    ),
+                    v.metadata({ default: 0.5 }),
+                  ),
+                }),
+              ]),
             ),
-            v.strictObject({
-              type: v.pipe(
-                v.literal('server_vad'),
-                v.description(
-                  'Must be set to `server_vad` to enable manual chunking using server side VAD.',
-                ),
-              ),
-              prefix_padding_ms: v.pipe(
-                v.optional(
-                  v.pipe(
-                    v.string(),
-                    v.regex(/^-?(?:0|[1-9]\d*)$/),
-                    v.metadata({ type: 'integer' }),
-                    v.transform((input) => Number(input)),
-                    v.number(),
-                    v.safeInteger(),
-                  ),
-                  '300',
-                ),
-                v.description(
-                  'Amount of audio to include before the VAD detected speech (in \nmilliseconds).\n',
-                ),
-                v.metadata({ default: 300 }),
-              ),
-              silence_duration_ms: v.pipe(
-                v.optional(
-                  v.pipe(
-                    v.string(),
-                    v.regex(/^-?(?:0|[1-9]\d*)$/),
-                    v.metadata({ type: 'integer' }),
-                    v.transform((input) => Number(input)),
-                    v.number(),
-                    v.safeInteger(),
-                  ),
-                  '200',
-                ),
-                v.description(
-                  'Duration of silence to detect speech stop (in milliseconds).\nWith shorter values the model will respond more quickly, \nbut may jump in on short pauses from the user.\n',
-                ),
-                v.metadata({ default: 200 }),
-              ),
-              threshold: v.pipe(
-                v.optional(
-                  v.pipe(
-                    v.string(),
-                    v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                    v.metadata({ type: 'number' }),
-                    v.transform((input) => Number(input)),
-                    v.number(),
-                    v.finite(),
-                  ),
-                  '0.5',
-                ),
-                v.description(
-                  'Sensitivity threshold (0.0 to 1.0) for voice activity detection. A \nhigher threshold will require louder audio to activate the model, and \nthus might perform better in noisy environments.\n',
-                ),
-                v.metadata({ default: 0.5 }),
-              ),
-            }),
-          ]),
-          v.description(
-            'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+            v.description(
+              'Controls how the audio is cut into chunks. When set to `"auto"`, the server first normalizes loudness and then uses voice activity detection (VAD) to choose boundaries. `server_vad` object can be provided to tweak VAD detection parameters manually. If unset, the audio is transcribed as a single block. Required when using `gpt-4o-transcribe-diarize` for inputs longer than 30 seconds. ',
+            ),
           ),
-        ),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === 'null' ? null : input)),
-          v.null(),
-        ),
-      ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'null' }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.null(),
+          ),
+        ]),
+      ),
     ),
     known_speaker_names: v.optional(
       v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            description:
+              'Optional list of speaker names that correspond to the audio samples provided in `known_speaker_references[]`. Each entry should be a short identifier (for example `customer` or `agent`). Up to 4 speakers are supported.\n',
+            type: 'array',
+            maxItems: 4,
+            items: { type: 'string' },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
           v.maxLength(4),
@@ -66809,6 +67067,13 @@ export const postAudioTranscriptionsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            description:
+              'Optional list of audio samples (as [data URLs](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/Data_URLs)) that contain known speaker references matching `known_speaker_names[]`. Each sample must be between 2 and 10 seconds, and can use any of the same input audio formats supported by `file`.\n',
+            type: 'array',
+            maxItems: 4,
+            items: { type: 'string' },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(v.string()),
           v.maxLength(4),
@@ -66860,7 +67125,11 @@ export const postAudioTranslationsHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-          v.metadata({ type: 'number' }),
+          v.metadata({
+            type: 'number',
+            description:
+              'The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.\n',
+          }),
           v.transform((input) => Number(input)),
           v.number(),
           v.finite(),
@@ -66974,6 +67243,17 @@ export const getChatCompletionsHandler = defineHandler({
     metadata: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              type: 'object',
+              description:
+                'Set of 16 key-value pairs that can be attached to an object. This can be\nuseful for storing additional information about the object in a structured\nformat.\n\nKeys are strings with a maximum length of 64 characters. Values are strings\nwith a maximum length of 512 characters.\n',
+              additionalProperties: { type: 'string' },
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
@@ -66985,6 +67265,7 @@ export const getChatCompletionsHandler = defineHandler({
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -67434,12 +67715,23 @@ export const postFilesHandler = defineHandler({
           seconds: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(3600n),
-              v.maxValue(2592000n),
+              v.metadata({
+                description:
+                  'The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days).',
+                type: 'integer',
+                format: 'int64',
+                minimum: 3600,
+                maximum: 2592000,
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(3600n),
+                v.maxValue(2592000n),
+              ),
             ),
             v.description(
               'The number of seconds after the anchor time that the file will expire. Must be between 3600 (1 hour) and 2592000 (30 days).',
@@ -67551,6 +67843,7 @@ export const getFineTuningJobsHandler = defineHandler({
     metadata: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: ['object', 'null'], additionalProperties: { type: 'string' } }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(v.record(v.string(), v.string())),
       ),
@@ -67664,12 +67957,25 @@ export const postImagesEditsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: ['integer', 'null'],
+            minimum: 2,
+            maximum: 16,
+            description:
+              "Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model.",
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 2, maximum: 16 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 2,
+                maximum: 16,
+                description:
+                  "Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model.",
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67687,12 +67993,23 @@ export const postImagesEditsHandler = defineHandler({
       v.pipe(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: ['integer', 'null'],
+            minimum: 20,
+            description:
+              'Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.',
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 20 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 20,
+                description:
+                  'Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67707,15 +68024,31 @@ export const postImagesEditsHandler = defineHandler({
     ),
     complexity: v.optional(ComplexitySchema),
     image: v.pipe(
-      v.union([
-        v.file(),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-          v.array(v.file()),
-          v.maxLength(16),
-        ),
-      ]),
+      v.pipe(
+        v.unknown(),
+        v.metadata({
+          anyOf: [
+            { type: 'string', format: 'binary' },
+            { type: 'array', maxItems: 16, items: { type: 'string', format: 'binary' } },
+          ],
+          description:
+            'The image(s) to edit. Must be a supported image file or an array of images.\n\nFor the GPT image models (`gpt-image-1-mini`, `gpt-image-1.5`,\n`gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,\n`gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and\n`gpt-image-2.5-flare-2026-09-08`), each image should be a `png`, `webp`, or `jpg`\nfile less than 50MB. You can provide up to 16 images. `chatgpt-image-latest`\nfollows the same input constraints as GPT image models.\n',
+        }),
+        v.union([
+          v.file(),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              type: 'array',
+              maxItems: 16,
+              items: { type: 'string', format: 'binary' },
+            }),
+            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
+            v.array(v.file()),
+            v.maxLength(16),
+          ),
+        ]),
+      ),
       v.description(
         'The image(s) to edit. Must be a supported image file or an array of images.\n\nFor the GPT image models (`gpt-image-1-mini`, `gpt-image-1.5`,\n`gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,\n`gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and\n`gpt-image-2.5-flare-2026-09-08`), each image should be a `png`, `webp`, or `jpg`\nfile less than 50MB. You can provide up to 16 images. `chatgpt-image-latest`\nfollows the same input constraints as GPT image models.\n',
       ),
@@ -67745,14 +68078,24 @@ export const postImagesEditsHandler = defineHandler({
     ),
     background: v.pipe(
       v.optional(
-        v.union([
-          v.picklist(['transparent', 'opaque', 'auto']),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+        v.pipe(
+          v.unknown(),
+          v.metadata({
+            anyOf: [{ type: 'string', enum: ['transparent', 'opaque', 'auto'] }, { type: 'null' }],
+            description:
+              'Set the background of the generated image(s). This parameter is only supported for\nthe GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default\nvalue). When `auto` is used, the model will automatically determine the best\nbackground for the image.\n\n`gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08`\nsnapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds\nare available for supported GPT Image models. For `gpt-image-2` and\n`gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`,\nset the output format to `png` or `webp`.\n',
+            examples: ['transparent'],
+          }),
+          v.union([
+            v.picklist(['transparent', 'opaque', 'auto']),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
         'auto',
       ),
       v.description(
@@ -67788,12 +68131,25 @@ export const postImagesEditsHandler = defineHandler({
       v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: ['integer', 'null'],
+            minimum: 1,
+            maximum: 10,
+            description: 'The number of images to generate. Must be between 1 and 10.',
+            examples: [1],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
+              v.metadata({
+                type: 'integer',
+                minimum: 1,
+                maximum: 10,
+                description: 'The number of images to generate. Must be between 1 and 10.',
+                examples: [1],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67809,15 +68165,32 @@ export const postImagesEditsHandler = defineHandler({
     ),
     size: v.pipe(
       v.optional(
-        v.union([
-          v.string(),
-          v.picklist(['1024x1024', '1536x1024', '1024x1536', 'auto', '256x256', '512x512']),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+        v.pipe(
+          v.unknown(),
+          v.metadata({
+            anyOf: [
+              { type: 'string' },
+              {
+                type: 'string',
+                enum: ['1024x1024', '1536x1024', '1024x1536', 'auto', '256x256', '512x512'],
+              },
+              { type: 'null' },
+            ],
+            description:
+              "The size of the generated images. Defaults to `auto`. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.",
+            examples: ['1024x1024'],
+          }),
+          v.union([
+            v.string(),
+            v.picklist(['1024x1024', '1536x1024', '1024x1536', 'auto', '256x256', '512x512']),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
         'auto',
       ),
       v.description(
@@ -67844,6 +68217,7 @@ export const postImagesEditsHandler = defineHandler({
               ImagesApiOutputFormatSchema,
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -67880,6 +68254,7 @@ export const postImagesEditsHandler = defineHandler({
                         ),
                         v.pipe(
                           v.unknown(),
+                          v.metadata({ type: 'null' }),
                           v.transform((input) => (input === 'null' ? null : input)),
                           v.null(),
                         ),
@@ -67890,6 +68265,7 @@ export const postImagesEditsHandler = defineHandler({
               ),
               v.pipe(
                 v.unknown(),
+                v.metadata({ type: 'null' }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.null(),
               ),
@@ -67905,12 +68281,23 @@ export const postImagesEditsHandler = defineHandler({
       v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: ['integer', 'null'],
+            description:
+              'The compression level (0-100%) for the generated images. This parameter\nis only supported for the GPT image models with the `webp` or `jpeg` output\nformats, and defaults to 100.\n',
+            examples: [100],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'The compression level (0-100%) for the generated images. This parameter\nis only supported for the GPT image models with the `webp` or `jpeg` output\nformats, and defaults to 100.\n',
+                examples: [100],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -67951,6 +68338,7 @@ export const postImagesEditsHandler = defineHandler({
             InputFidelitySchema,
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -67962,6 +68350,12 @@ export const postImagesEditsHandler = defineHandler({
       v.optional(
         v.pipe(
           v.unknown(),
+          v.metadata({
+            type: ['boolean', 'null'],
+            description:
+              'Edit the image in streaming mode. Defaults to `false`. See the\n[Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.\n',
+            examples: [false],
+          }),
           v.transform((input) => (input === 'null' ? null : input)),
           v.nullable(
             v.pipe(
@@ -67976,11 +68370,25 @@ export const postImagesEditsHandler = defineHandler({
       v.description(
         'Edit the image in streaming mode. Defaults to `false`. See the\n[Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.\n',
       ),
-      v.metadata({ examples: [false] }),
+      v.metadata({ examples: [false], default: false }),
     ),
     partial_images: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              type: 'integer',
+              maximum: 3,
+              minimum: 0,
+              default: 0,
+              description:
+                'The number of partial images to generate. This parameter is used for\nstreaming responses that return partial images. Value must be between 0 and 3.\nWhen set to 0, the response will be a single image sent in one streaming event.\n\nNote that the final image may be sent before the full number of partial images\nare generated if the full image is generated more quickly.\n',
+              examples: [1],
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
@@ -67989,7 +68397,14 @@ export const postImagesEditsHandler = defineHandler({
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer', minimum: 0, maximum: 3 }),
+                  v.metadata({
+                    type: 'integer',
+                    minimum: 0,
+                    maximum: 3,
+                    description:
+                      'The number of partial images to generate. This parameter is used for\nstreaming responses that return partial images. Value must be between 0 and 3.\nWhen set to 0, the response will be a single image sent in one streaming event.\n\nNote that the final image may be sent before the full number of partial images\nare generated if the full image is generated more quickly.\n',
+                    examples: [1],
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -68005,6 +68420,7 @@ export const postImagesEditsHandler = defineHandler({
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -68014,14 +68430,30 @@ export const postImagesEditsHandler = defineHandler({
     ),
     quality: v.pipe(
       v.optional(
-        v.union([
-          v.picklist(['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard']),
-          v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === 'null' ? null : input)),
-            v.null(),
-          ),
-        ]),
+        v.pipe(
+          v.unknown(),
+          v.metadata({
+            anyOf: [
+              {
+                type: 'string',
+                enum: ['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard'],
+              },
+              { type: 'null' },
+            ],
+            description:
+              'The quality of the image that will be generated for GPT image models. The GPT image models support `low`, `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.\n',
+            examples: ['high'],
+          }),
+          v.union([
+            v.picklist(['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard']),
+            v.pipe(
+              v.unknown(),
+              v.metadata({ type: 'null' }),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.null(),
+            ),
+          ]),
+        ),
         'auto',
       ),
       v.description(
@@ -68050,15 +68482,25 @@ export const postImagesVariationsHandler = defineHandler({
       ),
       model: v.pipe(
         v.optional(
-          v.union([
-            v.string(),
-            v.literal('dall-e-2'),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [{ type: 'string' }, { type: 'string', const: 'dall-e-2' }, { type: 'null' }],
+              description:
+                'The legacy model used by the retired image variations endpoint. This endpoint no longer accepts requests.',
+              examples: ['dall-e-2'],
+            }),
+            v.union([
+              v.string(),
+              v.literal('dall-e-2'),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
           'dall-e-2',
         ),
         v.description(
@@ -68070,12 +68512,25 @@ export const postImagesVariationsHandler = defineHandler({
         v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: ['integer', 'null'],
+              minimum: 1,
+              maximum: 10,
+              description: 'The number of images to generate. Must be between 1 and 10.',
+              examples: [1],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
+                v.metadata({
+                  type: 'integer',
+                  minimum: 1,
+                  maximum: 10,
+                  description: 'The number of images to generate. Must be between 1 and 10.',
+                  examples: [1],
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),
@@ -68199,7 +68654,7 @@ export const getOrganizationAdminApiKeysHandler = defineHandler({
         v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer' }),
+          v.metadata({ type: 'integer', description: 'Maximum number of keys to return.' }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -68257,7 +68712,11 @@ export const getOrganizationAuditLogsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'Return only events whose `effective_at` (Unix seconds) is greater than this value.',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68270,7 +68729,11 @@ export const getOrganizationAuditLogsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'Return only events whose `effective_at` (Unix seconds) is greater than or equal to this value.',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68283,7 +68746,11 @@ export const getOrganizationAuditLogsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'Return only events whose `effective_at` (Unix seconds) is less than this value.',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68296,7 +68763,11 @@ export const getOrganizationAuditLogsHandler = defineHandler({
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer' }),
+              v.metadata({
+                type: 'integer',
+                description:
+                  'Return only events whose `effective_at` (Unix seconds) is less than or equal to this value.',
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -68311,6 +68782,7 @@ export const getOrganizationAuditLogsHandler = defineHandler({
     'project_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -68325,6 +68797,7 @@ export const getOrganizationAuditLogsHandler = defineHandler({
     'actor_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -68332,6 +68805,7 @@ export const getOrganizationAuditLogsHandler = defineHandler({
     'actor_emails[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -68339,17 +68813,25 @@ export const getOrganizationAuditLogsHandler = defineHandler({
     'resource_ids[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
     ),
-    tenant_only: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    tenant_only: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
     limit: v.pipe(
       v.optional(
@@ -68414,6 +68896,7 @@ export const getOrganizationCertificatesCertificateIdHandler = defineHandler({
     v.object({
       include: v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string', enum: ['content'] } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('content')),
       ),
@@ -68457,6 +68940,7 @@ export const getOrganizationCostsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -68464,6 +68948,7 @@ export const getOrganizationCostsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -68471,6 +68956,7 @@ export const getOrganizationCostsHandler = defineHandler({
     line_items: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -68478,6 +68964,13 @@ export const getOrganizationCostsHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'line_item', 'api_key_id', 'api_source'])),
       ),
@@ -68686,13 +69179,20 @@ export const getOrganizationProjectsHandler = defineHandler({
       v.metadata({ default: 20 }),
     ),
     after: v.optional(v.string()),
-    include_archived: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    include_archived: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'false',
       ),
-      'false',
+      v.metadata({ default: false }),
     ),
   }),
   response: ProjectListResponseSchema,
@@ -69149,6 +69649,7 @@ export const getOrganizationUsageAudioSpeechesHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69156,6 +69657,7 @@ export const getOrganizationUsageAudioSpeechesHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69163,6 +69665,7 @@ export const getOrganizationUsageAudioSpeechesHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69170,6 +69673,7 @@ export const getOrganizationUsageAudioSpeechesHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69177,6 +69681,10 @@ export const getOrganizationUsageAudioSpeechesHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
       ),
@@ -69220,6 +69728,7 @@ export const getOrganizationUsageAudioTranscriptionsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69227,6 +69736,7 @@ export const getOrganizationUsageAudioTranscriptionsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69234,6 +69744,7 @@ export const getOrganizationUsageAudioTranscriptionsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69241,6 +69752,7 @@ export const getOrganizationUsageAudioTranscriptionsHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69248,6 +69760,10 @@ export const getOrganizationUsageAudioTranscriptionsHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
       ),
@@ -69291,6 +69807,7 @@ export const getOrganizationUsageCodeInterpreterSessionsHandler = defineHandler(
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69298,6 +69815,7 @@ export const getOrganizationUsageCodeInterpreterSessionsHandler = defineHandler(
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('project_id')),
       ),
@@ -69341,6 +69859,7 @@ export const getOrganizationUsageCompletionsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69348,6 +69867,7 @@ export const getOrganizationUsageCompletionsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69355,6 +69875,7 @@ export const getOrganizationUsageCompletionsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69362,6 +69883,7 @@ export const getOrganizationUsageCompletionsHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69369,13 +69891,32 @@ export const getOrganizationUsageCompletionsHandler = defineHandler({
     batch: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     ),
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: [
+              'project_id',
+              'user_id',
+              'api_key_id',
+              'model',
+              'batch',
+              'service_tier',
+              'api_source',
+            ],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.picklist([
@@ -69429,6 +69970,7 @@ export const getOrganizationUsageEmbeddingsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69436,6 +69978,7 @@ export const getOrganizationUsageEmbeddingsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69443,6 +69986,7 @@ export const getOrganizationUsageEmbeddingsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69450,6 +69994,7 @@ export const getOrganizationUsageEmbeddingsHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69457,6 +70002,10 @@ export const getOrganizationUsageEmbeddingsHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
       ),
@@ -69500,6 +70049,7 @@ export const getOrganizationUsageFileSearchCallsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69507,6 +70057,7 @@ export const getOrganizationUsageFileSearchCallsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69514,6 +70065,7 @@ export const getOrganizationUsageFileSearchCallsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69521,6 +70073,7 @@ export const getOrganizationUsageFileSearchCallsHandler = defineHandler({
     vector_store_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69528,6 +70081,13 @@ export const getOrganizationUsageFileSearchCallsHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['project_id', 'user_id', 'api_key_id', 'vector_store_id'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'vector_store_id'])),
       ),
@@ -69571,6 +70131,10 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     sources: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['image.generation', 'image.edit', 'image.variation'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['image.generation', 'image.edit', 'image.variation'])),
       ),
@@ -69578,6 +70142,13 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     sizes: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['256x256', '512x512', '1024x1024', '1792x1792', '1024x1792'])),
       ),
@@ -69585,6 +70156,7 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69592,6 +70164,7 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69599,6 +70172,7 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69606,6 +70180,7 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69613,6 +70188,13 @@ export const getOrganizationUsageImagesHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model', 'size', 'source'])),
       ),
@@ -69656,6 +70238,7 @@ export const getOrganizationUsageModerationsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69663,6 +70246,7 @@ export const getOrganizationUsageModerationsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69670,6 +70254,7 @@ export const getOrganizationUsageModerationsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69677,6 +70262,7 @@ export const getOrganizationUsageModerationsHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69684,6 +70270,10 @@ export const getOrganizationUsageModerationsHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['project_id', 'user_id', 'api_key_id', 'model'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['project_id', 'user_id', 'api_key_id', 'model'])),
       ),
@@ -69727,6 +70317,7 @@ export const getOrganizationUsageVectorStoresHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69734,6 +70325,7 @@ export const getOrganizationUsageVectorStoresHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string', enum: ['project_id'] } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('project_id')),
       ),
@@ -69777,6 +70369,7 @@ export const getOrganizationUsageWebSearchCallsHandler = defineHandler({
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69784,6 +70377,7 @@ export const getOrganizationUsageWebSearchCallsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69791,6 +70385,7 @@ export const getOrganizationUsageWebSearchCallsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69798,6 +70393,7 @@ export const getOrganizationUsageWebSearchCallsHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69805,6 +70401,7 @@ export const getOrganizationUsageWebSearchCallsHandler = defineHandler({
     context_levels: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string', enum: ['low', 'medium', 'high'] } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.picklist(['low', 'medium', 'high'])),
       ),
@@ -69812,6 +70409,13 @@ export const getOrganizationUsageWebSearchCallsHandler = defineHandler({
     group_by: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['project_id', 'user_id', 'api_key_id', 'model', 'context_level', 'api_source'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(
           v.picklist([
@@ -69860,6 +70464,7 @@ export const getOrganizationUsersHandler = defineHandler({
     emails: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ type: 'array', items: { type: 'string' } }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.string()),
       ),
@@ -69935,14 +70540,19 @@ export const getOrganizationExternalKeysHandler = defineHandler({
         v.maxValue(100),
       ),
       order: OrderEnumSchema,
-      after: v.union([
-        v.string(),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === 'null' ? null : input)),
-          v.null(),
-        ),
-      ]),
+      after: v.pipe(
+        v.unknown(),
+        v.metadata({ anyOf: [{ type: 'string' }, { type: 'null' }] }),
+        v.union([
+          v.string(),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'null' }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.null(),
+          ),
+        ]),
+      ),
       purpose: ExternalKeyPurposeSchema,
     }),
   ),
@@ -70087,6 +70697,7 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
     end_time: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
@@ -70100,6 +70711,7 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70121,6 +70733,7 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70131,6 +70744,7 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ anyOf: [{ type: 'integer' }, { type: 'null' }] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
@@ -70144,6 +70758,7 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70152,40 +70767,72 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
       ),
     ),
     page: v.optional(
-      v.union([
-        v.pipe(
-          v.string(),
-          v.description(
-            'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+      v.pipe(
+        v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description:
+                'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+              type: 'string',
+            },
+            { type: 'null' },
+          ],
+        }),
+        v.union([
+          v.pipe(
+            v.string(),
+            v.description(
+              'A cursor for use in pagination. Corresponding to the `next_page` field from the previous response.',
+            ),
           ),
-        ),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === 'null' ? null : input)),
-          v.null(),
-        ),
-      ]),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'null' }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.null(),
+          ),
+        ]),
+      ),
     ),
     project_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description: 'Return only usage for these projects.',
+              oneOf: [{ type: 'array', items: { type: 'string' } }],
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
             v.pipe(
-              v.union([
-                v.pipe(
-                  v.unknown(),
-                  v.transform((input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
+              v.pipe(
+                v.unknown(),
+                v.metadata({
+                  description: 'Return only usage for these projects.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                }),
+                v.union([
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({ type: 'array', items: { type: 'string' } }),
+                    v.transform((input) =>
+                      input === undefined || Array.isArray(input) ? input : [input],
+                    ),
+                    v.array(v.string()),
                   ),
-                  v.array(v.string()),
-                ),
-              ]),
+                ]),
+              ),
               v.description('Return only usage for these projects.'),
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70215,6 +70862,7 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70225,23 +70873,41 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
     user_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description: 'Return only usage for these users.',
+              oneOf: [{ type: 'array', items: { type: 'string' } }],
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
             v.pipe(
-              v.union([
-                v.pipe(
-                  v.unknown(),
-                  v.transform((input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
+              v.pipe(
+                v.unknown(),
+                v.metadata({
+                  description: 'Return only usage for these users.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                }),
+                v.union([
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({ type: 'array', items: { type: 'string' } }),
+                    v.transform((input) =>
+                      input === undefined || Array.isArray(input) ? input : [input],
+                    ),
+                    v.array(v.string()),
                   ),
-                  v.array(v.string()),
-                ),
-              ]),
+                ]),
+              ),
               v.description('Return only usage for these users.'),
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70252,23 +70918,41 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
     api_key_ids: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description: 'Return only usage for these API keys.',
+              oneOf: [{ type: 'array', items: { type: 'string' } }],
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
             v.pipe(
-              v.union([
-                v.pipe(
-                  v.unknown(),
-                  v.transform((input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
+              v.pipe(
+                v.unknown(),
+                v.metadata({
+                  description: 'Return only usage for these API keys.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                }),
+                v.union([
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({ type: 'array', items: { type: 'string' } }),
+                    v.transform((input) =>
+                      input === undefined || Array.isArray(input) ? input : [input],
+                    ),
+                    v.array(v.string()),
                   ),
-                  v.array(v.string()),
-                ),
-              ]),
+                ]),
+              ),
               v.description('Return only usage for these API keys.'),
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70279,23 +70963,41 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
     models: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description: 'Return only usage for these models.',
+              oneOf: [{ type: 'array', items: { type: 'string' } }],
+            },
+            { type: 'null' },
+          ],
+        }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
             v.pipe(
-              v.union([
-                v.pipe(
-                  v.unknown(),
-                  v.transform((input) =>
-                    input === undefined || Array.isArray(input) ? input : [input],
+              v.pipe(
+                v.unknown(),
+                v.metadata({
+                  description: 'Return only usage for these models.',
+                  oneOf: [{ type: 'array', items: { type: 'string' } }],
+                }),
+                v.union([
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({ type: 'array', items: { type: 'string' } }),
+                    v.transform((input) =>
+                      input === undefined || Array.isArray(input) ? input : [input],
+                    ),
+                    v.array(v.string()),
                   ),
-                  v.array(v.string()),
-                ),
-              ]),
+                ]),
+              ),
               v.description('Return only usage for these models.'),
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70306,16 +71008,22 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
     batch: v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({ anyOf: [{ type: 'boolean' }, { type: 'null' }] }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.union([
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.pipe(
               v.unknown(),
+              v.metadata({ type: 'null' }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.null(),
             ),
@@ -70330,22 +71038,43 @@ export const getOrganizationUsageDecisionsHandler = defineHandler({
 export const getOrganizationExternalStorageHandler = defineHandler({
   query: v.partial(
     v.object({
-      project_id: v.union([
-        v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === 'null' ? null : input)),
-          v.null(),
-        ),
-      ]),
-      after: v.union([
-        v.pipe(v.string(), v.description('Return external storage configurations after this ID.')),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === 'null' ? null : input)),
-          v.null(),
-        ),
-      ]),
+      project_id: v.pipe(
+        v.unknown(),
+        v.metadata({ anyOf: [{ type: 'string', examples: ['proj_123'] }, { type: 'null' }] }),
+        v.union([
+          v.pipe(v.string(), v.metadata({ examples: ['proj_123'] })),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'null' }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.null(),
+          ),
+        ]),
+      ),
+      after: v.pipe(
+        v.unknown(),
+        v.metadata({
+          anyOf: [
+            {
+              description: 'Return external storage configurations after this ID.',
+              type: 'string',
+            },
+            { type: 'null' },
+          ],
+        }),
+        v.union([
+          v.pipe(
+            v.string(),
+            v.description('Return external storage configurations after this ID.'),
+          ),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'null' }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.null(),
+          ),
+        ]),
+      ),
       order: ExternalStorageOrderSchema,
       limit: v.pipe(
         v.string(),
@@ -70451,8 +71180,12 @@ export const getOrganizationHealthAlertRulesHandler = defineHandler({
       type: RuleTypeSchema,
       enabled: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       limit: v.pipe(
         v.string(),
@@ -70517,8 +71250,12 @@ export const getOrganizationProjectsProjectIdHealthAlertRulesHandler = defineHan
       type: RuleTypeSchema,
       enabled: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       limit: v.pipe(
         v.string(),
@@ -70720,6 +71457,12 @@ export const postRealtimeCallsHandler = defineHandler({
                 v.optional(
                   v.pipe(
                     v.unknown(),
+                    v.metadata({
+                      type: 'array',
+                      description:
+                        'The set of modalities the model can respond with. It defaults to `["audio"]`, indicating\nthat the model will respond with audio plus a transcript. `["text"]` can be used to make\nthe model respond with text only. It is not possible to request both `text` and `audio` at the same time.\n',
+                      items: { type: 'string', enum: ['text', 'audio'] },
+                    }),
                     v.transform((input) =>
                       input === undefined || Array.isArray(input) ? input : [input],
                     ),
@@ -70730,6 +71473,7 @@ export const postRealtimeCallsHandler = defineHandler({
                 v.description(
                   'The set of modalities the model can respond with. It defaults to `["audio"]`, indicating\nthat the model will respond with audio plus a transcript. `["text"]` can be used to make\nthe model respond with text only. It is not possible to request both `text` and `audio` at the same time.\n',
                 ),
+                v.metadata({ default: ['audio'] }),
               ),
               model: v.optional(
                 v.pipe(
@@ -70776,55 +71520,111 @@ export const postRealtimeCallsHandler = defineHandler({
                       input: v.object({
                         format: v.optional(
                           v.pipe(
-                            v.union([
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    type: v.pipe(
-                                      v.literal('audio/pcm'),
-                                      v.description('The audio format. Always `audio/pcm`.'),
-                                    ),
-                                    rate: v.pipe(
-                                      v.pipe(
-                                        v.string(),
-                                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                        v.metadata({ type: 'integer', enum: [24000] }),
-                                        v.transform((input) => Number(input)),
-                                        v.literal(24000),
+                            v.pipe(
+                              v.unknown(),
+                              v.metadata({
+                                anyOf: [
+                                  {
+                                    type: 'object',
+                                    title: 'PCM audio format',
+                                    description:
+                                      'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        description: 'The audio format. Always `audio/pcm`.',
+                                        enum: ['audio/pcm'],
+                                      },
+                                      rate: {
+                                        type: 'integer',
+                                        description:
+                                          'The sample rate of the audio. Always `24000`.',
+                                        enum: [24000],
+                                      },
+                                    },
+                                  },
+                                  {
+                                    type: 'object',
+                                    title: 'PCMU audio format',
+                                    description: 'The G.711 μ-law format.',
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        description: 'The audio format. Always `audio/pcmu`.',
+                                        enum: ['audio/pcmu'],
+                                      },
+                                    },
+                                  },
+                                  {
+                                    type: 'object',
+                                    title: 'PCMA audio format',
+                                    description: 'The G.711 A-law format.',
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        description: 'The audio format. Always `audio/pcma`.',
+                                        enum: ['audio/pcma'],
+                                      },
+                                    },
+                                  },
+                                ],
+                                description: 'The format of the input audio.',
+                              }),
+                              v.union([
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      type: v.pipe(
+                                        v.literal('audio/pcm'),
+                                        v.description('The audio format. Always `audio/pcm`.'),
                                       ),
-                                      v.description(
-                                        'The sample rate of the audio. Always `24000`.',
+                                      rate: v.pipe(
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({
+                                            type: 'integer',
+                                            enum: [24000],
+                                            description:
+                                              'The sample rate of the audio. Always `24000`.',
+                                          }),
+                                          v.transform((input) => Number(input)),
+                                          v.literal(24000),
+                                        ),
+                                        v.description(
+                                          'The sample rate of the audio. Always `24000`.',
+                                        ),
                                       ),
-                                    ),
-                                  }),
+                                    }),
+                                  ),
+                                  v.description(
+                                    'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                  ),
                                 ),
-                                v.description(
-                                  'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      type: v.pipe(
+                                        v.literal('audio/pcmu'),
+                                        v.description('The audio format. Always `audio/pcmu`.'),
+                                      ),
+                                    }),
+                                  ),
+                                  v.description('The G.711 μ-law format.'),
                                 ),
-                              ),
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    type: v.pipe(
-                                      v.literal('audio/pcmu'),
-                                      v.description('The audio format. Always `audio/pcmu`.'),
-                                    ),
-                                  }),
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      type: v.pipe(
+                                        v.literal('audio/pcma'),
+                                        v.description('The audio format. Always `audio/pcma`.'),
+                                      ),
+                                    }),
+                                  ),
+                                  v.description('The G.711 A-law format.'),
                                 ),
-                                v.description('The G.711 μ-law format.'),
-                              ),
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    type: v.pipe(
-                                      v.literal('audio/pcma'),
-                                      v.description('The audio format. Always `audio/pcma`.'),
-                                    ),
-                                  }),
-                                ),
-                                v.description('The G.711 A-law format.'),
-                              ),
-                            ]),
+                              ]),
+                            ),
                             v.description('The format of the input audio.'),
                           ),
                         ),
@@ -70859,6 +71659,13 @@ export const postRealtimeCallsHandler = defineHandler({
                                 languages: v.pipe(
                                   v.pipe(
                                     v.unknown(),
+                                    v.metadata({
+                                      type: 'array',
+                                      description:
+                                        'Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe` and `gpt-live-transcribe`.\n',
+                                      minItems: 1,
+                                      items: { type: 'string' },
+                                    }),
                                     v.transform((input) =>
                                       input === undefined || Array.isArray(input) ? input : [input],
                                     ),
@@ -70872,6 +71679,12 @@ export const postRealtimeCallsHandler = defineHandler({
                                 keywords: v.pipe(
                                   v.pipe(
                                     v.unknown(),
+                                    v.metadata({
+                                      type: 'array',
+                                      description:
+                                        'Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe` and `gpt-live-transcribe`.\n',
+                                      items: { type: 'string' },
+                                    }),
                                     v.transform((input) =>
                                       input === undefined || Array.isArray(input) ? input : [input],
                                     ),
@@ -70913,7 +71726,13 @@ export const postRealtimeCallsHandler = defineHandler({
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                        v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+                                        v.metadata({
+                                          type: 'number',
+                                          minimum: 0,
+                                          maximum: 1,
+                                          description:
+                                            'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                                        }),
                                         v.transform((input) => Number(input)),
                                         v.number(),
                                         v.finite(),
@@ -70935,10 +71754,111 @@ export const postRealtimeCallsHandler = defineHandler({
                           v.description(
                             'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
                           ),
+                          v.metadata({ default: null }),
                         ),
                         turn_detection: v.optional(
                           v.pipe(
                             v.unknown(),
+                            v.metadata({
+                              anyOf: [
+                                {
+                                  title: 'Realtime Turn Detection',
+                                  description:
+                                    'Configuration for turn detection, ether Server VAD or Semantic VAD. This can be set to `null` to turn off, in which case the client must manually trigger model response.\n\nServer VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.\n\nSemantic VAD is more advanced and uses a turn detection model (in conjunction with VAD) to semantically estimate whether the user has finished speaking, then dynamically sets a timeout based on this probability. For example, if user audio trails off with "uhhm", the model will score a low probability of turn end and wait longer for the user to continue speaking. This can be useful for more natural conversations, but may have a higher latency.\n\nFor `gpt-realtime-whisper` transcription sessions, turn detection must be\nset to `null`; VAD is not supported.\n',
+                                  oneOf: [
+                                    {
+                                      type: 'object',
+                                      title: 'Server VAD',
+                                      description:
+                                        'Server-side voice activity detection (VAD) which flips on when user speech is detected and off after a period of silence.',
+                                      properties: {
+                                        type: {
+                                          type: 'string',
+                                          default: 'server_vad',
+                                          const: 'server_vad',
+                                          description:
+                                            'Type of turn detection, `server_vad` to turn on simple Server VAD.\n',
+                                        },
+                                        threshold: {
+                                          type: 'number',
+                                          description:
+                                            'Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A\nhigher threshold will require louder audio to activate the model, and\nthus might perform better in noisy environments.\n',
+                                        },
+                                        prefix_padding_ms: {
+                                          type: 'integer',
+                                          description:
+                                            'Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in\nmilliseconds). Defaults to 300ms.\n',
+                                        },
+                                        silence_duration_ms: {
+                                          type: 'integer',
+                                          description:
+                                            'Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults\nto 500ms. With shorter values the model will respond more quickly,\nbut may jump in on short pauses from the user.\n',
+                                        },
+                                        create_response: {
+                                          type: 'boolean',
+                                          default: true,
+                                          description:
+                                            'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                        },
+                                        interrupt_response: {
+                                          type: 'boolean',
+                                          default: true,
+                                          description:
+                                            'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                        },
+                                        idle_timeout_ms: {
+                                          anyOf: [
+                                            {
+                                              type: 'integer',
+                                              minimum: 5000,
+                                              maximum: 30000,
+                                              description:
+                                                "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
+                                            },
+                                            { type: 'null' },
+                                          ],
+                                        },
+                                      },
+                                    },
+                                    {
+                                      type: 'object',
+                                      title: 'Semantic VAD',
+                                      description:
+                                        'Server-side semantic turn detection which uses a model to determine when the user has finished speaking.',
+                                      required: ['type'],
+                                      properties: {
+                                        type: {
+                                          type: 'string',
+                                          const: 'semantic_vad',
+                                          description:
+                                            'Type of turn detection, `semantic_vad` to turn on Semantic VAD.\n',
+                                        },
+                                        eagerness: {
+                                          type: 'string',
+                                          default: 'auto',
+                                          enum: ['low', 'medium', 'high', 'auto'],
+                                          description:
+                                            'Used only for `semantic_vad` mode. The eagerness of the model to respond. `low` will wait longer for the user to continue speaking, `high` will respond more quickly. `auto` is the default and is equivalent to `medium`. `low`, `medium`, and `high` have max timeouts of 8s, 4s, and 2s respectively.\n',
+                                        },
+                                        create_response: {
+                                          type: 'boolean',
+                                          default: true,
+                                          description:
+                                            'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
+                                        },
+                                        interrupt_response: {
+                                          type: 'boolean',
+                                          default: true,
+                                          description:
+                                            'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
+                                        },
+                                      },
+                                    },
+                                  ],
+                                },
+                                { type: 'null' },
+                              ],
+                            }),
                             v.transform((input) => (input === 'null' ? null : input)),
                             v.nullable(
                               v.union([
@@ -70959,7 +71879,11 @@ export const postRealtimeCallsHandler = defineHandler({
                                               v.regex(
                                                 /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/,
                                               ),
-                                              v.metadata({ type: 'number' }),
+                                              v.metadata({
+                                                type: 'number',
+                                                description:
+                                                  'Used only for `server_vad` mode. Activation threshold for VAD (0.0 to 1.0), this defaults to 0.5. A\nhigher threshold will require louder audio to activate the model, and\nthus might perform better in noisy environments.\n',
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.finite(),
@@ -70974,7 +71898,11 @@ export const postRealtimeCallsHandler = defineHandler({
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                              v.metadata({ type: 'integer' }),
+                                              v.metadata({
+                                                type: 'integer',
+                                                description:
+                                                  'Used only for `server_vad` mode. Amount of audio to include before the VAD detected speech (in\nmilliseconds). Defaults to 300ms.\n',
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -70989,7 +71917,11 @@ export const postRealtimeCallsHandler = defineHandler({
                                             v.pipe(
                                               v.string(),
                                               v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                              v.metadata({ type: 'integer' }),
+                                              v.metadata({
+                                                type: 'integer',
+                                                description:
+                                                  'Used only for `server_vad` mode. Duration of silence to detect speech stop (in milliseconds). Defaults\nto 500ms. With shorter values the model will respond more quickly,\nbut may jump in on short pauses from the user.\n',
+                                              }),
                                               v.transform((input) => Number(input)),
                                               v.number(),
                                               v.safeInteger(),
@@ -71003,11 +71935,19 @@ export const postRealtimeCallsHandler = defineHandler({
                                           v.optional(
                                             v.pipe(
                                               v.string(),
-                                              v.regex(
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                              ),
-                                              v.transform((input) =>
-                                                /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                              v.metadata({
+                                                type: 'boolean',
+                                                description:
+                                                  'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                              }),
+                                              v.pipe(
+                                                v.string(),
+                                                v.regex(
+                                                  /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                ),
+                                                v.transform((input) =>
+                                                  /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                ),
                                               ),
                                             ),
                                             'true',
@@ -71015,16 +71955,25 @@ export const postRealtimeCallsHandler = defineHandler({
                                           v.description(
                                             'Whether or not to automatically generate a response when a VAD stop event occurs. If `interrupt_response` is set to `false` this may fail to create a response if the model is already responding.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
                                           ),
+                                          v.metadata({ default: true }),
                                         ),
                                         interrupt_response: v.pipe(
                                           v.optional(
                                             v.pipe(
                                               v.string(),
-                                              v.regex(
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                              ),
-                                              v.transform((input) =>
-                                                /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                              v.metadata({
+                                                type: 'boolean',
+                                                description:
+                                                  'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
+                                              }),
+                                              v.pipe(
+                                                v.string(),
+                                                v.regex(
+                                                  /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                ),
+                                                v.transform((input) =>
+                                                  /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                ),
                                               ),
                                             ),
                                             'true',
@@ -71032,10 +71981,23 @@ export const postRealtimeCallsHandler = defineHandler({
                                           v.description(
                                             'Whether or not to automatically interrupt (cancel) any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs. If `true` then the response will be cancelled, otherwise it will continue until complete.\n\nIf both `create_response` and `interrupt_response` are set to `false`, the model will never respond automatically but VAD events will still be emitted.\n',
                                           ),
+                                          v.metadata({ default: true }),
                                         ),
                                         idle_timeout_ms: v.optional(
                                           v.pipe(
                                             v.unknown(),
+                                            v.metadata({
+                                              anyOf: [
+                                                {
+                                                  type: 'integer',
+                                                  minimum: 5000,
+                                                  maximum: 30000,
+                                                  description:
+                                                    "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
+                                                },
+                                                { type: 'null' },
+                                              ],
+                                            }),
                                             v.transform((input) =>
                                               input === 'null' ? null : input,
                                             ),
@@ -71049,6 +72011,8 @@ export const postRealtimeCallsHandler = defineHandler({
                                                       type: 'integer',
                                                       minimum: 5000,
                                                       maximum: 30000,
+                                                      description:
+                                                        "Optional timeout after which a model response will be triggered automatically. This is\nuseful for situations in which a long pause from the user is unexpected, such as a phone\ncall. The model will effectively prompt the user to continue the conversation based\non the current context.\n\nThe timeout value will be applied after the last model response's audio has finished playing,\ni.e. it's set to the `response.done` time plus audio playback duration.\n\nAn `input_audio_buffer.timeout_triggered` event (plus events\nassociated with the Response) will be emitted when the timeout is reached.\nIdle timeout is currently only supported for `server_vad` mode.\n",
                                                     }),
                                                     v.transform((input) => Number(input)),
                                                     v.number(),
@@ -71062,6 +72026,7 @@ export const postRealtimeCallsHandler = defineHandler({
                                                 ),
                                                 v.pipe(
                                                   v.unknown(),
+                                                  v.metadata({ type: 'null' }),
                                                   v.transform((input) =>
                                                     input === 'null' ? null : input,
                                                   ),
@@ -71097,11 +72062,19 @@ export const postRealtimeCallsHandler = defineHandler({
                                           v.optional(
                                             v.pipe(
                                               v.string(),
-                                              v.regex(
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                              ),
-                                              v.transform((input) =>
-                                                /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                              v.metadata({
+                                                type: 'boolean',
+                                                description:
+                                                  'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
+                                              }),
+                                              v.pipe(
+                                                v.string(),
+                                                v.regex(
+                                                  /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                ),
+                                                v.transform((input) =>
+                                                  /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                ),
                                               ),
                                             ),
                                             'true',
@@ -71109,16 +72082,25 @@ export const postRealtimeCallsHandler = defineHandler({
                                           v.description(
                                             'Whether or not to automatically generate a response when a VAD stop event occurs.\n',
                                           ),
+                                          v.metadata({ default: true }),
                                         ),
                                         interrupt_response: v.pipe(
                                           v.optional(
                                             v.pipe(
                                               v.string(),
-                                              v.regex(
-                                                /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                              ),
-                                              v.transform((input) =>
-                                                /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                              v.metadata({
+                                                type: 'boolean',
+                                                description:
+                                                  'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
+                                              }),
+                                              v.pipe(
+                                                v.string(),
+                                                v.regex(
+                                                  /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                ),
+                                                v.transform((input) =>
+                                                  /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                ),
                                               ),
                                             ),
                                             'true',
@@ -71126,6 +72108,7 @@ export const postRealtimeCallsHandler = defineHandler({
                                           v.description(
                                             'Whether or not to automatically interrupt any ongoing response with output to the default\nconversation (i.e. `conversation` of `auto`) when a VAD start event occurs.\n',
                                           ),
+                                          v.metadata({ default: true }),
                                         ),
                                       }),
                                       v.description(
@@ -71139,6 +72122,7 @@ export const postRealtimeCallsHandler = defineHandler({
                                 ),
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({ type: 'null' }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.null(),
                                 ),
@@ -71150,55 +72134,111 @@ export const postRealtimeCallsHandler = defineHandler({
                       output: v.object({
                         format: v.optional(
                           v.pipe(
-                            v.union([
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    type: v.pipe(
-                                      v.literal('audio/pcm'),
-                                      v.description('The audio format. Always `audio/pcm`.'),
-                                    ),
-                                    rate: v.pipe(
-                                      v.pipe(
-                                        v.string(),
-                                        v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                        v.metadata({ type: 'integer', enum: [24000] }),
-                                        v.transform((input) => Number(input)),
-                                        v.literal(24000),
+                            v.pipe(
+                              v.unknown(),
+                              v.metadata({
+                                anyOf: [
+                                  {
+                                    type: 'object',
+                                    title: 'PCM audio format',
+                                    description:
+                                      'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        description: 'The audio format. Always `audio/pcm`.',
+                                        enum: ['audio/pcm'],
+                                      },
+                                      rate: {
+                                        type: 'integer',
+                                        description:
+                                          'The sample rate of the audio. Always `24000`.',
+                                        enum: [24000],
+                                      },
+                                    },
+                                  },
+                                  {
+                                    type: 'object',
+                                    title: 'PCMU audio format',
+                                    description: 'The G.711 μ-law format.',
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        description: 'The audio format. Always `audio/pcmu`.',
+                                        enum: ['audio/pcmu'],
+                                      },
+                                    },
+                                  },
+                                  {
+                                    type: 'object',
+                                    title: 'PCMA audio format',
+                                    description: 'The G.711 A-law format.',
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        description: 'The audio format. Always `audio/pcma`.',
+                                        enum: ['audio/pcma'],
+                                      },
+                                    },
+                                  },
+                                ],
+                                description: 'The format of the output audio.',
+                              }),
+                              v.union([
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      type: v.pipe(
+                                        v.literal('audio/pcm'),
+                                        v.description('The audio format. Always `audio/pcm`.'),
                                       ),
-                                      v.description(
-                                        'The sample rate of the audio. Always `24000`.',
+                                      rate: v.pipe(
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                          v.metadata({
+                                            type: 'integer',
+                                            enum: [24000],
+                                            description:
+                                              'The sample rate of the audio. Always `24000`.',
+                                          }),
+                                          v.transform((input) => Number(input)),
+                                          v.literal(24000),
+                                        ),
+                                        v.description(
+                                          'The sample rate of the audio. Always `24000`.',
+                                        ),
                                       ),
-                                    ),
-                                  }),
+                                    }),
+                                  ),
+                                  v.description(
+                                    'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                  ),
                                 ),
-                                v.description(
-                                  'The PCM audio format. Only a 24kHz sample rate is supported.',
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      type: v.pipe(
+                                        v.literal('audio/pcmu'),
+                                        v.description('The audio format. Always `audio/pcmu`.'),
+                                      ),
+                                    }),
+                                  ),
+                                  v.description('The G.711 μ-law format.'),
                                 ),
-                              ),
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    type: v.pipe(
-                                      v.literal('audio/pcmu'),
-                                      v.description('The audio format. Always `audio/pcmu`.'),
-                                    ),
-                                  }),
+                                v.pipe(
+                                  v.partial(
+                                    v.object({
+                                      type: v.pipe(
+                                        v.literal('audio/pcma'),
+                                        v.description('The audio format. Always `audio/pcma`.'),
+                                      ),
+                                    }),
+                                  ),
+                                  v.description('The G.711 A-law format.'),
                                 ),
-                                v.description('The G.711 μ-law format.'),
-                              ),
-                              v.pipe(
-                                v.partial(
-                                  v.object({
-                                    type: v.pipe(
-                                      v.literal('audio/pcma'),
-                                      v.description('The audio format. Always `audio/pcma`.'),
-                                    ),
-                                  }),
-                                ),
-                                v.description('The G.711 A-law format.'),
-                              ),
-                            ]),
+                              ]),
+                            ),
                             v.description('The format of the output audio.'),
                           ),
                         ),
@@ -71213,7 +72253,13 @@ export const postRealtimeCallsHandler = defineHandler({
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                              v.metadata({ type: 'number', minimum: 0.25, maximum: 1.5 }),
+                              v.metadata({
+                                type: 'number',
+                                minimum: 0.25,
+                                maximum: 1.5,
+                                description:
+                                  "The speed of the model's spoken response as a multiple of the original speed.\n1.0 is the default speed. 0.25 is the minimum speed. 1.5 is the maximum speed. This value can only be changed in between model turns, not while a response is in progress.\n\nThis parameter is a post-processing adjustment to the audio after it is generated, it's\nalso possible to prompt the model to speak faster or slower.\n",
+                              }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.finite(),
@@ -71237,6 +72283,12 @@ export const postRealtimeCallsHandler = defineHandler({
                 v.pipe(
                   v.pipe(
                     v.unknown(),
+                    v.metadata({
+                      type: 'array',
+                      items: { type: 'string', enum: ['item.input_audio_transcription.logprobs'] },
+                      description:
+                        'Additional fields to include in server outputs.\n\n`item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.\n',
+                    }),
                     v.transform((input) =>
                       input === undefined || Array.isArray(input) ? input : [input],
                     ),
@@ -71249,49 +72301,92 @@ export const postRealtimeCallsHandler = defineHandler({
               ),
               tracing: v.pipe(
                 v.optional(
-                  v.union([
-                    v.pipe(
-                      v.optional(v.literal('auto'), 'auto'),
-                      v.description(
-                        'Enables tracing and sets default values for tracing configuration options. Always `auto`.\n',
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      title: 'Tracing Configuration',
+                      description:
+                        'Realtime API can write session traces to the [Traces Dashboard](https://platform.openai.com/logs?api=traces). Set to null to disable tracing. Once\ntracing is enabled for a session, the configuration cannot be modified.\n\n`auto` will create a trace for the session with default values for the\nworkflow name, group id, and metadata.\n',
+                      oneOf: [
+                        {
+                          type: 'string',
+                          title: 'auto',
+                          default: 'auto',
+                          description:
+                            'Enables tracing and sets default values for tracing configuration options. Always `auto`.\n',
+                          const: 'auto',
+                        },
+                        {
+                          type: 'object',
+                          title: 'Tracing Configuration',
+                          description: 'Granular configuration for tracing.\n',
+                          properties: {
+                            workflow_name: {
+                              type: 'string',
+                              description:
+                                'The name of the workflow to attach to this trace. This is used to\nname the trace in the Traces Dashboard.\n',
+                            },
+                            group_id: {
+                              type: 'string',
+                              description:
+                                'The group id to attach to this trace to enable filtering and\ngrouping in the Traces Dashboard.\n',
+                            },
+                            metadata: {
+                              type: 'object',
+                              description:
+                                'The arbitrary metadata to attach to this trace to enable\nfiltering in the Traces Dashboard.\n',
+                            },
+                          },
+                        },
+                        { type: 'null' },
+                      ],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.optional(v.literal('auto'), 'auto'),
+                        v.description(
+                          'Enables tracing and sets default values for tracing configuration options. Always `auto`.\n',
+                        ),
                       ),
-                    ),
-                    v.pipe(
-                      v.partial(
-                        v.object({
-                          workflow_name: v.pipe(
-                            v.string(),
-                            v.description(
-                              'The name of the workflow to attach to this trace. This is used to\nname the trace in the Traces Dashboard.\n',
+                      v.pipe(
+                        v.partial(
+                          v.object({
+                            workflow_name: v.pipe(
+                              v.string(),
+                              v.description(
+                                'The name of the workflow to attach to this trace. This is used to\nname the trace in the Traces Dashboard.\n',
+                              ),
                             ),
-                          ),
-                          group_id: v.pipe(
-                            v.string(),
-                            v.description(
-                              'The group id to attach to this trace to enable filtering and\ngrouping in the Traces Dashboard.\n',
+                            group_id: v.pipe(
+                              v.string(),
+                              v.description(
+                                'The group id to attach to this trace to enable filtering and\ngrouping in the Traces Dashboard.\n',
+                              ),
                             ),
-                          ),
-                          metadata: v.pipe(
-                            v.object({}),
-                            v.description(
-                              'The arbitrary metadata to attach to this trace to enable\nfiltering in the Traces Dashboard.\n',
+                            metadata: v.pipe(
+                              v.object({}),
+                              v.description(
+                                'The arbitrary metadata to attach to this trace to enable\nfiltering in the Traces Dashboard.\n',
+                              ),
                             ),
-                          ),
-                        }),
+                          }),
+                        ),
+                        v.description('Granular configuration for tracing.\n'),
                       ),
-                      v.description('Granular configuration for tracing.\n'),
-                    ),
-                    v.pipe(
-                      v.unknown(),
-                      v.transform((input) => (input === 'null' ? null : input)),
-                      v.null(),
-                    ),
-                  ]),
+                      v.pipe(
+                        v.unknown(),
+                        v.metadata({ type: 'null' }),
+                        v.transform((input) => (input === 'null' ? null : input)),
+                        v.null(),
+                      ),
+                    ]),
+                  ),
                   null,
                 ),
                 v.description(
                   'Realtime API can write session traces to the [Traces Dashboard](https://platform.openai.com/logs?api=traces). Set to null to disable tracing. Once\ntracing is enabled for a session, the configuration cannot be modified.\n\n`auto` will create a trace for the session with default values for the\nworkflow name, group id, and metadata.\n',
                 ),
+                v.metadata({ default: null }),
               ),
               tools: v.optional(
                 v.pipe(
@@ -71368,6 +72463,17 @@ export const postRealtimeCallsHandler = defineHandler({
                             headers: v.optional(
                               v.pipe(
                                 v.unknown(),
+                                v.metadata({
+                                  anyOf: [
+                                    {
+                                      type: 'object',
+                                      additionalProperties: { type: 'string' },
+                                      description:
+                                        'Optional HTTP headers to send to the MCP server. Use for authentication\nor other purposes.\n',
+                                    },
+                                    { type: 'null' },
+                                  ],
+                                }),
                                 v.transform((input) => (input === 'null' ? null : input)),
                                 v.nullable(
                                   v.union([
@@ -71379,6 +72485,7 @@ export const postRealtimeCallsHandler = defineHandler({
                                     ),
                                     v.pipe(
                                       v.unknown(),
+                                      v.metadata({ type: 'null' }),
                                       v.transform((input) => (input === 'null' ? null : input)),
                                       v.null(),
                                     ),
@@ -71389,65 +72496,160 @@ export const postRealtimeCallsHandler = defineHandler({
                             allowed_tools: v.optional(
                               v.pipe(
                                 v.unknown(),
+                                v.metadata({
+                                  anyOf: [
+                                    {
+                                      description:
+                                        'List of allowed tool names or a filter object.\n',
+                                      oneOf: [
+                                        {
+                                          type: 'array',
+                                          title: 'MCP allowed tools',
+                                          description: 'A string array of allowed tool names',
+                                          items: { type: 'string' },
+                                        },
+                                        {
+                                          type: 'object',
+                                          title: 'MCP tool filter',
+                                          description:
+                                            'A filter object to specify which tools are allowed.\n',
+                                          properties: {
+                                            tool_names: {
+                                              type: 'array',
+                                              title: 'MCP allowed tools',
+                                              items: { type: 'string' },
+                                              description: 'List of allowed tool names.',
+                                            },
+                                            read_only: {
+                                              type: 'boolean',
+                                              description:
+                                                'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                            },
+                                          },
+                                          additionalProperties: false,
+                                        },
+                                      ],
+                                    },
+                                    { type: 'null' },
+                                  ],
+                                }),
                                 v.transform((input) => (input === 'null' ? null : input)),
                                 v.nullable(
                                   v.union([
                                     v.pipe(
-                                      v.union([
-                                        v.pipe(
+                                      v.pipe(
+                                        v.unknown(),
+                                        v.metadata({
+                                          description:
+                                            'List of allowed tool names or a filter object.\n',
+                                          oneOf: [
+                                            {
+                                              type: 'array',
+                                              title: 'MCP allowed tools',
+                                              description: 'A string array of allowed tool names',
+                                              items: { type: 'string' },
+                                            },
+                                            {
+                                              type: 'object',
+                                              title: 'MCP tool filter',
+                                              description:
+                                                'A filter object to specify which tools are allowed.\n',
+                                              properties: {
+                                                tool_names: {
+                                                  type: 'array',
+                                                  title: 'MCP allowed tools',
+                                                  items: { type: 'string' },
+                                                  description: 'List of allowed tool names.',
+                                                },
+                                                read_only: {
+                                                  type: 'boolean',
+                                                  description:
+                                                    'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                },
+                                              },
+                                              additionalProperties: false,
+                                            },
+                                          ],
+                                        }),
+                                        v.union([
                                           v.pipe(
-                                            v.unknown(),
-                                            v.transform((input) =>
-                                              input === undefined || Array.isArray(input)
-                                                ? input
-                                                : [input],
+                                            v.pipe(
+                                              v.unknown(),
+                                              v.metadata({
+                                                type: 'array',
+                                                title: 'MCP allowed tools',
+                                                description: 'A string array of allowed tool names',
+                                                items: { type: 'string' },
+                                              }),
+                                              v.transform((input) =>
+                                                input === undefined || Array.isArray(input)
+                                                  ? input
+                                                  : [input],
+                                              ),
+                                              v.array(v.string()),
                                             ),
-                                            v.array(v.string()),
+                                            v.description('A string array of allowed tool names'),
                                           ),
-                                          v.description('A string array of allowed tool names'),
-                                        ),
-                                        v.pipe(
-                                          v.partial(
-                                            v.strictObject({
-                                              tool_names: v.pipe(
-                                                v.pipe(
-                                                  v.unknown(),
-                                                  v.transform((input) =>
-                                                    input === undefined || Array.isArray(input)
-                                                      ? input
-                                                      : [input],
+                                          v.pipe(
+                                            v.partial(
+                                              v.strictObject({
+                                                tool_names: v.pipe(
+                                                  v.pipe(
+                                                    v.unknown(),
+                                                    v.metadata({
+                                                      type: 'array',
+                                                      title: 'MCP allowed tools',
+                                                      items: { type: 'string' },
+                                                      description: 'List of allowed tool names.',
+                                                    }),
+                                                    v.transform((input) =>
+                                                      input === undefined || Array.isArray(input)
+                                                        ? input
+                                                        : [input],
+                                                    ),
+                                                    v.array(v.string()),
                                                   ),
-                                                  v.array(v.string()),
+                                                  v.description('List of allowed tool names.'),
                                                 ),
-                                                v.description('List of allowed tool names.'),
-                                              ),
-                                              read_only: v.pipe(
-                                                v.pipe(
-                                                  v.string(),
-                                                  v.regex(
-                                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                read_only: v.pipe(
+                                                  v.pipe(
+                                                    v.string(),
+                                                    v.metadata({
+                                                      type: 'boolean',
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                    }),
+                                                    v.pipe(
+                                                      v.string(),
+                                                      v.regex(
+                                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                      ),
+                                                      v.transform((input) =>
+                                                        /^(?:true|1|yes|on|y|enabled)$/i.test(
+                                                          input,
+                                                        ),
+                                                      ),
+                                                    ),
                                                   ),
-                                                  v.transform((input) =>
-                                                    /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                                  v.description(
+                                                    'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
                                                   ),
                                                 ),
-                                                v.description(
-                                                  'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
-                                                ),
-                                              ),
-                                            }),
+                                              }),
+                                            ),
+                                            v.description(
+                                              'A filter object to specify which tools are allowed.\n',
+                                            ),
                                           ),
-                                          v.description(
-                                            'A filter object to specify which tools are allowed.\n',
-                                          ),
-                                        ),
-                                      ]),
+                                        ]),
+                                      ),
                                       v.description(
                                         'List of allowed tool names or a filter object.\n',
                                       ),
                                     ),
                                     v.pipe(
                                       v.unknown(),
+                                      v.metadata({ type: 'null' }),
                                       v.transform((input) => (input === 'null' ? null : input)),
                                       v.null(),
                                     ),
@@ -71476,6 +72678,7 @@ export const postRealtimeCallsHandler = defineHandler({
                                     ),
                                     v.pipe(
                                       v.unknown(),
+                                      v.metadata({ type: 'null' }),
                                       v.transform((input) => (input === 'null' ? null : input)),
                                       v.null(),
                                     ),
@@ -71484,122 +72687,303 @@ export const postRealtimeCallsHandler = defineHandler({
                               ),
                             ),
                             require_approval: v.optional(
-                              v.union([
-                                v.pipe(
-                                  v.optional(
-                                    v.union([
+                              v.pipe(
+                                v.unknown(),
+                                v.metadata({
+                                  anyOf: [
+                                    {
+                                      description:
+                                        "Specify which of the MCP server's tools require approval.",
+                                      oneOf: [
+                                        {
+                                          type: 'object',
+                                          title: 'MCP tool approval filter',
+                                          description:
+                                            "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
+                                          properties: {
+                                            always: {
+                                              type: 'object',
+                                              title: 'MCP tool filter',
+                                              description:
+                                                'A filter object to specify which tools are allowed.\n',
+                                              properties: {
+                                                tool_names: {
+                                                  type: 'array',
+                                                  title: 'MCP allowed tools',
+                                                  items: { type: 'string' },
+                                                  description: 'List of allowed tool names.',
+                                                },
+                                                read_only: {
+                                                  type: 'boolean',
+                                                  description:
+                                                    'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                },
+                                              },
+                                              additionalProperties: false,
+                                            },
+                                            never: {
+                                              type: 'object',
+                                              title: 'MCP tool filter',
+                                              description:
+                                                'A filter object to specify which tools are allowed.\n',
+                                              properties: {
+                                                tool_names: {
+                                                  type: 'array',
+                                                  title: 'MCP allowed tools',
+                                                  items: { type: 'string' },
+                                                  description: 'List of allowed tool names.',
+                                                },
+                                                read_only: {
+                                                  type: 'boolean',
+                                                  description:
+                                                    'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                },
+                                              },
+                                              additionalProperties: false,
+                                            },
+                                          },
+                                          additionalProperties: false,
+                                        },
+                                        {
+                                          type: 'string',
+                                          title: 'MCP tool approval setting',
+                                          description:
+                                            'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
+                                          enum: ['always', 'never'],
+                                        },
+                                      ],
+                                      default: 'always',
+                                    },
+                                    { type: 'null' },
+                                  ],
+                                }),
+                                v.union([
+                                  v.pipe(
+                                    v.optional(
                                       v.pipe(
-                                        v.partial(
-                                          v.strictObject({
-                                            always: v.pipe(
-                                              v.partial(
-                                                v.strictObject({
-                                                  tool_names: v.pipe(
-                                                    v.pipe(
-                                                      v.unknown(),
-                                                      v.transform((input) =>
-                                                        input === undefined || Array.isArray(input)
-                                                          ? input
-                                                          : [input],
-                                                      ),
-                                                      v.array(v.string()),
-                                                    ),
-                                                    v.description('List of allowed tool names.'),
-                                                  ),
-                                                  read_only: v.pipe(
-                                                    v.pipe(
-                                                      v.string(),
-                                                      v.regex(
-                                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                      ),
-                                                      v.transform((input) =>
-                                                        /^(?:true|1|yes|on|y|enabled)$/i.test(
-                                                          input,
+                                        v.unknown(),
+                                        v.metadata({
+                                          description:
+                                            "Specify which of the MCP server's tools require approval.",
+                                          oneOf: [
+                                            {
+                                              type: 'object',
+                                              title: 'MCP tool approval filter',
+                                              description:
+                                                "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
+                                              properties: {
+                                                always: {
+                                                  type: 'object',
+                                                  title: 'MCP tool filter',
+                                                  description:
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  properties: {
+                                                    tool_names: {
+                                                      type: 'array',
+                                                      title: 'MCP allowed tools',
+                                                      items: { type: 'string' },
+                                                      description: 'List of allowed tool names.',
+                                                    },
+                                                    read_only: {
+                                                      type: 'boolean',
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                    },
+                                                  },
+                                                  additionalProperties: false,
+                                                },
+                                                never: {
+                                                  type: 'object',
+                                                  title: 'MCP tool filter',
+                                                  description:
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  properties: {
+                                                    tool_names: {
+                                                      type: 'array',
+                                                      title: 'MCP allowed tools',
+                                                      items: { type: 'string' },
+                                                      description: 'List of allowed tool names.',
+                                                    },
+                                                    read_only: {
+                                                      type: 'boolean',
+                                                      description:
+                                                        'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                    },
+                                                  },
+                                                  additionalProperties: false,
+                                                },
+                                              },
+                                              additionalProperties: false,
+                                            },
+                                            {
+                                              type: 'string',
+                                              title: 'MCP tool approval setting',
+                                              description:
+                                                'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
+                                              enum: ['always', 'never'],
+                                            },
+                                          ],
+                                        }),
+                                        v.union([
+                                          v.pipe(
+                                            v.partial(
+                                              v.strictObject({
+                                                always: v.pipe(
+                                                  v.partial(
+                                                    v.strictObject({
+                                                      tool_names: v.pipe(
+                                                        v.pipe(
+                                                          v.unknown(),
+                                                          v.metadata({
+                                                            type: 'array',
+                                                            title: 'MCP allowed tools',
+                                                            items: { type: 'string' },
+                                                            description:
+                                                              'List of allowed tool names.',
+                                                          }),
+                                                          v.transform((input) =>
+                                                            input === undefined ||
+                                                            Array.isArray(input)
+                                                              ? input
+                                                              : [input],
+                                                          ),
+                                                          v.array(v.string()),
+                                                        ),
+                                                        v.description(
+                                                          'List of allowed tool names.',
                                                         ),
                                                       ),
-                                                    ),
-                                                    v.description(
-                                                      'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
-                                                    ),
-                                                  ),
-                                                }),
-                                              ),
-                                              v.description(
-                                                'A filter object to specify which tools are allowed.\n',
-                                              ),
-                                            ),
-                                            never: v.pipe(
-                                              v.partial(
-                                                v.strictObject({
-                                                  tool_names: v.pipe(
-                                                    v.pipe(
-                                                      v.unknown(),
-                                                      v.transform((input) =>
-                                                        input === undefined || Array.isArray(input)
-                                                          ? input
-                                                          : [input],
-                                                      ),
-                                                      v.array(v.string()),
-                                                    ),
-                                                    v.description('List of allowed tool names.'),
-                                                  ),
-                                                  read_only: v.pipe(
-                                                    v.pipe(
-                                                      v.string(),
-                                                      v.regex(
-                                                        /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                                      ),
-                                                      v.transform((input) =>
-                                                        /^(?:true|1|yes|on|y|enabled)$/i.test(
-                                                          input,
+                                                      read_only: v.pipe(
+                                                        v.pipe(
+                                                          v.string(),
+                                                          v.metadata({
+                                                            type: 'boolean',
+                                                            description:
+                                                              'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                          }),
+                                                          v.pipe(
+                                                            v.string(),
+                                                            v.regex(
+                                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                            ),
+                                                            v.transform((input) =>
+                                                              /^(?:true|1|yes|on|y|enabled)$/i.test(
+                                                                input,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        v.description(
+                                                          'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
                                                         ),
                                                       ),
-                                                    ),
-                                                    v.description(
-                                                      'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
-                                                    ),
+                                                    }),
                                                   ),
-                                                }),
-                                              ),
-                                              v.description(
-                                                'A filter object to specify which tools are allowed.\n',
-                                              ),
+                                                  v.description(
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  ),
+                                                ),
+                                                never: v.pipe(
+                                                  v.partial(
+                                                    v.strictObject({
+                                                      tool_names: v.pipe(
+                                                        v.pipe(
+                                                          v.unknown(),
+                                                          v.metadata({
+                                                            type: 'array',
+                                                            title: 'MCP allowed tools',
+                                                            items: { type: 'string' },
+                                                            description:
+                                                              'List of allowed tool names.',
+                                                          }),
+                                                          v.transform((input) =>
+                                                            input === undefined ||
+                                                            Array.isArray(input)
+                                                              ? input
+                                                              : [input],
+                                                          ),
+                                                          v.array(v.string()),
+                                                        ),
+                                                        v.description(
+                                                          'List of allowed tool names.',
+                                                        ),
+                                                      ),
+                                                      read_only: v.pipe(
+                                                        v.pipe(
+                                                          v.string(),
+                                                          v.metadata({
+                                                            type: 'boolean',
+                                                            description:
+                                                              'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                          }),
+                                                          v.pipe(
+                                                            v.string(),
+                                                            v.regex(
+                                                              /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                                            ),
+                                                            v.transform((input) =>
+                                                              /^(?:true|1|yes|on|y|enabled)$/i.test(
+                                                                input,
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        v.description(
+                                                          'Indicates whether or not a tool modifies data or is read-only. If an\nMCP server is [annotated with `readOnlyHint`](https://modelcontextprotocol.io/specification/2025-06-18/schema#toolannotations-readonlyhint),\nit will match this filter.\n',
+                                                        ),
+                                                      ),
+                                                    }),
+                                                  ),
+                                                  v.description(
+                                                    'A filter object to specify which tools are allowed.\n',
+                                                  ),
+                                                ),
+                                              }),
                                             ),
-                                          }),
-                                        ),
-                                        v.description(
-                                          "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
-                                        ),
+                                            v.description(
+                                              "Specify which of the MCP server's tools require approval. Can be\n`always`, `never`, or a filter object associated with tools\nthat require approval.\n",
+                                            ),
+                                          ),
+                                          v.pipe(
+                                            v.picklist(['always', 'never']),
+                                            v.description(
+                                              'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
+                                            ),
+                                          ),
+                                        ]),
                                       ),
-                                      v.pipe(
-                                        v.picklist(['always', 'never']),
-                                        v.description(
-                                          'Specify a single approval policy for all tools. One of `always` or\n`never`. When set to `always`, all tools will require approval. When\nset to `never`, all tools will not require approval.\n',
-                                        ),
-                                      ),
-                                    ]),
-                                    'always',
+                                      'always',
+                                    ),
+                                    v.description(
+                                      "Specify which of the MCP server's tools require approval.",
+                                    ),
                                   ),
-                                  v.description(
-                                    "Specify which of the MCP server's tools require approval.",
+                                  v.pipe(
+                                    v.unknown(),
+                                    v.metadata({ type: 'null' }),
+                                    v.transform((input) => (input === 'null' ? null : input)),
+                                    v.null(),
                                   ),
-                                ),
-                                v.pipe(
-                                  v.unknown(),
-                                  v.transform((input) => (input === 'null' ? null : input)),
-                                  v.null(),
-                                ),
-                              ]),
+                                ]),
+                              ),
                             ),
                             defer_loading: v.optional(
                               v.pipe(
                                 v.pipe(
                                   v.string(),
-                                  v.regex(
-                                    /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
-                                  ),
-                                  v.transform((input) =>
-                                    /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                  v.metadata({
+                                    type: 'boolean',
+                                    description:
+                                      'Whether this MCP tool is deferred and discovered via tool search.\n',
+                                  }),
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(
+                                      /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i,
+                                    ),
+                                    v.transform((input) =>
+                                      /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                                    ),
                                   ),
                                 ),
                                 v.description(
@@ -71634,17 +73018,30 @@ export const postRealtimeCallsHandler = defineHandler({
                           v.description('The label of the MCP server to use.\n'),
                         ),
                         name: v.optional(
-                          v.union([
-                            v.pipe(
-                              v.string(),
-                              v.description('The name of the tool to call on the server.\n'),
-                            ),
-                            v.pipe(
-                              v.unknown(),
-                              v.transform((input) => (input === 'null' ? null : input)),
-                              v.null(),
-                            ),
-                          ]),
+                          v.pipe(
+                            v.unknown(),
+                            v.metadata({
+                              anyOf: [
+                                {
+                                  type: 'string',
+                                  description: 'The name of the tool to call on the server.\n',
+                                },
+                                { type: 'null' },
+                              ],
+                            }),
+                            v.union([
+                              v.pipe(
+                                v.string(),
+                                v.description('The name of the tool to call on the server.\n'),
+                              ),
+                              v.pipe(
+                                v.unknown(),
+                                v.metadata({ type: 'null' }),
+                                v.transform((input) => (input === 'null' ? null : input)),
+                                v.null(),
+                              ),
+                            ]),
+                          ),
                         ),
                       }),
                       v.description(
@@ -71662,8 +73059,16 @@ export const postRealtimeCallsHandler = defineHandler({
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                    v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                    v.metadata({
+                      type: 'boolean',
+                      description:
+                        'Whether the model may call multiple tools in parallel. Only supported by\nreasoning Realtime models such as `gpt-realtime-2`.\n',
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                      v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                    ),
                   ),
                   v.description(
                     'Whether the model may call multiple tools in parallel. Only supported by\nreasoning Realtime models such as `gpt-realtime-2`.\n',
@@ -71673,17 +73078,25 @@ export const postRealtimeCallsHandler = defineHandler({
               reasoning: v.optional(RealtimeReasoningSchema),
               max_output_tokens: v.optional(
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.string(),
-                      v.regex(/^-?(?:0|[1-9]\d*)$/),
-                      v.metadata({ type: 'integer' }),
-                      v.transform((input) => Number(input)),
-                      v.number(),
-                      v.safeInteger(),
-                    ),
-                    v.literal('inf'),
-                  ]),
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      oneOf: [{ type: 'integer' }, { type: 'string', const: 'inf' }],
+                      description:
+                        'Maximum number of output tokens for a single assistant response,\ninclusive of tool calls. Provide an integer between 1 and 4096 to\nlimit output tokens, or `inf` for the maximum available tokens for a\ngiven model. Defaults to `inf`.\n',
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?(?:0|[1-9]\d*)$/),
+                        v.metadata({ type: 'integer' }),
+                        v.transform((input) => Number(input)),
+                        v.number(),
+                        v.safeInteger(),
+                      ),
+                      v.literal('inf'),
+                    ]),
+                  ),
                   v.description(
                     'Maximum number of output tokens for a single assistant response,\ninclusive of tool calls. Provide an integer between 1 and 4096 to\nlimit output tokens, or `inf` for the maximum available tokens for a\ngiven model. Defaults to `inf`.\n',
                   ),
@@ -71691,65 +73104,126 @@ export const postRealtimeCallsHandler = defineHandler({
               ),
               truncation: v.optional(
                 v.pipe(
-                  v.union([
-                    v.pipe(
-                      v.picklist(['auto', 'disabled']),
-                      v.description(
-                        'The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable truncation and emit errors when the conversation exceeds the input token limit.',
-                      ),
-                    ),
-                    v.pipe(
-                      v.object({
-                        type: v.pipe(
-                          v.literal('retention_ratio'),
-                          v.description('Use retention ratio truncation.'),
-                        ),
-                        retention_ratio: v.pipe(
-                          v.pipe(
-                            v.string(),
-                            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                            v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
-                            v.transform((input) => Number(input)),
-                            v.number(),
-                            v.finite(),
-                            v.minValue(0),
-                            v.maxValue(1),
-                          ),
-                          v.description(
-                            'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
-                          ),
-                        ),
-                        token_limits: v.optional(
-                          v.pipe(
-                            v.partial(
-                              v.object({
-                                post_instructions: v.pipe(
-                                  v.pipe(
-                                    v.string(),
-                                    v.regex(/^-?(?:0|[1-9]\d*)$/),
-                                    v.metadata({ type: 'integer', minimum: 0 }),
-                                    v.transform((input) => Number(input)),
-                                    v.number(),
-                                    v.safeInteger(),
-                                    v.minValue(0),
-                                  ),
-                                  v.description(
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({
+                      title: 'Realtime Truncation Controls',
+                      description:
+                        "When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated, meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.\n\nClients can configure truncation behavior to truncate with a lower max token limit, which is an effective way to control token usage and cost.\n\nTruncation will reduce the number of cached tokens on the next turn (busting the cache), since messages are dropped from the beginning of the context. However, clients can also configure truncation to retain messages up to a fraction of the maximum context size, which will reduce the need for future truncations and thus improve the cache rate.\n\nTruncation can be disabled entirely, which means the server will never truncate but would instead return an error if the conversation exceeds the model's input token limit.\n",
+                      oneOf: [
+                        {
+                          type: 'string',
+                          description:
+                            'The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable truncation and emit errors when the conversation exceeds the input token limit.',
+                          enum: ['auto', 'disabled'],
+                        },
+                        {
+                          type: 'object',
+                          title: 'Retention ratio truncation',
+                          description:
+                            'Retain a fraction of the conversation tokens when the conversation exceeds the input token limit. This allows you to amortize truncations across multiple turns, which can help improve cached token usage.',
+                          properties: {
+                            type: {
+                              type: 'string',
+                              const: 'retention_ratio',
+                              description: 'Use retention ratio truncation.',
+                            },
+                            retention_ratio: {
+                              type: 'number',
+                              description:
+                                'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
+                              minimum: 0,
+                              maximum: 1,
+                            },
+                            token_limits: {
+                              type: 'object',
+                              description:
+                                "Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be used.",
+                              properties: {
+                                post_instructions: {
+                                  type: 'integer',
+                                  description:
                                     "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
-                                  ),
-                                ),
+                                  minimum: 0,
+                                },
+                              },
+                            },
+                          },
+                          required: ['type', 'retention_ratio'],
+                        },
+                      ],
+                    }),
+                    v.union([
+                      v.pipe(
+                        v.picklist(['auto', 'disabled']),
+                        v.description(
+                          'The truncation strategy to use for the session. `auto` is the default truncation strategy. `disabled` will disable truncation and emit errors when the conversation exceeds the input token limit.',
+                        ),
+                      ),
+                      v.pipe(
+                        v.object({
+                          type: v.pipe(
+                            v.literal('retention_ratio'),
+                            v.description('Use retention ratio truncation.'),
+                          ),
+                          retention_ratio: v.pipe(
+                            v.pipe(
+                              v.string(),
+                              v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                              v.metadata({
+                                type: 'number',
+                                minimum: 0,
+                                maximum: 1,
+                                description:
+                                  'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
                               }),
+                              v.transform((input) => Number(input)),
+                              v.number(),
+                              v.finite(),
+                              v.minValue(0),
+                              v.maxValue(1),
                             ),
                             v.description(
-                              "Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be used.",
+                              'Fraction of post-instruction conversation tokens to retain (`0.0` - `1.0`) when the conversation exceeds the input token limit. Setting this to `0.8` means that messages will be dropped until 80% of the maximum allowed tokens are used. This helps reduce the frequency of truncations and improve cache rates.\n',
                             ),
                           ),
+                          token_limits: v.optional(
+                            v.pipe(
+                              v.partial(
+                                v.object({
+                                  post_instructions: v.pipe(
+                                    v.pipe(
+                                      v.string(),
+                                      v.regex(/^-?(?:0|[1-9]\d*)$/),
+                                      v.metadata({
+                                        type: 'integer',
+                                        minimum: 0,
+                                        description:
+                                          "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
+                                      }),
+                                      v.transform((input) => Number(input)),
+                                      v.number(),
+                                      v.safeInteger(),
+                                      v.minValue(0),
+                                    ),
+                                    v.description(
+                                      "Maximum tokens allowed in the conversation after instructions (which including tool definitions). For example, setting this to 5,000 would mean that truncation would occur when the conversation exceeds 5,000 tokens after instructions. This cannot be higher than the model's context window size minus the maximum output tokens.",
+                                    ),
+                                  ),
+                                }),
+                              ),
+                              v.description(
+                                "Optional custom token limits for this truncation strategy. If not provided, the model's default token limits will be used.",
+                              ),
+                            ),
+                          ),
+                        }),
+                        v.description(
+                          'Retain a fraction of the conversation tokens when the conversation exceeds the input token limit. This allows you to amortize truncations across multiple turns, which can help improve cached token usage.',
                         ),
-                      }),
-                      v.description(
-                        'Retain a fraction of the conversation tokens when the conversation exceeds the input token limit. This allows you to amortize truncations across multiple turns, which can help improve cached token usage.',
                       ),
-                    ),
-                  ]),
+                    ]),
+                  ),
                   v.description(
                     "When the number of tokens in a conversation exceeds the model's input token limit, the conversation be truncated, meaning messages (starting from the oldest) will not be included in the model's context. A 32k context model with 4,096 max output tokens can only include 28,224 tokens in the context before truncation occurs.\n\nClients can configure truncation behavior to truncate with a lower max token limit, which is an effective way to control token usage and cost.\n\nTruncation will reduce the number of cached tokens on the next turn (busting the cache), since messages are dropped from the beginning of the context. However, clients can also configure truncation to retain messages up to a fraction of the maximum context size, which will reduce the need for future truncations and thus improve the cache rate.\n\nTruncation can be disabled entirely, which means the server will never truncate but would instead return an error if the conversation exceeds the model's input token limit.\n",
                   ),
@@ -71769,17 +73243,30 @@ export const postRealtimeCallsHandler = defineHandler({
                               v.description('The unique identifier of the prompt template to use.'),
                             ),
                             version: v.optional(
-                              v.union([
-                                v.pipe(
-                                  v.string(),
-                                  v.description('Optional version of the prompt template.'),
-                                ),
-                                v.pipe(
-                                  v.unknown(),
-                                  v.transform((input) => (input === 'null' ? null : input)),
-                                  v.null(),
-                                ),
-                              ]),
+                              v.pipe(
+                                v.unknown(),
+                                v.metadata({
+                                  anyOf: [
+                                    {
+                                      type: 'string',
+                                      description: 'Optional version of the prompt template.',
+                                    },
+                                    { type: 'null' },
+                                  ],
+                                }),
+                                v.union([
+                                  v.pipe(
+                                    v.string(),
+                                    v.description('Optional version of the prompt template.'),
+                                  ),
+                                  v.pipe(
+                                    v.unknown(),
+                                    v.metadata({ type: 'null' }),
+                                    v.transform((input) => (input === 'null' ? null : input)),
+                                    v.null(),
+                                  ),
+                                ]),
+                              ),
                             ),
                             variables: v.optional(
                               v.pipe(
@@ -71802,38 +73289,67 @@ export const postRealtimeCallsHandler = defineHandler({
                                                 ),
                                               ),
                                               image_url: v.optional(
-                                                v.union([
-                                                  v.pipe(
-                                                    v.pipe(v.string(), v.url()),
-                                                    v.description(
-                                                      'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                v.pipe(
+                                                  v.unknown(),
+                                                  v.metadata({
+                                                    anyOf: [
+                                                      {
+                                                        type: 'string',
+                                                        format: 'uri',
+                                                        description:
+                                                          'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                      },
+                                                      { type: 'null' },
+                                                    ],
+                                                  }),
+                                                  v.union([
+                                                    v.pipe(
+                                                      v.pipe(v.string(), v.url()),
+                                                      v.description(
+                                                        'The URL of the image to be sent to the model. A fully qualified URL or base64 encoded image in a data URL.',
+                                                      ),
                                                     ),
-                                                  ),
-                                                  v.pipe(
-                                                    v.unknown(),
-                                                    v.transform((input) =>
-                                                      input === 'null' ? null : input,
+                                                    v.pipe(
+                                                      v.unknown(),
+                                                      v.metadata({ type: 'null' }),
+                                                      v.transform((input) =>
+                                                        input === 'null' ? null : input,
+                                                      ),
+                                                      v.null(),
                                                     ),
-                                                    v.null(),
-                                                  ),
-                                                ]),
+                                                  ]),
+                                                ),
                                               ),
                                               file_id: v.optional(
-                                                v.union([
-                                                  v.pipe(
-                                                    v.string(),
-                                                    v.description(
-                                                      'The ID of the file to be sent to the model.',
+                                                v.pipe(
+                                                  v.unknown(),
+                                                  v.metadata({
+                                                    anyOf: [
+                                                      {
+                                                        type: 'string',
+                                                        description:
+                                                          'The ID of the file to be sent to the model.',
+                                                      },
+                                                      { type: 'null' },
+                                                    ],
+                                                  }),
+                                                  v.union([
+                                                    v.pipe(
+                                                      v.string(),
+                                                      v.description(
+                                                        'The ID of the file to be sent to the model.',
+                                                      ),
                                                     ),
-                                                  ),
-                                                  v.pipe(
-                                                    v.unknown(),
-                                                    v.transform((input) =>
-                                                      input === 'null' ? null : input,
+                                                    v.pipe(
+                                                      v.unknown(),
+                                                      v.metadata({ type: 'null' }),
+                                                      v.transform((input) =>
+                                                        input === 'null' ? null : input,
+                                                      ),
+                                                      v.null(),
                                                     ),
-                                                    v.null(),
-                                                  ),
-                                                ]),
+                                                  ]),
+                                                ),
                                               ),
                                               detail: v.pipe(
                                                 ImageDetailSchema,
@@ -71858,21 +73374,35 @@ export const postRealtimeCallsHandler = defineHandler({
                                                 ),
                                               ),
                                               file_id: v.optional(
-                                                v.union([
-                                                  v.pipe(
-                                                    v.string(),
-                                                    v.description(
-                                                      'The ID of the file to be sent to the model.',
+                                                v.pipe(
+                                                  v.unknown(),
+                                                  v.metadata({
+                                                    anyOf: [
+                                                      {
+                                                        type: 'string',
+                                                        description:
+                                                          'The ID of the file to be sent to the model.',
+                                                      },
+                                                      { type: 'null' },
+                                                    ],
+                                                  }),
+                                                  v.union([
+                                                    v.pipe(
+                                                      v.string(),
+                                                      v.description(
+                                                        'The ID of the file to be sent to the model.',
+                                                      ),
                                                     ),
-                                                  ),
-                                                  v.pipe(
-                                                    v.unknown(),
-                                                    v.transform((input) =>
-                                                      input === 'null' ? null : input,
+                                                    v.pipe(
+                                                      v.unknown(),
+                                                      v.metadata({ type: 'null' }),
+                                                      v.transform((input) =>
+                                                        input === 'null' ? null : input,
+                                                      ),
+                                                      v.null(),
                                                     ),
-                                                    v.null(),
-                                                  ),
-                                                ]),
+                                                  ]),
+                                                ),
                                               ),
                                               filename: v.optional(
                                                 v.pipe(
@@ -71920,6 +73450,7 @@ export const postRealtimeCallsHandler = defineHandler({
                                     ),
                                     v.pipe(
                                       v.unknown(),
+                                      v.metadata({ type: 'null' }),
                                       v.transform((input) => (input === 'null' ? null : input)),
                                       v.null(),
                                     ),
@@ -71934,6 +73465,7 @@ export const postRealtimeCallsHandler = defineHandler({
                         ),
                         v.pipe(
                           v.unknown(),
+                          v.metadata({ type: 'null' }),
                           v.transform((input) => (input === 'null' ? null : input)),
                           v.null(),
                         ),
@@ -72018,8 +73550,12 @@ export const getResponsesResponseIdHandler = defineHandler({
       ),
       stream: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       starting_after: v.pipe(
         v.string(),
@@ -72031,8 +73567,12 @@ export const getResponsesResponseIdHandler = defineHandler({
       ),
       include_obfuscation: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     }),
   ),
@@ -72119,8 +73659,12 @@ export const getResponsesResponseIdBetaTrueHandler = defineHandler({
       ),
       stream: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
       starting_after: v.pipe(
         v.string(),
@@ -72132,8 +73676,12 @@ export const getResponsesResponseIdBetaTrueHandler = defineHandler({
       ),
       include_obfuscation: v.pipe(
         v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        v.metadata({ type: 'boolean' }),
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
       ),
     }),
   ),
@@ -72141,6 +73689,10 @@ export const getResponsesResponseIdBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),
@@ -72160,6 +73712,10 @@ export const deleteResponsesResponseIdBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),
@@ -72183,6 +73739,10 @@ export const postResponsesResponseIdCancelBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),
@@ -72196,6 +73756,10 @@ export const postResponsesCompactBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),
@@ -72236,6 +73800,10 @@ export const getResponsesResponseIdInputItemsBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),
@@ -72249,6 +73817,10 @@ export const postResponsesInputTokensBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),
@@ -72361,6 +73933,13 @@ export const postThreadsThreadIdRunsHandler = defineHandler({
     v.object({
       'include[]': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
       ),
@@ -72409,6 +73988,13 @@ export const getThreadsThreadIdRunsRunIdStepsHandler = defineHandler({
     'include[]': v.optional(
       v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
       ),
@@ -72423,6 +74009,13 @@ export const getThreadsThreadIdRunsRunIdStepsStepIdHandler = defineHandler({
     v.object({
       'include[]': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['step_details.tool_calls[*].file_search.results[*].content'],
+          },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('step_details.tool_calls[*].file_search.results[*].content')),
       ),
@@ -72733,18 +74326,40 @@ export const getSkillsHandler = defineHandler({
 export const postSkillsHandler = defineHandler({
   form: v.pipe(
     v.object({
-      files: v.union([
-        v.pipe(
+      files: v.pipe(
+        v.unknown(),
+        v.metadata({
+          oneOf: [
+            {
+              items: { type: 'string', format: 'binary' },
+              type: 'array',
+              maxItems: 500,
+              description: 'Skill files to upload (directory upload) or a single zip file.',
+            },
+            { type: 'string', format: 'binary', description: 'Skill zip file to upload.' },
+          ],
+        }),
+        v.union([
           v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.file()),
-            v.maxLength(500),
+            v.pipe(
+              v.unknown(),
+              v.metadata({
+                items: { type: 'string', format: 'binary' },
+                type: 'array',
+                maxItems: 500,
+                description: 'Skill files to upload (directory upload) or a single zip file.',
+              }),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.file()),
+              v.maxLength(500),
+            ),
+            v.description('Skill files to upload (directory upload) or a single zip file.'),
           ),
-          v.description('Skill files to upload (directory upload) or a single zip file.'),
-        ),
-        v.pipe(v.file(), v.description('Skill zip file to upload.')),
-      ]),
+          v.pipe(v.file(), v.description('Skill zip file to upload.')),
+        ]),
+      ),
     }),
     v.description(
       'Uploads a skill either as a directory (multipart `files[]`) or as a single zip file.',
@@ -72800,24 +74415,53 @@ export const postSkillsSkillIdVersionsHandler = defineHandler({
   param: v.object({ skill_id: v.pipe(v.string(), v.metadata({ examples: ['skill_123'] })) }),
   form: v.pipe(
     v.object({
-      files: v.union([
-        v.pipe(
+      files: v.pipe(
+        v.unknown(),
+        v.metadata({
+          oneOf: [
+            {
+              items: { type: 'string', format: 'binary' },
+              type: 'array',
+              maxItems: 500,
+              description: 'Skill files to upload (directory upload) or a single zip file.',
+            },
+            { type: 'string', format: 'binary', description: 'Skill zip file to upload.' },
+          ],
+        }),
+        v.union([
           v.pipe(
-            v.unknown(),
-            v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
-            v.array(v.file()),
-            v.maxLength(500),
+            v.pipe(
+              v.unknown(),
+              v.metadata({
+                items: { type: 'string', format: 'binary' },
+                type: 'array',
+                maxItems: 500,
+                description: 'Skill files to upload (directory upload) or a single zip file.',
+              }),
+              v.transform((input) =>
+                input === undefined || Array.isArray(input) ? input : [input],
+              ),
+              v.array(v.file()),
+              v.maxLength(500),
+            ),
+            v.description('Skill files to upload (directory upload) or a single zip file.'),
           ),
-          v.description('Skill files to upload (directory upload) or a single zip file.'),
-        ),
-        v.pipe(v.file(), v.description('Skill zip file to upload.')),
-      ]),
+          v.pipe(v.file(), v.description('Skill zip file to upload.')),
+        ]),
+      ),
       default: v.optional(
         v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({
+              type: 'boolean',
+              description: 'Whether to set this version as the default.',
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.description('Whether to set this version as the default.'),
         ),
@@ -72952,12 +74596,16 @@ export const getAgentsAutomationsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73043,12 +74691,16 @@ export const getAgentsAutomationsAutomationIdInvocationsHandler = defineHandler(
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73104,12 +74756,16 @@ export const getAgentsEnvironmentsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73147,6 +74803,7 @@ export const getAgentsEnvironmentsEnvironmentIdFilesHandler = defineHandler({
       path: v.nullable(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
       limit: v.pipe(
         v.unknown(),
+        v.metadata({ type: ['integer', 'null'], format: 'int64', minimum: 1, maximum: 100 }),
         v.transform((input) => (input === 'null' ? null : input)),
         v.nullable(
           v.pipe(
@@ -73181,12 +74838,16 @@ export const getAgentsSessionsSessionIdSubagentsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73239,12 +74900,16 @@ export const getAgentsSessionsSessionIdSubagentsSubagentIdItemsHandler = defineH
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73263,12 +74928,16 @@ export const getAgentsSessionsSessionIdSubagentsSubagentIdTurnsHandler = defineH
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73300,12 +74969,16 @@ export const getAgentsSessionsSessionIdSubagentsSubagentIdTurnsTurnIdItemsHandle
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73320,12 +74993,16 @@ export const getAgentsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73361,12 +75038,16 @@ export const getAgentsEnvironmentsTemplatesHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73411,12 +75092,16 @@ export const getAgentsSessionsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73424,7 +75109,23 @@ export const getAgentsSessionsHandler = defineHandler({
     after: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
     agent_id: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
     metadata: v.optional(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                .success,
+          ),
+        ),
+      ),
     ),
   }),
   response: v.pipe(SessionListResourceSchema, v.description('A paginated list of sessions.')),
@@ -73457,12 +75158,16 @@ export const getAgentsSessionsSessionIdArtifactsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73504,13 +75209,20 @@ export const getAgentsSessionsSessionIdArtifactsArtifactIdContentHandler = defin
 export const getAgentsSessionsSessionIdEventsHandler = defineHandler({
   param: v.object({ session_id: v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576)) }),
   query: v.object({
-    include_obfuscation: v.optional(
-      v.pipe(
-        v.string(),
-        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+    include_obfuscation: v.pipe(
+      v.optional(
+        v.pipe(
+          v.string(),
+          v.metadata({ type: 'boolean' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        'true',
       ),
-      'true',
+      v.metadata({ default: true }),
     ),
   }),
 })
@@ -73529,12 +75241,16 @@ export const getAgentsSessionsSessionIdItemsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73550,12 +75266,16 @@ export const getAgentsSessionsSessionIdTracesHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73574,12 +75294,16 @@ export const getAgentsSessionsSessionIdTurnsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73609,12 +75333,16 @@ export const getAgentsSessionsSessionIdTurnsTurnIdItemsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
@@ -73629,19 +75357,39 @@ export const getVaultsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
     order: v.optional(ListOrderParamSchema, 'desc'),
     after: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
     metadata: v.optional(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                .success,
+          ),
+        ),
+      ),
     ),
     status: v.optional(
       v.pipe(
@@ -73691,19 +75439,39 @@ export const getVaultsVaultIdCredentialsHandler = defineHandler({
     limit: v.optional(
       v.pipe(
         v.string(),
-        v.regex(/^-?\d+$/),
-        v.transform((input) => BigInt(input)),
-        v.minValue(-9223372036854775808n),
-        v.maxValue(9223372036854775807n),
-        v.minValue(1n),
-        v.maxValue(100n),
+        v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+        v.pipe(
+          v.string(),
+          v.regex(/^-?\d+$/),
+          v.transform((input) => BigInt(input)),
+          v.minValue(-9223372036854775808n),
+          v.maxValue(9223372036854775807n),
+          v.minValue(1n),
+          v.maxValue(100n),
+        ),
       ),
       '20',
     ),
     order: v.optional(ListOrderParamSchema, 'desc'),
     after: v.optional(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(1048576))),
     metadata: v.optional(
-      v.record(v.string(), v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512))),
+      v.pipe(
+        v.partial(v.looseObject({})),
+        v.check((input) => Object.keys(input).length >= 0),
+        v.check((input) => Object.keys(input).length <= 16),
+        v.check(
+          (input) =>
+            Object.keys(input).every((key) => Array.from(key).length >= 1) &&
+            Object.keys(input).every((key) => Array.from(key).length <= 64),
+        ),
+        v.check((input) =>
+          Object.values(input).every(
+            (value) =>
+              v.safeParse(v.pipe(v.string(), v.minCodePoints(0), v.maxCodePoints(512)), value)
+                .success,
+          ),
+        ),
+      ),
     ),
     status: v.optional(
       v.pipe(
@@ -73773,14 +75541,19 @@ export const getWebhookEndpointsHandler = defineHandler({
         v.minValue(1),
         v.maxValue(100),
       ),
-      after: v.union([
-        v.pipe(v.string(), v.metadata({ examples: ['whe_123'] })),
-        v.pipe(
-          v.unknown(),
-          v.transform((input) => (input === 'null' ? null : input)),
-          v.null(),
-        ),
-      ]),
+      after: v.pipe(
+        v.unknown(),
+        v.metadata({ anyOf: [{ type: 'string', examples: ['whe_123'] }, { type: 'null' }] }),
+        v.union([
+          v.pipe(v.string(), v.metadata({ examples: ['whe_123'] })),
+          v.pipe(
+            v.unknown(),
+            v.metadata({ type: 'null' }),
+            v.transform((input) => (input === 'null' ? null : input)),
+            v.null(),
+          ),
+        ]),
+      ),
     }),
   ),
   response: WebhookEndpointListResourceSchema,
@@ -73838,6 +75611,10 @@ export const postResponsesBetaTrueHandler = defineHandler({
     v.object({
       'openai-beta': v.pipe(
         v.unknown(),
+        v.metadata({
+          type: 'array',
+          items: { type: 'string', enum: ['responses_multi_agent=v1'] },
+        }),
         v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
         v.array(v.literal('responses_multi_agent=v1')),
       ),

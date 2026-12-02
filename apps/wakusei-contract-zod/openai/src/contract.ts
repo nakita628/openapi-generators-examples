@@ -7403,7 +7403,19 @@ export const contract = {
         name: z.string().min(1).max(256).exactOptional(),
         target: AutomationTargetParamSchema.exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .meta({ description: 'Replaces all metadata; omit to leave unchanged.' })
           .exactOptional(),
         expression: z
@@ -7880,7 +7892,19 @@ export const contract = {
           .meta({ description: 'Context compaction settings.' })
           .exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .nullable()
           .meta({
             description:
@@ -8014,7 +8038,19 @@ export const contract = {
           })
           .exactOptional(),
         env: z
-          .record(z.string(), z.string().min(0).max(1048576))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 1024)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 256),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(1048576).safeParse(value).success,
+            ),
+          )
           .nullable()
           .meta({ description: 'Replacement confidential environment values.' })
           .exactOptional(),
@@ -8092,7 +8128,20 @@ export const contract = {
               )
               return Object.keys(out).length > 0 ? out : val
             },
-            z.record(z.string(), z.string().min(0).max(512)),
+            z
+              .looseObject({})
+              .refine((val) => Object.keys(val).length >= 0)
+              .refine((val) => Object.keys(val).length <= 16)
+              .refine(
+                (val) =>
+                  Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(val).every((key) => Array.from(key).length <= 64),
+              )
+              .refine((val) =>
+                Object.values(val).every(
+                  (value) => z.string().min(0).max(512).safeParse(value).success,
+                ),
+              ),
           )
           .exactOptional(),
       }),
@@ -8170,7 +8219,19 @@ export const contract = {
           .exactOptional(),
         agent: UpdateSessionAgentParamSchema.exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .nullable()
           .meta({
             description:
@@ -8421,7 +8482,20 @@ export const contract = {
               )
               return Object.keys(out).length > 0 ? out : val
             },
-            z.record(z.string(), z.string().min(0).max(512)),
+            z
+              .looseObject({})
+              .refine((val) => Object.keys(val).length >= 0)
+              .refine((val) => Object.keys(val).length <= 16)
+              .refine(
+                (val) =>
+                  Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(val).every((key) => Array.from(key).length <= 64),
+              )
+              .refine((val) =>
+                Object.values(val).every(
+                  (value) => z.string().min(0).max(512).safeParse(value).success,
+                ),
+              ),
           )
           .exactOptional(),
         status: VaultStatusFilterParamSchema.exactOptional(),
@@ -8467,7 +8541,19 @@ export const contract = {
       z.object({
         vault_id: z.string().min(0).max(1048576),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .meta({
             description:
               'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
@@ -8527,7 +8613,20 @@ export const contract = {
               )
               return Object.keys(out).length > 0 ? out : val
             },
-            z.record(z.string(), z.string().min(0).max(512)),
+            z
+              .looseObject({})
+              .refine((val) => Object.keys(val).length >= 0)
+              .refine((val) => Object.keys(val).length <= 16)
+              .refine(
+                (val) =>
+                  Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+                  Object.keys(val).every((key) => Array.from(key).length <= 64),
+              )
+              .refine((val) =>
+                Object.values(val).every(
+                  (value) => z.string().min(0).max(512).safeParse(value).success,
+                ),
+              ),
           )
           .exactOptional(),
         status: VaultStatusFilterParamSchema.exactOptional(),
@@ -8558,7 +8657,19 @@ export const contract = {
           }),
         auth: CreateVaultCredentialAuthParamSchema,
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .meta({
             description:
               'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
@@ -8600,7 +8711,19 @@ export const contract = {
         credential_id: z.string().min(0).max(1048576),
         auth: RotateVaultCredentialAuthParamSchema.exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .meta({
             description:
               'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',

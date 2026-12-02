@@ -32,10 +32,14 @@ export const v2Handler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
+                v.metadata({ type: 'integer', format: 'int64', description: 'The audience ID.' }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                ),
               ),
               v.description('The audience ID.'),
             ),
@@ -73,8 +77,16 @@ export const v2Handler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description:
+                    'To specify recipients by IFAs: set `true`.\nTo specify recipients by user IDs: set `false` or omit isIfaAudience property.\n',
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.description(
                 'To specify recipients by IFAs: set `true`.\nTo specify recipients by user IDs: set `false` or omit isIfaAudience property.\n',
@@ -116,10 +128,14 @@ export const v2Handler = new Hono()
       v.object({
         audienceGroupId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -133,10 +149,14 @@ export const v2Handler = new Hono()
       v.object({
         audienceGroupId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -149,10 +169,14 @@ export const v2Handler = new Hono()
       v.object({
         audienceGroupId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -165,11 +189,15 @@ export const v2Handler = new Hono()
       v.object({
         page: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         description: v.optional(v.string()),
         status: v.optional(AudienceGroupStatusSchema),
@@ -177,11 +205,15 @@ export const v2Handler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.maxValue(40n),
+              v.metadata({ type: 'integer', format: 'int64', maximum: 40, examples: [20] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.maxValue(40n),
+              ),
             ),
             v.metadata({ examples: [20] }),
           ),
@@ -190,8 +222,12 @@ export const v2Handler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({ type: 'boolean', examples: [true] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.metadata({ examples: [true] }),
           ),
@@ -208,10 +244,14 @@ export const v2Handler = new Hono()
       v.object({
         audienceGroupId: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -224,11 +264,15 @@ export const v2Handler = new Hono()
       v.object({
         page: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         description: v.optional(v.string()),
         status: v.optional(AudienceGroupStatusSchema),
@@ -236,23 +280,34 @@ export const v2Handler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.maxValue(40n),
+              v.metadata({ type: 'integer', format: 'int64', maximum: 40, examples: [20] }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.maxValue(40n),
+              ),
             ),
             v.metadata({ examples: [20] }),
           ),
         ),
         createRoute: v.optional(AudienceGroupCreateRouteSchema),
-        includesOwnedAudienceGroups: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        includesOwnedAudienceGroups: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),

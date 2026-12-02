@@ -56,7 +56,7 @@ export type ComponentEmojiForRequest = Static<typeof ComponentEmojiForRequestSch
 
 export const ButtonComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.Optional(
     Type.Union([Type.String({ minLength: 1, maxLength: 100 }), Type.Null()]),
   ),
@@ -113,7 +113,7 @@ export type ChannelTypes = Static<typeof ChannelTypesSchema>
 
 export const ChannelSelectComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -148,7 +148,7 @@ export type UserSelectDefaultValue = Static<typeof UserSelectDefaultValueSchema>
 
 export const MentionableSelectComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -171,7 +171,7 @@ export type MentionableSelectComponentForMessageRequest = Static<
 
 export const RoleSelectComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -199,7 +199,7 @@ export type StringSelectOptionForRequest = Static<typeof StringSelectOptionForRe
 
 export const StringSelectComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -215,7 +215,7 @@ export type StringSelectComponentForMessageRequest = Static<
 
 export const UserSelectComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -233,7 +233,7 @@ export type UserSelectComponentForMessageRequest = Static<
 
 export const ActionRowComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   components: Type.Array(
     Type.Union([
       ButtonComponentForMessageRequestSchema,
@@ -260,7 +260,7 @@ export type TextInputStyleTypes = Static<typeof TextInputStyleTypesSchema>
 
 export const TextInputComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   style: TextInputStyleTypesSchema,
   label: Type.Optional(Type.Union([Type.String({ minLength: 1, maxLength: 45 }), Type.Null()])),
@@ -277,7 +277,7 @@ export type TextInputComponentForModalRequest = Static<
 
 export const ActionRowComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   components: Type.Array(TextInputComponentForModalRequestSchema, { minItems: 1, maxItems: 5 }),
 })
 
@@ -295,7 +295,7 @@ export type ComponentEmojiResponse = Static<typeof ComponentEmojiResponseSchema>
 
 export const ButtonComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.Optional(Type.String()),
   style: ButtonStyleTypesSchema,
   label: Type.Optional(Type.String()),
@@ -318,11 +318,11 @@ export type ChannelSelectDefaultValueResponse = Static<
 
 export const ChannelSelectComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.String(),
   placeholder: Type.Optional(Type.String()),
-  min_values: Type.Integer(),
-  max_values: Type.Integer(),
+  min_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   disabled: Type.Optional(Type.Boolean()),
   channel_types: Type.Optional(Type.Array(ChannelTypesSchema, { uniqueItems: true })),
   default_values: Type.Optional(Type.Array(ChannelSelectDefaultValueResponseSchema)),
@@ -346,11 +346,11 @@ export type UserSelectDefaultValueResponse = Static<typeof UserSelectDefaultValu
 
 export const MentionableSelectComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.String(),
   placeholder: Type.Optional(Type.String()),
-  min_values: Type.Integer(),
-  max_values: Type.Integer(),
+  min_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   disabled: Type.Optional(Type.Boolean()),
   default_values: Type.Optional(
     Type.Array(
@@ -365,11 +365,11 @@ export type MentionableSelectComponentResponse = Static<
 
 export const RoleSelectComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.String(),
   placeholder: Type.Optional(Type.String()),
-  min_values: Type.Integer(),
-  max_values: Type.Integer(),
+  min_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   disabled: Type.Optional(Type.Boolean()),
   default_values: Type.Optional(Type.Array(RoleSelectDefaultValueResponseSchema)),
 })
@@ -388,11 +388,11 @@ export type StringSelectOptionResponse = Static<typeof StringSelectOptionRespons
 
 export const StringSelectComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.String(),
   placeholder: Type.Optional(Type.String()),
-  min_values: Type.Integer(),
-  max_values: Type.Integer(),
+  min_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   disabled: Type.Optional(Type.Boolean()),
   options: Type.Array(StringSelectOptionResponseSchema),
 })
@@ -401,26 +401,32 @@ export type StringSelectComponentResponse = Static<typeof StringSelectComponentR
 
 export const TextInputComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.String(),
   style: TextInputStyleTypesSchema,
   label: Type.Union([Type.String(), Type.Null()]),
   value: Type.Optional(Type.String()),
   placeholder: Type.Optional(Type.String()),
   required: Type.Optional(Type.Boolean()),
-  min_length: Type.Union([Type.Integer(), Type.Null()]),
-  max_length: Type.Union([Type.Integer(), Type.Null()]),
+  min_length: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
+  max_length: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
 })
 
 export type TextInputComponentResponse = Static<typeof TextInputComponentResponseSchema>
 
 export const UserSelectComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   custom_id: Type.String(),
   placeholder: Type.Optional(Type.String()),
-  min_values: Type.Integer(),
-  max_values: Type.Integer(),
+  min_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_values: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   disabled: Type.Optional(Type.Boolean()),
   default_values: Type.Optional(Type.Array(UserSelectDefaultValueResponseSchema)),
 })
@@ -429,7 +435,7 @@ export type UserSelectComponentResponse = Static<typeof UserSelectComponentRespo
 
 export const ActionRowComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   components: Type.Array(
     Type.Union([
       ButtonComponentResponseSchema,
@@ -668,7 +674,11 @@ export const UserResponseSchema = Type.Object({
   username: Type.String({ description: "the user's username, not unique across the platform" }),
   avatar: Type.Union([Type.String({ description: "the user's avatar hash" }), Type.Null()]),
   discriminator: Type.String({ description: "the user's Discord-tag" }),
-  public_flags: Type.Integer({ description: "the public flags on a user's account" }),
+  public_flags: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
+    description: "the public flags on a user's account",
+  }),
   flags: Int53TypeSchema,
   bot: Type.Optional(
     Type.Boolean({ description: 'whether the user belongs to an OAuth2 application' }),
@@ -685,6 +695,8 @@ export const UserResponseSchema = Type.Object({
   accent_color: Type.Optional(
     Type.Union([
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           "the user's banner color encoded as an integer representation of hexadecimal color code",
       }),
@@ -863,7 +875,7 @@ export const ApplicationResponseSchema = Type.Object({
   type: Type.Union([Type.Null(), ApplicationTypesSchema]),
   cover_image: Type.Optional(Type.String()),
   primary_sku_id: Type.Optional(SnowflakeTypeSchema),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   flags_new: Type.String(),
   bot: Type.Optional(UserResponseSchema),
   slug: Type.Optional(Type.String()),
@@ -881,7 +893,9 @@ export const ApplicationResponseSchema = Type.Object({
     Type.Record(Type.String(), ApplicationIntegrationTypeConfigurationResponseSchema),
   ),
   verify_key: Type.String(),
-  max_participants: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  max_participants: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   tags: Type.Optional(Type.Array(Type.String(), { uniqueItems: true })),
 })
 
@@ -890,19 +904,19 @@ export type ApplicationResponse = Static<typeof ApplicationResponseSchema>
 export const AttachmentResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   filename: Type.String(),
-  size: Type.Integer(),
+  size: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   url: Type.String({ format: 'uri' }),
   proxy_url: Type.String({ format: 'uri' }),
-  width: Type.Optional(Type.Integer()),
-  height: Type.Optional(Type.Integer()),
+  width: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  height: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   duration_secs: Type.Optional(Type.Number()),
   waveform: Type.Optional(Type.String()),
   description: Type.Optional(Type.String()),
   content_type: Type.Optional(Type.String()),
   ephemeral: Type.Optional(Type.Boolean()),
-  flags: Type.Optional(Type.Integer()),
+  flags: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   placeholder: Type.Optional(Type.String()),
-  placeholder_version: Type.Optional(Type.Integer()),
+  placeholder_version: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   title: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   application: Type.Optional(ApplicationResponseSchema),
   clip_created_at: Type.Optional(Type.String({ format: 'date-time' })),
@@ -1868,8 +1882,8 @@ export const ApplicationCommandStringOptionResponseSchema = Type.Object({
   required: Type.Optional(Type.Boolean()),
   autocomplete: Type.Optional(Type.Boolean()),
   choices: Type.Optional(Type.Array(ApplicationCommandOptionStringChoiceResponseSchema)),
-  min_length: Type.Optional(Type.Integer()),
-  max_length: Type.Optional(Type.Integer()),
+  min_length: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  max_length: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
 })
 
 export type ApplicationCommandStringOptionResponse = Static<
@@ -2253,7 +2267,9 @@ export const ApplicationUpdateFormPartialSchema = Type.Object({
   explicit_content_filter: Type.Optional(
     Type.Union([Type.Null(), ApplicationExplicitContentFilterTypesSchema]),
   ),
-  max_participants: Type.Optional(Type.Union([Type.Integer({ minimum: -1 }), Type.Null()])),
+  max_participants: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -1, maximum: 2147483647 }), Type.Null()]),
+  ),
   type: Type.Optional(Type.Union([Type.Null(), ApplicationTypesSchema])),
   tags: Type.Optional(
     Type.Union([
@@ -2672,7 +2688,7 @@ export type UnfurledMediaRequestWithAttachmentReferenceRequired = Static<
 
 export const FileComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   spoiler: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
   file: UnfurledMediaRequestWithAttachmentReferenceRequiredSchema,
 })
@@ -2699,7 +2715,7 @@ export type MediaGalleryItemForMessageRequest = Static<
 
 export const MediaGalleryComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   items: Type.Array(MediaGalleryItemForMessageRequestSchema, { minItems: 1, maxItems: 10 }),
 })
 
@@ -2709,7 +2725,7 @@ export type MediaGalleryComponentForMessageRequest = Static<
 
 export const TextDisplayComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   content: Type.String({ minLength: 1, maxLength: 4000 }),
 })
 
@@ -2719,7 +2735,7 @@ export type TextDisplayComponentForMessageRequest = Static<
 
 export const ThumbnailComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   description: Type.Optional(
     Type.Union([Type.String({ minLength: 1, maxLength: 1024 }), Type.Null()]),
   ),
@@ -2733,7 +2749,7 @@ export type ThumbnailComponentForMessageRequest = Static<
 
 export const SectionComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   components: Type.Array(TextDisplayComponentForMessageRequestSchema, { minItems: 1, maxItems: 3 }),
   accessory: Type.Union([
     ButtonComponentForMessageRequestSchema,
@@ -2756,7 +2772,7 @@ export type MessageComponentSeparatorSpacingSize = Static<
 
 export const SeparatorComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   spacing: Type.Optional(Type.Union([Type.Null(), MessageComponentSeparatorSpacingSizeSchema])),
   divider: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
 })
@@ -2767,7 +2783,7 @@ export type SeparatorComponentForMessageRequest = Static<
 
 export const ContainerComponentForMessageRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   accent_color: Type.Optional(
     Type.Union([Type.Integer({ minimum: 0, maximum: 16777215 }), Type.Null()]),
   ),
@@ -2984,7 +3000,7 @@ export const BasicApplicationResponseWithBotSchema = Type.Object({
   type: Type.Union([Type.Null(), ApplicationTypesSchema]),
   cover_image: Type.Optional(Type.String()),
   primary_sku_id: Type.Optional(SnowflakeTypeSchema),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   flags_new: Type.String(),
   bot: Type.Optional(UserResponseSchema),
 })
@@ -3008,6 +3024,8 @@ export const BasicGuildMemberResponseSchema = Type.Object({
     Type.Null(),
   ]),
   flags: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
     description: 'guild member flags represented as a bit set, defaults to 0',
   }),
   joined_at: Type.String({ format: 'date-time', description: 'when the user joined the guild' }),
@@ -3078,19 +3096,19 @@ export type MessageType = Static<typeof MessageTypeSchema>
 export const MessageAttachmentResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   filename: Type.String(),
-  size: Type.Integer(),
+  size: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   url: Type.String({ format: 'uri' }),
   proxy_url: Type.String({ format: 'uri' }),
-  width: Type.Optional(Type.Integer()),
-  height: Type.Optional(Type.Integer()),
+  width: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  height: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   duration_secs: Type.Optional(Type.Number()),
   waveform: Type.Optional(Type.String()),
   description: Type.Optional(Type.String()),
   content_type: Type.Optional(Type.String()),
   ephemeral: Type.Optional(Type.Boolean()),
-  flags: Type.Optional(Type.Integer()),
+  flags: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   placeholder: Type.Optional(Type.String()),
-  placeholder_version: Type.Optional(Type.Integer()),
+  placeholder_version: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   title: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   application: Type.Optional(ApplicationResponseSchema),
   clip_created_at: Type.Optional(Type.String({ format: 'date-time' })),
@@ -3172,7 +3190,9 @@ export const MessageEmbedFooterResponseSchema = Type.Object({
 
 export type MessageEmbedFooterResponse = Static<typeof MessageEmbedFooterResponseSchema>
 
-export const ContentScanMetadataResponseSchema = Type.Object({ flags: Type.Integer() })
+export const ContentScanMetadataResponseSchema = Type.Object({
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+})
 
 export type ContentScanMetadataResponse = Static<typeof ContentScanMetadataResponseSchema>
 
@@ -3180,13 +3200,19 @@ export const UnfurledMediaResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   url: Type.String(),
   proxy_url: Type.Optional(Type.String()),
-  width: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
-  height: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  width: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
+  height: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   placeholder: Type.Optional(Type.Union([Type.String(), Type.Null()])),
-  placeholder_version: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  placeholder_version: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   content_scan_metadata: Type.Optional(ContentScanMetadataResponseSchema),
   content_type: Type.Optional(Type.Union([Type.String(), Type.Null()])),
-  flags: Type.Optional(Type.Integer()),
+  flags: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   attachment_id: Type.Optional(SnowflakeTypeSchema),
 })
 
@@ -3194,10 +3220,10 @@ export type UnfurledMediaResponse = Static<typeof UnfurledMediaResponseSchema>
 
 export const FileComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   file: UnfurledMediaResponseSchema,
   name: Type.Union([Type.String(), Type.Null()]),
-  size: Type.Union([Type.Integer(), Type.Null()]),
+  size: Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
   spoiler: Type.Boolean(),
 })
 
@@ -3213,7 +3239,7 @@ export type MediaGalleryItemResponse = Static<typeof MediaGalleryItemResponseSch
 
 export const MediaGalleryComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   items: Type.Array(MediaGalleryItemResponseSchema),
 })
 
@@ -3221,7 +3247,7 @@ export type MediaGalleryComponentResponse = Static<typeof MediaGalleryComponentR
 
 export const TextDisplayComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   content: Type.String(),
 })
 
@@ -3229,7 +3255,7 @@ export type TextDisplayComponentResponse = Static<typeof TextDisplayComponentRes
 
 export const ThumbnailComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   media: UnfurledMediaResponseSchema,
   description: Type.Union([Type.String(), Type.Null()]),
   spoiler: Type.Boolean(),
@@ -3239,7 +3265,7 @@ export type ThumbnailComponentResponse = Static<typeof ThumbnailComponentRespons
 
 export const SectionComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   components: Type.Array(TextDisplayComponentResponseSchema),
   accessory: Type.Union([ButtonComponentResponseSchema, ThumbnailComponentResponseSchema]),
 })
@@ -3248,7 +3274,7 @@ export type SectionComponentResponse = Static<typeof SectionComponentResponseSch
 
 export const SeparatorComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   spacing: MessageComponentSeparatorSpacingSizeSchema,
   divider: Type.Boolean(),
 })
@@ -3257,8 +3283,11 @@ export type SeparatorComponentResponse = Static<typeof SeparatorComponentRespons
 
 export const ContainerComponentResponseSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Integer(),
-  accent_color: Type.Union([Type.Integer(), Type.Null()]),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  accent_color: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
   components: Type.Array(
     Type.Union([
       ActionRowComponentResponseSchema,
@@ -3279,7 +3308,7 @@ export const MessageEmbedResponseSchema = Type.Object({
   url: Type.Optional(Type.String({ format: 'uri' })),
   title: Type.Optional(Type.String()),
   description: Type.Optional(Type.String()),
-  color: Type.Optional(Type.Integer()),
+  color: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   timestamp: Type.Optional(Type.String({ format: 'date-time' })),
   fields: Type.Optional(Type.Array(MessageEmbedFieldResponseSchema)),
   author: Type.Optional(MessageEmbedAuthorResponseSchema),
@@ -3289,7 +3318,9 @@ export const MessageEmbedResponseSchema = Type.Object({
   video: Type.Optional(MessageEmbedVideoResponseSchema),
   audio: Type.Optional(MessageEmbedAudioResponseSchema),
   footer: Type.Optional(MessageEmbedFooterResponseSchema),
-  flags: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  flags: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   components: Type.Optional(Type.Array(ContainerComponentResponseSchema)),
 })
 
@@ -3335,7 +3366,7 @@ export const StandardStickerResponseSchema = Type.Object({
   format_type: Type.Union([Type.Null(), StickerFormatTypesSchema]),
   description: Type.Union([Type.String(), Type.Null()]),
   pack_id: SnowflakeTypeSchema,
-  sort_value: Type.Integer(),
+  sort_value: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type StandardStickerResponse = Static<typeof StandardStickerResponseSchema>
@@ -3431,6 +3462,8 @@ export const GuildMemberResponseSchema = Type.Object({
     Type.Null(),
   ]),
   flags: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
     description: 'guild member flags represented as a bit set, defaults to 0',
   }),
   joined_at: Type.String({ format: 'date-time', description: 'when the user joined the guild' }),
@@ -3463,7 +3496,7 @@ export const ThreadMemberResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   user_id: SnowflakeTypeSchema,
   join_timestamp: Type.String({ format: 'date-time' }),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   member: Type.Optional(GuildMemberResponseSchema),
 })
 
@@ -3473,24 +3506,24 @@ export const ThreadResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   type: ChannelTypesSchema,
   last_message_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   last_pin_timestamp: Type.Optional(
     Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   ),
   guild_id: SnowflakeTypeSchema,
   name: Type.String(),
   parent_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  rate_limit_per_user: Type.Optional(Type.Integer()),
-  bitrate: Type.Optional(Type.Integer()),
-  user_limit: Type.Optional(Type.Integer()),
+  rate_limit_per_user: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  bitrate: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  user_limit: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   rtc_region: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   video_quality_mode: Type.Optional(VideoQualityModesSchema),
   permissions: Type.Optional(Type.String()),
   owner_id: SnowflakeTypeSchema,
   thread_metadata: ThreadMetadataResponseSchema,
-  message_count: Type.Integer(),
-  member_count: Type.Integer(),
-  total_message_sent: Type.Integer(),
+  message_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  member_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  total_message_sent: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   applied_tags: Type.Optional(Type.Array(SnowflakeTypeSchema)),
   member: Type.Optional(ThreadMemberResponseSchema),
 })
@@ -3509,7 +3542,7 @@ export type MessageMentionChannelResponse = Static<typeof MessageMentionChannelR
 export const MessageRoleSubscriptionDataResponseSchema = Type.Object({
   role_subscription_listing_id: SnowflakeTypeSchema,
   tier_name: Type.String(),
-  total_months_subscribed: Type.Integer(),
+  total_months_subscribed: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   is_renewal: Type.Boolean(),
 })
 
@@ -3599,23 +3632,25 @@ export const GuildChannelResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   type: ChannelTypesSchema,
   last_message_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   last_pin_timestamp: Type.Optional(
     Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   ),
   guild_id: SnowflakeTypeSchema,
   name: Type.String(),
   parent_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  rate_limit_per_user: Type.Optional(Type.Integer()),
-  bitrate: Type.Optional(Type.Integer()),
-  user_limit: Type.Optional(Type.Integer()),
+  rate_limit_per_user: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  bitrate: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  user_limit: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   rtc_region: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   video_quality_mode: Type.Optional(VideoQualityModesSchema),
   permissions: Type.Optional(Type.String()),
   topic: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   default_auto_archive_duration: Type.Optional(ThreadAutoArchiveDurationSchema),
-  default_thread_rate_limit_per_user: Type.Optional(Type.Integer()),
-  position: Type.Integer(),
+  default_thread_rate_limit_per_user: Type.Optional(
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  ),
+  position: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   permission_overwrites: Type.Optional(Type.Array(ChannelPermissionOverwriteResponseSchema)),
   nsfw: Type.Optional(Type.Boolean()),
   available_tags: Type.Optional(Type.Array(ForumTagResponseSchema)),
@@ -3633,7 +3668,7 @@ export const PrivateChannelResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   type: ChannelTypesSchema,
   last_message_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   last_pin_timestamp: Type.Optional(
     Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   ),
@@ -3646,7 +3681,7 @@ export const PrivateGroupChannelResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   type: ChannelTypesSchema,
   last_message_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   last_pin_timestamp: Type.Optional(
     Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   ),
@@ -3661,9 +3696,15 @@ export const PrivateGroupChannelResponseSchema = Type.Object({
 export type PrivateGroupChannelResponse = Static<typeof PrivateGroupChannelResponseSchema>
 
 export const GuildRoleColorsResponseSchema = Type.Object({
-  primary_color: Type.Integer(),
-  secondary_color: Type.Union([Type.Integer(), Type.Null()]),
-  tertiary_color: Type.Union([Type.Integer(), Type.Null()]),
+  primary_color: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  secondary_color: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
+  tertiary_color: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
 })
 
 export type GuildRoleColorsResponse = Static<typeof GuildRoleColorsResponseSchema>
@@ -3683,8 +3724,8 @@ export const GuildRoleResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   name: Type.String(),
   permissions: Type.String(),
-  position: Type.Integer(),
-  color: Type.Integer(),
+  position: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  color: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   colors: GuildRoleColorsResponseSchema,
   hoist: Type.Boolean(),
   managed: Type.Boolean(),
@@ -3692,7 +3733,7 @@ export const GuildRoleResponseSchema = Type.Object({
   icon: Type.Union([Type.String(), Type.Null()]),
   unicode_emoji: Type.Union([Type.String(), Type.Null()]),
   tags: Type.Optional(GuildRoleTagsResponseSchema),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type GuildRoleResponse = Static<typeof GuildRoleResponseSchema>
@@ -3739,15 +3780,23 @@ export const PollMediaResponseSchema = Type.Object({
 export type PollMediaResponse = Static<typeof PollMediaResponseSchema>
 
 export const PollAnswerResponseSchema = Type.Object({
-  answer_id: Type.Integer({ description: 'The ID of the answer' }),
+  answer_id: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
+    description: 'The ID of the answer',
+  }),
   poll_media: PollMediaResponseSchema,
 })
 
 export type PollAnswerResponse = Static<typeof PollAnswerResponseSchema>
 
 export const PollResultsEntryResponseSchema = Type.Object({
-  id: Type.Integer({ description: 'The answer_id' }),
-  count: Type.Integer({ description: 'The number of votes for this answer' }),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647, description: 'The answer_id' }),
+  count: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
+    description: 'The number of votes for this answer',
+  }),
   me_voted: Type.Boolean({ description: 'Whether the current user voted for this answer' }),
 })
 
@@ -3777,8 +3826,8 @@ export type PollResponse = Static<typeof PollResponseSchema>
 
 export const CustomClientThemeResponseSchema = Type.Object({
   colors: Type.Array(Type.String()),
-  gradient_angle: Type.Integer(),
-  base_mix: Type.Integer(),
+  gradient_angle: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  base_mix: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   base_theme: MessageShareCustomUserThemeBaseThemeSchema,
 })
 
@@ -3822,7 +3871,7 @@ export const MinimalContentMessageResponseSchema = Type.Object({
   embeds: Type.Array(MessageEmbedResponseSchema),
   timestamp: Type.String({ format: 'date-time' }),
   edited_timestamp: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   components: Type.Array(
     Type.Union([
       ActionRowComponentResponseSchema,
@@ -3861,7 +3910,7 @@ export const BasicMessageResponseSchema = Type.Object({
   embeds: Type.Array(MessageEmbedResponseSchema),
   timestamp: Type.String({ format: 'date-time' }),
   edited_timestamp: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   components: Type.Array(
     Type.Union([
       ActionRowComponentResponseSchema,
@@ -3900,7 +3949,7 @@ export const BasicMessageResponseSchema = Type.Object({
   mention_channels: Type.Optional(Type.Array(MessageMentionChannelResponseSchema)),
   role_subscription_data: Type.Optional(MessageRoleSubscriptionDataResponseSchema),
   purchase_notification: Type.Optional(PurchaseNotificationResponseSchema),
-  position: Type.Optional(Type.Integer()),
+  position: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   resolved: Type.Optional(ResolvedObjectsResponseSchema),
   poll: Type.Optional(PollResponseSchema),
   shared_client_theme: Type.Optional(CustomClientThemeResponseSchema),
@@ -4028,6 +4077,8 @@ export type ByNWeekday = Static<typeof ByNWeekdaySchema>
 
 export const ByNWeekdayResponseSchema = Type.Object({
   n: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
     description: 'The week to reoccur on (1-5, where 5 represents the last week)',
   }),
   day: RecurrenceRuleWeekdaysSchema,
@@ -4085,7 +4136,7 @@ export type ChannelPermissionOverwriteRequest = Static<
 
 export const ChannelSelectComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -4106,7 +4157,7 @@ export type ChannelSelectComponentForModalRequest = Static<
 
 export const CheckboxComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   default: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
 })
@@ -4124,7 +4175,7 @@ export type CheckboxGroupOptionForRequest = Static<typeof CheckboxGroupOptionFor
 
 export const CheckboxGroupComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 10 }), Type.Null()])),
   max_values: Type.Optional(Type.Union([Type.Integer({ minimum: 1, maximum: 10 }), Type.Null()])),
@@ -4286,10 +4337,16 @@ export type CreateOrUpdateThreadTagRequest = Static<typeof CreateOrUpdateThreadT
 export const CreateGuildChannelRequestSchema = Type.Object({
   type: Type.Optional(Type.Union([Type.Null(), ChannelTypesSchema])),
   name: Type.String({ minLength: 1, maxLength: 100 }),
-  position: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  position: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()]),
+  ),
   topic: Type.Optional(Type.Union([Type.String({ minLength: 0, maxLength: 4096 }), Type.Null()])),
-  bitrate: Type.Optional(Type.Union([Type.Integer({ minimum: 8000 }), Type.Null()])),
-  user_limit: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  bitrate: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 8000, maximum: 2147483647 }), Type.Null()]),
+  ),
+  user_limit: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()]),
+  ),
   nsfw: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
   rate_limit_per_user: Type.Optional(
     Type.Union([Type.Integer({ minimum: 0, maximum: 21600 }), Type.Null()]),
@@ -4405,8 +4462,8 @@ export type CreateMessageInteractionCallbackRequest = Static<
 >
 
 export const MessageReactionCountDetailsResponseSchema = Type.Object({
-  burst: Type.Integer(),
-  normal: Type.Integer(),
+  burst: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  normal: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type MessageReactionCountDetailsResponse = Static<
@@ -4415,7 +4472,7 @@ export type MessageReactionCountDetailsResponse = Static<
 
 export const MessageReactionResponseSchema = Type.Object({
   emoji: MessageReactionEmojiResponseSchema,
-  count: Type.Integer(),
+  count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   count_details: MessageReactionCountDetailsResponseSchema,
   burst_colors: Type.Array(Type.String()),
   me_burst: Type.Boolean(),
@@ -4433,7 +4490,7 @@ export const MessageResponseSchema = Type.Object({
   embeds: Type.Array(MessageEmbedResponseSchema),
   timestamp: Type.String({ format: 'date-time' }),
   edited_timestamp: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   components: Type.Array(
     Type.Union([
       ActionRowComponentResponseSchema,
@@ -4472,7 +4529,7 @@ export const MessageResponseSchema = Type.Object({
   mention_channels: Type.Optional(Type.Array(MessageMentionChannelResponseSchema)),
   role_subscription_data: Type.Optional(MessageRoleSubscriptionDataResponseSchema),
   purchase_notification: Type.Optional(PurchaseNotificationResponseSchema),
-  position: Type.Optional(Type.Integer()),
+  position: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   resolved: Type.Optional(ResolvedObjectsResponseSchema),
   poll: Type.Optional(PollResponseSchema),
   shared_client_theme: Type.Optional(CustomClientThemeResponseSchema),
@@ -4578,24 +4635,24 @@ export const CreatedThreadResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   type: ChannelTypesSchema,
   last_message_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   last_pin_timestamp: Type.Optional(
     Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   ),
   guild_id: SnowflakeTypeSchema,
   name: Type.String(),
   parent_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  rate_limit_per_user: Type.Optional(Type.Integer()),
-  bitrate: Type.Optional(Type.Integer()),
-  user_limit: Type.Optional(Type.Integer()),
+  rate_limit_per_user: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  bitrate: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  user_limit: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   rtc_region: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   video_quality_mode: Type.Optional(VideoQualityModesSchema),
   permissions: Type.Optional(Type.String()),
   owner_id: SnowflakeTypeSchema,
   thread_metadata: ThreadMetadataResponseSchema,
-  message_count: Type.Integer(),
-  member_count: Type.Integer(),
-  total_message_sent: Type.Integer(),
+  message_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  member_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  total_message_sent: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   applied_tags: Type.Optional(Type.Array(SnowflakeTypeSchema)),
   member: Type.Optional(ThreadMemberResponseSchema),
 })
@@ -4757,7 +4814,7 @@ export const QuarantineUserActionResponseSchema = Type.Object({
 export type QuarantineUserActionResponse = Static<typeof QuarantineUserActionResponseSchema>
 
 export const UserCommunicationDisabledActionMetadataResponseSchema = Type.Object({
-  duration_seconds: Type.Integer(),
+  duration_seconds: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type UserCommunicationDisabledActionMetadataResponse = Static<
@@ -4804,7 +4861,7 @@ export const IntegrationApplicationResponseSchema = Type.Object({
   type: Type.Union([Type.Null(), ApplicationTypesSchema]),
   cover_image: Type.Optional(Type.String()),
   primary_sku_id: Type.Optional(SnowflakeTypeSchema),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   flags_new: Type.String(),
   bot: Type.Optional(UserResponseSchema),
 })
@@ -4971,7 +5028,7 @@ export const ExternalConnectionIntegrationResponseSchema = Type.Object({
   revoked: Type.Optional(Type.Boolean()),
   expire_behavior: Type.Optional(IntegrationExpireBehaviorTypesSchema),
   expire_grace_period: Type.Optional(IntegrationExpireGracePeriodTypesSchema),
-  subscriber_count: Type.Optional(Type.Integer()),
+  subscriber_count: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   synced_at: Type.Optional(Type.String({ format: 'date-time' })),
   role_id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
   syncing: Type.Optional(Type.Boolean()),
@@ -5037,7 +5094,11 @@ export const RecurrenceRuleSchema = Type.Object({
   frequency: RecurrenceRuleFrequenciesSchema,
   interval: Type.Optional(
     Type.Union([
-      Type.Integer({ description: 'The spacing between events, defined by frequency' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'The spacing between events, defined by frequency',
+      }),
       Type.Null(),
     ]),
   ),
@@ -5092,7 +5153,11 @@ export const RecurrenceRuleSchema = Type.Object({
   ),
   count: Type.Optional(
     Type.Union([
-      Type.Integer({ description: 'Total number of times the event is allowed to recur' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Total number of times the event is allowed to recur',
+      }),
       Type.Null(),
     ]),
   ),
@@ -5168,7 +5233,11 @@ export const RecurrenceRuleResponseSchema = Type.Object({
     ]),
   ),
   frequency: RecurrenceRuleFrequenciesSchema,
-  interval: Type.Integer({ description: 'The spacing between events, defined by frequency' }),
+  interval: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
+    description: 'The spacing between events, defined by frequency',
+  }),
   by_weekday: Type.Union([
     Type.Array(RecurrenceRuleWeekdaysSchema, {
       uniqueItems: true,
@@ -5190,7 +5259,7 @@ export const RecurrenceRuleResponseSchema = Type.Object({
     Type.Null(),
   ]),
   by_month_day: Type.Union([
-    Type.Array(Type.Integer(), {
+    Type.Array(Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), {
       uniqueItems: true,
       description: 'Set of specific dates within a month to recur on',
     }),
@@ -5198,7 +5267,7 @@ export const RecurrenceRuleResponseSchema = Type.Object({
   ]),
   by_year_day: Type.Optional(
     Type.Union([
-      Type.Array(Type.Integer(), {
+      Type.Array(Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), {
         uniqueItems: true,
         description: 'Set of days within a year to recur on (1-364)',
       }),
@@ -5207,7 +5276,11 @@ export const RecurrenceRuleResponseSchema = Type.Object({
   ),
   count: Type.Optional(
     Type.Union([
-      Type.Integer({ description: 'Total number of times the event is allowed to recur' }),
+      Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
+        description: 'Total number of times the event is allowed to recur',
+      }),
       Type.Null(),
     ]),
   ),
@@ -5295,7 +5368,11 @@ export const ExternalScheduledEventResponseSchema = Type.Object({
     description: 'Recurrence rule for the scheduled event, or null if not recurring',
   }),
   user_count: Type.Optional(
-    Type.Integer({ description: 'Number of users subscribed to the scheduled event' }),
+    Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'Number of users subscribed to the scheduled event',
+    }),
   ),
   privacy_level: GuildScheduledEventPrivacyLevelsSchema,
   user_rsvp: Type.Optional(Type.Union([Type.Null(), ScheduledEventUserResponseSchema])),
@@ -5307,7 +5384,7 @@ export type ExternalScheduledEventResponse = Static<typeof ExternalScheduledEven
 
 export const FileUploadComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 10 }), Type.Null()])),
   max_values: Type.Optional(Type.Union([Type.Integer({ minimum: 1, maximum: 10 }), Type.Null()])),
@@ -5351,24 +5428,24 @@ export const FriendInviteResponseSchema = Type.Object({
   type: InviteTypesSchema,
   code: Type.String(),
   inviter: Type.Optional(UserResponseSchema),
-  max_age: Type.Optional(Type.Integer()),
+  max_age: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   created_at: Type.Optional(Type.String({ format: 'date-time' })),
   expires_at: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
-  friends_count: Type.Optional(Type.Integer()),
+  friends_count: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   channel: Type.Union([Type.Null(), InviteChannelResponseSchema]),
   is_contact: Type.Optional(Type.Boolean()),
-  uses: Type.Optional(Type.Integer()),
-  max_uses: Type.Optional(Type.Integer()),
-  flags: Type.Optional(Type.Integer()),
+  uses: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  max_uses: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  flags: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
 })
 
 export type FriendInviteResponse = Static<typeof FriendInviteResponseSchema>
 
 export const GatewayBotSessionStartLimitResponseSchema = Type.Object({
-  max_concurrency: Type.Integer(),
-  remaining: Type.Integer(),
-  reset_after: Type.Integer(),
-  total: Type.Integer(),
+  max_concurrency: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  remaining: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  reset_after: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  total: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type GatewayBotSessionStartLimitResponse = Static<
@@ -5378,7 +5455,7 @@ export type GatewayBotSessionStartLimitResponse = Static<
 export const GatewayBotResponseSchema = Type.Object({
   url: Type.String({ format: 'uri' }),
   session_start_limit: GatewayBotSessionStartLimitResponseSchema,
-  shards: Type.Integer(),
+  shards: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type GatewayBotResponse = Static<typeof GatewayBotResponseSchema>
@@ -5550,11 +5627,13 @@ export const GroupDMInviteResponseSchema = Type.Object({
   type: InviteTypesSchema,
   code: Type.String(),
   inviter: Type.Optional(UserResponseSchema),
-  max_age: Type.Optional(Type.Integer()),
+  max_age: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   created_at: Type.Optional(Type.String({ format: 'date-time' })),
   expires_at: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   channel: InviteChannelResponseSchema,
-  approximate_member_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  approximate_member_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
 })
 
 export type GroupDMInviteResponse = Static<typeof GroupDMInviteResponseSchema>
@@ -5648,7 +5727,11 @@ export const StageScheduledEventResponseSchema = Type.Object({
     description: 'Recurrence rule for the scheduled event, or null if not recurring',
   }),
   user_count: Type.Optional(
-    Type.Integer({ description: 'Number of users subscribed to the scheduled event' }),
+    Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'Number of users subscribed to the scheduled event',
+    }),
   ),
   privacy_level: GuildScheduledEventPrivacyLevelsSchema,
   user_rsvp: Type.Optional(Type.Union([Type.Null(), ScheduledEventUserResponseSchema])),
@@ -5698,7 +5781,11 @@ export const VoiceScheduledEventResponseSchema = Type.Object({
     description: 'Recurrence rule for the scheduled event, or null if not recurring',
   }),
   user_count: Type.Optional(
-    Type.Integer({ description: 'Number of users subscribed to the scheduled event' }),
+    Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'Number of users subscribed to the scheduled event',
+    }),
   ),
   privacy_level: GuildScheduledEventPrivacyLevelsSchema,
   user_rsvp: Type.Optional(Type.Union([Type.Null(), ScheduledEventUserResponseSchema])),
@@ -5767,7 +5854,7 @@ export const MLSpamRuleResponseSchema = Type.Object({
 export type MLSpamRuleResponse = Static<typeof MLSpamRuleResponseSchema>
 
 export const MentionSpamTriggerMetadataResponseSchema = Type.Object({
-  mention_total_limit: Type.Integer(),
+  mention_total_limit: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   mention_raid_protection_enabled: Type.Boolean(),
 })
 
@@ -6065,7 +6152,7 @@ export const InviteGuildResponseSchema = Type.Object({
   vanity_url_code: Type.Union([Type.String(), Type.Null()]),
   nsfw_level: Type.Union([Type.Null(), GuildNSFWContentLevelSchema]),
   nsfw: Type.Union([Type.Boolean(), Type.Null()]),
-  premium_subscription_count: Type.Integer(),
+  premium_subscription_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type InviteGuildResponse = Static<typeof InviteGuildResponseSchema>
@@ -6078,7 +6165,7 @@ export const InviteApplicationResponseSchema = Type.Object({
   type: Type.Union([Type.Null(), ApplicationTypesSchema]),
   cover_image: Type.Optional(Type.String()),
   primary_sku_id: Type.Optional(SnowflakeTypeSchema),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   flags_new: Type.String(),
   bot: Type.Optional(UserResponseSchema),
   slug: Type.Optional(Type.String()),
@@ -6096,7 +6183,9 @@ export const InviteApplicationResponseSchema = Type.Object({
     Type.Record(Type.String(), ApplicationIntegrationTypeConfigurationResponseSchema),
   ),
   verify_key: Type.String(),
-  max_participants: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  max_participants: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   tags: Type.Optional(Type.Array(Type.String(), { uniqueItems: true })),
 })
 
@@ -6142,7 +6231,11 @@ export const ScheduledEventResponseSchema = Type.Object({
     description: 'Recurrence rule for the scheduled event, or null if not recurring',
   }),
   user_count: Type.Optional(
-    Type.Integer({ description: 'Number of users subscribed to the scheduled event' }),
+    Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'Number of users subscribed to the scheduled event',
+    }),
   ),
   privacy_level: GuildScheduledEventPrivacyLevelsSchema,
   user_rsvp: Type.Optional(Type.Union([Type.Null(), ScheduledEventUserResponseSchema])),
@@ -6154,8 +6247,8 @@ export type ScheduledEventResponse = Static<typeof ScheduledEventResponseSchema>
 export const InviteGuildRoleResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   name: Type.String(),
-  position: Type.Integer(),
-  color: Type.Integer(),
+  position: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  color: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   colors: GuildRoleColorsResponseSchema,
   icon: Type.Union([Type.String(), Type.Null()]),
   unicode_emoji: Type.Union([Type.String(), Type.Null()]),
@@ -6168,11 +6261,11 @@ export const GuildInviteResponseSchema = Type.Object({
   type: InviteTypesSchema,
   code: Type.String(),
   inviter: Type.Optional(UserResponseSchema),
-  max_age: Type.Optional(Type.Integer()),
+  max_age: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   created_at: Type.Optional(Type.String({ format: 'date-time' })),
   expires_at: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
   is_contact: Type.Optional(Type.Boolean()),
-  flags: Type.Optional(Type.Integer()),
+  flags: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   guild: InviteGuildResponseSchema,
   guild_id: SnowflakeTypeSchema,
   channel: InviteChannelResponseSchema,
@@ -6182,11 +6275,15 @@ export const GuildInviteResponseSchema = Type.Object({
   guild_scheduled_event: Type.Optional(ScheduledEventResponseSchema),
   target_channel_id: Type.Optional(SnowflakeTypeSchema),
   target_message_id: Type.Optional(SnowflakeTypeSchema),
-  uses: Type.Optional(Type.Integer()),
-  max_uses: Type.Optional(Type.Integer()),
+  uses: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  max_uses: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   temporary: Type.Optional(Type.Boolean()),
-  approximate_member_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
-  approximate_presence_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  approximate_member_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
+  approximate_presence_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   is_nickname_changeable: Type.Optional(Type.Boolean()),
   roles: Type.Optional(Type.Union([Type.Array(InviteGuildRoleResponseSchema), Type.Null()])),
 })
@@ -6227,7 +6324,13 @@ export const MultipleChoiceFormFieldResponseSchema = Type.Object({
   ),
   required: Type.Optional(Type.Boolean({ description: 'Whether applicant must fill in field' })),
   choices: Type.Array(Type.String(), { description: 'Choices applicant can select from' }),
-  response: Type.Optional(Type.Integer({ description: 'Index of choice selected by applicant' })),
+  response: Type.Optional(
+    Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
+      description: 'Index of choice selected by applicant',
+    }),
+  ),
 })
 
 export type MultipleChoiceFormFieldResponse = Static<typeof MultipleChoiceFormFieldResponseSchema>
@@ -6305,7 +6408,7 @@ export const GuildJoinRequestResponseSchema = Type.Object({
 export type GuildJoinRequestResponse = Static<typeof GuildJoinRequestResponseSchema>
 
 export const GuildJoinRequestsListResponseSchema = Type.Object({
-  total: Type.Optional(Type.Integer()),
+  total: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   guild_join_requests: Type.Optional(Type.Array(GuildJoinRequestResponseSchema)),
 })
 
@@ -6428,8 +6531,8 @@ export const GuildPreviewResponseSchema = Type.Object({
   splash: Type.Union([Type.String(), Type.Null()]),
   discovery_splash: Type.Union([Type.String(), Type.Null()]),
   features: Type.Array(GuildFeaturesSchema, { uniqueItems: true }),
-  approximate_member_count: Type.Integer(),
-  approximate_presence_count: Type.Integer(),
+  approximate_member_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  approximate_presence_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   emojis: Type.Array(EmojiResponseSchema),
   stickers: Type.Array(GuildStickerResponseSchema),
 })
@@ -6437,7 +6540,7 @@ export const GuildPreviewResponseSchema = Type.Object({
 export type GuildPreviewResponse = Static<typeof GuildPreviewResponseSchema>
 
 export const GuildPruneResponseSchema = Type.Object({
-  pruned: Type.Union([Type.Integer(), Type.Null()]),
+  pruned: Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
 })
 
 export type GuildPruneResponse = Static<typeof GuildPruneResponseSchema>
@@ -6467,7 +6570,7 @@ export const GuildResponseSchema = Type.Object({
   afk_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   afk_timeout: AfkTimeoutsSchema,
   system_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
-  system_channel_flags: Type.Integer(),
+  system_channel_flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   widget_enabled: Type.Boolean(),
   widget_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   verification_level: VerificationLevelsSchema,
@@ -6475,13 +6578,16 @@ export const GuildResponseSchema = Type.Object({
   default_message_notifications: UserNotificationSettingsSchema,
   mfa_level: GuildMFALevelSchema,
   explicit_content_filter: GuildExplicitContentFilterTypesSchema,
-  max_presences: Type.Union([Type.Integer(), Type.Null()]),
-  max_members: Type.Integer(),
-  max_stage_video_channel_users: Type.Integer(),
-  max_video_channel_users: Type.Integer(),
+  max_presences: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
+  max_members: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_stage_video_channel_users: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_video_channel_users: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   vanity_url_code: Type.Union([Type.String(), Type.Null()]),
   premium_tier: PremiumGuildTiersSchema,
-  premium_subscription_count: Type.Integer(),
+  premium_subscription_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   preferred_locale: AvailableLocalesEnumSchema,
   rules_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   safety_alerts_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
@@ -6556,7 +6662,7 @@ export const SearchMessageResponseSchema = Type.Object({
   embeds: Type.Array(MessageEmbedResponseSchema),
   timestamp: Type.String({ format: 'date-time' }),
   edited_timestamp: Type.Union([Type.String({ format: 'date-time' }), Type.Null()]),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   components: Type.Array(
     Type.Union([
       ActionRowComponentResponseSchema,
@@ -6595,7 +6701,7 @@ export const SearchMessageResponseSchema = Type.Object({
   mention_channels: Type.Optional(Type.Array(MessageMentionChannelResponseSchema)),
   role_subscription_data: Type.Optional(MessageRoleSubscriptionDataResponseSchema),
   purchase_notification: Type.Optional(PurchaseNotificationResponseSchema),
-  position: Type.Optional(Type.Integer()),
+  position: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
   resolved: Type.Optional(ResolvedObjectsResponseSchema),
   poll: Type.Optional(PollResponseSchema),
   shared_client_theme: Type.Optional(CustomClientThemeResponseSchema),
@@ -6612,9 +6718,13 @@ export const SearchMessageResponseSchema = Type.Object({
   reactions: Type.Optional(Type.Array(MessageReactionResponseSchema)),
   referenced_message: Type.Optional(Type.Union([Type.Null(), BasicMessageResponseSchema])),
   hit: Type.Boolean(),
-  restriction_count: Type.Optional(Type.Integer()),
-  author_restriction_count: Type.Optional(Type.Integer()),
-  source_author_restriction_count: Type.Optional(Type.Integer()),
+  restriction_count: Type.Optional(Type.Integer({ minimum: -2147483648, maximum: 2147483647 })),
+  author_restriction_count: Type.Optional(
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  ),
+  source_author_restriction_count: Type.Optional(
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  ),
   forward_source_author_id: Type.Optional(SnowflakeTypeSchema),
 })
 
@@ -6623,10 +6733,12 @@ export type SearchMessageResponse = Static<typeof SearchMessageResponseSchema>
 export const GuildSearchResponseSchema = Type.Object({
   messages: Type.Array(Type.Array(SearchMessageResponseSchema)),
   doing_deep_historical_index: Type.Boolean(),
-  total_results: Type.Integer(),
+  total_results: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   threads: Type.Optional(Type.Union([Type.Array(ThreadResponseSchema), Type.Null()])),
   members: Type.Optional(Type.Union([Type.Array(ThreadMemberResponseSchema), Type.Null()])),
-  documents_indexed: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  documents_indexed: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
 })
 
 export type GuildSearchResponse = Static<typeof GuildSearchResponseSchema>
@@ -6644,7 +6756,7 @@ export type GuildSubscriptionIntegrationResponse = Static<
 >
 
 export const GuildTemplateChannelTagsSchema = Type.Object({
-  id: Type.Union([Type.Integer(), Type.Null()]),
+  id: Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
   name: Type.String(),
   emoji_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   emoji_name: Type.Union([Type.String(), Type.Null()]),
@@ -6654,43 +6766,55 @@ export const GuildTemplateChannelTagsSchema = Type.Object({
 export type GuildTemplateChannelTags = Static<typeof GuildTemplateChannelTagsSchema>
 
 export const GuildTemplateChannelResponseSchema = Type.Object({
-  id: Type.Union([Type.Integer(), Type.Null()]),
+  id: Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
   type: ChannelTypesSchema,
   name: Type.Union([Type.String(), Type.Null()]),
-  position: Type.Union([Type.Integer(), Type.Null()]),
+  position: Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
   topic: Type.Union([Type.String(), Type.Null()]),
-  bitrate: Type.Integer(),
-  user_limit: Type.Integer(),
+  bitrate: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  user_limit: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   nsfw: Type.Boolean(),
-  rate_limit_per_user: Type.Integer(),
+  rate_limit_per_user: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   parent_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   default_auto_archive_duration: Type.Union([Type.Null(), ThreadAutoArchiveDurationSchema]),
   permission_overwrites: Type.Array(ChannelPermissionOverwriteResponseSchema),
   available_tags: Type.Union([Type.Array(GuildTemplateChannelTagsSchema), Type.Null()]),
   template: Type.String(),
   default_reaction_emoji: Type.Union([Type.Null(), DefaultReactionEmojiResponseSchema]),
-  default_thread_rate_limit_per_user: Type.Union([Type.Integer(), Type.Null()]),
+  default_thread_rate_limit_per_user: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
   default_sort_order: Type.Union([Type.Null(), ThreadSortOrderSchema]),
   default_forum_layout: Type.Union([Type.Null(), ForumLayoutSchema]),
   default_tag_setting: Type.Union([Type.Null(), ThreadSearchTagSettingSchema]),
-  theme_color: Type.Union([Type.Integer(), Type.Null()]),
+  theme_color: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
 })
 
 export type GuildTemplateChannelResponse = Static<typeof GuildTemplateChannelResponseSchema>
 
 export const GuildTemplateRoleColorsResponseSchema = Type.Object({
-  primary_color: Type.Integer(),
-  secondary_color: Type.Union([Type.Integer(), Type.Null()]),
-  tertiary_color: Type.Union([Type.Integer(), Type.Null()]),
+  primary_color: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  secondary_color: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
+  tertiary_color: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
 })
 
 export type GuildTemplateRoleColorsResponse = Static<typeof GuildTemplateRoleColorsResponseSchema>
 
 export const GuildTemplateRoleResponseSchema = Type.Object({
-  id: Type.Integer(),
+  id: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   name: Type.String(),
   permissions: Type.String(),
-  color: Type.Integer(),
+  color: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   colors: Type.Union([Type.Null(), GuildTemplateRoleColorsResponseSchema]),
   hoist: Type.Boolean(),
   mentionable: Type.Boolean(),
@@ -6711,7 +6835,7 @@ export const GuildTemplateSnapshotResponseSchema = Type.Object({
   afk_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   afk_timeout: AfkTimeoutsSchema,
   system_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
-  system_channel_flags: Type.Integer(),
+  system_channel_flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   roles: Type.Array(GuildTemplateRoleResponseSchema),
   channels: Type.Array(GuildTemplateChannelResponseSchema),
 })
@@ -6722,7 +6846,7 @@ export const GuildTemplateResponseSchema = Type.Object({
   code: Type.String(),
   name: Type.String(),
   description: Type.Union([Type.String(), Type.Null()]),
-  usage_count: Type.Integer(),
+  usage_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   creator_id: SnowflakeTypeSchema,
   creator: Type.Union([Type.Null(), UserResponseSchema]),
   created_at: Type.String({ format: 'date-time' }),
@@ -6777,7 +6901,7 @@ export const GuildWithCountsResponseSchema = Type.Object({
   afk_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   afk_timeout: AfkTimeoutsSchema,
   system_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
-  system_channel_flags: Type.Integer(),
+  system_channel_flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   widget_enabled: Type.Boolean(),
   widget_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   verification_level: VerificationLevelsSchema,
@@ -6785,13 +6909,16 @@ export const GuildWithCountsResponseSchema = Type.Object({
   default_message_notifications: UserNotificationSettingsSchema,
   mfa_level: GuildMFALevelSchema,
   explicit_content_filter: GuildExplicitContentFilterTypesSchema,
-  max_presences: Type.Union([Type.Integer(), Type.Null()]),
-  max_members: Type.Integer(),
-  max_stage_video_channel_users: Type.Integer(),
-  max_video_channel_users: Type.Integer(),
+  max_presences: Type.Union([
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    Type.Null(),
+  ]),
+  max_members: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_stage_video_channel_users: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  max_video_channel_users: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   vanity_url_code: Type.Union([Type.String(), Type.Null()]),
   premium_tier: PremiumGuildTiersSchema,
-  premium_subscription_count: Type.Integer(),
+  premium_subscription_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   preferred_locale: AvailableLocalesEnumSchema,
   rules_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
   safety_alerts_channel_id: Type.Union([Type.Null(), SnowflakeTypeSchema]),
@@ -6805,8 +6932,12 @@ export const GuildWithCountsResponseSchema = Type.Object({
   emojis: Type.Array(EmojiResponseSchema),
   stickers: Type.Array(GuildStickerResponseSchema),
   incidents_data: Type.Union([Type.Null(), GuildIncidentsDataResponseSchema]),
-  approximate_member_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
-  approximate_presence_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  approximate_member_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
+  approximate_presence_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
 })
 
 export type GuildWithCountsResponse = Static<typeof GuildWithCountsResponseSchema>
@@ -7067,7 +7198,7 @@ export type KeywordUpsertRequestPartial = Static<typeof KeywordUpsertRequestPart
 
 export const MentionableSelectComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -7099,7 +7230,7 @@ export type RadioGroupOptionForRequest = Static<typeof RadioGroupOptionForReques
 
 export const RadioGroupComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   required: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
   options: Type.Array(RadioGroupOptionForRequestSchema, { minItems: 2, maxItems: 10 }),
@@ -7111,7 +7242,7 @@ export type RadioGroupComponentForModalRequest = Static<
 
 export const RoleSelectComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -7129,7 +7260,7 @@ export type RoleSelectComponentForModalRequest = Static<
 
 export const StringSelectComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -7145,7 +7276,7 @@ export type StringSelectComponentForModalRequest = Static<
 
 export const UserSelectComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   custom_id: Type.String({ minLength: 1, maxLength: 100 }),
   placeholder: Type.Optional(Type.Union([Type.String({ maxLength: 150 }), Type.Null()])),
   min_values: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 25 }), Type.Null()])),
@@ -7163,7 +7294,7 @@ export type UserSelectComponentForModalRequest = Static<
 
 export const LabelComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   label: Type.String({ minLength: 1, maxLength: 45 }),
   description: Type.Optional(
     Type.Union([Type.String({ minLength: 1, maxLength: 100 }), Type.Null()]),
@@ -7242,7 +7373,7 @@ export type LobbyMemberRequest = Static<typeof LobbyMemberRequestSchema>
 export const LobbyMemberResponseSchema = Type.Object({
   id: SnowflakeTypeSchema,
   metadata: Type.Union([Type.Record(Type.String(), Type.String()), Type.Null()]),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   additional_name: Type.Optional(Type.String()),
 })
 
@@ -7258,7 +7389,7 @@ export const LobbyMessageResponseSchema = Type.Object({
   lobby_member: Type.Optional(MessageLobbyMemberResponseSchema),
   metadata: Type.Optional(Type.Record(Type.String(), Type.String())),
   moderation_metadata: Type.Optional(Type.Record(Type.String(), Type.String())),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   application_id: Type.Optional(SnowflakeTypeSchema),
 })
 
@@ -7499,7 +7630,7 @@ export type MessageEditRequestPartial = Static<typeof MessageEditRequestPartialS
 
 export const TextDisplayComponentForModalRequestSchema = Type.Object({
   type: MessageComponentTypesSchema,
-  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  id: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()])),
   content: Type.String({ minLength: 1, maxLength: 4000 }),
 })
 
@@ -7539,8 +7670,12 @@ export const MyGuildResponseSchema = Type.Object({
   owner: Type.Boolean(),
   permissions: Type.String(),
   features: Type.Array(GuildFeaturesSchema, { uniqueItems: true }),
-  approximate_member_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
-  approximate_presence_count: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  approximate_member_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
+  approximate_presence_count: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
 })
 
 export type MyGuildResponse = Static<typeof MyGuildResponseSchema>
@@ -7693,7 +7828,7 @@ export const PrivateApplicationResponseSchema = Type.Object({
   type: Type.Union([Type.Null(), ApplicationTypesSchema]),
   cover_image: Type.Optional(Type.String()),
   primary_sku_id: Type.Optional(SnowflakeTypeSchema),
-  flags: Type.Integer(),
+  flags: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   flags_new: Type.String(),
   bot: Type.Optional(UserResponseSchema),
   slug: Type.Optional(Type.String()),
@@ -7711,15 +7846,17 @@ export const PrivateApplicationResponseSchema = Type.Object({
     Type.Record(Type.String(), ApplicationIntegrationTypeConfigurationResponseSchema),
   ),
   verify_key: Type.String(),
-  max_participants: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  max_participants: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
   tags: Type.Optional(Type.Array(Type.String(), { uniqueItems: true })),
   redirect_uris: Type.Array(Type.String({ format: 'uri' })),
   interactions_endpoint_url: Type.Union([Type.String({ format: 'uri' }), Type.Null()]),
   role_connections_verification_url: Type.Union([Type.String({ format: 'uri' }), Type.Null()]),
   owner: UserResponseSchema,
-  approximate_guild_count: Type.Integer(),
-  approximate_user_install_count: Type.Integer(),
-  approximate_user_authorization_count: Type.Integer(),
+  approximate_guild_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  approximate_user_install_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  approximate_user_authorization_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   event_webhooks_url: Type.Optional(Type.Union([Type.String({ format: 'uri' }), Type.Null()])),
   event_webhooks_status: Type.Optional(ApplicationEventWebhooksStatusSchema),
   event_webhooks_types: Type.Optional(Type.Array(ActionTypesSchema, { uniqueItems: true })),
@@ -7747,6 +7884,8 @@ export const PrivateGuildMemberResponseSchema = Type.Object({
     Type.Null(),
   ]),
   flags: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
     description: 'guild member flags represented as a bit set, defaults to 0',
   }),
   joined_at: Type.String({ format: 'date-time', description: 'when the user joined the guild' }),
@@ -7779,12 +7918,14 @@ export type PrivateGuildMemberResponse = Static<typeof PrivateGuildMemberRespons
 export const ProvisionalTokenResponseSchema = Type.Object({
   token_type: Type.String(),
   access_token: Type.String(),
-  expires_in: Type.Integer(),
+  expires_in: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   scope: Type.String(),
   id_token: Type.String(),
   refresh_token: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   scopes: Type.Optional(Type.Union([Type.Array(Type.String()), Type.Null()])),
-  expires_at_s: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  expires_at_s: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
 })
 
 export type ProvisionalTokenResponse = Static<typeof ProvisionalTokenResponseSchema>
@@ -7866,20 +8007,24 @@ export type SKUIneligibilityReason = Static<typeof SKUIneligibilityReasonSchema>
 
 export const ScheduledEventUserCountResponseSchema = Type.Object({
   guild_scheduled_event_count: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
     description: 'The number of users subscribed to the scheduled event',
   }),
-  guild_scheduled_event_exception_counts: Type.Record(Type.String(), Type.Integer(), {
-    description: 'Map of exception IDs to user counts for each exception',
-  }),
+  guild_scheduled_event_exception_counts: Type.Record(
+    Type.String(),
+    Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+    { description: 'Map of exception IDs to user counts for each exception' },
+  ),
 })
 
 export type ScheduledEventUserCountResponse = Static<typeof ScheduledEventUserCountResponseSchema>
 
 export const SearchIndexNotReadyResponseSchema = Type.Object({
   message: Type.String(),
-  code: Type.Integer(),
-  documents_indexed: Type.Integer(),
-  retry_after: Type.Integer(),
+  code: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  documents_indexed: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
+  retry_after: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type SearchIndexNotReadyResponse = Static<typeof SearchIndexNotReadyResponseSchema>
@@ -8183,7 +8328,7 @@ export const ThreadSearchResponseSchema = Type.Object({
   members: Type.Array(ThreadMemberResponseSchema),
   has_more: Type.Boolean(),
   first_messages: Type.Optional(Type.Array(MessageResponseSchema)),
-  total_results: Type.Integer(),
+  total_results: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type ThreadSearchResponse = Static<typeof ThreadSearchResponseSchema>
@@ -8257,10 +8402,16 @@ export type UpdateThreadTagRequest = Static<typeof UpdateThreadTagRequestSchema>
 export const UpdateGuildChannelRequestPartialSchema = Type.Object({
   type: Type.Optional(Type.Union([Type.Null(), ChannelTypesSchema])),
   name: Type.Optional(Type.String({ minLength: 1, maxLength: 100 })),
-  position: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  position: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()]),
+  ),
   topic: Type.Optional(Type.Union([Type.String({ minLength: 0, maxLength: 4096 }), Type.Null()])),
-  bitrate: Type.Optional(Type.Union([Type.Integer({ minimum: 8000 }), Type.Null()])),
-  user_limit: Type.Optional(Type.Union([Type.Integer({ minimum: 0 }), Type.Null()])),
+  bitrate: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 8000, maximum: 2147483647 }), Type.Null()]),
+  ),
+  user_limit: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 0, maximum: 2147483647 }), Type.Null()]),
+  ),
   nsfw: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
   rate_limit_per_user: Type.Optional(
     Type.Union([Type.Integer({ minimum: 0, maximum: 21600 }), Type.Null()]),
@@ -8335,7 +8486,9 @@ export type UpdateMessageInteractionCallbackRequest = Static<
 
 export const UpdateRolePositionsRequestSchema = Type.Object({
   id: Type.Optional(Type.Union([Type.Null(), SnowflakeTypeSchema])),
-  position: Type.Optional(Type.Union([Type.Integer(), Type.Null()])),
+  position: Type.Optional(
+    Type.Union([Type.Integer({ minimum: -2147483648, maximum: 2147483647 }), Type.Null()]),
+  ),
 })
 
 export type UpdateRolePositionsRequest = Static<typeof UpdateRolePositionsRequestSchema>
@@ -8378,7 +8531,9 @@ export const UpdateThreadRequestPartialSchema = Type.Object({
   applied_tags: Type.Optional(
     Type.Union([Type.Array(SnowflakeTypeSchema, { maxItems: 5 }), Type.Null()]),
   ),
-  bitrate: Type.Optional(Type.Union([Type.Integer({ minimum: 8000 }), Type.Null()])),
+  bitrate: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 8000, maximum: 2147483647 }), Type.Null()]),
+  ),
   user_limit: Type.Optional(Type.Union([Type.Integer({ minimum: 0, maximum: 99 }), Type.Null()])),
   rtc_region: Type.Optional(Type.Union([Type.String(), Type.Null()])),
   video_quality_mode: Type.Optional(Type.Union([Type.Null(), VideoQualityModesSchema])),
@@ -8408,7 +8563,11 @@ export const UserPIIResponseSchema = Type.Object({
   username: Type.String({ description: "the user's username, not unique across the platform" }),
   avatar: Type.Union([Type.String({ description: "the user's avatar hash" }), Type.Null()]),
   discriminator: Type.String({ description: "the user's Discord-tag" }),
-  public_flags: Type.Integer({ description: "the public flags on a user's account" }),
+  public_flags: Type.Integer({
+    minimum: -2147483648,
+    maximum: 2147483647,
+    description: "the public flags on a user's account",
+  }),
   flags: Int53TypeSchema,
   bot: Type.Optional(
     Type.Boolean({ description: 'whether the user belongs to an OAuth2 application' }),
@@ -8425,6 +8584,8 @@ export const UserPIIResponseSchema = Type.Object({
   accent_color: Type.Optional(
     Type.Union([
       Type.Integer({
+        minimum: -2147483648,
+        maximum: 2147483647,
         description:
           "the user's banner color encoded as an integer representation of hexadecimal color code",
       }),
@@ -8540,14 +8701,14 @@ export type UserProfileUpsertRequestPartial = Static<typeof UserProfileUpsertReq
 
 export const VanityURLErrorResponseSchema = Type.Object({
   message: Type.String(),
-  code: Type.Integer(),
+  code: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type VanityURLErrorResponse = Static<typeof VanityURLErrorResponseSchema>
 
 export const VanityURLResponseSchema = Type.Object({
   code: Type.Union([Type.String(), Type.Null()]),
-  uses: Type.Integer(),
+  uses: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
   error: Type.Optional(Type.Union([Type.Null(), VanityURLErrorResponseSchema])),
 })
 
@@ -8643,7 +8804,7 @@ export type WidgetActivity = Static<typeof WidgetActivitySchema>
 export const WidgetChannelSchema = Type.Object({
   id: SnowflakeTypeSchema,
   name: Type.String(),
-  position: Type.Integer(),
+  position: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type WidgetChannel = Static<typeof WidgetChannelSchema>
@@ -8700,7 +8861,7 @@ export const WidgetResponseSchema = Type.Object({
   instant_invite: Type.Union([Type.String(), Type.Null()]),
   channels: Type.Array(WidgetChannelSchema),
   members: Type.Array(WidgetMemberSchema),
-  presence_count: Type.Integer(),
+  presence_count: Type.Integer({ minimum: -2147483648, maximum: 2147483647 }),
 })
 
 export type WidgetResponse = Static<typeof WidgetResponseSchema>

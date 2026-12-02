@@ -51,14 +51,19 @@ export const webhookEndpointsHandler = new Hono()
             v.minValue(1),
             v.maxValue(100),
           ),
-          after: v.union([
-            v.pipe(v.string(), v.metadata({ examples: ['whe_123'] })),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) => (input === 'null' ? null : input)),
-              v.null(),
-            ),
-          ]),
+          after: v.pipe(
+            v.unknown(),
+            v.metadata({ anyOf: [{ type: 'string', examples: ['whe_123'] }, { type: 'null' }] }),
+            v.union([
+              v.pipe(v.string(), v.metadata({ examples: ['whe_123'] })),
+              v.pipe(
+                v.unknown(),
+                v.metadata({ type: 'null' }),
+                v.transform((input) => (input === 'null' ? null : input)),
+                v.null(),
+              ),
+            ]),
+          ),
         }),
       ),
     ),

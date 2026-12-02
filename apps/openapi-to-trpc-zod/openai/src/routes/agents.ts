@@ -134,7 +134,19 @@ export const agentsRouter = t.router({
           description: 'Replaces the complete target, retaining its type and any creator session.',
         }).exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .meta({ description: 'Replaces all metadata; omit to leave unchanged.' })
           .exactOptional(),
         expression: z
@@ -539,7 +551,19 @@ export const agentsRouter = t.router({
           .meta({ description: 'Context compaction settings.' })
           .exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .nullable()
           .meta({
             description:
@@ -651,7 +675,19 @@ export const agentsRouter = t.router({
           })
           .exactOptional(),
         env: z
-          .record(z.string(), z.string().min(0).max(1048576))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 1024)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 256),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(1048576).safeParse(value).success,
+            ),
+          )
           .nullable()
           .meta({ description: 'Replacement confidential environment values.' })
           .exactOptional(),
@@ -709,7 +745,21 @@ export const agentsRouter = t.router({
         order: ListOrderParamSchema.default('desc').exactOptional(),
         after: z.string().min(0).max(1048576).exactOptional(),
         agent_id: z.string().min(0).max(1048576).exactOptional(),
-        metadata: z.record(z.string(), z.string().min(0).max(512)).exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
+          .exactOptional(),
       }),
     )
     .output(SessionListResourceSchema.meta({ description: 'A paginated list of sessions.' }))
@@ -771,7 +821,19 @@ export const agentsRouter = t.router({
           description: 'Agent settings to update on this session. Omitted fields stay unchanged.',
         }).exactOptional(),
         metadata: z
-          .record(z.string(), z.string().min(0).max(512))
+          .looseObject({})
+          .refine((val) => Object.keys(val).length >= 0)
+          .refine((val) => Object.keys(val).length <= 16)
+          .refine(
+            (val) =>
+              Object.keys(val).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(val).every((key) => Array.from(key).length <= 64),
+          )
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(0).max(512).safeParse(value).success,
+            ),
+          )
           .nullable()
           .meta({
             description:

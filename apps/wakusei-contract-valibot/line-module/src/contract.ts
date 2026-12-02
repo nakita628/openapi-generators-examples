@@ -75,7 +75,12 @@ export const contract = {
               v.pipe(
                 v.string(),
                 v.regex(/^-?(?:0|[1-9]\d*)$/),
-                v.metadata({ type: 'integer', minimum: -2147483648, maximum: 100 }),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int32',
+                  minimum: -2147483648,
+                  maximum: 100,
+                }),
                 v.transform((input) => Number(input)),
                 v.number(),
                 v.safeInteger(),

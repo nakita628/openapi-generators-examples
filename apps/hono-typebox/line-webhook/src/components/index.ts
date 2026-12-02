@@ -180,10 +180,14 @@ export const MentioneeSchema = Type.Object(
   {
     type: Type.String({ description: 'Mentioned target.' }),
     index: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'Index position of the user mention for a character in text, with the first character being at position 0.',
     }),
     length: Type.Integer({
+      minimum: -2147483648,
+      maximum: 2147483647,
       description:
         'The length of the text of the mentioned user. For a mention @example, 8 is the length.',
     }),

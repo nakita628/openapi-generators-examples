@@ -64,7 +64,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -79,7 +79,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -89,13 +89,20 @@ export const apiHandler = new Hono()
             v.metadata({ examples: [0] }),
           ),
         ),
-        with_no_payroll_calculation: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_no_payroll_calculation: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),
@@ -141,7 +148,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -156,7 +163,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -166,13 +173,20 @@ export const apiHandler = new Hono()
             v.metadata({ examples: [0] }),
           ),
         ),
-        with_no_payroll_calculation: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_no_payroll_calculation: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
       }),
     ),
@@ -374,7 +388,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -392,7 +406,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -405,7 +419,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -418,7 +432,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -440,7 +454,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -685,7 +699,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -703,7 +717,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -716,7 +730,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -729,7 +743,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -751,7 +765,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1151,7 +1165,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1169,7 +1183,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1182,7 +1196,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1195,7 +1209,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1312,7 +1326,7 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.string(),
           v.regex(/^-?(?:0|[1-9]\d*)$/),
-          v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+          v.metadata({ type: 'integer', format: 'int32', minimum: 1, maximum: 2147483647 }),
           v.transform((input) => Number(input)),
           v.number(),
           v.safeInteger(),
@@ -1334,7 +1348,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1347,7 +1361,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1360,7 +1374,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1387,8 +1401,12 @@ export const apiHandler = new Hono()
         work_records: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
       }),
@@ -1404,7 +1422,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1417,7 +1435,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1430,7 +1448,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1636,7 +1654,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 2147483647, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1710,7 +1728,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1723,7 +1741,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1770,7 +1788,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100 }),
+            v.metadata({ type: 'integer', minimum: 2000, maximum: 2100, examples: [2021] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -1783,7 +1801,7 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 1, maximum: 12 }),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 12, examples: [1] }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -2102,7 +2120,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2117,7 +2135,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2207,13 +2225,20 @@ export const apiHandler = new Hono()
           ),
           v.regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/),
         ),
-        with_no_payroll_calculation: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_no_payroll_calculation: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         employee_ids: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
         limit: v.optional(
@@ -2221,7 +2246,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2236,7 +2261,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2294,7 +2319,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2309,7 +2334,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2418,8 +2443,12 @@ export const apiHandler = new Hono()
         is_active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -2525,8 +2554,12 @@ export const apiHandler = new Hono()
         is_active: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -2781,8 +2814,12 @@ export const apiHandler = new Hono()
         passed_auto_check: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -2790,7 +2827,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -2805,7 +2842,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3028,8 +3065,12 @@ export const apiHandler = new Hono()
         passed_auto_check: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -3037,7 +3078,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3052,7 +3093,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3357,8 +3398,12 @@ export const apiHandler = new Hono()
         passed_auto_check: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -3366,7 +3411,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3381,7 +3426,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3610,8 +3655,12 @@ export const apiHandler = new Hono()
         passed_auto_check: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -3619,7 +3668,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3634,7 +3683,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3857,8 +3906,12 @@ export const apiHandler = new Hono()
         passed_auto_check: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         limit: v.optional(
@@ -3866,7 +3919,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+              v.metadata({ type: 'integer', minimum: 1, maximum: 100, examples: [50] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -3881,7 +3934,7 @@ export const apiHandler = new Hono()
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
-              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+              v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647, examples: [0] }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),

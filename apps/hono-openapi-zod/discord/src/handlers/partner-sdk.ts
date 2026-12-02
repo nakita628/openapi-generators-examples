@@ -42,13 +42,21 @@ export const partnerSdkHandler = new Hono()
     validator(
       'json',
       z
-        .record(z.string(), z.string().max(2000))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 5)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().max(2000).safeParse(value).success),
+        )
         .meta({ description: 'The moderation metadata attached to the message' }),
     ),
     validator(
       'form',
       z
-        .record(z.string(), z.string().max(2000))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 5)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().max(2000).safeParse(value).success),
+        )
         .meta({ description: 'The moderation metadata attached to the message' }),
     ),
     (c) => { throw new Error('Not implemented') },

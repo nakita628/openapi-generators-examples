@@ -1579,21 +1579,31 @@ export const ApplicationCommandAttachmentOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'file_types?': type(
@@ -1644,11 +1654,16 @@ export const ApplicationCommandOptionIntegerChoiceSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   value: Int53TypeSchema,
 }).configure({ ref: 'ApplicationCommandOptionIntegerChoice' })
@@ -1672,11 +1687,16 @@ export const ApplicationCommandOptionNumberChoiceSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   value: 'number',
 }).configure({ ref: 'ApplicationCommandOptionNumberChoice' })
@@ -1700,11 +1720,16 @@ export const ApplicationCommandOptionStringChoiceSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   value: type('string').narrow(
     (data, ctx) => [...data].length <= 6000 || ctx.mustBe('at most 6000 characters'),
@@ -1743,21 +1768,31 @@ export const ApplicationCommandBooleanOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
 }).configure({ ref: 'ApplicationCommandBooleanOption' })
@@ -1784,21 +1819,31 @@ export const ApplicationCommandChannelOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'channel_types?': type(
@@ -1833,21 +1878,31 @@ export const ApplicationCommandIntegerOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'autocomplete?': 'boolean | null',
@@ -1866,21 +1921,31 @@ export const ApplicationCommandMentionableOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
 }).configure({ ref: 'ApplicationCommandMentionableOption' })
@@ -1894,21 +1959,31 @@ export const ApplicationCommandNumberOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'autocomplete?': 'boolean | null',
@@ -1927,21 +2002,31 @@ export const ApplicationCommandRoleOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
 }).configure({ ref: 'ApplicationCommandRoleOption' })
@@ -1954,21 +2039,31 @@ export const ApplicationCommandStringOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'autocomplete?': 'boolean | null',
@@ -1987,21 +2082,31 @@ export const ApplicationCommandUserOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
 }).configure({ ref: 'ApplicationCommandUserOption' })
@@ -2014,21 +2119,31 @@ export const ApplicationCommandSubcommandOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'options?': type(
@@ -2065,21 +2180,31 @@ export const ApplicationCommandSubcommandGroupOptionSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'required?': 'boolean | null',
   'options?': type(
@@ -2143,11 +2268,16 @@ export const ApplicationCommandCreateRequestSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'description?': type(
     type('string').narrow(
@@ -2155,11 +2285,16 @@ export const ApplicationCommandCreateRequestSchema = type({
     ),
   ).or('null'),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'options?': type(
     type(
@@ -2330,11 +2465,16 @@ export const ApplicationCommandPatchRequestPartialSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'description?': type(
     type('string').narrow(
@@ -2342,11 +2482,16 @@ export const ApplicationCommandPatchRequestPartialSchema = type({
     ),
   ).or('null'),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'options?': type(
     type(
@@ -2567,11 +2712,16 @@ export const ApplicationCommandUpdateRequestSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 32 || ctx.mustBe('at most 32 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'description?': type(
     type('string').narrow(
@@ -2579,11 +2729,16 @@ export const ApplicationCommandUpdateRequestSchema = type({
     ),
   ).or('null'),
   'description_localizations?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 34)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   'options?': type(
     type(
@@ -2766,25 +2921,41 @@ export const ApplicationRoleConnectionsMetadataItemRequestSchema = type({
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
   'name_localizations?': type(
-    type({
-      '[string]': type(
-        type('string')
-          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-          .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-      ).or('null'),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 1521)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type(
+            type('string')
+              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+              .narrow(
+                (data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'),
+              ),
+          )
+            .or('null')
+            .allows(value),
+        ),
+      ),
   ).or('null'),
   description: type('string')
     .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
     .narrow((data, ctx) => [...data].length <= 200 || ctx.mustBe('at most 200 characters')),
   'description_localizations?': type(
-    type({
-      '[string]': type(
-        type('string')
-          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-          .narrow((data, ctx) => [...data].length <= 200 || ctx.mustBe('at most 200 characters')),
-      ).or('null'),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 1521)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type(
+            type('string')
+              .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+              .narrow(
+                (data, ctx) => [...data].length <= 200 || ctx.mustBe('at most 200 characters'),
+              ),
+          )
+            .or('null')
+            .allows(value),
+        ),
+      ),
   ).or('null'),
 }).configure({ ref: 'ApplicationRoleConnectionsMetadataItemRequest' })
 
@@ -2854,7 +3025,14 @@ export const ApplicationUpdateFormPartialSchema = type({
     ),
   ).or('null'),
   'integration_types_config?': type(
-    type({ '[string]': type('null').or(ApplicationIntegrationTypeConfigurationSchema) }),
+    type({})
+      .narrow((data) => Object.keys(data).length >= 1)
+      .narrow((data) => Object.keys(data).length <= 2)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('null').or(ApplicationIntegrationTypeConfigurationSchema).allows(value),
+        ),
+      ),
   ).or('null'),
   'event_webhooks_status?': type('null').or(ApplicationEventWebhooksStatusSchema),
   'event_webhooks_url?': type(
@@ -4960,11 +5138,17 @@ export type BulkBanUsersResponse = typeof BulkBanUsersResponseSchema.infer
 export const BulkLobbyMemberRequestSchema = type({
   id: SnowflakeTypeSchema,
   'metadata?': type(
-    type({
-      '[string]': type('string').narrow(
-        (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 25)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow(
+              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+            )
+            .allows(value),
+        ),
       ),
-    }),
   ).or('null'),
   'flags?': 'null | 1',
   'additional_name?': type(
@@ -5524,13 +5708,19 @@ export const CreatePrivateChannelRequestSchema = type({
       .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
   ).or('null'),
   'nicks?': type(
-    type({
-      '[string]': type(
-        type('string').narrow(
-          (data, ctx) => [...data].length <= 152133 || ctx.mustBe('at most 152133 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 1521)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type(
+            type('string').narrow(
+              (data, ctx) => [...data].length <= 152133 || ctx.mustBe('at most 152133 characters'),
+            ),
+          )
+            .or('null')
+            .allows(value),
         ),
-      ).or('null'),
-    }),
+      ),
   ).or('null'),
 }).configure({ ref: 'CreatePrivateChannelRequest' })
 
@@ -6081,7 +6271,9 @@ export const RecurrenceRuleSchema = type({
     .describe('Set of specific months to recur on'),
   'by_month_day?': type(
     type(
-      'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 31[]',
+      type(
+        'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 31',
+      ).array(),
     )
       .and(type('unknown[] <= 33'))
       .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
@@ -6090,7 +6282,9 @@ export const RecurrenceRuleSchema = type({
     .describe('Set of specific dates within a month to recur on'),
   'by_year_day?': type(
     type(
-      'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 365[]',
+      type(
+        'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= -1 & number.integer <= 365',
+      ).array(),
     )
       .and(type('unknown[] <= 367'))
       .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
@@ -6204,16 +6398,16 @@ export const RecurrenceRuleResponseSchema = type({
     .or('null')
     .describe('Set of specific months to recur on'),
   by_month_day: type(
-    type('number.integer >= -2147483648 & number.integer <= 2147483647[]').narrow(
-      (data: unknown[], ctx) => new Set(data).size === data.length,
-    ),
+    type('number.integer >= -2147483648 & number.integer <= 2147483647')
+      .array()
+      .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
   )
     .or('null')
     .describe('Set of specific dates within a month to recur on'),
   'by_year_day?': type(
-    type('number.integer >= -2147483648 & number.integer <= 2147483647[]').narrow(
-      (data: unknown[], ctx) => new Set(data).size === data.length,
-    ),
+    type('number.integer >= -2147483648 & number.integer <= 2147483647')
+      .array()
+      .narrow((data: unknown[], ctx) => new Set(data).size === data.length),
   )
     .or('null')
     .describe('Set of days within a year to recur on (1-364)'),
@@ -8588,11 +8782,17 @@ export type LobbyGuildInviteResponse = typeof LobbyGuildInviteResponseSchema.inf
 export const LobbyMemberRequestSchema = type({
   id: SnowflakeTypeSchema,
   'metadata?': type(
-    type({
-      '[string]': type('string').narrow(
-        (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 25)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow(
+              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+            )
+            .allows(value),
+        ),
       ),
-    }),
   ).or('null'),
   'flags?': 'null | 1',
   'additional_name?': type(
@@ -9756,11 +9956,16 @@ export const UpdateApplicationUserRoleConnectionRequestSchema = type({
     ),
   ).or('null'),
   'metadata?': type(
-    type({
-      '[string]': type('string')
-        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
-        .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters')),
-    }),
+    type({})
+      .narrow((data) => Object.keys(data).length <= 5)
+      .narrow((data) =>
+        Object.values(data).every((value) =>
+          type('string')
+            .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+            .narrow((data, ctx) => [...data].length <= 100 || ctx.mustBe('at most 100 characters'))
+            .allows(value),
+        ),
+      ),
   ).or('null'),
 }).configure({ ref: 'UpdateApplicationUserRoleConnectionRequest' })
 

@@ -76,7 +76,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -88,7 +98,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -231,7 +253,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -243,7 +275,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    "'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.'\n",
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -447,7 +491,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -459,7 +513,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -625,7 +691,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -637,7 +713,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -800,7 +888,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -812,7 +910,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -962,7 +1072,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -974,7 +1094,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -1142,7 +1274,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -1609,7 +1751,18 @@ export const meHandler = new Hono()
       'query',
       toStandardSchemaV1(
         Type.Object({
-          position_ms: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          position_ms: Codec(
+            Type.Refine(
+              Type.String({
+                description:
+                  'The position in milliseconds to seek to. Must be a\npositive number. Passing in a position that is greater than the length of\nthe track will cause the player to start playing the next song.\n',
+                examples: ['25000'],
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
           device_id: Type.Optional(
@@ -1681,7 +1834,17 @@ export const meHandler = new Hono()
       'query',
       toStandardSchemaV1(
         Type.Object({
-          volume_percent: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+          volume_percent: Codec(
+            Type.Refine(
+              Type.String({
+                description: 'The volume to set. Must be a value from 0 to 100 inclusive.\n',
+                examples: ['50'],
+                pattern: '^-?(?:0|[1-9]\\d*)$',
+              }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+          )
             .Decode((value) => Number(value))
             .Encode((value) => String(value)),
           device_id: Type.Optional(
@@ -1717,7 +1880,13 @@ export const meHandler = new Hono()
       toStandardSchemaV1(
         Type.Object({
           state: Codec(
-            Type.String({ pattern: /^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i }),
+            Type.String({
+              description:
+                "**true** : Shuffle user's playback.<br/>\n**false** : Do not shuffle user's playback.\n",
+              examples: ['true'],
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
           )
             .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
             .Encode((value) => (value ? 'true' : 'false')),
@@ -1757,7 +1926,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -1769,12 +1948,33 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           after: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'A Unix timestamp in milliseconds. Returns all items\nafter (but not including) this cursor position. If `after` is specified, `before`\nmust not be specified.\n',
+                  examples: ['1484811043508'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
           before: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'A Unix timestamp in milliseconds. Returns all items\nbefore (but not including) this cursor position. If `before` is specified,\n`after` must not be specified.\n',
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -1868,7 +2068,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -1880,7 +2090,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),
@@ -1920,7 +2142,17 @@ export const meHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -1932,7 +2164,19 @@ export const meHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first item to return. Default: 0 (the first item). Use with limit to get the next set of items.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),

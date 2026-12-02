@@ -15,11 +15,18 @@ export const partnerSdkRouter = t.router({
         user_id_1: SnowflakeTypeSchema,
         user_id_2: SnowflakeTypeSchema,
         message_id: SnowflakeTypeSchema,
-        body: type({
-          '[string]': type('string').narrow(
-            (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
-          ),
-        }).describe('The moderation metadata attached to the message'),
+        body: type({})
+          .narrow((data) => Object.keys(data).length <= 5)
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow(
+                  (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
+                )
+                .allows(value),
+            ),
+          )
+          .describe('The moderation metadata attached to the message'),
       }),
     )
     .mutation(() => {

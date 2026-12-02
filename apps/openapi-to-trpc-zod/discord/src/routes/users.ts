@@ -59,7 +59,16 @@ export const usersRouter = t.router({
         application_id: SnowflakeTypeSchema,
         platform_name: z.string().max(50).nullable().exactOptional(),
         platform_username: z.string().max(100).nullable().exactOptional(),
-        metadata: z.record(z.string(), z.string().min(1).max(100)).nullable().exactOptional(),
+        metadata: z
+          .looseObject({})
+          .refine((val) => Object.keys(val).length <= 5)
+          .refine((val) =>
+            Object.values(val).every(
+              (value) => z.string().min(1).max(100).safeParse(value).success,
+            ),
+          )
+          .nullable()
+          .exactOptional(),
       }),
     )
     .output(ApplicationUserRoleConnectionResponseSchema)

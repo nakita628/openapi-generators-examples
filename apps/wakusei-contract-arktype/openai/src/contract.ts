@@ -6566,11 +6566,25 @@ export const contract = {
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
         'target?': AutomationTargetParamSchema,
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }).describe('Replaces all metadata; omit to leave unchanged.'),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          )
+          .describe('Replaces all metadata; omit to leave unchanged.'),
         'expression?': type('string')
           .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
           .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters'))
@@ -7248,13 +7262,26 @@ export const contract = {
           .or('null')
           .describe('Context compaction settings.'),
         'metadata?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         )
           .or('null')
           .describe(
@@ -7405,14 +7432,27 @@ export const contract = {
           .or('null')
           .describe('Replacement desktop configuration, or null to disable the desktop.'),
         'env?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) =>
-                  [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 1024)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 256),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         )
           .or('null')
           .describe('Replacement confidential environment values.'),
@@ -7512,13 +7552,26 @@ export const contract = {
             )
             return Object.keys(out).length > 0 ? out : data
           },
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ),
       }),
     )
@@ -7605,13 +7658,26 @@ export const contract = {
           ),
         'agent?': UpdateSessionAgentParamSchema,
         'metadata?': type(
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         )
           .or('null')
           .describe(
@@ -8011,13 +8077,26 @@ export const contract = {
             )
             return Object.keys(out).length > 0 ? out : data
           },
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ),
         'status?': VaultStatusFilterParamSchema,
       }),
@@ -8073,13 +8152,27 @@ export const contract = {
           .narrow(
             (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
           ),
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }).describe(
-          'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-        ),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          )
+          .describe(
+            'Replaces all metadata. Omit to leave unchanged, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+          ),
         'name?': type(
           type('string')
             .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
@@ -8159,13 +8252,26 @@ export const contract = {
             )
             return Object.keys(out).length > 0 ? out : data
           },
-          type({
-            '[string]': type('string')
-              .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-              .narrow(
-                (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length >= 0)
+            .narrow((data) => Object.keys(data).length <= 16)
+            .narrow(
+              (data) =>
+                Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+                Object.keys(data).every((key) => Array.from(key).length <= 64),
+            )
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'),
+                  )
+                  .narrow(
+                    (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                  )
+                  .allows(value),
               ),
-          }),
+            ),
         ),
         'status?': VaultStatusFilterParamSchema,
       }),
@@ -8198,13 +8304,27 @@ export const contract = {
             'The name is trimmed before storage. It must contain 1 to 256 UTF-8 bytes after trimming.',
           ),
         auth: CreateVaultCredentialAuthParamSchema,
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }).describe(
-          'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
-        ),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          )
+          .describe(
+            'Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Defaults to an empty map.',
+          ),
       }),
     )
     .output(VaultCredentialResourceSchema),
@@ -8256,13 +8376,27 @@ export const contract = {
             (data, ctx) => [...data].length <= 1048576 || ctx.mustBe('at most 1048576 characters'),
           ),
         'auth?': RotateVaultCredentialAuthParamSchema,
-        'metadata?': type({
-          '[string]': type('string')
-            .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
-            .narrow((data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters')),
-        }).describe(
-          'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
-        ),
+        'metadata?': type({})
+          .narrow((data) => Object.keys(data).length >= 0)
+          .narrow((data) => Object.keys(data).length <= 16)
+          .narrow(
+            (data) =>
+              Object.keys(data).every((key) => Array.from(key).length >= 1) &&
+              Object.keys(data).every((key) => Array.from(key).length <= 64),
+          )
+          .narrow((data) =>
+            Object.values(data).every((value) =>
+              type('string')
+                .narrow((data, ctx) => [...data].length >= 0 || ctx.mustBe('at least 0 characters'))
+                .narrow(
+                  (data, ctx) => [...data].length <= 512 || ctx.mustBe('at most 512 characters'),
+                )
+                .allows(value),
+            ),
+          )
+          .describe(
+            'Replaces all metadata. Omit to preserve it, or pass {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.',
+          ),
       }),
     )
     .output(VaultCredentialResourceSchema),

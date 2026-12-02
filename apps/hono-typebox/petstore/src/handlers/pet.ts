@@ -11,16 +11,36 @@ export const petHandler = new Hono()
       'form',
       Type.Object({
         id: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-            .Decode((value) => Number(value))
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ examples: ['10'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         name: Type.String({ examples: ['doggie'] }),
         category: Type.Optional(
           Type.Object({
             id: Type.Optional(
-              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-                .Decode((value) => Number(value))
+              Codec(
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
+                  ),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
+                ),
+              )
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             name: Type.Optional(Type.String({ examples: ['Dogs'] })),
@@ -31,8 +51,18 @@ export const petHandler = new Hono()
           Type.Array(
             Type.Object({
               id: Type.Optional(
-                Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-                  .Decode((value) => Number(value))
+                Codec(
+                  Type.Refine(
+                    Type.Refine(
+                      Type.String({ pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
+                  ),
+                )
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               name: Type.Optional(Type.String()),
@@ -55,16 +85,36 @@ export const petHandler = new Hono()
       'form',
       Type.Object({
         id: Type.Optional(
-          Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-            .Decode((value) => Number(value))
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ examples: ['10'], pattern: '^-?\\d+$' }),
+                (value) => BigInt(value) >= -9223372036854775808n,
+                () => 'must be >= -9223372036854775808',
+              ),
+              (value) => BigInt(value) <= 9223372036854775807n,
+              () => 'must be <= 9223372036854775807',
+            ),
+          )
+            .Decode((value) => BigInt(value))
             .Encode((value) => String(value)),
         ),
         name: Type.String({ examples: ['doggie'] }),
         category: Type.Optional(
           Type.Object({
             id: Type.Optional(
-              Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-                .Decode((value) => Number(value))
+              Codec(
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ examples: ['1'], pattern: '^-?\\d+$' }),
+                    (value) => BigInt(value) >= -9223372036854775808n,
+                    () => 'must be >= -9223372036854775808',
+                  ),
+                  (value) => BigInt(value) <= 9223372036854775807n,
+                  () => 'must be <= 9223372036854775807',
+                ),
+              )
+                .Decode((value) => BigInt(value))
                 .Encode((value) => String(value)),
             ),
             name: Type.Optional(Type.String({ examples: ['Dogs'] })),
@@ -75,8 +125,18 @@ export const petHandler = new Hono()
           Type.Array(
             Type.Object({
               id: Type.Optional(
-                Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-                  .Decode((value) => Number(value))
+                Codec(
+                  Type.Refine(
+                    Type.Refine(
+                      Type.String({ pattern: '^-?\\d+$' }),
+                      (value) => BigInt(value) >= -9223372036854775808n,
+                      () => 'must be >= -9223372036854775808',
+                    ),
+                    (value) => BigInt(value) <= 9223372036854775807n,
+                    () => 'must be <= 9223372036854775807',
+                  ),
+                )
+                  .Decode((value) => BigInt(value))
                   .Encode((value) => String(value)),
               ),
               name: Type.Optional(Type.String()),
@@ -116,8 +176,18 @@ export const petHandler = new Hono()
     tbValidator(
       'param',
       Type.Object({
-        petId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-          .Decode((value) => Number(value))
+        petId: Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
+          ),
+        )
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -128,8 +198,18 @@ export const petHandler = new Hono()
     tbValidator(
       'param',
       Type.Object({
-        petId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-          .Decode((value) => Number(value))
+        petId: Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
+          ),
+        )
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -144,8 +224,18 @@ export const petHandler = new Hono()
     tbValidator(
       'param',
       Type.Object({
-        petId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-          .Decode((value) => Number(value))
+        petId: Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
+          ),
+        )
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),
@@ -157,8 +247,18 @@ export const petHandler = new Hono()
     tbValidator(
       'param',
       Type.Object({
-        petId: Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }))
-          .Decode((value) => Number(value))
+        petId: Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?\\d+$' }),
+              (value) => BigInt(value) >= -9223372036854775808n,
+              () => 'must be >= -9223372036854775808',
+            ),
+            (value) => BigInt(value) <= 9223372036854775807n,
+            () => 'must be <= 9223372036854775807',
+          ),
+        )
+          .Decode((value) => BigInt(value))
           .Encode((value) => String(value)),
       }),
     ),

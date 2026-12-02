@@ -30,6 +30,7 @@ export const AcquireChatControlRequestSchema = Type.Object(
     ),
     ttl: Type.Optional(
       Type.Integer({
+        minimum: -2147483648,
         maximum: 31536000,
         description:
           'The time it takes for initiative (Chat Control) to return to the Primary Channel (the time that the module channel stays on the Active Channel).\nThe value is specified in seconds. The maximum value is one year (3600 * 24 * 365).\nThe default value is 3600 (1 hour).\n\n* Ignored if the value of expired is false.\n',

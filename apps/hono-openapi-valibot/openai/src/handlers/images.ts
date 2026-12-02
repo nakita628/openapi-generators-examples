@@ -63,12 +63,25 @@ export const imagesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                minimum: 2,
+                maximum: 16,
+                description:
+                  "Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model.",
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer', minimum: 2, maximum: 16 }),
+                  v.metadata({
+                    type: 'integer',
+                    minimum: 2,
+                    maximum: 16,
+                    description:
+                      "Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model.",
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -86,12 +99,23 @@ export const imagesHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                minimum: 20,
+                description:
+                  'Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.',
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer', minimum: 20 }),
+                  v.metadata({
+                    type: 'integer',
+                    minimum: 20,
+                    description:
+                      'Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif.',
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -106,17 +130,33 @@ export const imagesHandler = new Hono()
         ),
         complexity: v.optional(ComplexitySchema),
         image: v.pipe(
-          v.union([
-            v.file(),
-            v.pipe(
-              v.unknown(),
-              v.transform((input) =>
-                input === undefined || Array.isArray(input) ? input : [input],
+          v.pipe(
+            v.unknown(),
+            v.metadata({
+              anyOf: [
+                { type: 'string', format: 'binary' },
+                { type: 'array', maxItems: 16, items: { type: 'string', format: 'binary' } },
+              ],
+              description:
+                'The image(s) to edit. Must be a supported image file or an array of images.\n\nFor the GPT image models (`gpt-image-1-mini`, `gpt-image-1.5`,\n`gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,\n`gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and\n`gpt-image-2.5-flare-2026-09-08`), each image should be a `png`, `webp`, or `jpg`\nfile less than 50MB. You can provide up to 16 images. `chatgpt-image-latest`\nfollows the same input constraints as GPT image models.\n',
+            }),
+            v.union([
+              v.file(),
+              v.pipe(
+                v.unknown(),
+                v.metadata({
+                  type: 'array',
+                  maxItems: 16,
+                  items: { type: 'string', format: 'binary' },
+                }),
+                v.transform((input) =>
+                  input === undefined || Array.isArray(input) ? input : [input],
+                ),
+                v.array(v.file()),
+                v.maxLength(16),
               ),
-              v.array(v.file()),
-              v.maxLength(16),
-            ),
-          ]),
+            ]),
+          ),
           v.description(
             'The image(s) to edit. Must be a supported image file or an array of images.\n\nFor the GPT image models (`gpt-image-1-mini`, `gpt-image-1.5`,\n`gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`,\n`gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and\n`gpt-image-2.5-flare-2026-09-08`), each image should be a `png`, `webp`, or `jpg`\nfile less than 50MB. You can provide up to 16 images. `chatgpt-image-latest`\nfollows the same input constraints as GPT image models.\n',
           ),
@@ -146,14 +186,27 @@ export const imagesHandler = new Hono()
         ),
         background: v.pipe(
           v.optional(
-            v.union([
-              v.picklist(['transparent', 'opaque', 'auto']),
-              v.pipe(
-                v.unknown(),
-                v.transform((input) => (input === 'null' ? null : input)),
-                v.null(),
-              ),
-            ]),
+            v.pipe(
+              v.unknown(),
+              v.metadata({
+                anyOf: [
+                  { type: 'string', enum: ['transparent', 'opaque', 'auto'] },
+                  { type: 'null' },
+                ],
+                description:
+                  'Set the background of the generated image(s). This parameter is only supported for\nthe GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default\nvalue). When `auto` is used, the model will automatically determine the best\nbackground for the image.\n\n`gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08`\nsnapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds\nare available for supported GPT Image models. For `gpt-image-2` and\n`gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`,\nset the output format to `png` or `webp`.\n',
+                examples: ['transparent'],
+              }),
+              v.union([
+                v.picklist(['transparent', 'opaque', 'auto']),
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({ type: 'null' }),
+                  v.transform((input) => (input === 'null' ? null : input)),
+                  v.null(),
+                ),
+              ]),
+            ),
             'auto',
           ),
           v.description(
@@ -189,12 +242,25 @@ export const imagesHandler = new Hono()
           v.optional(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                minimum: 1,
+                maximum: 10,
+                description: 'The number of images to generate. Must be between 1 and 10.',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
+                  v.metadata({
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 10,
+                    description: 'The number of images to generate. Must be between 1 and 10.',
+                    examples: [1],
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -210,15 +276,32 @@ export const imagesHandler = new Hono()
         ),
         size: v.pipe(
           v.optional(
-            v.union([
-              v.string(),
-              v.picklist(['1024x1024', '1536x1024', '1024x1536', 'auto', '256x256', '512x512']),
-              v.pipe(
-                v.unknown(),
-                v.transform((input) => (input === 'null' ? null : input)),
-                v.null(),
-              ),
-            ]),
+            v.pipe(
+              v.unknown(),
+              v.metadata({
+                anyOf: [
+                  { type: 'string' },
+                  {
+                    type: 'string',
+                    enum: ['1024x1024', '1536x1024', '1024x1536', 'auto', '256x256', '512x512'],
+                  },
+                  { type: 'null' },
+                ],
+                description:
+                  "The size of the generated images. Defaults to `auto`. For `gpt-image-2`, `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, and `gpt-image-2.5-flare-2026-09-08`, arbitrary resolutions are supported as `WIDTHxHEIGHT` strings, for example `1536x864`. Width and height must both be divisible by 16 and the requested aspect ratio must be between 1:3 and 3:1. Resolutions above `2560x1440` are experimental, and the maximum supported resolution is `3840x2160`. The requested size must also satisfy the model's current pixel and edge limits. The standard sizes `1024x1024`, `1536x1024`, and `1024x1536` are supported by the GPT image models; `auto` is supported for models that allow automatic sizing.",
+                examples: ['1024x1024'],
+              }),
+              v.union([
+                v.string(),
+                v.picklist(['1024x1024', '1536x1024', '1024x1536', 'auto', '256x256', '512x512']),
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({ type: 'null' }),
+                  v.transform((input) => (input === 'null' ? null : input)),
+                  v.null(),
+                ),
+              ]),
+            ),
             'auto',
           ),
           v.description(
@@ -245,6 +328,7 @@ export const imagesHandler = new Hono()
                   ImagesApiOutputFormatSchema,
                   v.pipe(
                     v.unknown(),
+                    v.metadata({ type: 'null' }),
                     v.transform((input) => (input === 'null' ? null : input)),
                     v.null(),
                   ),
@@ -281,6 +365,7 @@ export const imagesHandler = new Hono()
                             ),
                             v.pipe(
                               v.unknown(),
+                              v.metadata({ type: 'null' }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.null(),
                             ),
@@ -291,6 +376,7 @@ export const imagesHandler = new Hono()
                   ),
                   v.pipe(
                     v.unknown(),
+                    v.metadata({ type: 'null' }),
                     v.transform((input) => (input === 'null' ? null : input)),
                     v.null(),
                   ),
@@ -306,12 +392,23 @@ export const imagesHandler = new Hono()
           v.optional(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                description:
+                  'The compression level (0-100%) for the generated images. This parameter\nis only supported for the GPT image models with the `webp` or `jpeg` output\nformats, and defaults to 100.\n',
+                examples: [100],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
                   v.string(),
                   v.regex(/^-?(?:0|[1-9]\d*)$/),
-                  v.metadata({ type: 'integer' }),
+                  v.metadata({
+                    type: 'integer',
+                    description:
+                      'The compression level (0-100%) for the generated images. This parameter\nis only supported for the GPT image models with the `webp` or `jpeg` output\nformats, and defaults to 100.\n',
+                    examples: [100],
+                  }),
                   v.transform((input) => Number(input)),
                   v.number(),
                   v.safeInteger(),
@@ -352,6 +449,7 @@ export const imagesHandler = new Hono()
                 InputFidelitySchema,
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -363,6 +461,12 @@ export const imagesHandler = new Hono()
           v.optional(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['boolean', 'null'],
+                description:
+                  'Edit the image in streaming mode. Defaults to `false`. See the\n[Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.\n',
+                examples: [false],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -377,11 +481,25 @@ export const imagesHandler = new Hono()
           v.description(
             'Edit the image in streaming mode. Defaults to `false`. See the\n[Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.\n',
           ),
-          v.metadata({ examples: [false] }),
+          v.metadata({ examples: [false], default: false }),
         ),
         partial_images: v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              anyOf: [
+                {
+                  type: 'integer',
+                  maximum: 3,
+                  minimum: 0,
+                  default: 0,
+                  description:
+                    'The number of partial images to generate. This parameter is used for\nstreaming responses that return partial images. Value must be between 0 and 3.\nWhen set to 0, the response will be a single image sent in one streaming event.\n\nNote that the final image may be sent before the full number of partial images\nare generated if the full image is generated more quickly.\n',
+                  examples: [1],
+                },
+                { type: 'null' },
+              ],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.union([
@@ -390,7 +508,14 @@ export const imagesHandler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
-                      v.metadata({ type: 'integer', minimum: 0, maximum: 3 }),
+                      v.metadata({
+                        type: 'integer',
+                        minimum: 0,
+                        maximum: 3,
+                        description:
+                          'The number of partial images to generate. This parameter is used for\nstreaming responses that return partial images. Value must be between 0 and 3.\nWhen set to 0, the response will be a single image sent in one streaming event.\n\nNote that the final image may be sent before the full number of partial images\nare generated if the full image is generated more quickly.\n',
+                        examples: [1],
+                      }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -406,6 +531,7 @@ export const imagesHandler = new Hono()
                 ),
                 v.pipe(
                   v.unknown(),
+                  v.metadata({ type: 'null' }),
                   v.transform((input) => (input === 'null' ? null : input)),
                   v.null(),
                 ),
@@ -415,14 +541,30 @@ export const imagesHandler = new Hono()
         ),
         quality: v.pipe(
           v.optional(
-            v.union([
-              v.picklist(['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard']),
-              v.pipe(
-                v.unknown(),
-                v.transform((input) => (input === 'null' ? null : input)),
-                v.null(),
-              ),
-            ]),
+            v.pipe(
+              v.unknown(),
+              v.metadata({
+                anyOf: [
+                  {
+                    type: 'string',
+                    enum: ['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard'],
+                  },
+                  { type: 'null' },
+                ],
+                description:
+                  'The quality of the image that will be generated for GPT image models. The GPT image models support `low`, `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.\n',
+                examples: ['high'],
+              }),
+              v.union([
+                v.picklist(['low', 'medium', 'high', 'xhigh', 'max', 'auto', 'standard']),
+                v.pipe(
+                  v.unknown(),
+                  v.metadata({ type: 'null' }),
+                  v.transform((input) => (input === 'null' ? null : input)),
+                  v.null(),
+                ),
+              ]),
+            ),
             'auto',
           ),
           v.description(
@@ -537,15 +679,29 @@ export const imagesHandler = new Hono()
           ),
           model: v.pipe(
             v.optional(
-              v.union([
-                v.string(),
-                v.literal('dall-e-2'),
-                v.pipe(
-                  v.unknown(),
-                  v.transform((input) => (input === 'null' ? null : input)),
-                  v.null(),
-                ),
-              ]),
+              v.pipe(
+                v.unknown(),
+                v.metadata({
+                  anyOf: [
+                    { type: 'string' },
+                    { type: 'string', const: 'dall-e-2' },
+                    { type: 'null' },
+                  ],
+                  description:
+                    'The legacy model used by the retired image variations endpoint. This endpoint no longer accepts requests.',
+                  examples: ['dall-e-2'],
+                }),
+                v.union([
+                  v.string(),
+                  v.literal('dall-e-2'),
+                  v.pipe(
+                    v.unknown(),
+                    v.metadata({ type: 'null' }),
+                    v.transform((input) => (input === 'null' ? null : input)),
+                    v.null(),
+                  ),
+                ]),
+              ),
               'dall-e-2',
             ),
             v.description(
@@ -557,12 +713,25 @@ export const imagesHandler = new Hono()
             v.optional(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  minimum: 1,
+                  maximum: 10,
+                  description: 'The number of images to generate. Must be between 1 and 10.',
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
                     v.string(),
                     v.regex(/^-?(?:0|[1-9]\d*)$/),
-                    v.metadata({ type: 'integer', minimum: 1, maximum: 10 }),
+                    v.metadata({
+                      type: 'integer',
+                      minimum: 1,
+                      maximum: 10,
+                      description: 'The number of images to generate. Must be between 1 and 10.',
+                      examples: [1],
+                    }),
                     v.transform((input) => Number(input)),
                     v.number(),
                     v.safeInteger(),

@@ -103,7 +103,17 @@ export const usersHandler = new Hono()
             Codec(
               Type.Refine(
                 Type.Refine(
-                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '20' }),
+                  Type.Refine(
+                    Type.String({
+                      description:
+                        'The maximum number of items to return. Default: 20. Minimum: 1. Maximum: 50.\n',
+                      examples: ['10'],
+                      pattern: '^-?(?:0|[1-9]\\d*)$',
+                      default: '20',
+                    }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
                   (value) => Number(value) >= 1,
                   () => 'must be >= 1',
                 ),
@@ -115,7 +125,19 @@ export const usersHandler = new Hono()
               .Encode((value) => String(value)),
           ),
           offset: Type.Optional(
-            Codec(Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$', default: '0' }))
+            Codec(
+              Type.Refine(
+                Type.String({
+                  description:
+                    'The index of the first playlist to return. Default:\n0 (the first object). Maximum offset: 100.000\\. Use with `limit` to get the\nnext set of playlists.\n',
+                  examples: ['5'],
+                  pattern: '^-?(?:0|[1-9]\\d*)$',
+                  default: '0',
+                }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+            )
               .Decode((value) => Number(value))
               .Encode((value) => String(value)),
           ),

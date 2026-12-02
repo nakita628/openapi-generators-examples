@@ -95,7 +95,7 @@ export const UserSourceSchema = (() => {
       userId: Schema.optionalKey(Schema.String.annotate({ description: 'ID of the source user' })),
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -138,7 +138,7 @@ export const GroupSourceSchema = (() => {
       ),
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -182,7 +182,7 @@ export const RoomSourceSchema = (() => {
     }),
     [Schema.Record(Schema.String, Schema.Unknown)],
   )
-    .check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+    .check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
     .annotate({ description: 'Source multi-person chat' })
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
@@ -231,7 +231,7 @@ export const MessageEventSchema = (() => {
   const M1 = Schema.StructWithRest(
     Schema.Struct({ replyToken: Schema.optionalKey(Schema.String), message: MessageContentSchema }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(
@@ -1438,7 +1438,7 @@ export const MembershipContentSchema = Schema.StructWithRest(
   Schema.Struct({ type: Schema.String.annotate({ description: 'Type of membership event.' }) }),
   [Schema.Record(Schema.String, Schema.Unknown)],
 )
-  .check(Schema.makeFilter((input) => ['membershipId'].every((key) => key in input)))
+  .check(Schema.makeFilter((input) => ['membershipId'].every((key) => Object.hasOwn(input, key))))
   .annotate({
     description: 'Content of the membership event.',
     jsonSchemaExternalDocs: {
@@ -1994,7 +1994,7 @@ export const MessageEditedEventSchema = (() => {
   const M1 = Schema.StructWithRest(
     Schema.Struct({ replyToken: Schema.optionalKey(Schema.String), message: MessageContentSchema }),
     [Schema.Record(Schema.String, Schema.Unknown)],
-  ).check(Schema.makeFilter((input) => ['type'].every((key) => key in input)))
+  ).check(Schema.makeFilter((input) => ['type'].every((key) => Object.hasOwn(input, key))))
   const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
     Schema.is(M0)(input) && Schema.is(M1)(input)
   return Schema.Unknown.pipe(

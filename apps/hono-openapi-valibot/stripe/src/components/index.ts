@@ -14667,7 +14667,7 @@ export const PaymentIntentNextActionSchema = v.pipe(
       ),
       use_stripe_sdk: v.optional(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description(
             'When confirming a PaymentIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.',
           ),
@@ -19472,7 +19472,7 @@ export const SetupIntentNextActionSchema = v.pipe(
       ),
       use_stripe_sdk: v.optional(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description(
             'When confirming a SetupIntent with Stripe.js, Stripe.js depends on the contents of this dictionary to invoke authentication flows. The shape of the contents is subject to change and is only intended to be used by Stripe.js.',
           ),
@@ -50333,14 +50333,14 @@ export const NotificationEventDataSchema = v.pipe(
   v.pipe(
     v.object({
       object: v.pipe(
-        v.any(),
+        v.looseObject({}),
         v.description(
           'Object containing the API resource relevant to the event. For example, an `invoice.created` event will have a full [invoice object](https://docs.stripe.com/api#invoice_object) as the value of the object key.',
         ),
       ),
       previous_attributes: v.optional(
         v.pipe(
-          v.any(),
+          v.looseObject({}),
           v.description(
             'Object containing the names of the updated attributes and their values prior to the event (only included in events of type `*.updated`). If an array attribute has any updated elements, this object contains the entire array. In Stripe API versions 2017-04-06 or earlier, an updated array attribute in this object includes only the updated array elements.',
           ),

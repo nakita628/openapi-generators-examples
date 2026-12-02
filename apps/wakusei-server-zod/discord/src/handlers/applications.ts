@@ -102,7 +102,16 @@ export const patchApplicationsApplicationId = os
       install_params: z.xor([z.null(), ApplicationOAuth2InstallParamsSchema]).exactOptional(),
       role_connections_verification_url: z.url().max(2048).nullable().exactOptional(),
       integration_types_config: z
-        .record(z.string(), z.xor([z.null(), ApplicationIntegrationTypeConfigurationSchema]))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length >= 1)
+        .refine((val) => Object.keys(val).length <= 2)
+        .refine((val) =>
+          Object.values(val).every(
+            (value) =>
+              z.xor([z.null(), ApplicationIntegrationTypeConfigurationSchema]).safeParse(value)
+                .success,
+          ),
+        )
         .nullable()
         .exactOptional(),
       event_webhooks_status: z
@@ -170,12 +179,20 @@ export const postApplicationsApplicationIdCommands = os
       application_id: SnowflakeTypeSchema,
       name: z.string().min(1).max(32),
       name_localizations: z
-        .record(z.string(), z.string().min(1).max(32))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       description: z.string().max(100).nullable().exactOptional(),
       description_localizations: z
-        .record(z.string(), z.string().min(1).max(100))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       options: z
@@ -266,12 +283,20 @@ export const patchApplicationsApplicationIdCommandsCommandId = os
       command_id: SnowflakeTypeSchema,
       name: z.string().min(1).max(32).exactOptional(),
       name_localizations: z
-        .record(z.string(), z.string().min(1).max(32))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       description: z.string().max(100).nullable().exactOptional(),
       description_localizations: z
-        .record(z.string(), z.string().min(1).max(100))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       options: z
@@ -506,12 +531,20 @@ export const postApplicationsApplicationIdGuildsGuildIdCommands = os
       guild_id: SnowflakeTypeSchema,
       name: z.string().min(1).max(32),
       name_localizations: z
-        .record(z.string(), z.string().min(1).max(32))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       description: z.string().max(100).nullable().exactOptional(),
       description_localizations: z
-        .record(z.string(), z.string().min(1).max(100))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       options: z
@@ -625,12 +658,20 @@ export const patchApplicationsApplicationIdGuildsGuildIdCommandsCommandId = os
       command_id: SnowflakeTypeSchema,
       name: z.string().min(1).max(32).exactOptional(),
       name_localizations: z
-        .record(z.string(), z.string().min(1).max(32))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(32).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       description: z.string().max(100).nullable().exactOptional(),
       description_localizations: z
-        .record(z.string(), z.string().min(1).max(100))
+        .looseObject({})
+        .refine((val) => Object.keys(val).length <= 34)
+        .refine((val) =>
+          Object.values(val).every((value) => z.string().min(1).max(100).safeParse(value).success),
+        )
         .nullable()
         .exactOptional(),
       options: z

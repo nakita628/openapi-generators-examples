@@ -21,6 +21,14 @@ export const getRecommendations = os
             v.pipe(
               v.string(),
               v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({
+                type: 'integer',
+                minimum: 1,
+                maximum: 100,
+                description:
+                  'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
+                examples: [10],
+              }),
               v.transform((input) => Number(input)),
               v.number(),
               v.safeInteger(),
@@ -32,7 +40,7 @@ export const getRecommendations = os
           v.description(
             'The target size of the list of recommended tracks. For seeds with unusually small pools or when highly restrictive filtering is applied, it may be impossible to generate the requested number of recommended tracks. Debugging information for such cases is available in the response. Default: 20\\. Minimum: 1\\. Maximum: 100.\n',
           ),
-          v.metadata({ examples: [10] }),
+          v.metadata({ examples: [10], default: 20 }),
         ),
       ),
       market: v.optional(
@@ -76,6 +84,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -92,6 +107,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -108,6 +130,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -124,6 +153,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -140,6 +176,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -156,6 +199,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -172,6 +222,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -186,6 +241,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -200,6 +260,7 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', description: 'Target duration of the track (ms)' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -212,6 +273,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -228,6 +296,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -244,6 +319,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -260,6 +342,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -276,6 +365,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -292,6 +388,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -308,6 +411,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 11,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -324,6 +434,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 11,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -340,6 +457,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 11,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -356,6 +480,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -372,6 +503,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -388,6 +526,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -404,6 +549,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -418,6 +568,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -432,6 +587,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -446,6 +606,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -462,6 +629,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -478,6 +652,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -494,6 +675,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 100,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -510,6 +698,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 100,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -526,6 +721,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 100,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -542,6 +744,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -558,6 +767,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -574,6 +790,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -590,6 +813,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -604,6 +832,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -618,6 +851,7 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({ type: 'number', description: 'Target tempo (BPM)' }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -630,6 +864,12 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              maximum: 11,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -645,6 +885,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -659,6 +904,11 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({
+              type: 'integer',
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -673,6 +923,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard floor on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `min_tempo=140` would restrict results to only those tracks with a tempo of greater than 140 beats per minute.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -689,6 +946,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each tunable track attribute, a hard ceiling on the selected track attribute’s value can be provided. See tunable track attributes below for the list of available options. For example, `max_instrumentalness=0.35` would filter out most tracks that are likely to be instrumental.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),
@@ -705,6 +969,13 @@ export const getRecommendations = os
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+            v.metadata({
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description:
+                'For each of the tunable track attributes (below) a target value may be provided. Tracks with the attribute values nearest to the target values will be preferred. For example, you might request `target_energy=0.6` and `target_danceability=0.8`. All target values will be weighed equally in ranking results.\n',
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.finite(),

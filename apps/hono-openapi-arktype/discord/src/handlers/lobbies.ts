@@ -52,18 +52,32 @@ export const lobbiesHandler = new Hono()
         'idle_timeout_seconds?':
           'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 5 & number.integer <= 604800 | null',
         'lobby_metadata?': type(
-          type({
-            '[string]': type('string').narrow(
-              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 25)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+                  )
+                  .allows(value),
+              ),
             ),
-          }),
         ).or('null'),
         'member_metadata?': type(
-          type({
-            '[string]': type('string').narrow(
-              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 25)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+                  )
+                  .allows(value),
+              ),
             ),
-          }),
         ).or('null'),
         secret: type('string').narrow(
           (data, ctx) => [...data].length <= 250 || ctx.mustBe('at most 250 characters'),
@@ -108,11 +122,18 @@ export const lobbiesHandler = new Hono()
           type(type(LobbyMemberRequestSchema).array()).and(type('unknown[] <= 25')),
         ).or('null'),
         'metadata?': type(
-          type({
-            '[string]': type('string').narrow(
-              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 25)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+                  )
+                  .allows(value),
+              ),
             ),
-          }),
         ).or('null'),
         'flags?': 'null | 1',
         'override_event_webhooks_url?': type(
@@ -206,11 +227,18 @@ export const lobbiesHandler = new Hono()
         'idle_timeout_seconds?':
           'number.integer >= -2147483648 & number.integer <= 2147483647 & number.integer >= 5 & number.integer <= 604800 | null',
         'metadata?': type(
-          type({
-            '[string]': type('string').narrow(
-              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 25)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+                  )
+                  .allows(value),
+              ),
             ),
-          }),
         ).or('null'),
         'members?': type(
           type(type(LobbyMemberRequestSchema).array()).and(type('unknown[] <= 25')),
@@ -362,11 +390,18 @@ export const lobbiesHandler = new Hono()
       'json',
       type({
         'metadata?': type(
-          type({
-            '[string]': type('string').narrow(
-              (data, ctx) => [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+          type({})
+            .narrow((data) => Object.keys(data).length <= 25)
+            .narrow((data) =>
+              Object.values(data).every((value) =>
+                type('string')
+                  .narrow(
+                    (data, ctx) =>
+                      [...data].length <= 1024 || ctx.mustBe('at most 1024 characters'),
+                  )
+                  .allows(value),
+              ),
             ),
-          }),
         ).or('null'),
         'flags?': 'null | 1',
         'additional_name?': type(
@@ -11844,19 +11879,33 @@ export const lobbiesHandler = new Hono()
     validator('param', type({ lobby_id: SnowflakeTypeSchema, message_id: SnowflakeTypeSchema })),
     validator(
       'json',
-      type({
-        '[string]': type('string').narrow(
-          (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
-        ),
-      }).describe('The moderation metadata attached to the message'),
+      type({})
+        .narrow((data) => Object.keys(data).length <= 5)
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow(
+                (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe('The moderation metadata attached to the message'),
     ),
     validator(
       'form',
-      type({
-        '[string]': type('string').narrow(
-          (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
-        ),
-      }).describe('The moderation metadata attached to the message'),
+      type({})
+        .narrow((data) => Object.keys(data).length <= 5)
+        .narrow((data) =>
+          Object.values(data).every((value) =>
+            type('string')
+              .narrow(
+                (data, ctx) => [...data].length <= 2000 || ctx.mustBe('at most 2000 characters'),
+              )
+              .allows(value),
+          ),
+        )
+        .describe('The moderation metadata attached to the message'),
     ),
     (c) => { throw new Error('Not implemented') },
   )

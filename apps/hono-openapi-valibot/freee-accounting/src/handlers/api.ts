@@ -204,11 +204,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -218,12 +222,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(0n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 0,
+                maximum: 9223372036854776000,
+                examples: [0],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(0n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [0] }),
           ),
@@ -232,12 +246,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(3000n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 3000,
+                examples: [50],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(3000n),
+              ),
             ),
             v.metadata({ examples: [50] }),
           ),
@@ -288,11 +312,21 @@ export const apiHandler = new Hono()
           company_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '事業所ID。作成先の事業所を指定します。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('事業所ID。作成先の事業所を指定します。'),
             v.metadata({ examples: [1] }),
@@ -333,6 +367,14 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description:
+                    '事業所種別。\n<ul>\n  <li>null: 未設定（デフォルト）</li>\n  <li>1: 法人</li>\n  <li>2: 個人</li>\n</ul>\n',
+                  enum: [1, 2, null],
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
@@ -412,6 +454,14 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  minimum: 1,
+                  description:
+                    "振込元口座ID（一括振込ファイル用）。walletable の type が 'bank_account' の口座 ID のみ指定できます。未設定にする場合は null を指定してください。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能で、それ未満の事業所では指定しても無視されます。",
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
@@ -443,15 +493,24 @@ export const apiHandler = new Hono()
             v.optional(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description:
+                    'インボイス制度適格請求書発行事業者フラグ。デフォルトは false。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
+                  examples: [false],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               'false',
             ),
             v.description(
               'インボイス制度適格請求書発行事業者フラグ。デフォルトは false。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
             ),
-            v.metadata({ examples: [false] }),
+            v.metadata({ examples: [false], default: false }),
           ),
           invoice_registration_number: v.optional(
             v.pipe(
@@ -481,12 +540,24 @@ export const apiHandler = new Hono()
                   prefecture_code: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-1n),
-                      v.maxValue(46n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -1,
+                        maximum: 46,
+                        description:
+                          '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
+                        examples: [4],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-1n),
+                        v.maxValue(46n),
+                      ),
                     ),
                     v.description(
                       '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
@@ -602,12 +673,24 @@ export const apiHandler = new Hono()
                   cutoff_day: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
-                      v.maxValue(32n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        maximum: 32,
+                        description:
+                          '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                        examples: [15],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                        v.maxValue(32n),
+                      ),
                     ),
                     v.description(
                       '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -617,12 +700,24 @@ export const apiHandler = new Hono()
                   additional_months: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(0n),
-                      v.maxValue(6n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 0,
+                        maximum: 6,
+                        description:
+                          '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(0n),
+                        v.maxValue(6n),
+                      ),
                     ),
                     v.description(
                       '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
@@ -632,12 +727,24 @@ export const apiHandler = new Hono()
                   fixed_day: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
-                      v.maxValue(32n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        maximum: 32,
+                        description:
+                          '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                        examples: [32],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                        v.maxValue(32n),
+                      ),
                     ),
                     v.description(
                       '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -658,12 +765,24 @@ export const apiHandler = new Hono()
                   cutoff_day: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
-                      v.maxValue(32n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        maximum: 32,
+                        description:
+                          '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                        examples: [15],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                        v.maxValue(32n),
+                      ),
                     ),
                     v.description(
                       '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -674,7 +793,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.string(),
                       v.regex(/^-?(?:0|[1-9]\d*)$/),
-                      v.metadata({ type: 'integer', minimum: 0, maximum: 6 }),
+                      v.metadata({
+                        type: 'integer',
+                        minimum: 0,
+                        maximum: 6,
+                        description:
+                          '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                        examples: [1],
+                      }),
                       v.transform((input) => Number(input)),
                       v.number(),
                       v.safeInteger(),
@@ -689,12 +815,24 @@ export const apiHandler = new Hono()
                   fixed_day: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
-                      v.maxValue(32n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        maximum: 32,
+                        description:
+                          '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                        examples: [32],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                        v.maxValue(32n),
+                      ),
                     ),
                     v.description(
                       '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -759,11 +897,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -775,11 +917,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -831,11 +977,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -849,11 +999,21 @@ export const apiHandler = new Hono()
           company_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '事業所ID。取引先が属する事業所を指定します。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('事業所ID。取引先が属する事業所を指定します。'),
             v.metadata({ examples: [1] }),
@@ -867,8 +1027,17 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description:
+                    '使用可能フラグ。false を指定すると Web 画面の入力候補として表示されなくなります（取引先自体は削除されません）。\n<ul>\n  <li>true: 使用可能</li>\n  <li>false: 使用停止</li>\n</ul>\n',
+                  examples: [false],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.description(
                 '使用可能フラグ。false を指定すると Web 画面の入力候補として表示されなくなります（取引先自体は削除されません）。\n<ul>\n  <li>true: 使用可能</li>\n  <li>false: 使用停止</li>\n</ul>\n',
@@ -896,6 +1065,14 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description:
+                    '事業所種別。null を指定すると未設定に戻ります。\n<ul>\n  <li>null: 未設定</li>\n  <li>1: 法人</li>\n  <li>2: 個人</li>\n</ul>\n',
+                  enum: [1, 2, null],
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
@@ -967,6 +1144,14 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  minimum: 1,
+                  description:
+                    "振込元口座ID（一括振込ファイル用）。walletable の type が 'bank_account' の口座 ID のみ指定できます。未設定にする場合は null。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。",
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
@@ -998,8 +1183,17 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description:
+                    'インボイス制度適格請求書発行事業者フラグ。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
+                  examples: [false],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.description(
                 'インボイス制度適格請求書発行事業者フラグ。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
@@ -1035,12 +1229,24 @@ export const apiHandler = new Hono()
                   prefecture_code: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-1n),
-                      v.maxValue(46n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -1,
+                        maximum: 46,
+                        description:
+                          '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
+                        examples: [4],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-1n),
+                        v.maxValue(46n),
+                      ),
                     ),
                     v.description(
                       '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
@@ -1155,6 +1361,40 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['object', 'null'],
+                  description:
+                    '支払期日設定。null を指定すると期日設定を未設定に戻します。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。cutoff_day / additional_months / fixed_day はまとめて指定する必要があります（一部だけの更新はできません）。',
+                  properties: {
+                    cutoff_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [15],
+                    },
+                    additional_months: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 6,
+                      description:
+                        '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                      examples: [1],
+                    },
+                    fixed_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [32],
+                    },
+                  },
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.partial(
@@ -1162,12 +1402,24 @@ export const apiHandler = new Hono()
                       cutoff_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [15],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1177,12 +1429,24 @@ export const apiHandler = new Hono()
                       additional_months: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(0n),
-                          v.maxValue(6n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 0,
+                            maximum: 6,
+                            description:
+                              '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(0n),
+                            v.maxValue(6n),
+                          ),
                         ),
                         v.description(
                           '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
@@ -1192,12 +1456,24 @@ export const apiHandler = new Hono()
                       fixed_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [32],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1217,6 +1493,40 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['object', 'null'],
+                  description:
+                    '請求の入金期日設定。null を指定すると期日設定を未設定に戻します。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。cutoff_day / additional_months / fixed_day はまとめて指定する必要があります。',
+                  properties: {
+                    cutoff_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [15],
+                    },
+                    additional_months: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 6,
+                      description:
+                        '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                      examples: [1],
+                    },
+                    fixed_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [32],
+                    },
+                  },
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.partial(
@@ -1224,12 +1534,24 @@ export const apiHandler = new Hono()
                       cutoff_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [15],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1239,12 +1561,24 @@ export const apiHandler = new Hono()
                       additional_months: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(0n),
-                          v.maxValue(6n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 0,
+                            maximum: 6,
+                            description:
+                              '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(0n),
+                            v.maxValue(6n),
+                          ),
                         ),
                         v.description(
                           '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
@@ -1254,12 +1588,24 @@ export const apiHandler = new Hono()
                       fixed_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [32],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1327,11 +1673,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1343,11 +1693,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -1405,11 +1759,21 @@ export const apiHandler = new Hono()
           company_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '事業所ID。取引先が属する事業所を指定します。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('事業所ID。取引先が属する事業所を指定します。'),
             v.metadata({ examples: [1] }),
@@ -1423,8 +1787,17 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description:
+                    '使用可能フラグ。false を指定すると Web 画面の入力候補として表示されなくなります（取引先自体は削除されません）。\n<ul>\n  <li>true: 使用可能</li>\n  <li>false: 使用停止</li>\n</ul>\n',
+                  examples: [false],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.description(
                 '使用可能フラグ。false を指定すると Web 画面の入力候補として表示されなくなります（取引先自体は削除されません）。\n<ul>\n  <li>true: 使用可能</li>\n  <li>false: 使用停止</li>\n</ul>\n',
@@ -1452,6 +1825,14 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  description:
+                    '事業所種別。null を指定すると未設定に戻ります。\n<ul>\n  <li>null: 未設定</li>\n  <li>1: 法人</li>\n  <li>2: 個人</li>\n</ul>\n',
+                  enum: [1, 2, null],
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
@@ -1523,6 +1904,14 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['integer', 'null'],
+                  format: 'int64',
+                  minimum: 1,
+                  description:
+                    "振込元口座ID（一括振込ファイル用）。walletable の type が 'bank_account' の口座 ID のみ指定できます。未設定にする場合は null。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。",
+                  examples: [1],
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.pipe(
@@ -1554,8 +1943,17 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                v.metadata({
+                  type: 'boolean',
+                  description:
+                    'インボイス制度適格請求書発行事業者フラグ。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
+                  examples: [false],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                  v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                ),
               ),
               v.description(
                 'インボイス制度適格請求書発行事業者フラグ。\n<ul>\n  <li>true: 適格請求書発行事業者</li>\n  <li>false: 非対象事業者</li>\n</ul>\n<a target="_blank" href="https://www.invoice-kohyo.nta.go.jp/index.html">国税庁インボイス制度適格請求書発行事業者公表サイト</a>\n',
@@ -1591,12 +1989,24 @@ export const apiHandler = new Hono()
                   prefecture_code: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-1n),
-                      v.maxValue(46n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -1,
+                        maximum: 46,
+                        description:
+                          '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
+                        examples: [4],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-1n),
+                        v.maxValue(46n),
+                      ),
                     ),
                     v.description(
                       '都道府県コード（-1: 設定しない、0: 北海道、1:青森、2:岩手、3:宮城、4:秋田、5:山形、6:福島、7:茨城、8:栃木、9:群馬、10:埼玉、11:千葉、12:東京、13:神奈川、14:新潟、15:富山、16:石川、17:福井、18:山梨、19:長野、20:岐阜、21:静岡、22:愛知、23:三重、24:滋賀、25:京都、26:大阪、27:兵庫、28:奈良、29:和歌山、30:鳥取、31:島根、32:岡山、33:広島、34:山口、35:徳島、36:香川、37:愛媛、38:高知、39:福岡、40:佐賀、41:長崎、42:熊本、43:大分、44:宮崎、45:鹿児島、46:沖縄）',
@@ -1711,6 +2121,40 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['object', 'null'],
+                  description:
+                    '支払期日設定。null を指定すると期日設定を未設定に戻します。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。cutoff_day / additional_months / fixed_day はまとめて指定する必要があります（一部だけの更新はできません）。',
+                  properties: {
+                    cutoff_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [15],
+                    },
+                    additional_months: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 6,
+                      description:
+                        '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                      examples: [1],
+                    },
+                    fixed_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [32],
+                    },
+                  },
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.partial(
@@ -1718,12 +2162,24 @@ export const apiHandler = new Hono()
                       cutoff_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [15],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1733,12 +2189,24 @@ export const apiHandler = new Hono()
                       additional_months: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(0n),
-                          v.maxValue(6n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 0,
+                            maximum: 6,
+                            description:
+                              '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(0n),
+                            v.maxValue(6n),
+                          ),
                         ),
                         v.description(
                           '支払月。締め日から数えて何ヶ月後に支払うか。当月を指定する場合は 0 を指定してください。',
@@ -1748,12 +2216,24 @@ export const apiHandler = new Hono()
                       fixed_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [32],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '支払日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1773,6 +2253,40 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: ['object', 'null'],
+                  description:
+                    '請求の入金期日設定。null を指定すると期日設定を未設定に戻します。法人スタータープラン（および旧法人プロフェッショナルプラン）以上でのみ設定可能。cutoff_day / additional_months / fixed_day はまとめて指定する必要があります。',
+                  properties: {
+                    cutoff_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [15],
+                    },
+                    additional_months: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 6,
+                      description:
+                        '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                      examples: [1],
+                    },
+                    fixed_day: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 32,
+                      description:
+                        '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                      examples: [32],
+                    },
+                  },
+                }),
                 v.transform((input) => (input === 'null' ? null : input)),
                 v.nullable(
                   v.partial(
@@ -1780,12 +2294,24 @@ export const apiHandler = new Hono()
                       cutoff_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [15],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '締め日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -1795,12 +2321,24 @@ export const apiHandler = new Hono()
                       additional_months: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(0n),
-                          v.maxValue(6n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 0,
+                            maximum: 6,
+                            description:
+                              '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(0n),
+                            v.maxValue(6n),
+                          ),
                         ),
                         v.description(
                           '入金月。締め日から数えて何ヶ月後に入金されるか。当月を指定する場合は 0 を指定してください。',
@@ -1810,12 +2348,24 @@ export const apiHandler = new Hono()
                       fixed_day: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
-                          v.maxValue(32n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            maximum: 32,
+                            description:
+                              '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
+                            examples: [32],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                            v.maxValue(32n),
+                          ),
                         ),
                         v.description(
                           '入金日。1〜31 の日付を指定します。29, 30, 31 日の末日を指定する場合は 32 を指定してください。',
@@ -2382,11 +2932,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         includes: v.optional(v.literal('account_item')),
       }),
@@ -2433,11 +2987,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -2446,11 +3004,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -2496,11 +3058,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -2511,11 +3077,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -2556,12 +3132,23 @@ export const apiHandler = new Hono()
           tax_code: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(0n),
-              v.maxValue(2147483647n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 0,
+                maximum: 2147483647,
+                description: '税区分コード 指定できるコードは本APIの注意点をご確認ください。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(0n),
+                v.maxValue(2147483647n),
+              ),
             ),
             v.description('税区分コード 指定できるコードは本APIの注意点をご確認ください。'),
             v.metadata({ examples: [1] }),
@@ -2576,11 +3163,22 @@ export const apiHandler = new Hono()
           account_category_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '勘定科目カテゴリーID Selectablesフォーム用選択項目情報エンドポイント(account_groups.account_category_id)で取得可能です',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '勘定科目カテゴリーID Selectablesフォーム用選択項目情報エンドポイント(account_groups.account_category_id)で取得可能です',
@@ -2590,10 +3188,19 @@ export const apiHandler = new Hono()
           corresponding_income_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                description: '収入取引相手勘定科目ID',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+              ),
             ),
             v.description('収入取引相手勘定科目ID'),
             v.metadata({ examples: [1] }),
@@ -2601,11 +3208,21 @@ export const apiHandler = new Hono()
           corresponding_expense_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '支出取引相手勘定科目ID',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('支出取引相手勘定科目ID'),
             v.metadata({ examples: [1] }),
@@ -2614,11 +3231,21 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
-                v.minValue(1n),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int64',
+                  minimum: 1,
+                  description: '減価償却累計額勘定科目ID（法人のみ利用可能）',
+                  examples: [1],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                  v.minValue(1n),
+                ),
               ),
               v.description('減価償却累計額勘定科目ID（法人のみ利用可能）'),
               v.metadata({ examples: [1] }),
@@ -2628,12 +3255,24 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
-                v.minValue(2n),
-                v.maxValue(3n),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int64',
+                  minimum: 2,
+                  maximum: 3,
+                  description:
+                    '検索可能:2, 検索不可：3(登録時未指定の場合は2で登録されます。更新時未指定の場合はsearchableは変更されません。)',
+                  examples: [2],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                  v.minValue(2n),
+                  v.maxValue(3n),
+                ),
               ),
               v.description(
                 '検索可能:2, 検索不可：3(登録時未指定の場合は2で登録されます。更新時未指定の場合はsearchableは変更されません。)',
@@ -2645,6 +3284,22 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: 'array',
+                  description: '勘定科目に紐付ける品目の一覧',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      id: {
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID',
+                        examples: [1],
+                      },
+                    },
+                  },
+                }),
                 v.transform((input) =>
                   input === undefined || Array.isArray(input) ? input : [input],
                 ),
@@ -2654,11 +3309,21 @@ export const apiHandler = new Hono()
                       id: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description: '品目ID',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                         v.description('品目ID'),
                         v.metadata({ examples: [1] }),
@@ -2674,6 +3339,22 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: 'array',
+                  description: '勘定科目に紐付ける取引先の一覧',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      id: {
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '取引先ID',
+                        examples: [1],
+                      },
+                    },
+                  },
+                }),
                 v.transform((input) =>
                   input === undefined || Array.isArray(input) ? input : [input],
                 ),
@@ -2683,11 +3364,21 @@ export const apiHandler = new Hono()
                       id: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description: '取引先ID',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                         v.description('取引先ID'),
                         v.metadata({ examples: [1] }),
@@ -2737,11 +3428,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -2750,11 +3445,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -2796,11 +3495,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         base_date: v.optional(v.string()),
         start_update_date: v.optional(v.string()),
@@ -2848,11 +3551,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -2889,12 +3602,23 @@ export const apiHandler = new Hono()
           tax_code: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(0n),
-              v.maxValue(2147483647n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 0,
+                maximum: 2147483647,
+                description: '税区分コード 指定できるコードは本APIの注意点をご確認ください。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(0n),
+                v.maxValue(2147483647n),
+              ),
             ),
             v.description('税区分コード 指定できるコードは本APIの注意点をご確認ください。'),
             v.metadata({ examples: [1] }),
@@ -2909,11 +3633,22 @@ export const apiHandler = new Hono()
           account_category_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '勘定科目カテゴリーID Selectablesフォーム用選択項目情報エンドポイント(account_groups.account_category_id)で取得可能です',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '勘定科目カテゴリーID Selectablesフォーム用選択項目情報エンドポイント(account_groups.account_category_id)で取得可能です',
@@ -2923,11 +3658,21 @@ export const apiHandler = new Hono()
           corresponding_income_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '収入取引相手勘定科目ID',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('収入取引相手勘定科目ID'),
             v.metadata({ examples: [1] }),
@@ -2935,11 +3680,21 @@ export const apiHandler = new Hono()
           corresponding_expense_id: v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '支出取引相手勘定科目ID',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('支出取引相手勘定科目ID'),
             v.metadata({ examples: [1] }),
@@ -2948,11 +3703,21 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
-                v.minValue(1n),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int64',
+                  minimum: 1,
+                  description: '減価償却累計額勘定科目ID（法人のみ利用可能）',
+                  examples: [1],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                  v.minValue(1n),
+                ),
               ),
               v.description('減価償却累計額勘定科目ID（法人のみ利用可能）'),
               v.metadata({ examples: [1] }),
@@ -2962,12 +3727,24 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
-                v.minValue(2n),
-                v.maxValue(3n),
+                v.metadata({
+                  type: 'integer',
+                  format: 'int64',
+                  minimum: 2,
+                  maximum: 3,
+                  description:
+                    '検索可能:2, 検索不可：3(登録時未指定の場合は2で登録されます。更新時未指定の場合はsearchableは変更されません。)',
+                  examples: [2],
+                }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                  v.minValue(2n),
+                  v.maxValue(3n),
+                ),
               ),
               v.description(
                 '検索可能:2, 検索不可：3(登録時未指定の場合は2で登録されます。更新時未指定の場合はsearchableは変更されません。)',
@@ -2979,6 +3756,22 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: 'array',
+                  description: '勘定科目に紐付ける品目の一覧',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      id: {
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID',
+                        examples: [1],
+                      },
+                    },
+                  },
+                }),
                 v.transform((input) =>
                   input === undefined || Array.isArray(input) ? input : [input],
                 ),
@@ -2988,11 +3781,21 @@ export const apiHandler = new Hono()
                       id: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description: '品目ID',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                         v.description('品目ID'),
                         v.metadata({ examples: [1] }),
@@ -3008,6 +3811,22 @@ export const apiHandler = new Hono()
             v.pipe(
               v.pipe(
                 v.unknown(),
+                v.metadata({
+                  type: 'array',
+                  description: '勘定科目に紐付ける取引先の一覧',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      id: {
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '取引先ID',
+                        examples: [1],
+                      },
+                    },
+                  },
+                }),
                 v.transform((input) =>
                   input === undefined || Array.isArray(input) ? input : [input],
                 ),
@@ -3017,11 +3836,21 @@ export const apiHandler = new Hono()
                       id: v.pipe(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description: '取引先ID',
+                            examples: [1],
+                          }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                         v.description('取引先ID'),
                         v.metadata({ examples: [1] }),
@@ -3338,11 +4167,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3352,12 +4185,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(0n),
-              v.maxValue(2147483647n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 0,
+                maximum: 2147483647,
+                examples: [0],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(0n),
+                v.maxValue(2147483647n),
+              ),
             ),
             v.metadata({ examples: [0] }),
           ),
@@ -3366,12 +4209,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(3000n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 3000,
+                examples: [50],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(3000n),
+              ),
             ),
             v.metadata({ examples: [50] }),
           ),
@@ -3420,11 +4273,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。メモタグを作成・更新する対象の事業所を指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。メモタグを作成・更新する対象の事業所を指定します。'),
           v.metadata({ examples: [1] }),
@@ -3500,11 +4363,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -3516,11 +4383,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3571,11 +4442,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -3588,11 +4463,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。メモタグを作成・更新する対象の事業所を指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。メモタグを作成・更新する対象の事業所を指定します。'),
           v.metadata({ examples: [1] }),
@@ -3669,11 +4554,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -3685,11 +4574,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3741,11 +4634,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -3808,11 +4705,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。部門を作成・更新する対象の事業所を指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。部門を作成・更新する対象の事業所を指定します。'),
           v.metadata({ examples: [1] }),
@@ -3864,6 +4771,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '親部門ID。部門階層を利用できるプランでのみ反映されます。更新時に省略した場合は現在の親子関係を維持し、null を指定した場合は親部門との関係を解除します。',
+                examples: [101],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -3929,11 +4844,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -3945,11 +4864,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -4009,11 +4932,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -4026,11 +4953,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。部門を作成・更新する対象の事業所を指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。部門を作成・更新する対象の事業所を指定します。'),
           v.metadata({ examples: [1] }),
@@ -4082,6 +5019,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '親部門ID。部門階層を利用できるプランでのみ反映されます。更新時に省略した場合は現在の親子関係を維持し、null を指定した場合は親部門との関係を解除します。',
+                examples: [101],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -4156,11 +5101,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -4172,11 +5121,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -4346,13 +5299,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        partner_id: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -4360,6 +5307,20 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
+          ),
+        ),
+        partner_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
@@ -4384,23 +5345,36 @@ export const apiHandler = new Hono()
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
         ),
       }),
@@ -4447,11 +5421,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -4460,11 +5438,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -4510,13 +5492,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        partner_id: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -4524,6 +5500,20 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
+          ),
+        ),
+        partner_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
@@ -4535,23 +5525,36 @@ export const apiHandler = new Hono()
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ maximum: 100, minimum: 1, type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
         ),
       }),
@@ -4598,11 +5601,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -4611,11 +5618,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -4686,13 +5697,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        partner_id: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -4702,14 +5707,32 @@ export const apiHandler = new Hono()
             v.minValue(1n),
           ),
         ),
+        partner_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
+          ),
+        ),
         account_item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
@@ -4724,34 +5747,56 @@ export const apiHandler = new Hono()
         min_due_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
         ),
         accruals: v.optional(v.picklist(['without', 'with'])),
@@ -4811,11 +5856,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -4831,11 +5886,21 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '取引先ID。partner_codeと同時に指定することはできません。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('取引先ID。partner_codeと同時に指定することはできません。'),
             v.metadata({ examples: [1] }),
@@ -4856,18 +5921,164 @@ export const apiHandler = new Hono()
         details: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description: '取引の明細行（最大100行）',
+              items: {
+                required: ['tax_code', 'amount'],
+                type: 'object',
+                properties: {
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description: '税区分コード',
+                    examples: [1],
+                  },
+                  account_item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '勘定科目ID。account_item_idまたはaccount_item_codeのいずれかの指定が必要です（同時に指定することはできません）。',
+                    examples: [1],
+                  },
+                  account_item_code: {
+                    type: 'string',
+                    description:
+                      '勘定科目コード。利用するには事業所の設定で勘定科目コードの利用を有効にする必要があります。account_item_idまたはaccount_item_codeのいずれかの指定が必要です（同時に指定することはできません）。',
+                    examples: ['code001'],
+                  },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: -9223372036854776000,
+                    maximum: 9223372036854776000,
+                    description:
+                      '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                    examples: [1],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID。item_codeと同時に指定することはできません。',
+                    examples: [1],
+                  },
+                  item_code: {
+                    type: 'string',
+                    description:
+                      '品目コード。利用するには事業所の設定で品目コードの利用を有効にする必要があります。item_idと同時に指定することはできません。',
+                    examples: ['code001'],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '部門ID。section_codeと同時に指定することはできません。',
+                    examples: [1],
+                  },
+                  section_code: {
+                    type: 'string',
+                    description:
+                      '部門コード。利用するには事業所の設定で部門コードの利用を有効にする必要があります。section_idと同時に指定することはできません。',
+                    examples: ['code001'],
+                  },
+                  partner_id: {
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    minimum: 0,
+                    description: '取引先ID。partner_codeと同時に指定することはできません。',
+                    examples: [1],
+                  },
+                  partner_code: {
+                    type: ['string', 'null'],
+                    description:
+                      '取引先コード。利用するには事業所の設定で取引先コードの利用を有効にする必要があります。partner_idと同時に指定することはできません。',
+                    examples: ['code001'],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description: 'メモタグID',
+                    items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_1_tag_codeと同時に指定することはできません。',
+                    examples: [1],
+                  },
+                  segment_1_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント１タグコード。利用するには事業所の設定でセグメントタグコードの利用を有効にする必要があります。segment_1_tag_idと同時に指定することはできません。',
+                    examples: ['code001'],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_2_tag_codeと同時に指定することはできません。',
+                    examples: [1],
+                  },
+                  segment_2_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント２タグコード。利用するには事業所の設定でセグメントタグコードの利用を有効にする必要があります。segment_2_tag_idと同時に指定することはできません。',
+                    examples: ['code001'],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_3_tag_codeと同時に指定することはできません。',
+                    examples: [1],
+                  },
+                  segment_3_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント３タグコード。利用するには事業所の設定でセグメントタグコードの利用を有効にする必要があります。segment_3_tag_idと同時に指定することはできません。',
+                    examples: ['code001'],
+                  },
+                  description: { type: 'string', description: '備考', examples: ['備考'] },
+                  vat: {
+                    type: 'integer',
+                    format: 'int64',
+                    description:
+                      '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
+                    examples: [800],
+                  },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
                 tax_code: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(2147483647n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 2147483647,
+                      description: '税区分コード',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(2147483647n),
+                    ),
                   ),
                   v.description('税区分コード'),
                   v.metadata({ examples: [1] }),
@@ -4876,11 +6087,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '勘定科目ID。account_item_idまたはaccount_item_codeのいずれかの指定が必要です（同時に指定することはできません）。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '勘定科目ID。account_item_idまたはaccount_item_codeのいずれかの指定が必要です（同時に指定することはできません）。',
@@ -4900,12 +6122,24 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775808n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description:
+                        '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775808n),
+                    ),
                   ),
                   v.description(
                     '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
@@ -4916,11 +6150,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID。item_codeと同時に指定することはできません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID。item_codeと同時に指定することはできません。'),
                     v.metadata({ examples: [1] }),
@@ -4939,11 +6183,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '部門ID。section_codeと同時に指定することはできません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('部門ID。section_codeと同時に指定することはできません。'),
                     v.metadata({ examples: [1] }),
@@ -4962,6 +6216,13 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: ['integer', 'null'],
+                        format: 'int64',
+                        minimum: 0,
+                        description: '取引先ID。partner_codeと同時に指定することはできません。',
+                        examples: [1],
+                      }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.nullable(
                         v.pipe(
@@ -4991,6 +6252,11 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description: 'メモタグID',
+                        items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
@@ -4998,11 +6264,20 @@ export const apiHandler = new Hono()
                         v.pipe(
                           v.pipe(
                             v.string(),
-                            v.regex(/^-?\d+$/),
-                            v.transform((input) => BigInt(input)),
-                            v.minValue(-9223372036854775808n),
-                            v.maxValue(9223372036854775807n),
-                            v.minValue(1n),
+                            v.metadata({
+                              type: 'integer',
+                              format: 'int64',
+                              minimum: 1,
+                              examples: [1],
+                            }),
+                            v.pipe(
+                              v.string(),
+                              v.regex(/^-?\d+$/),
+                              v.transform((input) => BigInt(input)),
+                              v.minValue(-9223372036854775808n),
+                              v.maxValue(9223372036854775807n),
+                              v.minValue(1n),
+                            ),
                           ),
                           v.metadata({ examples: [1] }),
                         ),
@@ -5015,11 +6290,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_1_tag_codeと同時に指定することはできません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_1_tag_codeと同時に指定することはできません。',
@@ -5040,11 +6326,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_2_tag_codeと同時に指定することはできません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_2_tag_codeと同時に指定することはできません。',
@@ -5065,11 +6362,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_3_tag_codeと同時に指定することはできません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。segment_3_tag_codeと同時に指定することはできません。',
@@ -5093,10 +6401,20 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        description:
+                          '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
+                        examples: [800],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                      ),
                     ),
                     v.description(
                       '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
@@ -5113,6 +6431,44 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: '支払行一覧（配列）：未指定の場合、未決済の取引を作成します。',
+                items: {
+                  required: ['amount', 'date', 'from_walletable_id', 'from_walletable_type'],
+                  type: 'object',
+                  properties: {
+                    amount: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description: '支払金額（円）：payments指定時は必須',
+                      examples: [5250],
+                    },
+                    from_walletable_id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description:
+                        '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）：payments指定時は必須',
+                      examples: [1],
+                    },
+                    from_walletable_type: {
+                      type: 'string',
+                      description:
+                        '口座区分 (銀行口座: bank_account, クレジットカード: credit_card, 現金: wallet, プライベート資金: private_account_item)：payments指定時は必須',
+                      enum: ['bank_account', 'credit_card', 'wallet', 'private_account_item'],
+                      examples: ['bank_account'],
+                    },
+                    date: {
+                      type: 'string',
+                      description: '支払日 (yyyy-mm-dd)：payments指定時は必須',
+                      examples: ['2019-12-17'],
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -5121,12 +6477,23 @@ export const apiHandler = new Hono()
                   amount: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775808n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -9223372036854776000,
+                        maximum: 9223372036854776000,
+                        description: '支払金額（円）：payments指定時は必須',
+                        examples: [5250],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775808n),
+                      ),
                     ),
                     v.description('支払金額（円）：payments指定時は必須'),
                     v.metadata({ examples: [5250] }),
@@ -5134,11 +6501,22 @@ export const apiHandler = new Hono()
                   from_walletable_id: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）：payments指定時は必須',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）：payments指定時は必須',
@@ -5167,6 +6545,11 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -5174,11 +6557,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [1] }),
                 ),
@@ -5191,11 +6578,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '作成した取引を紐付ける各種申請のID。承認済みの各種申請を元に取引を作成する場合に指定します。作成した取引は指定した各種申請に紐付き、各種申請APIのレスポンスのdeal_idで確認できます。存在しない・閲覧権限のない各種申請、承認されていない各種申請、すでに取引・振替伝票と紐付いている各種申請を指定した場合はエラーになり、取引は作成されません。指定するには、各種申請を利用できるプランであること、各種申請を閲覧する権限、アプリに read または accounting:approval_requests:read のスコープが必要です (満たさない場合は 403 になります)。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '作成した取引を紐付ける各種申請のID。承認済みの各種申請を元に取引を作成する場合に指定します。作成した取引は指定した各種申請に紐付き、各種申請APIのレスポンスのdeal_idで確認できます。存在しない・閲覧権限のない各種申請、承認されていない各種申請、すでに取引・振替伝票と紐付いている各種申請を指定した場合はエラーになり、取引は作成されません。指定するには、各種申請を利用できるプランであること、各種申請を閲覧する権限、アプリに read または accounting:approval_requests:read のスコープが必要です (満たさない場合は 403 になります)。',
@@ -5247,11 +6645,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -5260,11 +6662,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         accruals: v.optional(v.picklist(['without', 'with'])),
       }),
@@ -5311,11 +6717,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -5336,11 +6746,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -5356,11 +6776,21 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '取引先ID。partner_codeと同時に指定することはできません。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('取引先ID。partner_codeと同時に指定することはできません。'),
             v.metadata({ examples: [1] }),
@@ -5381,6 +6811,107 @@ export const apiHandler = new Hono()
         details: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description:
+                '取引の明細行（最大100行）。detailsに含まれない既存の取引行は削除されます。更新後も残したい行は、必ず取引行ID（id）を指定してdetailsに含めてください。',
+              items: {
+                required: ['tax_code', 'account_item_id', 'amount'],
+                type: 'object',
+                properties: {
+                  id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '取引行ID: 既存取引行を更新する場合に指定します。IDを指定しない取引行は、新規行として扱われ追加されます。また、detailsに含まれない既存の取引行は削除されます。更新後も残したい行は、必ず取引行IDを指定してdetailsに含めてください。',
+                    examples: [1],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description: '税区分コード',
+                    examples: [1],
+                  },
+                  account_item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '勘定科目ID',
+                    examples: [1],
+                  },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: -9223372036854776000,
+                    maximum: 9223372036854776000,
+                    description:
+                      '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                    examples: [1],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID',
+                    examples: [1],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '部門ID',
+                    examples: [1],
+                  },
+                  partner_id: {
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    minimum: 0,
+                    description: '取引先ID',
+                    examples: [1],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description: 'メモタグID',
+                    items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                    examples: [1],
+                  },
+                  description: { type: 'string', description: '備考', examples: ['備考'] },
+                  vat: {
+                    type: 'integer',
+                    format: 'int64',
+                    description:
+                      '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
+                    examples: [800],
+                  },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -5388,11 +6919,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '取引行ID: 既存取引行を更新する場合に指定します。IDを指定しない取引行は、新規行として扱われ追加されます。また、detailsに含まれない既存の取引行は削除されます。更新後も残したい行は、必ず取引行IDを指定してdetailsに含めてください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '取引行ID: 既存取引行を更新する場合に指定します。IDを指定しない取引行は、新規行として扱われ追加されます。また、detailsに含まれない既存の取引行は削除されます。更新後も残したい行は、必ず取引行IDを指定してdetailsに含めてください。',
@@ -5403,12 +6945,23 @@ export const apiHandler = new Hono()
                 tax_code: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(2147483647n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 2147483647,
+                      description: '税区分コード',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(2147483647n),
+                    ),
                   ),
                   v.description('税区分コード'),
                   v.metadata({ examples: [1] }),
@@ -5416,11 +6969,21 @@ export const apiHandler = new Hono()
                 account_item_id: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: '勘定科目ID',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.description('勘定科目ID'),
                   v.metadata({ examples: [1] }),
@@ -5428,12 +6991,24 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775808n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description:
+                        '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775808n),
+                    ),
                   ),
                   v.description(
                     '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
@@ -5444,11 +7019,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID'),
                     v.metadata({ examples: [1] }),
@@ -5458,11 +7043,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '部門ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('部門ID'),
                     v.metadata({ examples: [1] }),
@@ -5472,6 +7067,13 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: ['integer', 'null'],
+                        format: 'int64',
+                        minimum: 0,
+                        description: '取引先ID',
+                        examples: [1],
+                      }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.nullable(
                         v.pipe(
@@ -5492,6 +7094,11 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description: 'メモタグID',
+                        items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
@@ -5499,11 +7106,20 @@ export const apiHandler = new Hono()
                         v.pipe(
                           v.pipe(
                             v.string(),
-                            v.regex(/^-?\d+$/),
-                            v.transform((input) => BigInt(input)),
-                            v.minValue(-9223372036854775808n),
-                            v.maxValue(9223372036854775807n),
-                            v.minValue(1n),
+                            v.metadata({
+                              type: 'integer',
+                              format: 'int64',
+                              minimum: 1,
+                              examples: [1],
+                            }),
+                            v.pipe(
+                              v.string(),
+                              v.regex(/^-?\d+$/),
+                              v.transform((input) => BigInt(input)),
+                              v.minValue(-9223372036854775808n),
+                              v.maxValue(9223372036854775807n),
+                              v.minValue(1n),
+                            ),
                           ),
                           v.metadata({ examples: [1] }),
                         ),
@@ -5516,11 +7132,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント１タグID。セグメントタグが利用可能なプランでのみ指定できます。',
@@ -5532,11 +7159,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント２タグID。セグメントタグが利用可能なプランでのみ指定できます。',
@@ -5548,11 +7186,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント３タグID。セグメントタグが利用可能なプランでのみ指定できます。',
@@ -5567,10 +7216,20 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        description:
+                          '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
+                        examples: [800],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                      ),
                     ),
                     v.description(
                       '消費税額（円。指定しない場合は自動で計算されます）。 tax_code で税額が不要な税区分を指定する場合は指定できません。',
@@ -5589,6 +7248,12 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['array', 'null'],
+                description:
+                  'ファイルボックス（証憑ファイル）ID（配列）。指定した場合、取引に紐づくファイルはこの配列の内容で置き換えられます。指定しない場合は変更されません。',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -5600,11 +7265,15 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.metadata({ examples: [1] }),
                     ),
@@ -5657,11 +7326,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -5670,11 +7343,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -5720,10 +7397,14 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -5734,11 +7415,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -5751,11 +7442,22 @@ export const apiHandler = new Hono()
         renew_target_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '+更新対象行ID (details(取引の明細行), accruals(債権債務行), renewsのdetails(+更新の明細行)のIDを指定) ',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '+更新対象行ID (details(取引の明細行), accruals(債権債務行), renewsのdetails(+更新の明細行)のIDを指定) ',
@@ -5765,17 +7467,118 @@ export const apiHandler = new Hono()
         details: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description: '+更新の明細行',
+              items: {
+                type: 'object',
+                required: ['account_item_id', 'amount', 'tax_code'],
+                properties: {
+                  account_item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '勘定科目ID',
+                    examples: [1],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description: '税区分コード',
+                    examples: [1],
+                  },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: -9223372036854776000,
+                    maximum: 9223372036854776000,
+                    description:
+                      '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                    examples: [1080],
+                  },
+                  vat: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: -9223372036854776000,
+                    maximum: 9223372036854776000,
+                    description: '消費税額（円。指定しない場合は自動で計算されます）',
+                    examples: [80],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID',
+                    examples: [1],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '部門ID',
+                    examples: [1],
+                  },
+                  partner_id: {
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    minimum: 0,
+                    description: '取引先ID',
+                    examples: [1],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description: 'メモタグID',
+                    items: { type: 'integer', format: 'int64', minimum: 1 },
+                    examples: [[1, 2, 3]],
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント１タグID',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント２タグID',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント３タグID',
+                    examples: [1],
+                  },
+                  description: { type: 'string', description: '備考', examples: ['備考'] },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
                 account_item_id: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: '勘定科目ID',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.description('勘定科目ID'),
                   v.metadata({ examples: [1] }),
@@ -5783,12 +7586,23 @@ export const apiHandler = new Hono()
                 tax_code: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(2147483647n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 2147483647,
+                      description: '税区分コード',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(2147483647n),
+                    ),
                   ),
                   v.description('税区分コード'),
                   v.metadata({ examples: [1] }),
@@ -5796,12 +7610,24 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775808n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description:
+                        '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                      examples: [1080],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775808n),
+                    ),
                   ),
                   v.description(
                     '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
@@ -5812,12 +7638,23 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775808n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -9223372036854776000,
+                        maximum: 9223372036854776000,
+                        description: '消費税額（円。指定しない場合は自動で計算されます）',
+                        examples: [80],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775808n),
+                      ),
                     ),
                     v.description('消費税額（円。指定しない場合は自動で計算されます）'),
                     v.metadata({ examples: [80] }),
@@ -5827,11 +7664,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID'),
                     v.metadata({ examples: [1] }),
@@ -5841,11 +7688,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '部門ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('部門ID'),
                     v.metadata({ examples: [1] }),
@@ -5855,6 +7712,13 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: ['integer', 'null'],
+                        format: 'int64',
+                        minimum: 0,
+                        description: '取引先ID',
+                        examples: [1],
+                      }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.nullable(
                         v.pipe(
@@ -5875,17 +7739,27 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description: 'メモタグID',
+                        items: { type: 'integer', format: 'int64', minimum: 1 },
+                        examples: [[1, 2, 3]],
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
                       v.array(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                       ),
                     ),
@@ -5897,11 +7771,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'セグメント１タグID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント１タグID'),
                     v.metadata({ examples: [1] }),
@@ -5911,11 +7795,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'セグメント２タグID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント２タグID'),
                     v.metadata({ examples: [1] }),
@@ -5925,11 +7819,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'セグメント３タグID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント３タグID'),
                     v.metadata({ examples: [1] }),
@@ -5987,19 +7891,27 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         renew_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6010,11 +7922,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -6027,17 +7949,118 @@ export const apiHandler = new Hono()
         details: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description: '+更新の明細行',
+              items: {
+                type: 'object',
+                required: ['account_item_id', 'amount', 'tax_code'],
+                properties: {
+                  account_item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '勘定科目ID',
+                    examples: [1],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description: '税区分コード',
+                    examples: [1],
+                  },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: -9223372036854776000,
+                    maximum: 9223372036854776000,
+                    description:
+                      '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                    examples: [1080],
+                  },
+                  vat: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: -9223372036854776000,
+                    maximum: 9223372036854776000,
+                    description: '消費税額（円。指定しない場合は自動で計算されます）',
+                    examples: [80],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID',
+                    examples: [1],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '部門ID',
+                    examples: [1],
+                  },
+                  partner_id: {
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    minimum: 0,
+                    description: '取引先ID',
+                    examples: [1],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description: 'メモタグID',
+                    items: { type: 'integer', format: 'int64', minimum: 1 },
+                    examples: [[1, 2, 3]],
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント１タグID',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント２タグID',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント３タグID',
+                    examples: [1],
+                  },
+                  description: { type: 'string', description: '備考', examples: ['備考'] },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
                 account_item_id: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: '勘定科目ID',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.description('勘定科目ID'),
                   v.metadata({ examples: [1] }),
@@ -6045,12 +8068,23 @@ export const apiHandler = new Hono()
                 tax_code: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(2147483647n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 2147483647,
+                      description: '税区分コード',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(2147483647n),
+                    ),
                   ),
                   v.description('税区分コード'),
                   v.metadata({ examples: [1] }),
@@ -6058,12 +8092,24 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775808n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description:
+                        '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
+                      examples: [1080],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775808n),
+                    ),
                   ),
                   v.description(
                     '取引金額（円・税込で指定してください）<br>\nマイナスの値を指定した場合、控除・マイナス行として登録されます。<br>\n上記以外の値を指定した場合、通常行として登録されます。\n',
@@ -6074,12 +8120,23 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775808n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -9223372036854776000,
+                        maximum: 9223372036854776000,
+                        description: '消費税額（円。指定しない場合は自動で計算されます）',
+                        examples: [80],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775808n),
+                      ),
                     ),
                     v.description('消費税額（円。指定しない場合は自動で計算されます）'),
                     v.metadata({ examples: [80] }),
@@ -6089,11 +8146,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID'),
                     v.metadata({ examples: [1] }),
@@ -6103,11 +8170,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '部門ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('部門ID'),
                     v.metadata({ examples: [1] }),
@@ -6117,6 +8194,13 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: ['integer', 'null'],
+                        format: 'int64',
+                        minimum: 0,
+                        description: '取引先ID',
+                        examples: [1],
+                      }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.nullable(
                         v.pipe(
@@ -6137,17 +8221,27 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description: 'メモタグID',
+                        items: { type: 'integer', format: 'int64', minimum: 1 },
+                        examples: [[1, 2, 3]],
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
                       v.array(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                       ),
                     ),
@@ -6159,11 +8253,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'セグメント１タグID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント１タグID'),
                     v.metadata({ examples: [1] }),
@@ -6173,11 +8277,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'セグメント２タグID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント２タグID'),
                     v.metadata({ examples: [1] }),
@@ -6187,11 +8301,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'セグメント３タグID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント３タグID'),
                     v.metadata({ examples: [1] }),
@@ -6249,19 +8373,27 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         renew_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6270,11 +8402,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', minimum: 1, format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6320,11 +8456,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6335,11 +8475,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -6359,11 +8509,21 @@ export const apiHandler = new Hono()
         from_walletable_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）'),
           v.metadata({ examples: [1] }),
@@ -6371,12 +8531,23 @@ export const apiHandler = new Hono()
         amount: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              description: '支払金額（円）',
+              examples: [10000],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.description('支払金額（円）'),
           v.metadata({ examples: [10000] }),
@@ -6425,19 +8596,27 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         payment_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6448,11 +8627,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -6472,11 +8661,21 @@ export const apiHandler = new Hono()
         from_walletable_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('口座ID（from_walletable_typeがprivate_account_itemの場合は勘定科目ID）'),
           v.metadata({ examples: [1] }),
@@ -6484,12 +8683,23 @@ export const apiHandler = new Hono()
         amount: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              maximum: 9223372036854776000,
+              description: '支払金額（円）',
+              examples: [10000],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.description('支払金額（円）'),
           v.metadata({ examples: [10000] }),
@@ -6535,19 +8745,27 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         payment_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6556,11 +8774,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -6606,16 +8828,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        start_issue_date: v.optional(v.string()),
-        end_issue_date: v.optional(v.string()),
-        entry_side: v.optional(v.picklist(['credit', 'debit'])),
-        account_item_id: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -6625,87 +8838,146 @@ export const apiHandler = new Hono()
             v.minValue(1n),
           ),
         ),
+        start_issue_date: v.optional(v.string()),
+        end_issue_date: v.optional(v.string()),
+        entry_side: v.optional(v.picklist(['credit', 'debit'])),
+        account_item_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
+          ),
+        ),
         min_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: -9223372036854776000,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         max_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: -9223372036854776000,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         segment_1_tag_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         segment_2_tag_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         segment_3_tag_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         comment_status: v.optional(
@@ -6722,8 +8994,12 @@ export const apiHandler = new Hono()
         comment_important: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -6732,23 +9008,36 @@ export const apiHandler = new Hono()
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(500n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
         ),
       }),
@@ -6797,11 +9086,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -6815,8 +9114,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）',
+                examples: [false],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description('決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）'),
             v.metadata({ examples: [false] }),
@@ -6832,6 +9140,146 @@ export const apiHandler = new Hono()
         details: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description:
+                '貸借行一覧。貸方と借方の合計金額を一致させ、合計100行以内で指定します。',
+              items: {
+                required: ['amount', 'entry_side', 'tax_code'],
+                type: 'object',
+                properties: {
+                  entry_side: {
+                    type: 'string',
+                    description: '貸借区分（debit: 借方、credit: 貸方）',
+                    enum: ['debit', 'credit'],
+                    examples: ['debit'],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description:
+                      '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
+                    examples: [1],
+                  },
+                  account_item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
+                    examples: [1],
+                  },
+                  account_item_code: {
+                    type: 'string',
+                    description:
+                      '勘定科目コード。事業所の勘定科目コード利用設定が有効な場合に、account_item_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    description: '取引金額（税込・円）',
+                    examples: [10800],
+                  },
+                  vat: {
+                    type: 'integer',
+                    format: 'int64',
+                    description:
+                      '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
+                    examples: [800],
+                  },
+                  partner_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '取引先ID。partner_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  partner_code: {
+                    type: 'string',
+                    description:
+                      '取引先コード。事業所の取引先コード利用設定が有効な場合に、partner_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID。item_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  item_code: {
+                    type: 'string',
+                    description:
+                      '品目コード。事業所の品目コード利用設定が有効な場合に、item_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
+                    examples: [1],
+                  },
+                  section_code: {
+                    type: 'string',
+                    description:
+                      '部門コード。事業所の部門コード利用設定が有効な場合に、section_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description: '貸借行に付与するメモタグIDの一覧',
+                    items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント1タグID。segment_1_tag_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント2タグID。segment_2_tag_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント3タグID。segment_3_tag_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  segment_1_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント1タグコード。事業所のセグメントタグコード利用設定が有効な場合に、segment_1_tag_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  segment_2_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント2タグコード。事業所のセグメントタグコード利用設定が有効な場合に、segment_2_tag_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  segment_3_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント3タグコード。事業所のセグメントタグコード利用設定が有効な場合に、segment_3_tag_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  description: { type: 'string', description: '備考', examples: ['備考'] },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -6843,12 +9291,24 @@ export const apiHandler = new Hono()
                 tax_code: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(2147483647n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 2147483647,
+                      description:
+                        '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(2147483647n),
+                    ),
                   ),
                   v.description(
                     '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
@@ -6859,11 +9319,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
@@ -6883,12 +9354,23 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
-                    v.maxValue(9223372036854775808n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 9223372036854776000,
+                      description: '取引金額（税込・円）',
+                      examples: [10800],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                      v.maxValue(9223372036854775808n),
+                    ),
                   ),
                   v.description('取引金額（税込・円）'),
                   v.metadata({ examples: [10800] }),
@@ -6897,10 +9379,20 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        description:
+                          '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
+                        examples: [800],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                      ),
                     ),
                     v.description(
                       '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
@@ -6912,11 +9404,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '取引先ID。partner_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('取引先ID。partner_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -6935,11 +9437,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID。item_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID。item_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -6958,11 +9470,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
@@ -6983,6 +9506,11 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description: '貸借行に付与するメモタグIDの一覧',
+                        items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
@@ -6990,11 +9518,20 @@ export const apiHandler = new Hono()
                         v.pipe(
                           v.pipe(
                             v.string(),
-                            v.regex(/^-?\d+$/),
-                            v.transform((input) => BigInt(input)),
-                            v.minValue(-9223372036854775808n),
-                            v.maxValue(9223372036854775807n),
-                            v.minValue(1n),
+                            v.metadata({
+                              type: 'integer',
+                              format: 'int64',
+                              minimum: 1,
+                              examples: [1],
+                            }),
+                            v.pipe(
+                              v.string(),
+                              v.regex(/^-?\d+$/),
+                              v.transform((input) => BigInt(input)),
+                              v.minValue(-9223372036854775808n),
+                              v.maxValue(9223372036854775807n),
+                              v.minValue(1n),
+                            ),
                           ),
                           v.metadata({ examples: [1] }),
                         ),
@@ -7007,11 +9544,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント1タグID。segment_1_tag_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント1タグID。segment_1_tag_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7021,11 +9569,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント2タグID。segment_2_tag_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント2タグID。segment_2_tag_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7035,11 +9594,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント3タグID。segment_3_tag_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント3タグID。segment_3_tag_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7084,6 +9654,12 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description:
+                  '振替伝票に添付するファイルボックス（証憑ファイル）IDの一覧。操作ユーザーが参照可能なファイルを指定してください。',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -7091,11 +9667,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [1] }),
                 ),
@@ -7110,11 +9690,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '作成した振替伝票を紐付ける各種申請のID。承認済みの各種申請を元に振替伝票を作成する場合に指定します。作成した振替伝票は指定した各種申請に紐付き、各種申請APIのレスポンスのmanual_journal_idで確認できます。存在しない・閲覧権限のない各種申請、承認されていない各種申請、すでに取引・振替伝票と紐付いている各種申請を指定した場合はエラーになり、振替伝票は作成されません。指定するには、各種申請を利用できるプランであること、各種申請を閲覧する権限、アプリに read または accounting:approval_requests:read のスコープが必要です (満たさない場合は 403 になります)。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '作成した振替伝票を紐付ける各種申請のID。承認済みの各種申請を元に振替伝票を作成する場合に指定します。作成した振替伝票は指定した各種申請に紐付き、各種申請APIのレスポンスのmanual_journal_idで確認できます。存在しない・閲覧権限のない各種申請、承認されていない各種申請、すでに取引・振替伝票と紐付いている各種申請を指定した場合はエラーになり、振替伝票は作成されません。指定するには、各種申請を利用できるプランであること、各種申請を閲覧する権限、アプリに read または accounting:approval_requests:read のスコープが必要です (満たさない場合は 403 になります)。',
@@ -7166,11 +9757,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -7179,11 +9774,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -7229,11 +9828,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -7244,11 +9847,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -7262,8 +9875,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）',
+                examples: [false],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description('決算整理仕訳フラグ（true: 決算整理仕訳、falseまたは未指定: 日常仕訳）'),
             v.metadata({ examples: [false] }),
@@ -7279,6 +9901,154 @@ export const apiHandler = new Hono()
         details: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description:
+                '貸借行一覧。貸方と借方の合計金額を一致させ、合計100行以内で指定します。ここに含めない既存の貸借行は削除されます。',
+              items: {
+                required: ['amount', 'entry_side', 'tax_code'],
+                type: 'object',
+                properties: {
+                  id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '貸借行ID。既存行を更新して残す場合に指定します。IDを指定しない行は新規行として追加されます。',
+                    examples: [1],
+                  },
+                  entry_side: {
+                    type: 'string',
+                    description: '貸借区分（debit: 借方、credit: 貸方）',
+                    enum: ['debit', 'credit'],
+                    examples: ['debit'],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description:
+                      '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
+                    examples: [1],
+                  },
+                  account_item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
+                    examples: [1],
+                  },
+                  account_item_code: {
+                    type: 'string',
+                    description:
+                      '勘定科目コード。事業所の勘定科目コード利用設定が有効な場合に、account_item_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    maximum: 9223372036854776000,
+                    description: '取引金額（税込・円）',
+                    examples: [10800],
+                  },
+                  vat: {
+                    type: 'integer',
+                    format: 'int64',
+                    description:
+                      '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
+                    examples: [800],
+                  },
+                  partner_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '取引先ID。partner_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  partner_code: {
+                    type: 'string',
+                    description:
+                      '取引先コード。事業所の取引先コード利用設定が有効な場合に、partner_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID。item_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  item_code: {
+                    type: 'string',
+                    description:
+                      '品目コード。事業所の品目コード利用設定が有効な場合に、item_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
+                    examples: [1],
+                  },
+                  section_code: {
+                    type: 'string',
+                    description:
+                      '部門コード。事業所の部門コード利用設定が有効な場合に、section_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description: '貸借行に付与するメモタグIDの一覧',
+                    items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント1タグID。segment_1_tag_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント2タグID。segment_2_tag_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: 'セグメント3タグID。segment_3_tag_codeと同時に指定できません。',
+                    examples: [1],
+                  },
+                  segment_1_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント1タグコード。事業所のセグメントタグコード利用設定が有効な場合に、segment_1_tag_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  segment_2_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント2タグコード。事業所のセグメントタグコード利用設定が有効な場合に、segment_2_tag_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  segment_3_tag_code: {
+                    type: 'string',
+                    description:
+                      'セグメント3タグコード。事業所のセグメントタグコード利用設定が有効な場合に、segment_3_tag_idの代わりに指定できます。',
+                    examples: ['code001'],
+                  },
+                  description: { type: 'string', description: '備考', examples: ['備考'] },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -7286,11 +10056,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '貸借行ID。既存行を更新して残す場合に指定します。IDを指定しない行は新規行として追加されます。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '貸借行ID。既存行を更新して残す場合に指定します。IDを指定しない行は新規行として追加されます。',
@@ -7306,12 +10087,24 @@ export const apiHandler = new Hono()
                 tax_code: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(2147483647n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 2147483647,
+                      description:
+                        '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(2147483647n),
+                    ),
                   ),
                   v.description(
                     '貸借行に適用する税区分コード。税区分APIで取得したcodeを指定します。',
@@ -7322,11 +10115,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '勘定科目ID。account_item_codeと同時に指定できません。どちらか一方を指定してください。',
@@ -7346,12 +10150,23 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
-                    v.maxValue(9223372036854775808n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      maximum: 9223372036854776000,
+                      description: '取引金額（税込・円）',
+                      examples: [10800],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                      v.maxValue(9223372036854775808n),
+                    ),
                   ),
                   v.description('取引金額（税込・円）'),
                   v.metadata({ examples: [10800] }),
@@ -7360,10 +10175,20 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        description:
+                          '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
+                        examples: [800],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                      ),
                     ),
                     v.description(
                       '消費税額（円）。未指定の場合はamountとtax_codeから自動計算されます。',
@@ -7375,11 +10200,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '取引先ID。partner_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('取引先ID。partner_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7398,11 +10233,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID。item_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID。item_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7421,11 +10266,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '部門ID。section_codeと同時に指定できません。操作ユーザーが利用可能な部門を指定してください。',
@@ -7446,6 +10302,11 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description: '貸借行に付与するメモタグIDの一覧',
+                        items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
@@ -7453,11 +10314,20 @@ export const apiHandler = new Hono()
                         v.pipe(
                           v.pipe(
                             v.string(),
-                            v.regex(/^-?\d+$/),
-                            v.transform((input) => BigInt(input)),
-                            v.minValue(-9223372036854775808n),
-                            v.maxValue(9223372036854775807n),
-                            v.minValue(1n),
+                            v.metadata({
+                              type: 'integer',
+                              format: 'int64',
+                              minimum: 1,
+                              examples: [1],
+                            }),
+                            v.pipe(
+                              v.string(),
+                              v.regex(/^-?\d+$/),
+                              v.transform((input) => BigInt(input)),
+                              v.minValue(-9223372036854775808n),
+                              v.maxValue(9223372036854775807n),
+                              v.minValue(1n),
+                            ),
                           ),
                           v.metadata({ examples: [1] }),
                         ),
@@ -7470,11 +10340,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント1タグID。segment_1_tag_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント1タグID。segment_1_tag_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7484,11 +10365,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント2タグID。segment_2_tag_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント2タグID。segment_2_tag_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7498,11 +10390,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント3タグID。segment_3_tag_codeと同時に指定できません。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('セグメント3タグID。segment_3_tag_codeと同時に指定できません。'),
                     v.metadata({ examples: [1] }),
@@ -7549,6 +10452,12 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description:
+                  '更新後に振替伝票へ添付するファイルボックス（証憑ファイル）IDの一覧。操作ユーザーが参照可能なファイルを指定してください。',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -7556,11 +10465,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [1] }),
                 ),
@@ -7612,11 +10525,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -7625,11 +10542,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -7677,13 +10598,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        limit: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -7691,7 +10606,21 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
-            v.maxValue(3000n),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3000n),
+            ),
           ),
           '50',
         ),
@@ -7740,15 +10669,23 @@ export const apiHandler = new Hono()
         v.object({
           companies: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.union([v.literal(true), v.literal(false)]),
+            v.metadata({ type: 'boolean', enum: [true, false] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.union([v.literal(true), v.literal(false)]),
+            ),
           ),
           advisor: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.union([v.literal(true), v.literal(false)]),
+            v.metadata({ type: 'boolean', enum: [true, false] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.union([v.literal(true), v.literal(false)]),
+            ),
           ),
         }),
       ),
@@ -7926,11 +10863,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -8005,10 +10946,14 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -8018,51 +10963,83 @@ export const apiHandler = new Hono()
         v.object({
           details: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           account_items: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           taxes: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           items: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           partners: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           sections: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           tags: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
           walletables: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
-            v.literal(true),
+            v.metadata({ type: 'boolean', enum: [true] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.literal(true),
+            ),
           ),
         }),
       ),
@@ -8113,11 +11090,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -8127,12 +11108,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(0n),
-              v.maxValue(2147483647n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 0,
+                maximum: 2147483647,
+                examples: [0],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(0n),
+                v.maxValue(2147483647n),
+              ),
             ),
             v.metadata({ examples: [0] }),
           ),
@@ -8141,12 +11132,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(3000n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 3000,
+                examples: [50],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(3000n),
+              ),
             ),
             v.metadata({ examples: [50] }),
           ),
@@ -8195,11 +11196,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。品目を作成・更新する対象の事業所を指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。品目を作成・更新する対象の事業所を指定します。'),
           v.metadata({ examples: [1] }),
@@ -8284,11 +11295,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -8300,11 +11315,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -8351,11 +11370,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -8368,11 +11391,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。品目を作成・更新する対象の事業所を指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。品目を作成・更新する対象の事業所を指定します。'),
           v.metadata({ examples: [1] }),
@@ -8458,11 +11491,15 @@ export const apiHandler = new Hono()
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -8474,11 +11511,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -8661,10 +11702,14 @@ export const apiHandler = new Hono()
       v.object({
         code: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
       }),
     ),
@@ -8784,11 +11829,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -8820,8 +11869,12 @@ export const apiHandler = new Hono()
           ]),
           available: v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         }),
       ),
@@ -8888,36 +11941,61 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         type: v.optional(v.picklist(['bank_account', 'credit_card', 'wallet'])),
-        with_balance: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_balance: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
-        with_last_synced_at: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_last_synced_at: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
-        with_sync_status: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_sync_status: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
         ),
         start_update_date: v.optional(v.string()),
         end_update_date: v.optional(v.string()),
@@ -8977,11 +12055,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。'),
           v.metadata({ examples: [1] }),
@@ -8990,6 +12078,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '連携サービスID。/api/1/banks（連携サービス一覧の取得）で取得できます。type に bank_account、credit_card を指定する場合は必須です。type に wallet を指定する場合は省略できます（省略時は連携サービスに紐づかない現金口座などとして作成されます）。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9012,8 +12108,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '口座を資産口座（true、デフォルト）とするか負債口座（false）とするか。<br>\ntype に wallet を指定し、かつ bank_id を省略した場合にのみ有効です。<br>\nbank_id を指定した場合は、資産口座か負債口座かは bank_id に指定したサービスに応じて自動判定され、is_asset に指定した値は無視されます。\n',
+                examples: [true],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description(
               '口座を資産口座（true、デフォルト）とするか負債口座（false）とするか。<br>\ntype に wallet を指定し、かつ bank_id を省略した場合にのみ有効です。<br>\nbank_id を指定した場合は、資産口座か負債口座かは bank_id に指定したサービスに応じて自動判定され、is_asset に指定した値は無視されます。\n',
@@ -9089,11 +12194,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         type: v.picklist(['bank_account', 'credit_card', 'wallet']),
       }),
@@ -9103,27 +12212,45 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        with_last_synced_at: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
           ),
-          'false',
         ),
-        with_sync_status: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        with_last_synced_at: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
           ),
-          'false',
+          v.metadata({ default: false }),
+        ),
+        with_sync_status: v.pipe(
+          v.optional(
+            v.pipe(
+              v.string(),
+              v.metadata({ type: 'boolean' }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
+            ),
+            'false',
+          ),
+          v.metadata({ default: false }),
         ),
       }),
     ),
@@ -9193,10 +12320,14 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
+          v.metadata({ type: 'integer', format: 'int64' }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+          ),
         ),
         type: v.picklist(['bank_account', 'credit_card', 'wallet']),
       }),
@@ -9215,11 +12346,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID。/api/1/companies（事業所一覧の取得）で取得できます。'),
           v.metadata({ examples: [1] }),
@@ -9265,11 +12406,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         type: v.picklist(['bank_account', 'credit_card', 'wallet']),
       }),
@@ -9279,11 +12424,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -9328,21 +12477,34 @@ export const apiHandler = new Hono()
         v.object({
           offset: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           limit: v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(500n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
           type: v.picklist(['bank_account', 'credit_card', 'wallet']),
         }),
@@ -9390,11 +12552,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -9444,26 +12610,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        start_date: v.optional(v.string()),
-        end_date: v.optional(v.string()),
-        offset: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
-          ),
-        ),
-        limit: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -9471,7 +12618,43 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
-            v.maxValue(100n),
+          ),
+        ),
+        start_date: v.optional(v.string()),
+        end_date: v.optional(v.string()),
+        offset: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
         ),
       }),
@@ -9517,11 +12700,23 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                deprecated: true,
+                description:
+                  '振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。',
@@ -9541,11 +12736,22 @@ export const apiHandler = new Hono()
         from_walletable_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
@@ -9563,12 +12769,25 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: -9223372036854776000,
+                maximum: 9223372036854776000,
+                deprecated: true,
+                description:
+                  '振替金額（円・単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesの各行amountを利用してください。',
+                examples: [5000],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.description(
               '振替金額（円・単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesの各行amountを利用してください。',
@@ -9580,6 +12799,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行の取引先ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                examples: [201],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9602,6 +12829,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行の部門ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9624,6 +12859,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行の品目ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                examples: [501],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9646,6 +12889,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['array', 'null'],
+                description:
+                  '振替元口座行のメモタグID。更新時にキーを省略すると既存値を引き継ぎます。空配列またはnullはメモタグをすべて外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                items: { type: 'integer', format: 'int64', minimum: 1 },
+                examples: [[1, 2]],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9656,11 +12906,15 @@ export const apiHandler = new Hono()
                   v.array(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                   ),
                 ),
@@ -9676,6 +12930,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行のセグメント１タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9698,6 +12960,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行のセグメント２タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9720,6 +12990,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行のセグメント３タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -9746,11 +13024,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -9768,6 +13056,98 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                minItems: 1,
+                maxItems: 50,
+                description:
+                  '振替先口座行（振替先が複数の場合に指定・最大50行）。単一のto_walletable_id / to_walletable_type / amount / descriptionと同時に指定することはできません。振替元はfrom_walletable_id / from_walletable_typeで共通指定。',
+                items: {
+                  type: 'object',
+                  required: ['type', 'id', 'amount'],
+                  properties: {
+                    type: {
+                      type: 'string',
+                      description:
+                        '振替先口座の口座区分\n* `bank_account` - 銀行口座\n* `credit_card` - クレジットカード\n* `wallet` - その他の決済口座（現金・電子マネー・売掛/買掛など）',
+                      enum: ['bank_account', 'credit_card', 'wallet'],
+                      examples: ['bank_account'],
+                    },
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description:
+                        '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                      examples: [1],
+                    },
+                    amount: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description: '振替先口座への振替金額（円）。0円より大きい金額を指定します。',
+                      examples: [3000],
+                    },
+                    description: { type: 'string', description: '備考', examples: ['備考'] },
+                    partner_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行の取引先ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                      examples: [201],
+                    },
+                    section_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行の部門ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                      examples: [2],
+                    },
+                    item_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行の品目ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                      examples: [501],
+                    },
+                    tag_ids: {
+                      type: ['array', 'null'],
+                      description:
+                        '振替先口座行のメモタグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。空配列またはnullはメモタグをすべて外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                      items: { type: 'integer', format: 'int64', minimum: 1 },
+                      examples: [[1, 2]],
+                    },
+                    segment_1_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行のセグメント１タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: [1],
+                    },
+                    segment_2_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行のセグメント２タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: [1],
+                    },
+                    segment_3_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行のセグメント３タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: [1],
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -9783,11 +13163,22 @@ export const apiHandler = new Hono()
                   id: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
@@ -9797,12 +13188,24 @@ export const apiHandler = new Hono()
                   amount: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775808n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -9223372036854776000,
+                        maximum: 9223372036854776000,
+                        description:
+                          '振替先口座への振替金額（円）。0円より大きい金額を指定します。',
+                        examples: [3000],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775808n),
+                      ),
                     ),
                     v.description('振替先口座への振替金額（円）。0円より大きい金額を指定します。'),
                     v.metadata({ examples: [3000] }),
@@ -9814,6 +13217,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行の取引先ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                          examples: [201],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -9836,6 +13247,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行の部門ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                          examples: [2],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -9858,6 +13277,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行の品目ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                          examples: [501],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -9880,6 +13307,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['array', 'null'],
+                          description:
+                            '振替先口座行のメモタグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。空配列またはnullはメモタグをすべて外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                          items: { type: 'integer', format: 'int64', minimum: 1 },
+                          examples: [[1, 2]],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -9890,11 +13324,15 @@ export const apiHandler = new Hono()
                             v.array(
                               v.pipe(
                                 v.string(),
-                                v.regex(/^-?\d+$/),
-                                v.transform((input) => BigInt(input)),
-                                v.minValue(-9223372036854775808n),
-                                v.maxValue(9223372036854775807n),
-                                v.minValue(1n),
+                                v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(/^-?\d+$/),
+                                  v.transform((input) => BigInt(input)),
+                                  v.minValue(-9223372036854775808n),
+                                  v.maxValue(9223372036854775807n),
+                                  v.minValue(1n),
+                                ),
                               ),
                             ),
                           ),
@@ -9910,6 +13348,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行のセグメント１タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -9932,6 +13378,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行のセグメント２タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -9954,6 +13408,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行のセグメント３タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10026,11 +13488,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10039,11 +13505,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10089,11 +13559,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10105,11 +13579,23 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                deprecated: true,
+                description:
+                  '振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '振替先口座ID（単一振替先の場合に指定）。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesを利用してください。',
@@ -10129,11 +13615,22 @@ export const apiHandler = new Hono()
         from_walletable_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '振替元口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
@@ -10151,12 +13648,25 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: -9223372036854776000,
+                maximum: 9223372036854776000,
+                deprecated: true,
+                description:
+                  '振替金額（円・単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesの各行amountを利用してください。',
+                examples: [5000],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.description(
               '振替金額（円・単一振替先の場合に指定）。to_walletablesと同時に指定することはできません。将来廃止予定。振替先の複数指定に対応していないため、to_walletablesの各行amountを利用してください。',
@@ -10168,6 +13678,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行の取引先ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                examples: [201],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10190,6 +13708,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行の部門ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10212,6 +13738,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行の品目ID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                examples: [501],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10234,6 +13768,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['array', 'null'],
+                description:
+                  '振替元口座行のメモタグID。更新時にキーを省略すると既存値を引き継ぎます。空配列またはnullはメモタグをすべて外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                items: { type: 'integer', format: 'int64', minimum: 1 },
+                examples: [[1, 2]],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10244,11 +13785,15 @@ export const apiHandler = new Hono()
                   v.array(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                   ),
                 ),
@@ -10264,6 +13809,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行のセグメント１タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10286,6 +13839,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行のセグメント２タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10308,6 +13869,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 0,
+                description:
+                  '振替元口座行のセグメント３タグID。更新時にキーを省略すると既存値を引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -10334,11 +13903,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -10356,6 +13935,98 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                minItems: 1,
+                maxItems: 50,
+                description:
+                  '振替先口座行（振替先が複数の場合に指定・最大50行）。単一のto_walletable_id / to_walletable_type / amount / descriptionと同時に指定することはできません。振替元はfrom_walletable_id / from_walletable_typeで共通指定。',
+                items: {
+                  type: 'object',
+                  required: ['type', 'id', 'amount'],
+                  properties: {
+                    type: {
+                      type: 'string',
+                      description:
+                        '振替先口座の口座区分\n* `bank_account` - 銀行口座\n* `credit_card` - クレジットカード\n* `wallet` - その他の決済口座（現金・電子マネー・売掛/買掛など）',
+                      enum: ['bank_account', 'credit_card', 'wallet'],
+                      examples: ['bank_account'],
+                    },
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description:
+                        '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                      examples: [1],
+                    },
+                    amount: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: -9223372036854776000,
+                      maximum: 9223372036854776000,
+                      description: '振替先口座への振替金額（円）。0円より大きい金額を指定します。',
+                      examples: [3000],
+                    },
+                    description: { type: 'string', description: '備考', examples: ['備考'] },
+                    partner_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行の取引先ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                      examples: [201],
+                    },
+                    section_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行の部門ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                      examples: [2],
+                    },
+                    item_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行の品目ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                      examples: [501],
+                    },
+                    tag_ids: {
+                      type: ['array', 'null'],
+                      description:
+                        '振替先口座行のメモタグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。空配列またはnullはメモタグをすべて外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                      items: { type: 'integer', format: 'int64', minimum: 1 },
+                      examples: [[1, 2]],
+                    },
+                    segment_1_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行のセグメント１タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: [1],
+                    },
+                    segment_2_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行のセグメント２タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: [1],
+                    },
+                    segment_3_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 0,
+                      description:
+                        '振替先口座行のセグメント３タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                      examples: [1],
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -10371,11 +14042,22 @@ export const apiHandler = new Hono()
                   id: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '振替先口座ID。口座一覧の取得（GET /api/1/walletables）で取得できるIDを指定します。',
@@ -10385,12 +14067,24 @@ export const apiHandler = new Hono()
                   amount: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775808n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: -9223372036854776000,
+                        maximum: 9223372036854776000,
+                        description:
+                          '振替先口座への振替金額（円）。0円より大きい金額を指定します。',
+                        examples: [3000],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775808n),
+                      ),
                     ),
                     v.description('振替先口座への振替金額（円）。0円より大きい金額を指定します。'),
                     v.metadata({ examples: [3000] }),
@@ -10402,6 +14096,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行の取引先ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは取引先を外す指定です。作成時にキーを省略するか、0またはnullを指定すると取引先なしになります。「口座振替（口座間移動）での取引先タグ付与ルール」が未設定の場合、既存値と同じIDの指定を除き、取引先の追加・変更・削除はできません。',
+                          examples: [201],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10424,6 +14126,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行の部門ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは部門を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。部門の入力が必須（全ての科目）の事業所では、部門なしになる保存はエラーです。',
+                          examples: [2],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10446,6 +14156,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行の品目ID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullは品目を外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                          examples: [501],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10468,6 +14186,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['array', 'null'],
+                          description:
+                            '振替先口座行のメモタグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。空配列またはnullはメモタグをすべて外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。',
+                          items: { type: 'integer', format: 'int64', minimum: 1 },
+                          examples: [[1, 2]],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10478,11 +14203,15 @@ export const apiHandler = new Hono()
                             v.array(
                               v.pipe(
                                 v.string(),
-                                v.regex(/^-?\d+$/),
-                                v.transform((input) => BigInt(input)),
-                                v.minValue(-9223372036854775808n),
-                                v.maxValue(9223372036854775807n),
-                                v.minValue(1n),
+                                v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(/^-?\d+$/),
+                                  v.transform((input) => BigInt(input)),
+                                  v.minValue(-9223372036854775808n),
+                                  v.maxValue(9223372036854775807n),
+                                  v.minValue(1n),
+                                ),
                               ),
                             ),
                           ),
@@ -10498,6 +14227,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行のセグメント１タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10520,6 +14257,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行のセグメント２タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10542,6 +14287,14 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 0,
+                          description:
+                            '振替先口座行のセグメント３タグID。更新時にキーを省略すると同一口座の既存行から引き継ぎます。0またはnullはタグを外す指定です。作成時にキーを省略すると口座タグ設定に従います。口座タグ設定が固定の場合は設定タグを優先し、未設定の場合は有効なIDを指定できません。セグメントタグを利用できないプランでは指定を無視します。',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -10611,11 +14364,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10624,11 +14381,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10674,14 +14435,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        walletable_type: v.optional(v.picklist(['bank_account', 'credit_card', 'wallet'])),
-        walletable_id: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -10689,6 +14443,21 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
+          ),
+        ),
+        walletable_type: v.optional(v.picklist(['bank_account', 'credit_card', 'wallet'])),
+        walletable_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -10698,23 +14467,36 @@ export const apiHandler = new Hono()
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(100n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
         ),
       }),
@@ -10771,12 +14553,23 @@ export const apiHandler = new Hono()
         amount: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: -9223372036854776000,
+              maximum: 9223372036854776000,
+              description: '取引金額（単位: 円）。入金・出金の区別は entry_side で指定します。',
+              examples: [5000],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
           v.description('取引金額（単位: 円）。入金・出金の区別は entry_side で指定します。'),
           v.metadata({ examples: [5000] }),
@@ -10784,11 +14577,22 @@ export const apiHandler = new Hono()
         walletable_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '口座ID（walletable_type で指定した口座区分の口座のID）。口座一覧の取得API（GET /api/1/walletables）で確認できます。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '口座ID（walletable_type で指定した口座区分の口座のID）。口座一覧の取得API（GET /api/1/walletables）で確認できます。',
@@ -10810,11 +14614,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -10823,12 +14637,24 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: -9223372036854776000,
+                maximum: 9223372036854776000,
+                description:
+                  '残高（単位: 円）。指定しない場合、作成された明細の balance は null になります。',
+                examples: [10000],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.description(
               '残高（単位: 円）。指定しない場合、作成された明細の balance は null になります。',
@@ -10880,11 +14706,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10893,11 +14723,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10940,11 +14774,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -10953,11 +14791,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11062,11 +14904,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11159,11 +15005,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11311,11 +15161,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11413,11 +15267,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11480,11 +15338,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11547,11 +15409,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11615,15 +15481,37 @@ export const apiHandler = new Hono()
         encoding: v.optional(v.picklist(['sjis', 'utf-8'])),
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         'visible_tags[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: {
+                type: 'string',
+                enum: [
+                  'partner',
+                  'item',
+                  'tag',
+                  'section',
+                  'description',
+                  'wallet_txn_description',
+                  'segment_1_tag',
+                  'segment_2_tag',
+                  'segment_3_tag',
+                  'all',
+                ],
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.picklist([
@@ -11644,6 +15532,10 @@ export const apiHandler = new Hono()
         'visible_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              items: { type: 'string', enum: ['deal_id', 'transfer_id', 'manual_journal_id'] },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(v.picklist(['deal_id', 'transfer_id', 'manual_journal_id'])),
           ),
@@ -11694,11 +15586,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11707,11 +15603,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11760,11 +15660,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -11773,11 +15677,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -12314,41 +16222,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -12368,32 +16292,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -12442,41 +16378,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -12496,32 +16448,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -12570,41 +16534,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -12624,32 +16604,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -12698,41 +16690,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -12752,32 +16760,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -12827,41 +16847,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -12881,32 +16917,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -12956,41 +17004,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13010,32 +17074,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13085,42 +17161,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         section_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13139,22 +17231,30 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13204,42 +17304,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         segment_1_tag_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13251,32 +17367,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13326,42 +17454,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         segment_2_tag_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13373,32 +17517,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13448,42 +17604,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         segment_3_tag_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13495,32 +17667,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13570,41 +17754,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13624,32 +17824,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13699,41 +17911,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13753,32 +17981,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13828,41 +18068,57 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        fiscal_year: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
             v.transform((input) => BigInt(input)),
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
+        ),
+        fiscal_year: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -13882,32 +18138,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -13957,42 +18225,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         section_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -14011,22 +18295,30 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -14076,42 +18368,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         segment_1_tag_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -14123,32 +18431,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -14198,42 +18518,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         segment_2_tag_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -14245,32 +18581,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -14320,42 +18668,58 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         segment_3_tag_ids: v.string(),
         fiscal_year: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         start_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         end_month: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(12n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 12 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(12n),
+            ),
           ),
         ),
         start_date: v.optional(v.string()),
@@ -14367,32 +18731,44 @@ export const apiHandler = new Hono()
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
         item_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         adjustment: v.optional(v.picklist(['only', 'without'])),
@@ -14442,11 +18818,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         start_date: v.pipe(
           v.string(),
@@ -14597,16 +18977,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        start_date: v.string(),
-        end_date: v.string(),
-        user_name: v.optional(v.string()),
-        number: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -14616,12 +18987,33 @@ export const apiHandler = new Hono()
             v.minValue(1n),
           ),
         ),
+        start_date: v.string(),
+        end_date: v.string(),
+        user_name: v.optional(v.string()),
+        number: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
+          ),
+        ),
         comment_type: v.optional(v.picklist(['posted', 'raised', 'resolved'])),
         comment_important: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         category: v.optional(
@@ -14636,23 +19028,36 @@ export const apiHandler = new Hono()
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(3000n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3000 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3000n),
+            ),
           ),
         ),
       }),
@@ -14696,11 +19101,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -14736,6 +19151,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: -999999999999,
+                maximum: 999999999999,
+                description: '金額（円）',
+                examples: [5250],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -14815,11 +19238,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -14828,11 +19255,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -14878,11 +19309,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -14893,11 +19328,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -14926,6 +19371,14 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.unknown(),
+                    v.metadata({
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: -999999999999,
+                      maximum: 999999999999,
+                      description: '金額（円）',
+                      examples: [5250],
+                    }),
                     v.transform((input) => (input === 'null' ? null : input)),
                     v.nullable(
                       v.pipe(
@@ -15017,11 +19470,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15030,11 +19487,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15077,11 +19538,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15090,11 +19555,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15138,11 +19607,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         status: v.optional(
           v.picklist([
@@ -15158,8 +19631,12 @@ export const apiHandler = new Hono()
         payroll_attached: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({ type: 'boolean' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
         ),
         start_transaction_date: v.optional(v.string()),
@@ -15167,11 +19644,15 @@ export const apiHandler = new Hono()
         application_number: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         title: v.optional(v.pipe(v.string(), v.maxCodePoints(250))),
@@ -15180,65 +19661,94 @@ export const apiHandler = new Hono()
         applicant_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         approver_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         min_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0, maximum: 2147483647 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
         ),
         max_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0, maximum: 2147483647 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
         ),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(500n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
         ),
       }),
@@ -15283,11 +19793,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -15315,11 +19835,21 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '部門ID',
+                examples: [101],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('部門ID'),
             v.metadata({ examples: [101] }),
@@ -15329,6 +19859,11 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: 'メモタグID',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [202] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -15336,11 +19871,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [202] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [202] }),
                 ),
@@ -15353,6 +19892,202 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: '経費申請の申請行一覧（配列）',
+                items: {
+                  type: 'object',
+                  required: ['transaction_date'],
+                  properties: {
+                    receipt_id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'ファイルボックス（証憑ファイル）ID',
+                      examples: [606],
+                    },
+                    transaction_date: {
+                      type: 'string',
+                      description: '発生日(yyyy-mm-dd)',
+                      examples: ['2019-12-17'],
+                    },
+                    sub_receipt_ids: {
+                      type: 'array',
+                      description:
+                        '補足資料（配列）\n  receipt_id（証憑ファイル）を指定してください。\n  receipt_id（証憑ファイル）は5個まで指定できます',
+                      items: { type: 'integer', format: 'int64', minimum: 1, examples: [606] },
+                    },
+                    use_currency: {
+                      type: 'boolean',
+                      description:
+                        '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>',
+                      examples: [true],
+                    },
+                    expense_application_purchase_line_currency: {
+                      type: 'object',
+                      description:
+                        '申請行の通貨情報<br>\nuse_currencyにtrueを指定した場合に有効です。',
+                      properties: {
+                        currency_id: {
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description:
+                            '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
+                          examples: [1],
+                        },
+                        currency_code: {
+                          type: 'string',
+                          description:
+                            '通貨コード（ISO 4217）。currency_idの通貨コードと一致しない場合は400エラーになります。',
+                          examples: ['USD'],
+                        },
+                        exchange_rate: {
+                          type: 'number',
+                          description:
+                            '為替レート（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                          examples: [150.25],
+                        },
+                      },
+                    },
+                    expense_application_lines: {
+                      type: 'array',
+                      description: '明細行一覧（配列）',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          description: {
+                            type: 'string',
+                            maxLength: 250,
+                            description: '内容 (250文字以内)',
+                            examples: ['交通費：新幹線往復（東京〜大阪）'],
+                          },
+                          amount: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 0,
+                            maximum: 2147483647,
+                            description:
+                              '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                            examples: [15200],
+                          },
+                          expense_application_line_template_id: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                            examples: [505],
+                          },
+                          expense_application_line_currency_amount: {
+                            type: 'object',
+                            description:
+                              '明細行の外貨額<br>\n申請行でuse_currencyにtrueを指定した場合に有効です。<br>\n外貨額と為替レートから円換算した金額は、amountを省略した場合にamountへ設定されます。amountを指定した場合も、円換算した金額はレスポンスのsystem_calc_amountとして返ります。円換算時の端数は、事業所の経費精算設定の端数処理に従います。',
+                            properties: {
+                              currency_amount: {
+                                type: 'number',
+                                description:
+                                  '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                examples: [100],
+                              },
+                            },
+                          },
+                          custom_values: {
+                            type: 'array',
+                            description:
+                              'カスタム申請項目の値一覧（配列）<br>\n経費科目に設定されたカスタム申請項目に対する入力値を指定します。カスタム申請項目の一覧は経費科目APIから取得してください。<br>\n金額の自動計算が設定された経費科目では、custom_valuesから計算した金額とamountが一致しない場合は400エラーになります（サーバー側の計算結果でamountを上書きすることはありません）。',
+                            items: {
+                              type: 'object',
+                              required: ['key', 'type'],
+                              properties: {
+                                key: {
+                                  type: 'string',
+                                  maxLength: 64,
+                                  pattern: '^[a-z][a-z0-9_]*$',
+                                  description:
+                                    'カスタム申請項目のキー。経費科目APIのカスタム申請項目が返すkeyを指定します。<br>\n明細行の経費科目に存在しないキーを指定した場合は400エラーになります。',
+                                  examples: ['travel_days'],
+                                },
+                                type: {
+                                  type: 'string',
+                                  enum: [
+                                    'single_line_string',
+                                    'multi_line_string',
+                                    'date',
+                                    'date_range',
+                                    'datetime',
+                                    'pulldown',
+                                    'radio_button',
+                                    'checkbox',
+                                    'number',
+                                  ],
+                                  description:
+                                    'カスタム申請項目の入力形式<br>\n経費科目に登録されているカスタム申請項目の入力形式と一致しない場合は400エラーになります。',
+                                  examples: ['number'],
+                                },
+                                value: {
+                                  description:
+                                    'カスタム申請項目の値。typeによって指定できる形式が変わります。<br>\n<ul>\n  <li>single_line_string: 文字列 (255文字以内)</li>\n  <li>multi_line_string: 文字列 (10000文字以内)</li>\n  <li>date: 文字列 (yyyy-mm-dd)</li>\n  <li>date_range: start_date（開始日 yyyy-mm-dd）とend_date（終了日 yyyy-mm-dd）を持つオブジェクト</li>\n  <li>datetime: 文字列 (yyyy-mm-dd hh:mm)</li>\n  <li>pulldown: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>radio_button: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>checkbox: 文字列の配列。カスタム申請項目の選択肢のうち選択されたもの</li>\n  <li>number: 数値 (10桁以内、小数3桁まで)</li>\n</ul>\nnullまたは未指定の場合は未入力として扱います。入力設定が必須のカスタム申請項目を未入力で申請すると400エラーになります。',
+                                  examples: [2],
+                                },
+                              },
+                            },
+                          },
+                          tag_assignment: {
+                            type: ['string', 'null'],
+                            description:
+                              '明細行の部門・メモタグ・セグメントの付与先<br>\n<ul>\n  <li>application: 申請全体に付与（画面の「申請全体に合わせる」）。申請全体のsection_id・tag_ids・segment_1〜3_tag_idを明細行に適用します。明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定しても無視します。</li>\n  <li>line: 明細に個別付与（画面の「個別付与」）。明細行のsection_id・tag_ids・segment_1〜3_tag_idを明細行に設定します。</li>\n</ul>\n未指定またはnullの場合は申請全体に付与（application）として作成します。<br>\n明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定する場合は、lineを指定してください。tag_assignmentを指定せずにこれらを指定すると400エラーになります。<br>\n上記以外の値を指定すると400エラーになります。',
+                            examples: ['line'],
+                          },
+                          section_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                            examples: [101],
+                          },
+                          tag_ids: {
+                            type: 'array',
+                            description:
+                              '明細行のメモタグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定の場合はメモタグなしになります。<br>\n存在しないメモタグを指定すると400エラーになります。',
+                            items: {
+                              type: 'integer',
+                              format: 'int64',
+                              minimum: 1,
+                              examples: [202],
+                            },
+                          },
+                          segment_1_tag_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                            examples: [1],
+                          },
+                          segment_2_tag_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                            examples: [2],
+                          },
+                          segment_3_tag_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                            examples: [3],
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -15362,11 +20097,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'ファイルボックス（証憑ファイル）ID',
+                          examples: [606],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('ファイルボックス（証憑ファイル）ID'),
                       v.metadata({ examples: [606] }),
@@ -15381,6 +20126,12 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description:
+                            '補足資料（配列）\n  receipt_id（証憑ファイル）を指定してください。\n  receipt_id（証憑ファイル）は5個まで指定できます',
+                          items: { type: 'integer', format: 'int64', minimum: 1, examples: [606] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -15388,11 +20139,20 @@ export const apiHandler = new Hono()
                           v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                examples: [606],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.metadata({ examples: [606] }),
                           ),
@@ -15407,8 +20167,17 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                        v.metadata({
+                          type: 'boolean',
+                          description:
+                            '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>',
+                          examples: [true],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                        ),
                       ),
                       v.description(
                         '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>',
@@ -15423,11 +20192,22 @@ export const apiHandler = new Hono()
                           currency_id: v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
+                                examples: [1],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.description(
                               '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
@@ -15445,7 +20225,12 @@ export const apiHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                              v.metadata({ type: 'number' }),
+                              v.metadata({
+                                type: 'number',
+                                description:
+                                  '為替レート（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                examples: [150.25],
+                              }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.finite(),
@@ -15466,6 +20251,141 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: '明細行一覧（配列）',
+                          items: {
+                            type: 'object',
+                            properties: {
+                              description: {
+                                type: 'string',
+                                maxLength: 250,
+                                description: '内容 (250文字以内)',
+                                examples: ['交通費：新幹線往復（東京〜大阪）'],
+                              },
+                              amount: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 0,
+                                maximum: 2147483647,
+                                description:
+                                  '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                                examples: [15200],
+                              },
+                              expense_application_line_template_id: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                                examples: [505],
+                              },
+                              expense_application_line_currency_amount: {
+                                type: 'object',
+                                description:
+                                  '明細行の外貨額<br>\n申請行でuse_currencyにtrueを指定した場合に有効です。<br>\n外貨額と為替レートから円換算した金額は、amountを省略した場合にamountへ設定されます。amountを指定した場合も、円換算した金額はレスポンスのsystem_calc_amountとして返ります。円換算時の端数は、事業所の経費精算設定の端数処理に従います。',
+                                properties: {
+                                  currency_amount: {
+                                    type: 'number',
+                                    description:
+                                      '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                    examples: [100],
+                                  },
+                                },
+                              },
+                              custom_values: {
+                                type: 'array',
+                                description:
+                                  'カスタム申請項目の値一覧（配列）<br>\n経費科目に設定されたカスタム申請項目に対する入力値を指定します。カスタム申請項目の一覧は経費科目APIから取得してください。<br>\n金額の自動計算が設定された経費科目では、custom_valuesから計算した金額とamountが一致しない場合は400エラーになります（サーバー側の計算結果でamountを上書きすることはありません）。',
+                                items: {
+                                  type: 'object',
+                                  required: ['key', 'type'],
+                                  properties: {
+                                    key: {
+                                      type: 'string',
+                                      maxLength: 64,
+                                      pattern: '^[a-z][a-z0-9_]*$',
+                                      description:
+                                        'カスタム申請項目のキー。経費科目APIのカスタム申請項目が返すkeyを指定します。<br>\n明細行の経費科目に存在しないキーを指定した場合は400エラーになります。',
+                                      examples: ['travel_days'],
+                                    },
+                                    type: {
+                                      type: 'string',
+                                      enum: [
+                                        'single_line_string',
+                                        'multi_line_string',
+                                        'date',
+                                        'date_range',
+                                        'datetime',
+                                        'pulldown',
+                                        'radio_button',
+                                        'checkbox',
+                                        'number',
+                                      ],
+                                      description:
+                                        'カスタム申請項目の入力形式<br>\n経費科目に登録されているカスタム申請項目の入力形式と一致しない場合は400エラーになります。',
+                                      examples: ['number'],
+                                    },
+                                    value: {
+                                      description:
+                                        'カスタム申請項目の値。typeによって指定できる形式が変わります。<br>\n<ul>\n  <li>single_line_string: 文字列 (255文字以内)</li>\n  <li>multi_line_string: 文字列 (10000文字以内)</li>\n  <li>date: 文字列 (yyyy-mm-dd)</li>\n  <li>date_range: start_date（開始日 yyyy-mm-dd）とend_date（終了日 yyyy-mm-dd）を持つオブジェクト</li>\n  <li>datetime: 文字列 (yyyy-mm-dd hh:mm)</li>\n  <li>pulldown: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>radio_button: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>checkbox: 文字列の配列。カスタム申請項目の選択肢のうち選択されたもの</li>\n  <li>number: 数値 (10桁以内、小数3桁まで)</li>\n</ul>\nnullまたは未指定の場合は未入力として扱います。入力設定が必須のカスタム申請項目を未入力で申請すると400エラーになります。',
+                                      examples: [2],
+                                    },
+                                  },
+                                },
+                              },
+                              tag_assignment: {
+                                type: ['string', 'null'],
+                                description:
+                                  '明細行の部門・メモタグ・セグメントの付与先<br>\n<ul>\n  <li>application: 申請全体に付与（画面の「申請全体に合わせる」）。申請全体のsection_id・tag_ids・segment_1〜3_tag_idを明細行に適用します。明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定しても無視します。</li>\n  <li>line: 明細に個別付与（画面の「個別付与」）。明細行のsection_id・tag_ids・segment_1〜3_tag_idを明細行に設定します。</li>\n</ul>\n未指定またはnullの場合は申請全体に付与（application）として作成します。<br>\n明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定する場合は、lineを指定してください。tag_assignmentを指定せずにこれらを指定すると400エラーになります。<br>\n上記以外の値を指定すると400エラーになります。',
+                                examples: ['line'],
+                              },
+                              section_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                                examples: [101],
+                              },
+                              tag_ids: {
+                                type: 'array',
+                                description:
+                                  '明細行のメモタグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定の場合はメモタグなしになります。<br>\n存在しないメモタグを指定すると400エラーになります。',
+                                items: {
+                                  type: 'integer',
+                                  format: 'int64',
+                                  minimum: 1,
+                                  examples: [202],
+                                },
+                              },
+                              segment_1_tag_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                examples: [1],
+                              },
+                              segment_2_tag_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                examples: [2],
+                              },
+                              segment_3_tag_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                examples: [3],
+                              },
+                            },
+                          },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -15480,12 +20400,24 @@ export const apiHandler = new Hono()
                               amount: v.pipe(
                                 v.pipe(
                                   v.string(),
-                                  v.regex(/^-?\d+$/),
-                                  v.transform((input) => BigInt(input)),
-                                  v.minValue(-9223372036854775808n),
-                                  v.maxValue(9223372036854775807n),
-                                  v.minValue(0n),
-                                  v.maxValue(2147483647n),
+                                  v.metadata({
+                                    type: 'integer',
+                                    format: 'int64',
+                                    minimum: 0,
+                                    maximum: 2147483647,
+                                    description:
+                                      '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                                    examples: [15200],
+                                  }),
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(/^-?\d+$/),
+                                    v.transform((input) => BigInt(input)),
+                                    v.minValue(-9223372036854775808n),
+                                    v.maxValue(9223372036854775807n),
+                                    v.minValue(0n),
+                                    v.maxValue(2147483647n),
+                                  ),
                                 ),
                                 v.description(
                                   '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
@@ -15495,11 +20427,22 @@ export const apiHandler = new Hono()
                               expense_application_line_template_id: v.pipe(
                                 v.pipe(
                                   v.string(),
-                                  v.regex(/^-?\d+$/),
-                                  v.transform((input) => BigInt(input)),
-                                  v.minValue(-9223372036854775808n),
-                                  v.maxValue(9223372036854775807n),
-                                  v.minValue(1n),
+                                  v.metadata({
+                                    type: 'integer',
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                                    examples: [505],
+                                  }),
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(/^-?\d+$/),
+                                    v.transform((input) => BigInt(input)),
+                                    v.minValue(-9223372036854775808n),
+                                    v.maxValue(9223372036854775807n),
+                                    v.minValue(1n),
+                                  ),
                                 ),
                                 v.description(
                                   '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
@@ -15513,7 +20456,12 @@ export const apiHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                        v.metadata({ type: 'number' }),
+                                        v.metadata({
+                                          type: 'number',
+                                          description:
+                                            '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                          examples: [100],
+                                        }),
                                         v.transform((input) => Number(input)),
                                         v.number(),
                                         v.finite(),
@@ -15532,6 +20480,47 @@ export const apiHandler = new Hono()
                               custom_values: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: 'array',
+                                    description:
+                                      'カスタム申請項目の値一覧（配列）<br>\n経費科目に設定されたカスタム申請項目に対する入力値を指定します。カスタム申請項目の一覧は経費科目APIから取得してください。<br>\n金額の自動計算が設定された経費科目では、custom_valuesから計算した金額とamountが一致しない場合は400エラーになります（サーバー側の計算結果でamountを上書きすることはありません）。',
+                                    items: {
+                                      type: 'object',
+                                      required: ['key', 'type'],
+                                      properties: {
+                                        key: {
+                                          type: 'string',
+                                          maxLength: 64,
+                                          pattern: '^[a-z][a-z0-9_]*$',
+                                          description:
+                                            'カスタム申請項目のキー。経費科目APIのカスタム申請項目が返すkeyを指定します。<br>\n明細行の経費科目に存在しないキーを指定した場合は400エラーになります。',
+                                          examples: ['travel_days'],
+                                        },
+                                        type: {
+                                          type: 'string',
+                                          enum: [
+                                            'single_line_string',
+                                            'multi_line_string',
+                                            'date',
+                                            'date_range',
+                                            'datetime',
+                                            'pulldown',
+                                            'radio_button',
+                                            'checkbox',
+                                            'number',
+                                          ],
+                                          description:
+                                            'カスタム申請項目の入力形式<br>\n経費科目に登録されているカスタム申請項目の入力形式と一致しない場合は400エラーになります。',
+                                          examples: ['number'],
+                                        },
+                                        value: {
+                                          description:
+                                            'カスタム申請項目の値。typeによって指定できる形式が変わります。<br>\n<ul>\n  <li>single_line_string: 文字列 (255文字以内)</li>\n  <li>multi_line_string: 文字列 (10000文字以内)</li>\n  <li>date: 文字列 (yyyy-mm-dd)</li>\n  <li>date_range: start_date（開始日 yyyy-mm-dd）とend_date（終了日 yyyy-mm-dd）を持つオブジェクト</li>\n  <li>datetime: 文字列 (yyyy-mm-dd hh:mm)</li>\n  <li>pulldown: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>radio_button: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>checkbox: 文字列の配列。カスタム申請項目の選択肢のうち選択されたもの</li>\n  <li>number: 数値 (10桁以内、小数3桁まで)</li>\n</ul>\nnullまたは未指定の場合は未入力として扱います。入力設定が必須のカスタム申請項目を未入力で申請すると400エラーになります。',
+                                          examples: [2],
+                                        },
+                                      },
+                                    },
+                                  }),
                                   v.transform((input) =>
                                     input === undefined || Array.isArray(input) ? input : [input],
                                   ),
@@ -15591,6 +20580,14 @@ export const apiHandler = new Hono()
                               section_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                                    examples: [101],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -15611,6 +20608,17 @@ export const apiHandler = new Hono()
                               tag_ids: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: 'array',
+                                    description:
+                                      '明細行のメモタグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定の場合はメモタグなしになります。<br>\n存在しないメモタグを指定すると400エラーになります。',
+                                    items: {
+                                      type: 'integer',
+                                      format: 'int64',
+                                      minimum: 1,
+                                      examples: [202],
+                                    },
+                                  }),
                                   v.transform((input) =>
                                     input === undefined || Array.isArray(input) ? input : [input],
                                   ),
@@ -15618,11 +20626,20 @@ export const apiHandler = new Hono()
                                     v.pipe(
                                       v.pipe(
                                         v.string(),
-                                        v.regex(/^-?\d+$/),
-                                        v.transform((input) => BigInt(input)),
-                                        v.minValue(-9223372036854775808n),
-                                        v.maxValue(9223372036854775807n),
-                                        v.minValue(1n),
+                                        v.metadata({
+                                          type: 'integer',
+                                          format: 'int64',
+                                          minimum: 1,
+                                          examples: [202],
+                                        }),
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?\d+$/),
+                                          v.transform((input) => BigInt(input)),
+                                          v.minValue(-9223372036854775808n),
+                                          v.maxValue(9223372036854775807n),
+                                          v.minValue(1n),
+                                        ),
                                       ),
                                       v.metadata({ examples: [202] }),
                                     ),
@@ -15635,6 +20652,14 @@ export const apiHandler = new Hono()
                               segment_1_tag_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                    examples: [1],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -15655,6 +20680,14 @@ export const apiHandler = new Hono()
                               segment_2_tag_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                    examples: [2],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -15675,6 +20708,14 @@ export const apiHandler = new Hono()
                               segment_3_tag_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                    examples: [3],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -15709,11 +20750,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路ID<br>\n<ul>\n    <li>経費申請のステータスを申請中として作成する場合は、必ず指定してください。</li>\n    <li>指定する申請経路IDは、申請経路APIを利用して取得してください。</li>\n    <li>\n        未指定の場合は、基本経路を設定している事業所では基本経路が、基本経路を設定していない事業所では利用可能な申請経路の中から最初の申請経路が自動的に使用されます。\n        <ul>\n           <li>意図しない申請経路を持った経費申請の作成を防ぐために、使用する申請経路IDを指定することを推奨します。</li>\n        </ul>\n    </li>\n    <li>\n        法人スタータープラン、法人スタンダードプラン（および旧法人ベーシックプラン）の事業所では以下のデフォルトで用意された申請経路のみ指定できます\n        <ul>\n        <li>指定なし</li>\n        <li>承認者を指定</li>\n        </ul>\n    </li>\n</ul>\n',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '申請経路ID<br>\n<ul>\n    <li>経費申請のステータスを申請中として作成する場合は、必ず指定してください。</li>\n    <li>指定する申請経路IDは、申請経路APIを利用して取得してください。</li>\n    <li>\n        未指定の場合は、基本経路を設定している事業所では基本経路が、基本経路を設定していない事業所では利用可能な申請経路の中から最初の申請経路が自動的に使用されます。\n        <ul>\n           <li>意図しない申請経路を持った経費申請の作成を防ぐために、使用する申請経路IDを指定することを推奨します。</li>\n        </ul>\n    </li>\n    <li>\n        法人スタータープラン、法人スタンダードプラン（および旧法人ベーシックプラン）の事業所では以下のデフォルトで用意された申請経路のみ指定できます\n        <ul>\n        <li>指定なし</li>\n        <li>承認者を指定</li>\n        </ul>\n    </li>\n</ul>\n',
@@ -15725,11 +20777,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '承認者のユーザーID<br>\n「承認者を指定」の経路を申請経路として使用する場合に指定してください。<br>\n指定する承認者のユーザーIDは、申請経路APIを利用して取得してください。\n',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '承認者のユーザーID<br>\n「承認者を指定」の経路を申請経路として使用する場合に指定してください。<br>\n指定する承認者のユーザーIDは、申請経路APIを利用して取得してください。\n',
@@ -15741,6 +20804,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -15763,6 +20834,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -15785,8 +20864,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '経費申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で経費申請を作成します。<br>\ntrueを指定した時は下書き（draft）で経費申請を作成します。<br>\n未指定の時は下書きとみなして経費申請を作成します。\n',
+                examples: [true],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description(
               '経費申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で経費申請を作成します。<br>\ntrueを指定した時は下書き（draft）で経費申請を作成します。<br>\n未指定の時は下書きとみなして経費申請を作成します。\n',
@@ -15798,11 +20886,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '親申請ID(法人アドバンスプラン（および旧法人プロフェッショナルプラン）, 法人エンタープライズプラン)<br>\n<ul>\n  <li>承認済みの既存各種申請IDのみ指定可能です。</li>\n  <li>各種申請一覧APIを利用して取得してください。</li>\n  <li>親申請の種別を購買申請にする場合は parent_type に PurchaseRequest を指定してください。</li>\n</ul>\n',
+                examples: [2],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '親申請ID(法人アドバンスプラン（および旧法人プロフェッショナルプラン）, 法人エンタープライズプラン)<br>\n<ul>\n  <li>承認済みの既存各種申請IDのみ指定可能です。</li>\n  <li>各種申請一覧APIを利用して取得してください。</li>\n  <li>親申請の種別を購買申請にする場合は parent_type に PurchaseRequest を指定してください。</li>\n</ul>\n',
@@ -15823,11 +20922,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  'セグメント１タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               'セグメント１タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
@@ -15839,11 +20949,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  'セグメント２タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                examples: [2],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               'セグメント２タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
@@ -15855,11 +20976,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  'セグメント３タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                examples: [3],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               'セグメント３タグID<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
@@ -15911,11 +21043,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15924,11 +21060,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15974,11 +21114,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -15989,11 +21133,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -16021,11 +21175,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '部門ID<br>\n未指定の場合は部門なしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。',
+                examples: [101],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '部門ID<br>\n未指定の場合は部門なしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。',
@@ -16037,6 +21202,12 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description:
+                  'メモタグID<br>\n未指定の場合はメモタグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [202] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -16044,11 +21215,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [202] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [202] }),
                 ),
@@ -16063,6 +21238,218 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: '経費申請の申請行一覧（配列）',
+                items: {
+                  type: 'object',
+                  required: ['transaction_date'],
+                  properties: {
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description:
+                        '経費申請の申請行ID: 既存申請行を更新する場合に指定します。IDを指定しない申請行は、新規行として扱われ追加されます。また、purchase_linesに含まれない既存の申請行は削除されます。更新後も残したい行は、必ず経費申請の申請行IDを指定してpurchase_linesに含めてください。',
+                      examples: [1],
+                    },
+                    transaction_date: {
+                      type: 'string',
+                      description: '発生日(yyyy-mm-dd)',
+                      examples: ['2019-12-17'],
+                    },
+                    receipt_id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'ファイルボックス（証憑ファイル）ID',
+                      examples: [606],
+                    },
+                    sub_receipt_ids: {
+                      type: 'array',
+                      description:
+                        '補足資料（配列）\n  receipt_id（証憑ファイル）を指定してください。\n  receipt_id（証憑ファイル）は5個まで指定できます',
+                      items: { type: 'integer', format: 'int64', minimum: 1, examples: [606] },
+                    },
+                    use_currency: {
+                      type: 'boolean',
+                      description:
+                        '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>\n更新時、use_currencyを省略した場合は既存の外貨情報が保持されます。falseを指定した場合のみ外貨情報が削除されます。<br>',
+                      examples: [true],
+                    },
+                    expense_application_purchase_line_currency: {
+                      type: 'object',
+                      description:
+                        '申請行の通貨情報<br>\nuse_currencyにtrueを指定した場合に有効です。',
+                      properties: {
+                        currency_id: {
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description:
+                            '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
+                          examples: [1],
+                        },
+                        currency_code: {
+                          type: 'string',
+                          description:
+                            '通貨コード（ISO 4217）。currency_idの通貨コードと一致しない場合は400エラーになります。',
+                          examples: ['USD'],
+                        },
+                        exchange_rate: {
+                          type: 'number',
+                          description:
+                            '為替レート（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                          examples: [150.25],
+                        },
+                      },
+                    },
+                    expense_application_lines: {
+                      type: 'array',
+                      description: '明細行一覧（配列）',
+                      items: {
+                        type: 'object',
+                        properties: {
+                          id: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '経費申請の明細行ID: 既存明細行を更新する場合に指定します。IDを指定しない明細行は、新規行として扱われ追加されます。また、expense_application_linesに含まれない既存の明細行は削除されます。更新後も残したい行は、必ず経費申請の明細行IDを指定してexpense_application_linesに含めてください。',
+                            examples: [1],
+                          },
+                          description: {
+                            type: 'string',
+                            maxLength: 250,
+                            description: '内容 (250文字以内)',
+                            examples: ['交通費：新幹線往復（東京〜大阪）'],
+                          },
+                          amount: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 0,
+                            maximum: 2147483647,
+                            description:
+                              '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                            examples: [15200],
+                          },
+                          expense_application_line_template_id: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                            examples: [505],
+                          },
+                          expense_application_line_currency_amount: {
+                            type: 'object',
+                            description:
+                              '明細行の外貨額<br>\n申請行でuse_currencyにtrueを指定した場合に有効です。<br>\n外貨額と為替レートから円換算した金額は、amountを省略した場合にamountへ設定されます。amountを指定した場合も、円換算した金額はレスポンスのsystem_calc_amountとして返ります。円換算時の端数は、事業所の経費精算設定の端数処理に従います。',
+                            properties: {
+                              currency_amount: {
+                                type: 'number',
+                                description:
+                                  '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                examples: [100],
+                              },
+                            },
+                          },
+                          custom_values: {
+                            type: 'array',
+                            description:
+                              'カスタム申請項目の値一覧（配列）<br>\n経費科目に設定されたカスタム申請項目に対する入力値を指定します。カスタム申請項目の一覧は経費科目APIから取得してください。<br>\n明細行のカスタム申請項目の値は、指定したcustom_valuesの内容で置き換えられます。custom_valuesに含まれない既存の値は削除されるため、更新後も残したい値は必ずcustom_valuesに含めてください。<br>\n金額の自動計算が設定された経費科目では、custom_valuesから計算した金額とamountが一致しない場合は400エラーになります（サーバー側の計算結果でamountを上書きすることはありません）。',
+                            items: {
+                              type: 'object',
+                              required: ['key', 'type'],
+                              properties: {
+                                key: {
+                                  type: 'string',
+                                  maxLength: 64,
+                                  pattern: '^[a-z][a-z0-9_]*$',
+                                  description:
+                                    'カスタム申請項目のキー。経費科目APIのカスタム申請項目が返すkeyを指定します。<br>\n明細行の経費科目に存在しないキーを指定した場合は400エラーになります。',
+                                  examples: ['travel_days'],
+                                },
+                                type: {
+                                  type: 'string',
+                                  enum: [
+                                    'single_line_string',
+                                    'multi_line_string',
+                                    'date',
+                                    'date_range',
+                                    'datetime',
+                                    'pulldown',
+                                    'radio_button',
+                                    'checkbox',
+                                    'number',
+                                  ],
+                                  description:
+                                    'カスタム申請項目の入力形式<br>\n経費科目に登録されているカスタム申請項目の入力形式と一致しない場合は400エラーになります。',
+                                  examples: ['number'],
+                                },
+                                value: {
+                                  description:
+                                    'カスタム申請項目の値。typeによって指定できる形式が変わります。<br>\n<ul>\n  <li>single_line_string: 文字列 (255文字以内)</li>\n  <li>multi_line_string: 文字列 (10000文字以内)</li>\n  <li>date: 文字列 (yyyy-mm-dd)</li>\n  <li>date_range: start_date（開始日 yyyy-mm-dd）とend_date（終了日 yyyy-mm-dd）を持つオブジェクト</li>\n  <li>datetime: 文字列 (yyyy-mm-dd hh:mm)</li>\n  <li>pulldown: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>radio_button: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>checkbox: 文字列の配列。カスタム申請項目の選択肢のうち選択されたもの</li>\n  <li>number: 数値 (10桁以内、小数3桁まで)</li>\n</ul>\nnullまたは未指定の場合は未入力として扱います。入力設定が必須のカスタム申請項目を未入力で申請すると400エラーになります。',
+                                  examples: [2],
+                                },
+                              },
+                            },
+                          },
+                          tag_assignment: {
+                            type: ['string', 'null'],
+                            description:
+                              '明細行の部門・メモタグ・セグメントの付与先<br>\n<ul>\n  <li>application: 申請全体に付与（画面の「申請全体に合わせる」）。申請全体のsection_id・tag_ids・segment_1〜3_tag_idを明細行に適用します。明細に個別付与した部門・メモタグ・セグメントは削除されます。明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定しても無視します。</li>\n  <li>line: 明細に個別付与（画面の「個別付与」）。明細行の部門・メモタグ・セグメントを、明細行のsection_id・tag_ids・segment_1〜3_tag_idの内容で置き換えます。指定しなかった項目は空になるため、更新後も残したい値は必ず指定してください。</li>\n</ul>\n未指定またはnullの場合、既存の明細行の部門・メモタグ・セグメントと付与先は変更しません（申請全体のsection_id・tag_ids・segment_1〜3_tag_idと異なり、省略しても削除されません）。新規に追加する明細行は申請全体に付与（application）として作成します。<br>\nただし未指定またはnullの場合、経費科目の利用可否は明細行の部門ではなく申請全体のsection_idで判定します。個別付与した明細行で部門の利用制限がある経費科目を使っている場合に申請中（draft: false）にするときは、lineを指定し、明細行のsection_id・tag_ids・segment_1〜3_tag_idも指定してください。<br>\n個別付与した明細行を申請全体に合わせるには、applicationを指定してください。<br>\n明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定する場合は、lineを指定してください。tag_assignmentを指定せずにこれらを指定すると400エラーになります。<br>\n上記以外の値を指定すると400エラーになります。',
+                            examples: ['line'],
+                          },
+                          section_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                            examples: [101],
+                          },
+                          tag_ids: {
+                            type: 'array',
+                            description:
+                              '明細行のメモタグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定の場合はメモタグなしになります。<br>\n存在しないメモタグを指定すると400エラーになります。',
+                            items: {
+                              type: 'integer',
+                              format: 'int64',
+                              minimum: 1,
+                              examples: [202],
+                            },
+                          },
+                          segment_1_tag_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                            examples: [1],
+                          },
+                          segment_2_tag_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                            examples: [2],
+                          },
+                          segment_3_tag_id: {
+                            type: ['integer', 'null'],
+                            format: 'int64',
+                            minimum: 1,
+                            description:
+                              '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                            examples: [3],
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -16072,11 +21459,22 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description:
+                            '経費申請の申請行ID: 既存申請行を更新する場合に指定します。IDを指定しない申請行は、新規行として扱われ追加されます。また、purchase_linesに含まれない既存の申請行は削除されます。更新後も残したい行は、必ず経費申請の申請行IDを指定してpurchase_linesに含めてください。',
+                          examples: [1],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description(
                         '経費申請の申請行ID: 既存申請行を更新する場合に指定します。IDを指定しない申請行は、新規行として扱われ追加されます。また、purchase_linesに含まれない既存の申請行は削除されます。更新後も残したい行は、必ず経費申請の申請行IDを指定してpurchase_linesに含めてください。',
@@ -16093,11 +21491,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'ファイルボックス（証憑ファイル）ID',
+                          examples: [606],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('ファイルボックス（証憑ファイル）ID'),
                       v.metadata({ examples: [606] }),
@@ -16107,6 +21515,12 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description:
+                            '補足資料（配列）\n  receipt_id（証憑ファイル）を指定してください。\n  receipt_id（証憑ファイル）は5個まで指定できます',
+                          items: { type: 'integer', format: 'int64', minimum: 1, examples: [606] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -16114,11 +21528,20 @@ export const apiHandler = new Hono()
                           v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                examples: [606],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.metadata({ examples: [606] }),
                           ),
@@ -16133,8 +21556,17 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                        v.metadata({
+                          type: 'boolean',
+                          description:
+                            '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>\n更新時、use_currencyを省略した場合は既存の外貨情報が保持されます。falseを指定した場合のみ外貨情報が削除されます。<br>',
+                          examples: [true],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                        ),
                       ),
                       v.description(
                         '外貨を利用するか<br>\ntrueを指定する場合は、expense_application_purchase_line_currencyも指定してください。事業所の外貨利用設定が無効な場合は400エラーになります。<br>\n更新時、use_currencyを省略した場合は既存の外貨情報が保持されます。falseを指定した場合のみ外貨情報が削除されます。<br>',
@@ -16149,11 +21581,22 @@ export const apiHandler = new Hono()
                           currency_id: v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
+                                examples: [1],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.description(
                               '通貨ID。事業所で利用可能な通貨を指定します。存在しない通貨IDを指定すると400エラーになります。',
@@ -16171,7 +21614,12 @@ export const apiHandler = new Hono()
                             v.pipe(
                               v.string(),
                               v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                              v.metadata({ type: 'number' }),
+                              v.metadata({
+                                type: 'number',
+                                description:
+                                  '為替レート（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                examples: [150.25],
+                              }),
                               v.transform((input) => Number(input)),
                               v.number(),
                               v.finite(),
@@ -16192,6 +21640,149 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: '明細行一覧（配列）',
+                          items: {
+                            type: 'object',
+                            properties: {
+                              id: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '経費申請の明細行ID: 既存明細行を更新する場合に指定します。IDを指定しない明細行は、新規行として扱われ追加されます。また、expense_application_linesに含まれない既存の明細行は削除されます。更新後も残したい行は、必ず経費申請の明細行IDを指定してexpense_application_linesに含めてください。',
+                                examples: [1],
+                              },
+                              description: {
+                                type: 'string',
+                                maxLength: 250,
+                                description: '内容 (250文字以内)',
+                                examples: ['交通費：新幹線往復（東京〜大阪）'],
+                              },
+                              amount: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 0,
+                                maximum: 2147483647,
+                                description:
+                                  '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                                examples: [15200],
+                              },
+                              expense_application_line_template_id: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                                examples: [505],
+                              },
+                              expense_application_line_currency_amount: {
+                                type: 'object',
+                                description:
+                                  '明細行の外貨額<br>\n申請行でuse_currencyにtrueを指定した場合に有効です。<br>\n外貨額と為替レートから円換算した金額は、amountを省略した場合にamountへ設定されます。amountを指定した場合も、円換算した金額はレスポンスのsystem_calc_amountとして返ります。円換算時の端数は、事業所の経費精算設定の端数処理に従います。',
+                                properties: {
+                                  currency_amount: {
+                                    type: 'number',
+                                    description:
+                                      '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                    examples: [100],
+                                  },
+                                },
+                              },
+                              custom_values: {
+                                type: 'array',
+                                description:
+                                  'カスタム申請項目の値一覧（配列）<br>\n経費科目に設定されたカスタム申請項目に対する入力値を指定します。カスタム申請項目の一覧は経費科目APIから取得してください。<br>\n明細行のカスタム申請項目の値は、指定したcustom_valuesの内容で置き換えられます。custom_valuesに含まれない既存の値は削除されるため、更新後も残したい値は必ずcustom_valuesに含めてください。<br>\n金額の自動計算が設定された経費科目では、custom_valuesから計算した金額とamountが一致しない場合は400エラーになります（サーバー側の計算結果でamountを上書きすることはありません）。',
+                                items: {
+                                  type: 'object',
+                                  required: ['key', 'type'],
+                                  properties: {
+                                    key: {
+                                      type: 'string',
+                                      maxLength: 64,
+                                      pattern: '^[a-z][a-z0-9_]*$',
+                                      description:
+                                        'カスタム申請項目のキー。経費科目APIのカスタム申請項目が返すkeyを指定します。<br>\n明細行の経費科目に存在しないキーを指定した場合は400エラーになります。',
+                                      examples: ['travel_days'],
+                                    },
+                                    type: {
+                                      type: 'string',
+                                      enum: [
+                                        'single_line_string',
+                                        'multi_line_string',
+                                        'date',
+                                        'date_range',
+                                        'datetime',
+                                        'pulldown',
+                                        'radio_button',
+                                        'checkbox',
+                                        'number',
+                                      ],
+                                      description:
+                                        'カスタム申請項目の入力形式<br>\n経費科目に登録されているカスタム申請項目の入力形式と一致しない場合は400エラーになります。',
+                                      examples: ['number'],
+                                    },
+                                    value: {
+                                      description:
+                                        'カスタム申請項目の値。typeによって指定できる形式が変わります。<br>\n<ul>\n  <li>single_line_string: 文字列 (255文字以内)</li>\n  <li>multi_line_string: 文字列 (10000文字以内)</li>\n  <li>date: 文字列 (yyyy-mm-dd)</li>\n  <li>date_range: start_date（開始日 yyyy-mm-dd）とend_date（終了日 yyyy-mm-dd）を持つオブジェクト</li>\n  <li>datetime: 文字列 (yyyy-mm-dd hh:mm)</li>\n  <li>pulldown: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>radio_button: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>checkbox: 文字列の配列。カスタム申請項目の選択肢のうち選択されたもの</li>\n  <li>number: 数値 (10桁以内、小数3桁まで)</li>\n</ul>\nnullまたは未指定の場合は未入力として扱います。入力設定が必須のカスタム申請項目を未入力で申請すると400エラーになります。',
+                                      examples: [2],
+                                    },
+                                  },
+                                },
+                              },
+                              tag_assignment: {
+                                type: ['string', 'null'],
+                                description:
+                                  '明細行の部門・メモタグ・セグメントの付与先<br>\n<ul>\n  <li>application: 申請全体に付与（画面の「申請全体に合わせる」）。申請全体のsection_id・tag_ids・segment_1〜3_tag_idを明細行に適用します。明細に個別付与した部門・メモタグ・セグメントは削除されます。明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定しても無視します。</li>\n  <li>line: 明細に個別付与（画面の「個別付与」）。明細行の部門・メモタグ・セグメントを、明細行のsection_id・tag_ids・segment_1〜3_tag_idの内容で置き換えます。指定しなかった項目は空になるため、更新後も残したい値は必ず指定してください。</li>\n</ul>\n未指定またはnullの場合、既存の明細行の部門・メモタグ・セグメントと付与先は変更しません（申請全体のsection_id・tag_ids・segment_1〜3_tag_idと異なり、省略しても削除されません）。新規に追加する明細行は申請全体に付与（application）として作成します。<br>\nただし未指定またはnullの場合、経費科目の利用可否は明細行の部門ではなく申請全体のsection_idで判定します。個別付与した明細行で部門の利用制限がある経費科目を使っている場合に申請中（draft: false）にするときは、lineを指定し、明細行のsection_id・tag_ids・segment_1〜3_tag_idも指定してください。<br>\n個別付与した明細行を申請全体に合わせるには、applicationを指定してください。<br>\n明細行のsection_id・tag_ids・segment_1〜3_tag_idを指定する場合は、lineを指定してください。tag_assignmentを指定せずにこれらを指定すると400エラーになります。<br>\n上記以外の値を指定すると400エラーになります。',
+                                examples: ['line'],
+                              },
+                              section_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                                examples: [101],
+                              },
+                              tag_ids: {
+                                type: 'array',
+                                description:
+                                  '明細行のメモタグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定の場合はメモタグなしになります。<br>\n存在しないメモタグを指定すると400エラーになります。',
+                                items: {
+                                  type: 'integer',
+                                  format: 'int64',
+                                  minimum: 1,
+                                  examples: [202],
+                                },
+                              },
+                              segment_1_tag_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                examples: [1],
+                              },
+                              segment_2_tag_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                examples: [2],
+                              },
+                              segment_3_tag_id: {
+                                type: ['integer', 'null'],
+                                format: 'int64',
+                                minimum: 1,
+                                description:
+                                  '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                examples: [3],
+                              },
+                            },
+                          },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -16201,11 +21792,22 @@ export const apiHandler = new Hono()
                               id: v.pipe(
                                 v.pipe(
                                   v.string(),
-                                  v.regex(/^-?\d+$/),
-                                  v.transform((input) => BigInt(input)),
-                                  v.minValue(-9223372036854775808n),
-                                  v.maxValue(9223372036854775807n),
-                                  v.minValue(1n),
+                                  v.metadata({
+                                    type: 'integer',
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '経費申請の明細行ID: 既存明細行を更新する場合に指定します。IDを指定しない明細行は、新規行として扱われ追加されます。また、expense_application_linesに含まれない既存の明細行は削除されます。更新後も残したい行は、必ず経費申請の明細行IDを指定してexpense_application_linesに含めてください。',
+                                    examples: [1],
+                                  }),
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(/^-?\d+$/),
+                                    v.transform((input) => BigInt(input)),
+                                    v.minValue(-9223372036854775808n),
+                                    v.maxValue(9223372036854775807n),
+                                    v.minValue(1n),
+                                  ),
                                 ),
                                 v.description(
                                   '経費申請の明細行ID: 既存明細行を更新する場合に指定します。IDを指定しない明細行は、新規行として扱われ追加されます。また、expense_application_linesに含まれない既存の明細行は削除されます。更新後も残したい行は、必ず経費申請の明細行IDを指定してexpense_application_linesに含めてください。',
@@ -16220,12 +21822,24 @@ export const apiHandler = new Hono()
                               amount: v.pipe(
                                 v.pipe(
                                   v.string(),
-                                  v.regex(/^-?\d+$/),
-                                  v.transform((input) => BigInt(input)),
-                                  v.minValue(-9223372036854775808n),
-                                  v.maxValue(9223372036854775807n),
-                                  v.minValue(0n),
-                                  v.maxValue(2147483647n),
+                                  v.metadata({
+                                    type: 'integer',
+                                    format: 'int64',
+                                    minimum: 0,
+                                    maximum: 2147483647,
+                                    description:
+                                      '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
+                                    examples: [15200],
+                                  }),
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(/^-?\d+$/),
+                                    v.transform((input) => BigInt(input)),
+                                    v.minValue(-9223372036854775808n),
+                                    v.maxValue(9223372036854775807n),
+                                    v.minValue(0n),
+                                    v.maxValue(2147483647n),
+                                  ),
                                 ),
                                 v.description(
                                   '金額（円）<br>\nuse_currency・exchange_rate・currency_amountをすべて指定した場合は省略できます。省略した場合は、外貨額と為替レートからサーバーが円換算した金額を設定します。指定した場合は、換算額と異なっていても指定した金額がそのまま保存されます（カード手数料などで換算額と実際の申請金額が異なる場合は、実際の金額を指定してください）。<br>\n上記を指定しない場合は、金額を指定してください。',
@@ -16235,11 +21849,22 @@ export const apiHandler = new Hono()
                               expense_application_line_template_id: v.pipe(
                                 v.pipe(
                                   v.string(),
-                                  v.regex(/^-?\d+$/),
-                                  v.transform((input) => BigInt(input)),
-                                  v.minValue(-9223372036854775808n),
-                                  v.maxValue(9223372036854775807n),
-                                  v.minValue(1n),
+                                  v.metadata({
+                                    type: 'integer',
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
+                                    examples: [505],
+                                  }),
+                                  v.pipe(
+                                    v.string(),
+                                    v.regex(/^-?\d+$/),
+                                    v.transform((input) => BigInt(input)),
+                                    v.minValue(-9223372036854775808n),
+                                    v.maxValue(9223372036854775807n),
+                                    v.minValue(1n),
+                                  ),
                                 ),
                                 v.description(
                                   '経費科目ID<br>\n申請時（draftにfalseを指定した時）は、経費科目の利用可能範囲（部門・申請者）により、section_idの部門と申請者で利用できない経費科目を指定すると400エラーになります。下書きでは利用可否を検証しません。<br>\n利用可能な経費科目は、経費科目一覧APIのsection_ids[]に部門IDを指定して取得してください。',
@@ -16253,7 +21878,12 @@ export const apiHandler = new Hono()
                                       v.pipe(
                                         v.string(),
                                         v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                        v.metadata({ type: 'number' }),
+                                        v.metadata({
+                                          type: 'number',
+                                          description:
+                                            '外貨額（小数点以下4桁まで）。5桁以上を指定すると400エラーになります。',
+                                          examples: [100],
+                                        }),
                                         v.transform((input) => Number(input)),
                                         v.number(),
                                         v.finite(),
@@ -16272,6 +21902,47 @@ export const apiHandler = new Hono()
                               custom_values: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: 'array',
+                                    description:
+                                      'カスタム申請項目の値一覧（配列）<br>\n経費科目に設定されたカスタム申請項目に対する入力値を指定します。カスタム申請項目の一覧は経費科目APIから取得してください。<br>\n明細行のカスタム申請項目の値は、指定したcustom_valuesの内容で置き換えられます。custom_valuesに含まれない既存の値は削除されるため、更新後も残したい値は必ずcustom_valuesに含めてください。<br>\n金額の自動計算が設定された経費科目では、custom_valuesから計算した金額とamountが一致しない場合は400エラーになります（サーバー側の計算結果でamountを上書きすることはありません）。',
+                                    items: {
+                                      type: 'object',
+                                      required: ['key', 'type'],
+                                      properties: {
+                                        key: {
+                                          type: 'string',
+                                          maxLength: 64,
+                                          pattern: '^[a-z][a-z0-9_]*$',
+                                          description:
+                                            'カスタム申請項目のキー。経費科目APIのカスタム申請項目が返すkeyを指定します。<br>\n明細行の経費科目に存在しないキーを指定した場合は400エラーになります。',
+                                          examples: ['travel_days'],
+                                        },
+                                        type: {
+                                          type: 'string',
+                                          enum: [
+                                            'single_line_string',
+                                            'multi_line_string',
+                                            'date',
+                                            'date_range',
+                                            'datetime',
+                                            'pulldown',
+                                            'radio_button',
+                                            'checkbox',
+                                            'number',
+                                          ],
+                                          description:
+                                            'カスタム申請項目の入力形式<br>\n経費科目に登録されているカスタム申請項目の入力形式と一致しない場合は400エラーになります。',
+                                          examples: ['number'],
+                                        },
+                                        value: {
+                                          description:
+                                            'カスタム申請項目の値。typeによって指定できる形式が変わります。<br>\n<ul>\n  <li>single_line_string: 文字列 (255文字以内)</li>\n  <li>multi_line_string: 文字列 (10000文字以内)</li>\n  <li>date: 文字列 (yyyy-mm-dd)</li>\n  <li>date_range: start_date（開始日 yyyy-mm-dd）とend_date（終了日 yyyy-mm-dd）を持つオブジェクト</li>\n  <li>datetime: 文字列 (yyyy-mm-dd hh:mm)</li>\n  <li>pulldown: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>radio_button: 文字列。カスタム申請項目の選択肢のいずれか</li>\n  <li>checkbox: 文字列の配列。カスタム申請項目の選択肢のうち選択されたもの</li>\n  <li>number: 数値 (10桁以内、小数3桁まで)</li>\n</ul>\nnullまたは未指定の場合は未入力として扱います。入力設定が必須のカスタム申請項目を未入力で申請すると400エラーになります。',
+                                          examples: [2],
+                                        },
+                                      },
+                                    },
+                                  }),
                                   v.transform((input) =>
                                     input === undefined || Array.isArray(input) ? input : [input],
                                   ),
@@ -16331,6 +22002,14 @@ export const apiHandler = new Hono()
                               section_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行の部門ID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合は部門なしになります。<br>\n存在しない部門や、申請者が利用できない部門を指定すると400エラーになります。',
+                                    examples: [101],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -16351,6 +22030,17 @@ export const apiHandler = new Hono()
                               tag_ids: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: 'array',
+                                    description:
+                                      '明細行のメモタグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定の場合はメモタグなしになります。<br>\n存在しないメモタグを指定すると400エラーになります。',
+                                    items: {
+                                      type: 'integer',
+                                      format: 'int64',
+                                      minimum: 1,
+                                      examples: [202],
+                                    },
+                                  }),
                                   v.transform((input) =>
                                     input === undefined || Array.isArray(input) ? input : [input],
                                   ),
@@ -16358,11 +22048,20 @@ export const apiHandler = new Hono()
                                     v.pipe(
                                       v.pipe(
                                         v.string(),
-                                        v.regex(/^-?\d+$/),
-                                        v.transform((input) => BigInt(input)),
-                                        v.minValue(-9223372036854775808n),
-                                        v.maxValue(9223372036854775807n),
-                                        v.minValue(1n),
+                                        v.metadata({
+                                          type: 'integer',
+                                          format: 'int64',
+                                          minimum: 1,
+                                          examples: [202],
+                                        }),
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?\d+$/),
+                                          v.transform((input) => BigInt(input)),
+                                          v.minValue(-9223372036854775808n),
+                                          v.maxValue(9223372036854775807n),
+                                          v.minValue(1n),
+                                        ),
                                       ),
                                       v.metadata({ examples: [202] }),
                                     ),
@@ -16375,6 +22074,14 @@ export const apiHandler = new Hono()
                               segment_1_tag_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行のセグメント１タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント１タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント１が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                    examples: [1],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -16395,6 +22102,14 @@ export const apiHandler = new Hono()
                               segment_2_tag_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行のセグメント２タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント２タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント２が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                    examples: [2],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -16415,6 +22130,14 @@ export const apiHandler = new Hono()
                               segment_3_tag_id: v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: ['integer', 'null'],
+                                    format: 'int64',
+                                    minimum: 1,
+                                    description:
+                                      '明細行のセグメント３タグID<br>\ntag_assignmentにlineを指定した場合のみ有効です。未指定またはnullの場合はセグメント３タグなしになります。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。事業所でセグメント３が利用可能なプラン契約・設定になっている必要があります。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                                    examples: [3],
+                                  }),
                                   v.transform((input) => (input === 'null' ? null : input)),
                                   v.nullable(
                                     v.pipe(
@@ -16449,11 +22172,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路ID<br>\n<ul>\n    <li>経費申請のステータスを申請中として作成する場合は、必ず指定してください。</li>\n    <li>指定する申請経路IDは、申請経路APIを利用して取得してください。</li>\n    <li>\n        未指定の場合は、基本経路を設定している事業所では基本経路が、基本経路を設定していない事業所では利用可能な申請経路の中から最初の申請経路が自動的に使用されます。\n        <ul>\n          <li>意図しない申請経路を持った経費申請の作成を防ぐために、使用する申請経路IDを指定することを推奨します。</li>\n        </ul>\n    </li>\n    <li>\n        法人スタータープラン、法人スタンダードプラン（および旧法人ベーシックプラン）の事業所では以下のデフォルトで用意された申請経路のみ指定できます\n        <ul>\n        <li>指定なし</li>\n        <li>承認者を指定</li>\n        </ul>\n    </li>\n</ul>\n',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '申請経路ID<br>\n<ul>\n    <li>経費申請のステータスを申請中として作成する場合は、必ず指定してください。</li>\n    <li>指定する申請経路IDは、申請経路APIを利用して取得してください。</li>\n    <li>\n        未指定の場合は、基本経路を設定している事業所では基本経路が、基本経路を設定していない事業所では利用可能な申請経路の中から最初の申請経路が自動的に使用されます。\n        <ul>\n          <li>意図しない申請経路を持った経費申請の作成を防ぐために、使用する申請経路IDを指定することを推奨します。</li>\n        </ul>\n    </li>\n    <li>\n        法人スタータープラン、法人スタンダードプラン（および旧法人ベーシックプラン）の事業所では以下のデフォルトで用意された申請経路のみ指定できます\n        <ul>\n        <li>指定なし</li>\n        <li>承認者を指定</li>\n        </ul>\n    </li>\n</ul>\n',
@@ -16465,11 +22199,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '承認者のユーザーID<br>\n指定する承認者のユーザーIDは、申請経路APIを利用して取得してください。\n',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '承認者のユーザーID<br>\n指定する承認者のユーザーIDは、申請経路APIを利用して取得してください。\n',
@@ -16481,6 +22226,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -16503,6 +22256,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -16525,8 +22286,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '経費申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で経費申請を更新します。<br>\ntrueを指定した時は下書き（draft）で経費申請を更新します。<br>\n未指定の時は下書きとみなして経費申請を更新します。\n',
+                examples: [true],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description(
               '経費申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で経費申請を更新します。<br>\ntrueを指定した時は下書き（draft）で経費申請を更新します。<br>\n未指定の時は下書きとみなして経費申請を更新します。\n',
@@ -16538,6 +22308,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '親申請ID(法人アドバンスプラン（および旧法人プロフェッショナルプラン）, 法人エンタープライズプラン)<br>\n<ul>\n  <li>承認済みの既存各種申請IDのみ指定可能です。</li>\n  <li>各種申請一覧APIを利用して取得してください。</li>\n  <li>親申請の種別を購買申請にする場合は parent_type に PurchaseRequest を指定してください。</li>\n  <li>null を指定すると、現在設定されている親申請との関連付けを解除します。</li>\n  <li>キーを指定しない場合、親申請は更新されません（他のフィールドと同じキー未指定=更新なしの挙動）。</li>\n</ul>\n',
+                examples: [2],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -16569,11 +22347,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  'セグメント１タグID<br>\n未指定の場合はセグメント１タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               'セグメント１タグID<br>\n未指定の場合はセグメント１タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
@@ -16585,11 +22374,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  'セグメント２タグID<br>\n未指定の場合はセグメント２タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                examples: [2],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               'セグメント２タグID<br>\n未指定の場合はセグメント２タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
@@ -16601,11 +22401,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  'セグメント３タグID<br>\n未指定の場合はセグメント３タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
+                examples: [3],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               'セグメント３タグID<br>\n未指定の場合はセグメント３タグなしで更新されます。<br>\n明細行のtag_assignmentがapplication（申請全体に付与）の明細行にも同じ値が適用されます。<br>\nセグメントタグ一覧の取得APIを利用して取得してください。<br>\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a><br>\n',
@@ -16654,11 +22465,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -16667,11 +22482,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -16717,11 +22536,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -16732,11 +22555,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -16758,11 +22591,22 @@ export const apiHandler = new Hono()
         target_step_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '対象承認ステップID 経費申請の取得APIレスポンス.current_step_idを送信してください。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '対象承認ステップID 経費申請の取得APIレスポンス.current_step_idを送信してください。',
@@ -16772,12 +22616,24 @@ export const apiHandler = new Hono()
         target_round: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 2147483647,
+              description:
+                '対象round。差し戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。経費申請の取得APIレスポンス.current_roundを送信してください。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
           v.description(
             '対象round。差し戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。経費申請の取得APIレスポンス.current_roundを送信してください。',
@@ -16788,6 +22644,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '次ステップの承認者のユーザーID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -16808,6 +22671,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '次ステップの承認部門ID<br>\n次の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -16870,11 +22741,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -16885,11 +22760,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -16897,6 +22782,14 @@ export const apiHandler = new Hono()
         parent_id: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: ['integer', 'null'],
+              format: 'int64',
+              minimum: 1,
+              description:
+                '各種申請ID\n- 経費申請に関連付ける各種申請IDを指定します\n- 閲覧権限のある承認済みの既存各種申請IDのみ指定ができます\n- 既に経費申請に紐付いている各種申請との関連は解除されます\n- 経費申請に紐付く各種申請を解除する場合はnullを指定してください\n',
+              examples: [1],
+            }),
             v.transform((input) => (input === 'null' ? null : input)),
             v.nullable(
               v.pipe(
@@ -16958,11 +22851,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         search_status: v.optional(v.picklist(['usable', 'unusable'])),
       }),
@@ -17043,11 +22940,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17056,11 +22957,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17106,11 +23011,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17154,11 +23063,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17167,11 +23080,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17213,11 +23130,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17347,24 +23268,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        offset: v.optional(
-          v.pipe(
-            v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
-          ),
-        ),
-        limit: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -17372,21 +23276,60 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
-            v.maxValue(100n),
+          ),
+        ),
+        offset: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
         ),
         'section_ids[]': v.optional(
           v.pipe(
             v.unknown(),
+            v.metadata({ type: 'array', items: { type: 'integer', format: 'int64', minimum: 1 } }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.pipe(
                 v.string(),
-                v.regex(/^-?\d+$/),
-                v.transform((input) => BigInt(input)),
-                v.minValue(-9223372036854775808n),
-                v.maxValue(9223372036854775807n),
-                v.minValue(1n),
+                v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?\d+$/),
+                  v.transform((input) => BigInt(input)),
+                  v.minValue(-9223372036854775808n),
+                  v.maxValue(9223372036854775807n),
+                  v.minValue(1n),
+                ),
               ),
             ),
           ),
@@ -17435,11 +23378,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -17452,11 +23405,22 @@ export const apiHandler = new Hono()
         account_item_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '経費科目に紐付ける勘定科目のID。指定した事業所に存在する勘定科目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目IDは /account_items のAPIから取得可能です。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '経費科目に紐付ける勘定科目のID。指定した事業所に存在する勘定科目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目IDは /account_items のAPIから取得可能です。',
@@ -17467,11 +23431,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '経費科目に紐付ける品目のID。指定した事業所に存在する品目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目と品目の紐付けが設定されている事業所では、指定した勘定科目に紐付く品目のみ指定可能です。品目IDは /items のAPIから取得可能です。なお、レスポンスに品目IDは含まれません。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '経費科目に紐付ける品目のID。指定した事業所に存在する品目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目と品目の紐付けが設定されている事業所では、指定した勘定科目に紐付く品目のみ指定可能です。品目IDは /items のAPIから取得可能です。なお、レスポンスに品目IDは含まれません。',
@@ -17482,12 +23457,24 @@ export const apiHandler = new Hono()
         tax_code: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 2147483647,
+              description:
+                '経費科目に紐付ける税区分コード（税区分のdisplay_categoryがtax_5: 5%表示の税区分, tax_r8: 軽減税率8%表示の税区分に該当するtax_codeのみ利用可能です。それ以外のtax_codeを指定した場合は400エラーになります。税区分のdisplay_categoryは /taxes/companies/{company_id}のAPIから取得可能です。）',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
           v.description(
             '経費科目に紐付ける税区分コード（税区分のdisplay_categoryがtax_5: 5%表示の税区分, tax_r8: 軽減税率8%表示の税区分に該当するtax_codeのみ利用可能です。それ以外のtax_codeを指定した場合は400エラーになります。税区分のdisplay_categoryは /taxes/companies/{company_id}のAPIから取得可能です。）',
@@ -17514,8 +23501,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '添付ファイルの必須/任意<br>\nfalseを指定した時は申請時の領収書の添付を任意とします。<br>\ntrueを指定した時は申請時の領収書の添付を必須とします。<br>\n未指定の時は申請時の領収書の添付を任意とします。',
+                examples: [true],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description(
               '添付ファイルの必須/任意<br>\nfalseを指定した時は申請時の領収書の添付を任意とします。<br>\ntrueを指定した時は申請時の領収書の添付を必須とします。<br>\n未指定の時は申請時の領収書の添付を任意とします。',
@@ -17536,17 +23532,29 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                maxItems: 500,
+                items: { type: 'integer', format: 'int64', minimum: 1 },
+                description:
+                  '利用可能な部門IDの配列。経費申請の部門が指定した部門のいずれかの場合に、この経費科目を選択できます（申請者の所属部門ではなく、経費申請で指定した部門で判定します）。<br>\navailable_user_idsと両方を設定した場合は、どちらかの設定に該当すれば選択できます。両方が空の場合は制限なしとなり、全従業員が選択できます。<br>\n空配列を指定すると部門による制限を解除します。更新時に省略した場合は変更しません。',
+                examples: [[1, 2]],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
               v.array(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
+                  v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                  ),
                 ),
               ),
               v.maxLength(500),
@@ -17561,17 +23569,29 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                maxItems: 500,
+                items: { type: 'integer', format: 'int64', minimum: 1 },
+                description:
+                  '利用可能な事業所メンバー (ユーザー) IDの配列。経費申請の申請者が指定したメンバーのいずれかの場合に、経費申請の部門に関わらずこの経費科目を選択できます。<br>\navailable_section_idsと両方を設定した場合は、どちらかの設定に該当すれば選択できます。両方が空の場合は制限なしとなり、全従業員が選択できます。<br>\n空配列を指定するとメンバーによる制限を解除します。更新時に省略した場合は変更しません。',
+                examples: [[10, 11]],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
               v.array(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
+                  v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                  ),
                 ),
               ),
               v.maxLength(500),
@@ -17586,6 +23606,126 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                maxItems: 20,
+                description:
+                  'カスタム申請項目 (20件以内)。配列の並び順が経費申請の作成時の表示順になります。定義はレスポンスと共通で、取得した内容をそのまま送り返せます。\n作成時はidを指定しても無視され、すべて新しい項目として作成されます。\n更新時は指定した内容でカスタム申請項目を全置換します。既存の項目を残す場合はidとkeyを、新しく追加する項目はidを省略してkeyを指定します。\n更新時に省略した場合は変更しません。空配列を指定した場合はカスタム申請項目をすべて削除します。',
+                items: {
+                  type: 'object',
+                  required: [
+                    'key',
+                    'name',
+                    'type',
+                    'required',
+                    'annotation',
+                    'default_value',
+                    'unit',
+                    'options',
+                  ],
+                  properties: {
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description:
+                        'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
+                      examples: [1],
+                    },
+                    key: {
+                      type: 'string',
+                      minLength: 1,
+                      maxLength: 64,
+                      pattern: '^[a-z][a-z0-9_]*$',
+                      description:
+                        'カスタム申請項目を識別する永続キー。英小文字で始まる1〜64文字の半角英小文字・数字・アンダースコアで、経費科目内で一意です。\n金額計算式からはこのキーを {key} の形式で参照します。\nWeb版freee会計で作成した項目など、キーが未設定の項目にはシステムが custom_field_ の後ろにカスタム申請項目IDを付けたキー (例: custom_field_12) を補って返します。\ncustom_field_ で始まるキーはシステム採番に予約されているため、新しい項目には指定できません。既存の項目には取得した値をそのまま送り返せます。',
+                      examples: ['transport'],
+                    },
+                    name: {
+                      type: 'string',
+                      minLength: 1,
+                      maxLength: 255,
+                      description: 'カスタム申請項目名 (255文字以内)',
+                      examples: ['交通手段'],
+                    },
+                    type: {
+                      type: 'string',
+                      enum: [
+                        'single_line_string',
+                        'multi_line_string',
+                        'date',
+                        'date_range',
+                        'datetime',
+                        'number',
+                        'pulldown',
+                        'checkbox',
+                        'radio_button',
+                      ],
+                      description:
+                        'カスタム申請項目の入力形式 (single_line_string: 一行文字列, multi_line_string: 複数行文字列, date: 日付, date_range: 期間, datetime: 日時, number: 数値, pulldown: プルダウン, checkbox: チェックボックス, radio_button: ラジオボタン)。\n金額計算式から参照できるのは number (入力された数値)、pulldown (選択された選択肢の calculation_value)、date_range (開始日から終了日までの日数) の項目です。',
+                      examples: ['pulldown'],
+                    },
+                    required: {
+                      type: 'boolean',
+                      description:
+                        '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
+                      examples: [true],
+                    },
+                    annotation: {
+                      type: ['string', 'null'],
+                      maxLength: 65535,
+                      description: 'カスタム申請項目の補足説明。未設定の場合はnull',
+                      examples: ['利用した交通手段を選択してください'],
+                    },
+                    default_value: {
+                      anyOf: [
+                        {
+                          oneOf: [
+                            { type: ['string', 'null'], maxLength: 10000 },
+                            { type: 'number' },
+                          ],
+                          description:
+                            'カスタム申請項目の初期値。typeに応じた値で指定します (single_line_string: 255文字以内の文字列, multi_line_string: 10000文字以内の文字列, number: 整数部10桁・小数部3桁以内の数値)。\nそれ以外のtypeでは初期値を持てないためnullを指定します。未設定の場合はnull',
+                          examples: ['電車'],
+                        },
+                        { type: 'null' },
+                      ],
+                    },
+                    unit: {
+                      type: ['string', 'null'],
+                      maxLength: 255,
+                      description:
+                        '数値の単位 (255文字以内)。typeがnumberの場合だけ指定できます。未設定の場合はnull',
+                      examples: ['km'],
+                    },
+                    options: {
+                      type: 'array',
+                      description:
+                        '選択肢。typeがpulldown、checkbox、radio_buttonの場合に1件以上指定し、それ以外のtypeでは空配列を指定します。\ncalculation_valueはpulldownの選択肢を金額計算式から参照するときの評価値で、計算に使わない場合はすべての選択肢でnullにします。calculation_valueを指定する場合はすべての選択肢に指定します。',
+                      items: {
+                        type: 'object',
+                        required: ['value', 'calculation_value'],
+                        properties: {
+                          value: {
+                            type: 'string',
+                            minLength: 1,
+                            description: '選択肢の表示値',
+                            examples: ['電車'],
+                          },
+                          calculation_value: {
+                            type: ['number', 'null'],
+                            description:
+                              '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                            examples: [100],
+                          },
+                        },
+                        additionalProperties: false,
+                      },
+                    },
+                  },
+                  additionalProperties: false,
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -17595,11 +23735,22 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description:
+                            'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
+                          examples: [1],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description(
                         'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
@@ -17644,8 +23795,17 @@ export const apiHandler = new Hono()
                   required: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                      v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                      v.metadata({
+                        type: 'boolean',
+                        description:
+                          '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
+                        examples: [true],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                      ),
                     ),
                     v.description(
                       '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
@@ -17658,18 +23818,35 @@ export const apiHandler = new Hono()
                     v.metadata({ examples: ['利用した交通手段を選択してください'] }),
                   ),
                   default_value: v.pipe(
-                    v.nullable(
-                      v.union([
-                        v.nullable(v.pipe(v.string(), v.maxCodePoints(10000))),
-                        v.pipe(
-                          v.string(),
-                          v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                          v.metadata({ type: 'number' }),
-                          v.transform((input) => Number(input)),
-                          v.number(),
-                          v.finite(),
-                        ),
-                      ]),
+                    v.pipe(
+                      v.unknown(),
+                      v.metadata({
+                        anyOf: [
+                          {
+                            oneOf: [
+                              { type: ['string', 'null'], maxLength: 10000 },
+                              { type: 'number' },
+                            ],
+                            description:
+                              'カスタム申請項目の初期値。typeに応じた値で指定します (single_line_string: 255文字以内の文字列, multi_line_string: 10000文字以内の文字列, number: 整数部10桁・小数部3桁以内の数値)。\nそれ以外のtypeでは初期値を持てないためnullを指定します。未設定の場合はnull',
+                            examples: ['電車'],
+                          },
+                          { type: 'null' },
+                        ],
+                      }),
+                      v.nullable(
+                        v.union([
+                          v.nullable(v.pipe(v.string(), v.maxCodePoints(10000))),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                            v.metadata({ type: 'number' }),
+                            v.transform((input) => Number(input)),
+                            v.number(),
+                            v.finite(),
+                          ),
+                        ]),
+                      ),
                     ),
                     v.description(
                       'カスタム申請項目の初期値。typeに応じた値で指定します (single_line_string: 255文字以内の文字列, multi_line_string: 10000文字以内の文字列, number: 整数部10桁・小数部3桁以内の数値)。\nそれ以外のtypeでは初期値を持てないためnullを指定します。未設定の場合はnull',
@@ -17686,6 +23863,30 @@ export const apiHandler = new Hono()
                   options: v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description:
+                          '選択肢。typeがpulldown、checkbox、radio_buttonの場合に1件以上指定し、それ以外のtypeでは空配列を指定します。\ncalculation_valueはpulldownの選択肢を金額計算式から参照するときの評価値で、計算に使わない場合はすべての選択肢でnullにします。calculation_valueを指定する場合はすべての選択肢に指定します。',
+                        items: {
+                          type: 'object',
+                          required: ['value', 'calculation_value'],
+                          properties: {
+                            value: {
+                              type: 'string',
+                              minLength: 1,
+                              description: '選択肢の表示値',
+                              examples: ['電車'],
+                            },
+                            calculation_value: {
+                              type: ['number', 'null'],
+                              description:
+                                '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                              examples: [100],
+                            },
+                          },
+                          additionalProperties: false,
+                        },
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
@@ -17699,12 +23900,23 @@ export const apiHandler = new Hono()
                           calculation_value: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({
+                                type: ['number', 'null'],
+                                description:
+                                  '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                                examples: [100],
+                              }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.nullable(
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                  v.metadata({ type: 'number' }),
+                                  v.metadata({
+                                    type: 'number',
+                                    description:
+                                      '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                                    examples: [100],
+                                  }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.finite(),
@@ -17756,11 +23968,21 @@ export const apiHandler = new Hono()
                     fixed_amount: v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: '固定金額 (1以上の整数)',
+                          examples: [1200],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('固定金額 (1以上の整数)'),
                       v.metadata({ examples: [1200] }),
@@ -17785,6 +24007,80 @@ export const apiHandler = new Hono()
                     rules: v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          maxItems: 50,
+                          description:
+                            '条件付きの金額計算ルール (50件以内)。配列の並び順に評価し、最初に条件へ一致したルールの計算式を適用します',
+                          items: {
+                            type: 'object',
+                            description: '条件付きの金額計算ルール',
+                            required: ['condition', 'formula'],
+                            properties: {
+                              condition: {
+                                description:
+                                  'ルールの適用条件。typeで条件の種類を表します。\n- applicant_position: 申請者の役職による条件。match と position_ids を持ちます\n- unsupported: 本APIで表現できない条件 (Web版freee会計の旧設定で作成された条件式)。レスポンス専用で、リクエストには指定できません。条件を変更する場合は applicant_position の条件で送り直してください',
+                                oneOf: [
+                                  {
+                                    type: 'object',
+                                    description: '申請者の役職による条件',
+                                    required: ['type', 'match', 'position_ids'],
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        enum: ['applicant_position'],
+                                        description:
+                                          '条件の種類 (applicant_position: 申請者の役職による条件)',
+                                        examples: ['applicant_position'],
+                                      },
+                                      match: {
+                                        type: 'string',
+                                        enum: ['any_of', 'none_of'],
+                                        description:
+                                          '役職の比較方法 (any_of: いずれかに一致, none_of: いずれにも一致しない)',
+                                        examples: ['any_of'],
+                                      },
+                                      position_ids: {
+                                        type: 'array',
+                                        minItems: 1,
+                                        description:
+                                          '条件に使用する役職IDの配列 (1件以上)。役職IDは人事労務の役職から取得します',
+                                        items: { type: 'integer', format: 'int64', minimum: 1 },
+                                        examples: [[3, 7]],
+                                      },
+                                    },
+                                    additionalProperties: false,
+                                  },
+                                  {
+                                    type: 'object',
+                                    description:
+                                      '本APIで表現できない条件。レスポンス専用で、リクエストには指定できません',
+                                    required: ['type'],
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        enum: ['unsupported'],
+                                        description:
+                                          '条件の種類 (unsupported: 本APIで表現できない条件)',
+                                        examples: ['unsupported'],
+                                      },
+                                    },
+                                    additionalProperties: false,
+                                  },
+                                ],
+                              },
+                              formula: {
+                                type: 'string',
+                                minLength: 1,
+                                maxLength: 65535,
+                                description:
+                                  '条件に一致した場合の金額計算式。次の文法 (EBNF) で表記します。\n<pre>\nformula  = expr ;\nexpr     = term { ( "+" | "-" ) term } ;\nterm     = factor { ( "*" | "/" ) factor } ;\nfactor   = number | variable | "(" expr ")" ;\nvariable = "{" key "}" ;             key はカスタム申請項目の key\nnumber   = digit+ [ "." digit{1,3} ] ;  整数部10桁まで、負数は不可\n</pre>\n四則演算・括弧・符号なし数値・{key} 以外は指定できません。トークンの間の空白は無視し、レスポンスでは空白を除いた式を返します。\n参照できるカスタム申請項目と評価値は次のとおりです。\n- number: 入力された数値\n- pulldown: 選択された選択肢のcalculation_value (calculation_valueがnullの選択肢を持つ項目は参照できません)\n- date_range: 開始日から終了日までの日数\n- それ以外のtypeの項目は参照できません\n評価結果はroundingの指定で整数円に丸めます。\n式が文法に合わない場合は400エラーになり、エラーメッセージにエラーコード・原因のトークン・位置 (先頭を0とした文字位置) を含めます。\n除数が{key}を含まず定数として0になる式 ({amount}/0、{amount}/(1-1) など) も、同じ形式の400エラー (エラーコード division_by_zero、位置は該当する「/」) になります。除数に{key}を含む式は保存でき、申請時に0で割ることになった場合は経費申請の作成・更新が400エラーになります。',
+                                examples: ['{transport}*{travel_days}*2'],
+                              },
+                            },
+                            additionalProperties: false,
+                          },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -17812,6 +24108,14 @@ export const apiHandler = new Hono()
                                       position_ids: v.pipe(
                                         v.pipe(
                                           v.unknown(),
+                                          v.metadata({
+                                            type: 'array',
+                                            minItems: 1,
+                                            description:
+                                              '条件に使用する役職IDの配列 (1件以上)。役職IDは人事労務の役職から取得します',
+                                            items: { type: 'integer', format: 'int64', minimum: 1 },
+                                            examples: [[3, 7]],
+                                          }),
                                           v.transform((input) =>
                                             input === undefined || Array.isArray(input)
                                               ? input
@@ -17820,11 +24124,19 @@ export const apiHandler = new Hono()
                                           v.array(
                                             v.pipe(
                                               v.string(),
-                                              v.regex(/^-?\d+$/),
-                                              v.transform((input) => BigInt(input)),
-                                              v.minValue(-9223372036854775808n),
-                                              v.maxValue(9223372036854775807n),
-                                              v.minValue(1n),
+                                              v.metadata({
+                                                type: 'integer',
+                                                format: 'int64',
+                                                minimum: 1,
+                                              }),
+                                              v.pipe(
+                                                v.string(),
+                                                v.regex(/^-?\d+$/),
+                                                v.transform((input) => BigInt(input)),
+                                                v.minValue(-9223372036854775808n),
+                                                v.maxValue(9223372036854775807n),
+                                                v.minValue(1n),
+                                              ),
                                             ),
                                           ),
                                           v.minLength(1),
@@ -17940,11 +24252,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -17953,11 +24269,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -18005,11 +24325,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -18020,11 +24344,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -18037,11 +24371,22 @@ export const apiHandler = new Hono()
         account_item_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '経費科目に紐付ける勘定科目のID。指定した事業所に存在する勘定科目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目IDは /account_items のAPIから取得可能です。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '経費科目に紐付ける勘定科目のID。指定した事業所に存在する勘定科目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目IDは /account_items のAPIから取得可能です。',
@@ -18052,11 +24397,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '経費科目に紐付ける品目のID。指定した事業所に存在する品目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目と品目の紐付けが設定されている事業所では、指定した勘定科目に紐付く品目のみ指定可能です。品目IDは /items のAPIから取得可能です。なお、レスポンスに品目IDは含まれません。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '経費科目に紐付ける品目のID。指定した事業所に存在する品目のIDのみ指定可能です（存在しない場合は400エラー）。勘定科目と品目の紐付けが設定されている事業所では、指定した勘定科目に紐付く品目のみ指定可能です。品目IDは /items のAPIから取得可能です。なお、レスポンスに品目IDは含まれません。',
@@ -18067,12 +24423,24 @@ export const apiHandler = new Hono()
         tax_code: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 2147483647,
+              description:
+                '経費科目に紐付ける税区分コード（税区分のdisplay_categoryがtax_5: 5%表示の税区分, tax_r8: 軽減税率8%表示の税区分に該当するtax_codeのみ利用可能です。それ以外のtax_codeを指定した場合は400エラーになります。税区分のdisplay_categoryは /taxes/companies/{company_id}のAPIから取得可能です。）',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
           v.description(
             '経費科目に紐付ける税区分コード（税区分のdisplay_categoryがtax_5: 5%表示の税区分, tax_r8: 軽減税率8%表示の税区分に該当するtax_codeのみ利用可能です。それ以外のtax_codeを指定した場合は400エラーになります。税区分のdisplay_categoryは /taxes/companies/{company_id}のAPIから取得可能です。）',
@@ -18099,8 +24467,17 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              v.metadata({
+                type: 'boolean',
+                description:
+                  '添付ファイルの必須/任意<br>\nfalseを指定した時は申請時の領収書の添付を任意とします。<br>\ntrueを指定した時は申請時の領収書の添付を必須とします。<br>\n未指定の時は申請時の領収書の添付を任意とします。',
+                examples: [true],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+              ),
             ),
             v.description(
               '添付ファイルの必須/任意<br>\nfalseを指定した時は申請時の領収書の添付を任意とします。<br>\ntrueを指定した時は申請時の領収書の添付を必須とします。<br>\n未指定の時は申請時の領収書の添付を任意とします。',
@@ -18121,17 +24498,29 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                maxItems: 500,
+                items: { type: 'integer', format: 'int64', minimum: 1 },
+                description:
+                  '利用可能な部門IDの配列。経費申請の部門が指定した部門のいずれかの場合に、この経費科目を選択できます（申請者の所属部門ではなく、経費申請で指定した部門で判定します）。<br>\navailable_user_idsと両方を設定した場合は、どちらかの設定に該当すれば選択できます。両方が空の場合は制限なしとなり、全従業員が選択できます。<br>\n空配列を指定すると部門による制限を解除します。更新時に省略した場合は変更しません。',
+                examples: [[1, 2]],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
               v.array(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
+                  v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                  ),
                 ),
               ),
               v.maxLength(500),
@@ -18146,17 +24535,29 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                maxItems: 500,
+                items: { type: 'integer', format: 'int64', minimum: 1 },
+                description:
+                  '利用可能な事業所メンバー (ユーザー) IDの配列。経費申請の申請者が指定したメンバーのいずれかの場合に、経費申請の部門に関わらずこの経費科目を選択できます。<br>\navailable_section_idsと両方を設定した場合は、どちらかの設定に該当すれば選択できます。両方が空の場合は制限なしとなり、全従業員が選択できます。<br>\n空配列を指定するとメンバーによる制限を解除します。更新時に省略した場合は変更しません。',
+                examples: [[10, 11]],
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
               v.array(
                 v.pipe(
                   v.string(),
-                  v.regex(/^-?\d+$/),
-                  v.transform((input) => BigInt(input)),
-                  v.minValue(-9223372036854775808n),
-                  v.maxValue(9223372036854775807n),
-                  v.minValue(1n),
+                  v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                  v.pipe(
+                    v.string(),
+                    v.regex(/^-?\d+$/),
+                    v.transform((input) => BigInt(input)),
+                    v.minValue(-9223372036854775808n),
+                    v.maxValue(9223372036854775807n),
+                    v.minValue(1n),
+                  ),
                 ),
               ),
               v.maxLength(500),
@@ -18171,6 +24572,126 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                maxItems: 20,
+                description:
+                  'カスタム申請項目 (20件以内)。配列の並び順が経費申請の作成時の表示順になります。定義はレスポンスと共通で、取得した内容をそのまま送り返せます。\n作成時はidを指定しても無視され、すべて新しい項目として作成されます。\n更新時は指定した内容でカスタム申請項目を全置換します。既存の項目を残す場合はidとkeyを、新しく追加する項目はidを省略してkeyを指定します。\n更新時に省略した場合は変更しません。空配列を指定した場合はカスタム申請項目をすべて削除します。',
+                items: {
+                  type: 'object',
+                  required: [
+                    'key',
+                    'name',
+                    'type',
+                    'required',
+                    'annotation',
+                    'default_value',
+                    'unit',
+                    'options',
+                  ],
+                  properties: {
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description:
+                        'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
+                      examples: [1],
+                    },
+                    key: {
+                      type: 'string',
+                      minLength: 1,
+                      maxLength: 64,
+                      pattern: '^[a-z][a-z0-9_]*$',
+                      description:
+                        'カスタム申請項目を識別する永続キー。英小文字で始まる1〜64文字の半角英小文字・数字・アンダースコアで、経費科目内で一意です。\n金額計算式からはこのキーを {key} の形式で参照します。\nWeb版freee会計で作成した項目など、キーが未設定の項目にはシステムが custom_field_ の後ろにカスタム申請項目IDを付けたキー (例: custom_field_12) を補って返します。\ncustom_field_ で始まるキーはシステム採番に予約されているため、新しい項目には指定できません。既存の項目には取得した値をそのまま送り返せます。',
+                      examples: ['transport'],
+                    },
+                    name: {
+                      type: 'string',
+                      minLength: 1,
+                      maxLength: 255,
+                      description: 'カスタム申請項目名 (255文字以内)',
+                      examples: ['交通手段'],
+                    },
+                    type: {
+                      type: 'string',
+                      enum: [
+                        'single_line_string',
+                        'multi_line_string',
+                        'date',
+                        'date_range',
+                        'datetime',
+                        'number',
+                        'pulldown',
+                        'checkbox',
+                        'radio_button',
+                      ],
+                      description:
+                        'カスタム申請項目の入力形式 (single_line_string: 一行文字列, multi_line_string: 複数行文字列, date: 日付, date_range: 期間, datetime: 日時, number: 数値, pulldown: プルダウン, checkbox: チェックボックス, radio_button: ラジオボタン)。\n金額計算式から参照できるのは number (入力された数値)、pulldown (選択された選択肢の calculation_value)、date_range (開始日から終了日までの日数) の項目です。',
+                      examples: ['pulldown'],
+                    },
+                    required: {
+                      type: 'boolean',
+                      description:
+                        '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
+                      examples: [true],
+                    },
+                    annotation: {
+                      type: ['string', 'null'],
+                      maxLength: 65535,
+                      description: 'カスタム申請項目の補足説明。未設定の場合はnull',
+                      examples: ['利用した交通手段を選択してください'],
+                    },
+                    default_value: {
+                      anyOf: [
+                        {
+                          oneOf: [
+                            { type: ['string', 'null'], maxLength: 10000 },
+                            { type: 'number' },
+                          ],
+                          description:
+                            'カスタム申請項目の初期値。typeに応じた値で指定します (single_line_string: 255文字以内の文字列, multi_line_string: 10000文字以内の文字列, number: 整数部10桁・小数部3桁以内の数値)。\nそれ以外のtypeでは初期値を持てないためnullを指定します。未設定の場合はnull',
+                          examples: ['電車'],
+                        },
+                        { type: 'null' },
+                      ],
+                    },
+                    unit: {
+                      type: ['string', 'null'],
+                      maxLength: 255,
+                      description:
+                        '数値の単位 (255文字以内)。typeがnumberの場合だけ指定できます。未設定の場合はnull',
+                      examples: ['km'],
+                    },
+                    options: {
+                      type: 'array',
+                      description:
+                        '選択肢。typeがpulldown、checkbox、radio_buttonの場合に1件以上指定し、それ以外のtypeでは空配列を指定します。\ncalculation_valueはpulldownの選択肢を金額計算式から参照するときの評価値で、計算に使わない場合はすべての選択肢でnullにします。calculation_valueを指定する場合はすべての選択肢に指定します。',
+                      items: {
+                        type: 'object',
+                        required: ['value', 'calculation_value'],
+                        properties: {
+                          value: {
+                            type: 'string',
+                            minLength: 1,
+                            description: '選択肢の表示値',
+                            examples: ['電車'],
+                          },
+                          calculation_value: {
+                            type: ['number', 'null'],
+                            description:
+                              '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                            examples: [100],
+                          },
+                        },
+                        additionalProperties: false,
+                      },
+                    },
+                  },
+                  additionalProperties: false,
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -18180,11 +24701,22 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description:
+                            'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
+                          examples: [1],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description(
                         'カスタム申請項目ID。サーバーが採番し、レスポンスでは常に返します。\n更新時に既存の項目を指す場合だけ指定し、新規に追加する項目では省略します。\n作成時は指定しても無視され、新しいIDが採番されます。取得した経費科目の内容をそのまま送ると、その内容をコピーした経費科目を作成できます。\n経費科目の更新で経費科目が作り直されると振り直されるため、項目を安定して識別する用途にはkeyを使ってください。',
@@ -18229,8 +24761,17 @@ export const apiHandler = new Hono()
                   required: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-                      v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                      v.metadata({
+                        type: 'boolean',
+                        description:
+                          '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
+                        examples: [true],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+                        v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+                      ),
                     ),
                     v.description(
                       '経費申請の作成時にこの項目の入力を必須にするかどうか (true: 必須, false: 任意)',
@@ -18243,18 +24784,35 @@ export const apiHandler = new Hono()
                     v.metadata({ examples: ['利用した交通手段を選択してください'] }),
                   ),
                   default_value: v.pipe(
-                    v.nullable(
-                      v.union([
-                        v.nullable(v.pipe(v.string(), v.maxCodePoints(10000))),
-                        v.pipe(
-                          v.string(),
-                          v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                          v.metadata({ type: 'number' }),
-                          v.transform((input) => Number(input)),
-                          v.number(),
-                          v.finite(),
-                        ),
-                      ]),
+                    v.pipe(
+                      v.unknown(),
+                      v.metadata({
+                        anyOf: [
+                          {
+                            oneOf: [
+                              { type: ['string', 'null'], maxLength: 10000 },
+                              { type: 'number' },
+                            ],
+                            description:
+                              'カスタム申請項目の初期値。typeに応じた値で指定します (single_line_string: 255文字以内の文字列, multi_line_string: 10000文字以内の文字列, number: 整数部10桁・小数部3桁以内の数値)。\nそれ以外のtypeでは初期値を持てないためnullを指定します。未設定の場合はnull',
+                            examples: ['電車'],
+                          },
+                          { type: 'null' },
+                        ],
+                      }),
+                      v.nullable(
+                        v.union([
+                          v.nullable(v.pipe(v.string(), v.maxCodePoints(10000))),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                            v.metadata({ type: 'number' }),
+                            v.transform((input) => Number(input)),
+                            v.number(),
+                            v.finite(),
+                          ),
+                        ]),
+                      ),
                     ),
                     v.description(
                       'カスタム申請項目の初期値。typeに応じた値で指定します (single_line_string: 255文字以内の文字列, multi_line_string: 10000文字以内の文字列, number: 整数部10桁・小数部3桁以内の数値)。\nそれ以外のtypeでは初期値を持てないためnullを指定します。未設定の場合はnull',
@@ -18271,6 +24829,30 @@ export const apiHandler = new Hono()
                   options: v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description:
+                          '選択肢。typeがpulldown、checkbox、radio_buttonの場合に1件以上指定し、それ以外のtypeでは空配列を指定します。\ncalculation_valueはpulldownの選択肢を金額計算式から参照するときの評価値で、計算に使わない場合はすべての選択肢でnullにします。calculation_valueを指定する場合はすべての選択肢に指定します。',
+                        items: {
+                          type: 'object',
+                          required: ['value', 'calculation_value'],
+                          properties: {
+                            value: {
+                              type: 'string',
+                              minLength: 1,
+                              description: '選択肢の表示値',
+                              examples: ['電車'],
+                            },
+                            calculation_value: {
+                              type: ['number', 'null'],
+                              description:
+                                '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                              examples: [100],
+                            },
+                          },
+                          additionalProperties: false,
+                        },
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
@@ -18284,12 +24866,23 @@ export const apiHandler = new Hono()
                           calculation_value: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({
+                                type: ['number', 'null'],
+                                description:
+                                  '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                                examples: [100],
+                              }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.nullable(
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                  v.metadata({ type: 'number' }),
+                                  v.metadata({
+                                    type: 'number',
+                                    description:
+                                      '金額計算式から参照されたときの評価値。計算に使わない選択肢はnull',
+                                    examples: [100],
+                                  }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.finite(),
@@ -18341,11 +24934,21 @@ export const apiHandler = new Hono()
                     fixed_amount: v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: '固定金額 (1以上の整数)',
+                          examples: [1200],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('固定金額 (1以上の整数)'),
                       v.metadata({ examples: [1200] }),
@@ -18370,6 +24973,80 @@ export const apiHandler = new Hono()
                     rules: v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          maxItems: 50,
+                          description:
+                            '条件付きの金額計算ルール (50件以内)。配列の並び順に評価し、最初に条件へ一致したルールの計算式を適用します',
+                          items: {
+                            type: 'object',
+                            description: '条件付きの金額計算ルール',
+                            required: ['condition', 'formula'],
+                            properties: {
+                              condition: {
+                                description:
+                                  'ルールの適用条件。typeで条件の種類を表します。\n- applicant_position: 申請者の役職による条件。match と position_ids を持ちます\n- unsupported: 本APIで表現できない条件 (Web版freee会計の旧設定で作成された条件式)。レスポンス専用で、リクエストには指定できません。条件を変更する場合は applicant_position の条件で送り直してください',
+                                oneOf: [
+                                  {
+                                    type: 'object',
+                                    description: '申請者の役職による条件',
+                                    required: ['type', 'match', 'position_ids'],
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        enum: ['applicant_position'],
+                                        description:
+                                          '条件の種類 (applicant_position: 申請者の役職による条件)',
+                                        examples: ['applicant_position'],
+                                      },
+                                      match: {
+                                        type: 'string',
+                                        enum: ['any_of', 'none_of'],
+                                        description:
+                                          '役職の比較方法 (any_of: いずれかに一致, none_of: いずれにも一致しない)',
+                                        examples: ['any_of'],
+                                      },
+                                      position_ids: {
+                                        type: 'array',
+                                        minItems: 1,
+                                        description:
+                                          '条件に使用する役職IDの配列 (1件以上)。役職IDは人事労務の役職から取得します',
+                                        items: { type: 'integer', format: 'int64', minimum: 1 },
+                                        examples: [[3, 7]],
+                                      },
+                                    },
+                                    additionalProperties: false,
+                                  },
+                                  {
+                                    type: 'object',
+                                    description:
+                                      '本APIで表現できない条件。レスポンス専用で、リクエストには指定できません',
+                                    required: ['type'],
+                                    properties: {
+                                      type: {
+                                        type: 'string',
+                                        enum: ['unsupported'],
+                                        description:
+                                          '条件の種類 (unsupported: 本APIで表現できない条件)',
+                                        examples: ['unsupported'],
+                                      },
+                                    },
+                                    additionalProperties: false,
+                                  },
+                                ],
+                              },
+                              formula: {
+                                type: 'string',
+                                minLength: 1,
+                                maxLength: 65535,
+                                description:
+                                  '条件に一致した場合の金額計算式。次の文法 (EBNF) で表記します。\n<pre>\nformula  = expr ;\nexpr     = term { ( "+" | "-" ) term } ;\nterm     = factor { ( "*" | "/" ) factor } ;\nfactor   = number | variable | "(" expr ")" ;\nvariable = "{" key "}" ;             key はカスタム申請項目の key\nnumber   = digit+ [ "." digit{1,3} ] ;  整数部10桁まで、負数は不可\n</pre>\n四則演算・括弧・符号なし数値・{key} 以外は指定できません。トークンの間の空白は無視し、レスポンスでは空白を除いた式を返します。\n参照できるカスタム申請項目と評価値は次のとおりです。\n- number: 入力された数値\n- pulldown: 選択された選択肢のcalculation_value (calculation_valueがnullの選択肢を持つ項目は参照できません)\n- date_range: 開始日から終了日までの日数\n- それ以外のtypeの項目は参照できません\n評価結果はroundingの指定で整数円に丸めます。\n式が文法に合わない場合は400エラーになり、エラーメッセージにエラーコード・原因のトークン・位置 (先頭を0とした文字位置) を含めます。\n除数が{key}を含まず定数として0になる式 ({amount}/0、{amount}/(1-1) など) も、同じ形式の400エラー (エラーコード division_by_zero、位置は該当する「/」) になります。除数に{key}を含む式は保存でき、申請時に0で割ることになった場合は経費申請の作成・更新が400エラーになります。',
+                                examples: ['{transport}*{travel_days}*2'],
+                              },
+                            },
+                            additionalProperties: false,
+                          },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -18397,6 +25074,14 @@ export const apiHandler = new Hono()
                                       position_ids: v.pipe(
                                         v.pipe(
                                           v.unknown(),
+                                          v.metadata({
+                                            type: 'array',
+                                            minItems: 1,
+                                            description:
+                                              '条件に使用する役職IDの配列 (1件以上)。役職IDは人事労務の役職から取得します',
+                                            items: { type: 'integer', format: 'int64', minimum: 1 },
+                                            examples: [[3, 7]],
+                                          }),
                                           v.transform((input) =>
                                             input === undefined || Array.isArray(input)
                                               ? input
@@ -18405,11 +25090,19 @@ export const apiHandler = new Hono()
                                           v.array(
                                             v.pipe(
                                               v.string(),
-                                              v.regex(/^-?\d+$/),
-                                              v.transform((input) => BigInt(input)),
-                                              v.minValue(-9223372036854775808n),
-                                              v.maxValue(9223372036854775807n),
-                                              v.minValue(1n),
+                                              v.metadata({
+                                                type: 'integer',
+                                                format: 'int64',
+                                                minimum: 1,
+                                              }),
+                                              v.pipe(
+                                                v.string(),
+                                                v.regex(/^-?\d+$/),
+                                                v.transform((input) => BigInt(input)),
+                                                v.minValue(-9223372036854775808n),
+                                                v.maxValue(9223372036854775807n),
+                                                v.minValue(1n),
+                                              ),
                                             ),
                                           ),
                                           v.minLength(1),
@@ -18520,11 +25213,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -18533,11 +25230,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -18579,11 +25280,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         status: v.optional(
           v.picklist([
@@ -18605,64 +25310,88 @@ export const apiHandler = new Hono()
         application_number: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         title: v.optional(v.pipe(v.string(), v.maxCodePoints(250))),
         applicant_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         approver_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         min_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0, maximum: 2147483647 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
         ),
         max_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0, maximum: 2147483647 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
         ),
         partner_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         partner_code: v.optional(v.string()),
@@ -18681,45 +25410,66 @@ export const apiHandler = new Hono()
         section_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
         partner_name: v.optional(v.string()),
         approval_flow_route_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         observing: v.optional(v.picklist(['ignore_observing', 'only_observing'])),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(500n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
         ),
       }),
@@ -18764,11 +25514,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -18795,6 +25555,96 @@ export const apiHandler = new Hono()
         payment_request_lines: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description:
+                '支払依頼の項目行一覧（配列）。最大100行までです。\n通常行 (line_type=`deal_line`) を最低1行含める必要があり、控除・マイナス行 (`negative_line`) や源泉所得税行 (`withholding_tax`) だけで構成することはできません。\n申請中 (draft=false) で作成する場合は、通常行の合計金額が控除・マイナス行と源泉所得税行の合計金額より大きい必要があります。',
+              items: {
+                type: 'object',
+                required: ['amount'],
+                properties: {
+                  line_type: {
+                    type: 'string',
+                    description:
+                      '行の種類（デフォルトは `deal_line`）\n* `deal_line` - 支払依頼の通常取引行\n* `negative_line` - 支払依頼の控除・マイナス行\n* `withholding_tax` - 源泉所得税行（1件のみ指定可能）',
+                    enum: ['deal_line', 'negative_line', 'withholding_tax'],
+                    examples: ['deal_line'],
+                  },
+                  description: { type: 'string', description: '内容', examples: ['原稿料'] },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 99999999999,
+                    description:
+                      '金額（円、税込）。申請中 (draft=false) で作成する場合は0より大きい値を指定してください。',
+                    examples: [30000],
+                  },
+                  account_item_id: {
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '勘定科目ID（`/api/1/account_items` のレスポンス id で取得できます）',
+                    examples: [1],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description:
+                      '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
+                    examples: [1],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID（`/api/1/items` のレスポンス id で取得できます）',
+                    examples: [1],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '部門ID（`/api/1/sections` のレスポンス id で取得できます）',
+                    examples: [1],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description:
+                      'メモタグID の配列（`/api/1/tags` のレスポンス id で取得できます）',
+                    items: { type: 'integer', format: 'int64', minimum: 1 },
+                    examples: [[1, 2, 3]],
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                    examples: [1],
+                  },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -18813,12 +25663,24 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(99999999999n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 99999999999,
+                      description:
+                        '金額（円、税込）。申請中 (draft=false) で作成する場合は0より大きい値を指定してください。',
+                      examples: [30000],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(99999999999n),
+                    ),
                   ),
                   v.description(
                     '金額（円、税込）。申請中 (draft=false) で作成する場合は0より大きい値を指定してください。',
@@ -18829,6 +25691,14 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: ['integer', 'null'],
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '勘定科目ID（`/api/1/account_items` のレスポンス id で取得できます）',
+                        examples: [1],
+                      }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.nullable(
                         v.pipe(
@@ -18851,12 +25721,24 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(0n),
-                      v.maxValue(2147483647n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 0,
+                        maximum: 2147483647,
+                        description:
+                          '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(0n),
+                        v.maxValue(2147483647n),
+                      ),
                     ),
                     v.description(
                       '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
@@ -18868,11 +25750,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID（`/api/1/items` のレスポンス id で取得できます）',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID（`/api/1/items` のレスポンス id で取得できます）'),
                     v.metadata({ examples: [1] }),
@@ -18882,11 +25774,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '部門ID（`/api/1/sections` のレスポンス id で取得できます）',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('部門ID（`/api/1/sections` のレスポンス id で取得できます）'),
                     v.metadata({ examples: [1] }),
@@ -18896,17 +25798,28 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description:
+                          'メモタグID の配列（`/api/1/tags` のレスポンス id で取得できます）',
+                        items: { type: 'integer', format: 'int64', minimum: 1 },
+                        examples: [[1, 2, 3]],
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
                       v.array(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                       ),
                     ),
@@ -18920,11 +25833,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
@@ -18936,11 +25860,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
@@ -18952,11 +25887,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
@@ -18975,11 +25921,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '承認者のユーザーID\n「承認者を指定」の申請経路 (resource_type: `selected_user`) を利用する場合に指定してください。\n指定する承認者のユーザーIDは、申請経路取得API (`/api/1/approval_flow_routes`) のレスポンス steps[].users_ids から取得できます。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '承認者のユーザーID\n「承認者を指定」の申請経路 (resource_type: `selected_user`) を利用する場合に指定してください。\n指定する承認者のユーザーIDは、申請経路取得API (`/api/1/approval_flow_routes`) のレスポンス steps[].users_ids から取得できます。',
@@ -18990,11 +25947,22 @@ export const apiHandler = new Hono()
         approval_flow_route_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '申請経路ID\n指定する申請経路IDは、申請経路一覧API (`/api/1/approval_flow_routes`) のレスポンス id から取得してください。\nusages に `PaymentRequest` を含む申請経路のみ利用可能です。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '申請経路ID\n指定する申請経路IDは、申請経路一覧API (`/api/1/approval_flow_routes`) のレスポンス id から取得してください。\nusages に `PaymentRequest` を含む申請経路のみ利用可能です。',
@@ -19005,6 +25973,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19027,6 +26003,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19049,6 +26033,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '親申請ID\n法人エンタープライズプラン、法人アドバンスプラン（および旧法人プロフェッショナルプラン）で利用できます。\n承認済みの既存各種申請IDまたは購買申請IDのみ指定可能です（各種申請一覧API `/api/1/approval_requests`、購買申請一覧API `/api/1/purchase_requests` で取得できます）。\n親申請の種別を購買申請にする場合は parent_type に `PurchaseRequest` を指定してください。',
+                examples: [2],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19079,8 +26071,17 @@ export const apiHandler = new Hono()
         draft: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({
+              type: 'boolean',
+              description:
+                '支払依頼のステータス\n* `true` - 下書き (draft) で支払依頼を作成します\n* `false` - 申請中 (in_progress) で支払依頼を作成します',
+              examples: [true],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.description(
             '支払依頼のステータス\n* `true` - 下書き (draft) で支払依頼を作成します\n* `false` - 申請中 (in_progress) で支払依頼を作成します',
@@ -19098,6 +26099,12 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description:
+                  'ファイルボックス（証憑ファイル）ID の配列（`/api/1/receipts` で取得できます）',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -19105,11 +26112,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [1] }),
                 ),
@@ -19151,6 +26162,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '支払先の取引先ID（`/api/1/partners` のレスポンス id で取得できます）',
+                examples: [201],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19310,11 +26328,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -19323,11 +26345,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -19373,11 +26399,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -19388,10 +26418,19 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -19422,6 +26461,104 @@ export const apiHandler = new Hono()
         payment_request_lines: v.pipe(
           v.pipe(
             v.unknown(),
+            v.metadata({
+              type: 'array',
+              description:
+                '支払依頼の項目行一覧（配列）。最大100行までです。\n通常行 (line_type=`deal_line`) を最低1行含める必要があり、控除・マイナス行 (`negative_line`) や源泉所得税行 (`withholding_tax`) だけで構成することはできません。\n申請中 (draft=false) で更新する場合は、通常行の合計金額が控除・マイナス行と源泉所得税行の合計金額より大きい必要があります。',
+              items: {
+                type: 'object',
+                required: ['amount'],
+                properties: {
+                  id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '支払依頼の項目行ID\n既存項目行を更新する場合に指定します。ID を指定しない項目行は新規行として追加されます。\npayment_request_lines に含まれない既存の項目行は削除されます。更新後も残したい行は、必ず支払依頼の項目行 ID を指定して payment_request_lines に含めてください。',
+                    examples: [1],
+                  },
+                  line_type: {
+                    type: 'string',
+                    description:
+                      '行の種類（デフォルトは `deal_line`）\n* `deal_line` - 支払依頼の通常取引行\n* `negative_line` - 支払依頼の控除・マイナス行\n* `withholding_tax` - 源泉所得税行（1件のみ指定可能）',
+                    enum: ['deal_line', 'negative_line', 'withholding_tax'],
+                    examples: ['deal_line'],
+                  },
+                  description: { type: 'string', description: '内容', examples: ['原稿料'] },
+                  amount: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 99999999999,
+                    description:
+                      '金額（円、税込）。申請中 (draft=false) で更新する場合は0より大きい値を指定してください。',
+                    examples: [30000],
+                  },
+                  account_item_id: {
+                    type: ['integer', 'null'],
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      '勘定科目ID（`/api/1/account_items` のレスポンス id で取得できます）',
+                    examples: [1],
+                  },
+                  tax_code: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 0,
+                    maximum: 2147483647,
+                    description:
+                      '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
+                    examples: [1],
+                  },
+                  item_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '品目ID（`/api/1/items` のレスポンス id で取得できます）',
+                    examples: [1],
+                  },
+                  section_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description: '部門ID（`/api/1/sections` のレスポンス id で取得できます）',
+                    examples: [1],
+                  },
+                  tag_ids: {
+                    type: 'array',
+                    description:
+                      'メモタグID の配列（`/api/1/tags` のレスポンス id で取得できます）',
+                    items: { type: 'integer', format: 'int64', minimum: 1 },
+                    examples: [[1, 2, 3]],
+                  },
+                  segment_1_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                    examples: [1],
+                  },
+                  segment_2_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                    examples: [1],
+                  },
+                  segment_3_tag_id: {
+                    type: 'integer',
+                    format: 'int64',
+                    minimum: 1,
+                    description:
+                      'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                    examples: [1],
+                  },
+                },
+              },
+            }),
             v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
             v.array(
               v.object({
@@ -19429,11 +26566,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '支払依頼の項目行ID\n既存項目行を更新する場合に指定します。ID を指定しない項目行は新規行として追加されます。\npayment_request_lines に含まれない既存の項目行は削除されます。更新後も残したい行は、必ず支払依頼の項目行 ID を指定して payment_request_lines に含めてください。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       '支払依頼の項目行ID\n既存項目行を更新する場合に指定します。ID を指定しない項目行は新規行として追加されます。\npayment_request_lines に含まれない既存の項目行は削除されます。更新後も残したい行は、必ず支払依頼の項目行 ID を指定して payment_request_lines に含めてください。',
@@ -19456,12 +26604,24 @@ export const apiHandler = new Hono()
                 amount: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(0n),
-                    v.maxValue(99999999999n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      maximum: 99999999999,
+                      description:
+                        '金額（円、税込）。申請中 (draft=false) で更新する場合は0より大きい値を指定してください。',
+                      examples: [30000],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(0n),
+                      v.maxValue(99999999999n),
+                    ),
                   ),
                   v.description(
                     '金額（円、税込）。申請中 (draft=false) で更新する場合は0より大きい値を指定してください。',
@@ -19472,6 +26632,14 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: ['integer', 'null'],
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          '勘定科目ID（`/api/1/account_items` のレスポンス id で取得できます）',
+                        examples: [1],
+                      }),
                       v.transform((input) => (input === 'null' ? null : input)),
                       v.nullable(
                         v.pipe(
@@ -19494,12 +26662,24 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(0n),
-                      v.maxValue(2147483647n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 0,
+                        maximum: 2147483647,
+                        description:
+                          '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(0n),
+                        v.maxValue(2147483647n),
+                      ),
                     ),
                     v.description(
                       '税区分コード\n勘定科目IDを指定する場合は必須です。税区分コードは `/api/1/taxes/codes` で取得できます。',
@@ -19511,11 +26691,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '品目ID（`/api/1/items` のレスポンス id で取得できます）',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('品目ID（`/api/1/items` のレスポンス id で取得できます）'),
                     v.metadata({ examples: [1] }),
@@ -19525,11 +26715,21 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: '部門ID（`/api/1/sections` のレスポンス id で取得できます）',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('部門ID（`/api/1/sections` のレスポンス id で取得できます）'),
                     v.metadata({ examples: [1] }),
@@ -19539,17 +26739,28 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.unknown(),
+                      v.metadata({
+                        type: 'array',
+                        description:
+                          'メモタグID の配列（`/api/1/tags` のレスポンス id で取得できます）',
+                        items: { type: 'integer', format: 'int64', minimum: 1 },
+                        examples: [[1, 2, 3]],
+                      }),
                       v.transform((input) =>
                         input === undefined || Array.isArray(input) ? input : [input],
                       ),
                       v.array(
                         v.pipe(
                           v.string(),
-                          v.regex(/^-?\d+$/),
-                          v.transform((input) => BigInt(input)),
-                          v.minValue(-9223372036854775808n),
-                          v.maxValue(9223372036854775807n),
-                          v.minValue(1n),
+                          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+                          v.pipe(
+                            v.string(),
+                            v.regex(/^-?\d+$/),
+                            v.transform((input) => BigInt(input)),
+                            v.minValue(-9223372036854775808n),
+                            v.maxValue(9223372036854775807n),
+                            v.minValue(1n),
+                          ),
                         ),
                       ),
                     ),
@@ -19563,11 +26774,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント１タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント１が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
@@ -19579,11 +26801,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント２タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント２が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
@@ -19595,11 +26828,22 @@ export const apiHandler = new Hono()
                   v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description:
+                          'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description(
                       'セグメント３タグID\nセグメントタグ一覧API (`/api/1/segments/{segment_id}/tags`) で取得できます。\n事業所側でセグメント３が利用可能なプラン契約になっている必要があります。\n<a href="https://support.freee.co.jp/hc/ja/articles/360020679611" target="_blank">セグメント（分析用タグ）の設定</a>',
@@ -19618,11 +26862,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '承認者のユーザーID\n「承認者を指定」の申請経路 (resource_type: `selected_user`) を利用する場合に指定してください。\n指定する承認者のユーザーIDは、申請経路取得API (`/api/1/approval_flow_routes`) のレスポンス steps[].users_ids から取得できます。\n申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description(
               '承認者のユーザーID\n「承認者を指定」の申請経路 (resource_type: `selected_user`) を利用する場合に指定してください。\n指定する承認者のユーザーIDは、申請経路取得API (`/api/1/approval_flow_routes`) のレスポンス steps[].users_ids から取得できます。\n申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。',
@@ -19633,11 +26888,22 @@ export const apiHandler = new Hono()
         approval_flow_route_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '申請経路ID\n指定する申請経路IDは、申請経路一覧API (`/api/1/approval_flow_routes`) のレスポンス id から取得してください。\nusages に `PaymentRequest` を含む申請経路のみ利用可能です。\n申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '申請経路ID\n指定する申請経路IDは、申請経路一覧API (`/api/1/approval_flow_routes`) のレスポンス id から取得してください。\nusages に `PaymentRequest` を含む申請経路のみ利用可能です。\n申請中 (in_progress) の支払依頼に対しては更新できません。下書き状態もしくは差戻し状態の場合のみ有効です。',
@@ -19648,6 +26914,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19670,6 +26944,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19692,6 +26974,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '親申請ID\n法人エンタープライズプラン、法人アドバンスプラン（および旧法人プロフェッショナルプラン）で利用できます。\n承認済みの既存各種申請IDまたは購買申請IDのみ指定可能です（各種申請一覧API `/api/1/approval_requests`、購買申請一覧API `/api/1/purchase_requests` で取得できます）。\n* 親申請の種別を購買申請にする場合は parent_type に `PurchaseRequest` を指定してください。\n* `null` を指定すると、現在設定されている親申請との関連付けを解除します。\n* キーを指定しない場合、親申請は更新されません。\n* 親申請の更新には、申請フォームの設定で申請者（申請中の場合は承認者）による親申請の変更が許可されている必要があります。',
+                examples: [2],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19722,8 +27012,17 @@ export const apiHandler = new Hono()
         draft: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({
+              type: 'boolean',
+              description:
+                '支払依頼のステータス\n* `true` - 下書き (draft) で支払依頼を更新します\n* `false` - 申請中 (in_progress) で支払依頼を更新します',
+              examples: [true],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.description(
             '支払依頼のステータス\n* `true` - 下書き (draft) で支払依頼を更新します\n* `false` - 申請中 (in_progress) で支払依頼を更新します',
@@ -19741,6 +27040,12 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description:
+                  'ファイルボックス（証憑ファイル）ID の配列（`/api/1/receipts` で取得できます）',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -19748,11 +27053,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [1] }),
                 ),
@@ -19794,6 +27103,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '支払先の取引先ID（`/api/1/partners` のレスポンス id で取得できます）',
+                examples: [201],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -19950,11 +27266,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -19963,11 +27283,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20013,11 +27337,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20028,11 +27356,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -20054,11 +27392,22 @@ export const apiHandler = new Hono()
         target_step_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '対象承認ステップID。支払依頼の取得API (`GET /api/1/payment_requests/{id}`) のレスポンス current_step_id を送信してください。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '対象承認ステップID。支払依頼の取得API (`GET /api/1/payment_requests/{id}`) のレスポンス current_step_id を送信してください。',
@@ -20068,12 +27417,24 @@ export const apiHandler = new Hono()
         target_round: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 0,
+              maximum: 2147483647,
+              description:
+                '対象 round。支払依頼の取得API (`GET /api/1/payment_requests/{id}`) のレスポンス current_round を送信してください。\n差し戻し等により申請が step の最初からやり直しになると round の値が増えます。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
           v.description(
             '対象 round。支払依頼の取得API (`GET /api/1/payment_requests/{id}`) のレスポンス current_round を送信してください。\n差し戻し等により申請が step の最初からやり直しになると round の値が増えます。',
@@ -20084,6 +27445,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '次ステップの承認者のユーザーID\n次の承認ステップが「申請時にメンバー指定」(resource_type: `selected_user`) の場合に、承認させるユーザーを指定してください。\n該当しない場合は null を指定するか省略できます。',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20106,6 +27475,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '次ステップの承認部門ID<br>\n次の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20170,11 +27547,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
         status: v.optional(
           v.picklist(['draft', 'in_progress', 'approved', 'rejected', 'feedback']),
@@ -20182,22 +27563,30 @@ export const apiHandler = new Hono()
         application_number: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         title: v.optional(v.string()),
         form_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         start_application_date: v.optional(v.string()),
@@ -20205,65 +27594,99 @@ export const apiHandler = new Hono()
         applicant_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         min_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: -9223372036854776000,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         max_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775808n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: -9223372036854776000,
+              maximum: 9223372036854776000,
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775808n),
+            ),
           ),
         ),
         approver_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0, maximum: 2147483647 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(500n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
         ),
       }),
@@ -20312,11 +27735,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -20331,11 +27764,21 @@ export const apiHandler = new Hono()
         approval_flow_route_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '申請経路ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('申請経路ID'),
           v.metadata({ examples: [1] }),
@@ -20343,11 +27786,21 @@ export const apiHandler = new Hono()
         form_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '申請フォームID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('申請フォームID'),
           v.metadata({ examples: [1] }),
@@ -20356,11 +27809,21 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '承認者のユーザーID',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('承認者のユーザーID'),
             v.metadata({ examples: [1] }),
@@ -20370,6 +27833,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20392,6 +27863,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20413,8 +27892,17 @@ export const apiHandler = new Hono()
         draft: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({
+              type: 'boolean',
+              description:
+                '各種申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で各種申請を作成します。<br>\ntrueを指定した時は下書き（draft）で各種申請を作成します。\n',
+              examples: [true],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.description(
             '各種申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で各種申請を作成します。<br>\ntrueを指定した時は下書き（draft）で各種申請を作成します。\n',
@@ -20425,11 +27913,21 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '親申請ID(既存各種申請IDのみ指定可能です。)',
+                examples: [2],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('親申請ID(既存各種申請IDのみ指定可能です。)'),
             v.metadata({ examples: [2] }),
@@ -20437,6 +27935,39 @@ export const apiHandler = new Hono()
         ),
         request_items: v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                id: {
+                  type: 'integer',
+                  format: 'int64',
+                  minimum: 1,
+                  description: '項目ID',
+                  examples: [1],
+                },
+                type: {
+                  type: 'string',
+                  description:
+                    '項目タイプ(title: 申請タイトル, single_line: 自由記述形式 1行, multi_line: 自由記述形式 複数行, select: プルダウン, checkbox: 複数選択, date: 日付, amount: 金額, receipt: 添付ファイル, section: 部門ID, partner: 取引先ID)',
+                  enum: [
+                    'title',
+                    'single_line',
+                    'multi_line',
+                    'select',
+                    'checkbox',
+                    'date',
+                    'amount',
+                    'receipt',
+                    'section',
+                    'partner',
+                  ],
+                },
+                value: { type: 'string', description: '項目の値', examples: ['申請理由'] },
+              },
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.partial(
@@ -20444,11 +27975,21 @@ export const apiHandler = new Hono()
                 id: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: '項目ID',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.description('項目ID'),
                   v.metadata({ examples: [1] }),
@@ -20523,11 +28064,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20536,11 +28081,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20586,11 +28135,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20601,11 +28154,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -20620,11 +28183,21 @@ export const apiHandler = new Hono()
         approval_flow_route_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '申請経路ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('申請経路ID'),
           v.metadata({ examples: [1] }),
@@ -20633,11 +28206,21 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                description: '承認者のユーザーID',
+                examples: [1],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+              ),
             ),
             v.description('承認者のユーザーID'),
             v.metadata({ examples: [1] }),
@@ -20647,6 +28230,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請者の所属部門ID<br>\n「部門役職」の承認ステップを含む申請経路で、申請者がどの所属部門として申請するかを指定します。<br>\n<ul>\n  <li>申請者が複数の部門に所属している場合は必須です。省略すると400エラーになります。</li>\n  <li>申請者の所属部門が1つだけの場合は、省略するとその部門が採用されます。</li>\n</ul>\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20669,6 +28260,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路の承認部門ID<br>\n1段階目の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20690,8 +28289,17 @@ export const apiHandler = new Hono()
         draft: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
-            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            v.metadata({
+              type: 'boolean',
+              description:
+                '各種申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で各種申請を更新します。<br>\ntrueを指定した時は下書き（draft）で各種申請を更新します。\n',
+              examples: [true],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+              v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+            ),
           ),
           v.description(
             '各種申請のステータス<br>\nfalseを指定した時は申請中（in_progress）で各種申請を更新します。<br>\ntrueを指定した時は下書き（draft）で各種申請を更新します。\n',
@@ -20700,6 +28308,39 @@ export const apiHandler = new Hono()
         ),
         request_items: v.pipe(
           v.unknown(),
+          v.metadata({
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                id: {
+                  type: 'integer',
+                  format: 'int64',
+                  minimum: 1,
+                  description: '項目ID',
+                  examples: [1],
+                },
+                type: {
+                  type: 'string',
+                  description:
+                    '項目タイプ(title: 申請タイトル, single_line: 自由記述形式 1行, multi_line: 自由記述形式 複数行, select: プルダウン, checkbox: 複数選択, date: 日付, amount: 金額, receipt: 添付ファイル, section: 部門ID, partner: 取引先ID)',
+                  enum: [
+                    'title',
+                    'single_line',
+                    'multi_line',
+                    'select',
+                    'checkbox',
+                    'date',
+                    'amount',
+                    'receipt',
+                    'section',
+                    'partner',
+                  ],
+                },
+                value: { type: 'string', description: '項目の値', examples: ['申請理由'] },
+              },
+            },
+          }),
           v.transform((input) => (input === undefined || Array.isArray(input) ? input : [input])),
           v.array(
             v.partial(
@@ -20707,11 +28348,21 @@ export const apiHandler = new Hono()
                 id: v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: '項目ID',
+                      examples: [1],
+                    }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.description('項目ID'),
                   v.metadata({ examples: [1] }),
@@ -20783,11 +28434,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20796,11 +28451,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20846,11 +28505,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -20861,11 +28524,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -20887,11 +28560,22 @@ export const apiHandler = new Hono()
         target_step_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description:
+                '対象承認ステップID 各種申請の取得APIレスポンス.current_step_idを送信してください。',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description(
             '対象承認ステップID 各種申請の取得APIレスポンス.current_step_idを送信してください。',
@@ -20902,7 +28586,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.string(),
             v.regex(/^-?(?:0|[1-9]\d*)$/),
-            v.metadata({ type: 'integer', minimum: 0, maximum: 2147483647 }),
+            v.metadata({
+              type: 'integer',
+              minimum: 0,
+              maximum: 2147483647,
+              description:
+                '対象round。差し戻し等により申請がstepの最初からやり直しになるとroundの値が増えます。各種申請の取得APIレスポンス.current_roundを送信してください。',
+              examples: [1],
+            }),
             v.transform((input) => Number(input)),
             v.number(),
             v.safeInteger(),
@@ -20918,6 +28609,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '次ステップの承認者のユーザーID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -20938,6 +28636,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '次ステップの承認部門ID<br>\n次の承認ステップが部門選択型の場合に、承認させる部門を指定してください。\n',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21002,11 +28708,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -21052,11 +28762,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -21065,11 +28779,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -21117,13 +28835,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        limit: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -21131,17 +28843,35 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
-            v.maxValue(500n),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
         ),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
       }),
@@ -21191,11 +28921,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -21203,11 +28943,21 @@ export const apiHandler = new Hono()
         purchase_request_form_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '購買申請の申請フォームID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('購買申請の申請フォームID'),
           v.metadata({ examples: [1] }),
@@ -21223,6 +28973,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '申請者グループID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21271,6 +29028,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路ID（申請フォーム詳細の取得APIのレスポンスの flow_routes の id を指定してください。申請経路一覧の取得API /api/1/approval_flow_routes のレスポンスの id とは異なる値です）',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21293,6 +29058,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '申請経路の承認者ユーザーID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21313,6 +29085,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '申請経路の承認グループID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21333,6 +29112,11 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: '閲覧者のユーザーID',
+                items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -21340,11 +29124,15 @@ export const apiHandler = new Hono()
                 v.pipe(
                   v.pipe(
                     v.string(),
-                    v.regex(/^-?\d+$/),
-                    v.transform((input) => BigInt(input)),
-                    v.minValue(-9223372036854775808n),
-                    v.maxValue(9223372036854775807n),
-                    v.minValue(1n),
+                    v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+                    v.pipe(
+                      v.string(),
+                      v.regex(/^-?\d+$/),
+                      v.transform((input) => BigInt(input)),
+                      v.minValue(-9223372036854775808n),
+                      v.maxValue(9223372036854775807n),
+                      v.minValue(1n),
+                    ),
                   ),
                   v.metadata({ examples: [1] }),
                 ),
@@ -21357,6 +29145,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '親申請ID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21384,6 +29179,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '再決裁元の購買申請ID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -21404,6 +29206,119 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: '購買申請の項目行一覧（配列）',
+                items: {
+                  type: 'object',
+                  required: ['amount'],
+                  properties: {
+                    line_order: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      description: '行番号',
+                      examples: [0],
+                    },
+                    amount: {
+                      type: 'integer',
+                      format: 'int64',
+                      description: '金額',
+                      examples: [1000],
+                    },
+                    content: { type: 'string', description: '内容', examples: ['備品購入'] },
+                    selected_payment_methods: {
+                      type: 'array',
+                      description: '選択された支払方法',
+                      items: { type: 'string', examples: ['cash'] },
+                    },
+                    receipt_ids: {
+                      type: 'array',
+                      description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                      items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                    },
+                    receipt_field_values: {
+                      type: 'array',
+                      description: 'ファイル添付項目の値一覧（配列）',
+                      items: {
+                        type: 'object',
+                        required: ['field_id'],
+                        properties: {
+                          field_id: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description: 'ファイル添付項目ID',
+                            examples: [1],
+                          },
+                          receipt_ids: {
+                            type: 'array',
+                            description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                            items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                          },
+                        },
+                      },
+                    },
+                    section_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: '部門ID',
+                      examples: [1],
+                    },
+                    partner_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: '取引先ID',
+                      examples: [1],
+                    },
+                    item_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: '品目ID',
+                      examples: [1],
+                    },
+                    tag_ids: {
+                      type: 'array',
+                      description: 'メモタグID（配列）',
+                      items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                    },
+                    segment_1_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'セグメント1タグID',
+                      examples: [1],
+                    },
+                    segment_2_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'セグメント2タグID',
+                      examples: [1],
+                    },
+                    segment_3_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'セグメント3タグID',
+                      examples: [1],
+                    },
+                    scheduled_purchase_date: {
+                      type: ['string', 'null'],
+                      description: '購入予定日 (yyyy-mm-dd)',
+                      examples: ['2019-12-17'],
+                    },
+                    scheduled_purchase_end_date: {
+                      type: ['string', 'null'],
+                      description: '購入予定終了日 (yyyy-mm-dd)',
+                      examples: ['2019-12-20'],
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -21413,11 +29328,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(0n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 0,
+                          description: '行番号',
+                          examples: [0],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(0n),
+                        ),
                       ),
                       v.description('行番号'),
                       v.metadata({ examples: [0] }),
@@ -21426,10 +29351,19 @@ export const apiHandler = new Hono()
                   amount: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        description: '金額',
+                        examples: [1000],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                      ),
                     ),
                     v.description('金額'),
                     v.metadata({ examples: [1000] }),
@@ -21445,6 +29379,11 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: '選択された支払方法',
+                          items: { type: 'string', examples: ['cash'] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -21457,6 +29396,11 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                          items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -21464,11 +29408,20 @@ export const apiHandler = new Hono()
                           v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                examples: [1],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.metadata({ examples: [1] }),
                           ),
@@ -21481,6 +29434,33 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: 'ファイル添付項目の値一覧（配列）',
+                          items: {
+                            type: 'object',
+                            required: ['field_id'],
+                            properties: {
+                              field_id: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description: 'ファイル添付項目ID',
+                                examples: [1],
+                              },
+                              receipt_ids: {
+                                type: 'array',
+                                description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                                items: {
+                                  type: 'integer',
+                                  format: 'int64',
+                                  minimum: 1,
+                                  examples: [1],
+                                },
+                              },
+                            },
+                          },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -21489,11 +29469,21 @@ export const apiHandler = new Hono()
                             field_id: v.pipe(
                               v.pipe(
                                 v.string(),
-                                v.regex(/^-?\d+$/),
-                                v.transform((input) => BigInt(input)),
-                                v.minValue(-9223372036854775808n),
-                                v.maxValue(9223372036854775807n),
-                                v.minValue(1n),
+                                v.metadata({
+                                  type: 'integer',
+                                  format: 'int64',
+                                  minimum: 1,
+                                  description: 'ファイル添付項目ID',
+                                  examples: [1],
+                                }),
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(/^-?\d+$/),
+                                  v.transform((input) => BigInt(input)),
+                                  v.minValue(-9223372036854775808n),
+                                  v.maxValue(9223372036854775807n),
+                                  v.minValue(1n),
+                                ),
                               ),
                               v.description('ファイル添付項目ID'),
                               v.metadata({ examples: [1] }),
@@ -21502,6 +29492,16 @@ export const apiHandler = new Hono()
                               v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: 'array',
+                                    description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                                    items: {
+                                      type: 'integer',
+                                      format: 'int64',
+                                      minimum: 1,
+                                      examples: [1],
+                                    },
+                                  }),
                                   v.transform((input) =>
                                     input === undefined || Array.isArray(input) ? input : [input],
                                   ),
@@ -21509,11 +29509,20 @@ export const apiHandler = new Hono()
                                     v.pipe(
                                       v.pipe(
                                         v.string(),
-                                        v.regex(/^-?\d+$/),
-                                        v.transform((input) => BigInt(input)),
-                                        v.minValue(-9223372036854775808n),
-                                        v.maxValue(9223372036854775807n),
-                                        v.minValue(1n),
+                                        v.metadata({
+                                          type: 'integer',
+                                          format: 'int64',
+                                          minimum: 1,
+                                          examples: [1],
+                                        }),
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?\d+$/),
+                                          v.transform((input) => BigInt(input)),
+                                          v.minValue(-9223372036854775808n),
+                                          v.maxValue(9223372036854775807n),
+                                          v.minValue(1n),
+                                        ),
                                       ),
                                       v.metadata({ examples: [1] }),
                                     ),
@@ -21532,6 +29541,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: '部門ID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -21552,6 +29568,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: '取引先ID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -21572,6 +29595,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: '品目ID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -21592,6 +29622,11 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: 'メモタグID（配列）',
+                          items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -21599,11 +29634,20 @@ export const apiHandler = new Hono()
                           v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                examples: [1],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.metadata({ examples: [1] }),
                           ),
@@ -21616,6 +29660,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'セグメント1タグID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -21636,6 +29687,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'セグメント2タグID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -21656,6 +29714,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'セグメント3タグID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -21696,6 +29761,73 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: 'カスタム項目の値一覧（配列）',
+                items: {
+                  type: 'object',
+                  required: ['custom_form_part_id'],
+                  properties: {
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'カスタム項目値ID',
+                      examples: [1],
+                    },
+                    custom_form_part_id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'カスタムフォーム項目ID',
+                      examples: [1],
+                    },
+                    json_value: {
+                      type: 'object',
+                      description: 'カスタム項目の値(項目種別により形式が異なる)',
+                      properties: {
+                        single_line_string: {
+                          type: ['string', 'null'],
+                          description: '1行テキスト',
+                        },
+                        multi_line_string: {
+                          type: ['string', 'null'],
+                          description: '複数行テキスト',
+                        },
+                        single_date: {
+                          type: ['string', 'null'],
+                          description: '日付 (yyyy-mm-dd)',
+                          examples: ['2019-12-17'],
+                        },
+                        date_range: {
+                          type: ['object', 'null'],
+                          description: '日付期間',
+                          properties: {
+                            start_date: {
+                              type: ['string', 'null'],
+                              description: '開始日 (yyyy-mm-dd)',
+                              examples: ['2019-12-17'],
+                            },
+                            end_date: {
+                              type: ['string', 'null'],
+                              description: '終了日 (yyyy-mm-dd)',
+                              examples: ['2019-12-20'],
+                            },
+                          },
+                        },
+                        number: { type: ['number', 'null'], description: '数値' },
+                        pulldown: { type: ['string', 'null'], description: 'プルダウン値' },
+                        checkbox: {
+                          type: 'array',
+                          description: 'チェックボックス値（配列）',
+                          items: { type: 'string' },
+                        },
+                        radio_button: { type: ['string', 'null'], description: 'ラジオボタン値' },
+                      },
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -21705,11 +29837,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'カスタム項目値ID',
+                          examples: [1],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('カスタム項目値ID'),
                       v.metadata({ examples: [1] }),
@@ -21718,11 +29860,21 @@ export const apiHandler = new Hono()
                   custom_form_part_id: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'カスタムフォーム項目ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('カスタムフォーム項目ID'),
                     v.metadata({ examples: [1] }),
@@ -21747,6 +29899,22 @@ export const apiHandler = new Hono()
                           date_range: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({
+                                type: ['object', 'null'],
+                                description: '日付期間',
+                                properties: {
+                                  start_date: {
+                                    type: ['string', 'null'],
+                                    description: '開始日 (yyyy-mm-dd)',
+                                    examples: ['2019-12-17'],
+                                  },
+                                  end_date: {
+                                    type: ['string', 'null'],
+                                    description: '終了日 (yyyy-mm-dd)',
+                                    examples: ['2019-12-20'],
+                                  },
+                                },
+                              }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.nullable(
                                 v.partial(
@@ -21770,12 +29938,13 @@ export const apiHandler = new Hono()
                           number: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({ type: ['number', 'null'], description: '数値' }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.nullable(
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                  v.metadata({ type: 'number' }),
+                                  v.metadata({ type: 'number', description: '数値' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.finite(),
@@ -21788,6 +29957,11 @@ export const apiHandler = new Hono()
                           checkbox: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({
+                                type: 'array',
+                                description: 'チェックボックス値（配列）',
+                                items: { type: 'string' },
+                              }),
                               v.transform((input) =>
                                 input === undefined || Array.isArray(input) ? input : [input],
                               ),
@@ -21855,11 +30029,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -21868,11 +30046,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -21919,11 +30101,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -21934,11 +30120,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -21946,11 +30142,21 @@ export const apiHandler = new Hono()
         purchase_request_form_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '購買申請の申請フォームID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('購買申請の申請フォームID'),
           v.metadata({ examples: [1] }),
@@ -21966,6 +30172,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '申請者グループID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -22010,6 +30223,14 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description:
+                  '申請経路ID（申請フォーム詳細の取得APIのレスポンスの flow_routes の id を指定してください。申請経路一覧の取得API /api/1/approval_flow_routes のレスポンスの id とは異なる値です）',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -22032,6 +30253,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '申請経路の承認者ユーザーID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -22052,6 +30280,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '申請経路の承認グループID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -22072,6 +30307,126 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: '購買申請の項目行一覧（配列）',
+                items: {
+                  type: 'object',
+                  required: ['amount'],
+                  properties: {
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: '購買申請の項目行ID（新規行の場合は指定しない）',
+                      examples: [1],
+                    },
+                    line_order: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 0,
+                      description: '行番号',
+                      examples: [0],
+                    },
+                    amount: {
+                      type: 'integer',
+                      format: 'int64',
+                      description: '金額',
+                      examples: [1000],
+                    },
+                    content: { type: 'string', description: '内容', examples: ['備品購入'] },
+                    selected_payment_methods: {
+                      type: 'array',
+                      description: '選択された支払方法',
+                      items: { type: 'string', examples: ['cash'] },
+                    },
+                    receipt_ids: {
+                      type: 'array',
+                      description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                      items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                    },
+                    receipt_field_values: {
+                      type: 'array',
+                      description: 'ファイル添付項目の値一覧（配列）',
+                      items: {
+                        type: 'object',
+                        required: ['field_id'],
+                        properties: {
+                          field_id: {
+                            type: 'integer',
+                            format: 'int64',
+                            minimum: 1,
+                            description: 'ファイル添付項目ID',
+                            examples: [1],
+                          },
+                          receipt_ids: {
+                            type: 'array',
+                            description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                            items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                          },
+                        },
+                      },
+                    },
+                    section_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: '部門ID',
+                      examples: [1],
+                    },
+                    partner_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: '取引先ID',
+                      examples: [1],
+                    },
+                    item_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: '品目ID',
+                      examples: [1],
+                    },
+                    tag_ids: {
+                      type: 'array',
+                      description: 'メモタグID（配列）',
+                      items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                    },
+                    segment_1_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'セグメント1タグID',
+                      examples: [1],
+                    },
+                    segment_2_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'セグメント2タグID',
+                      examples: [1],
+                    },
+                    segment_3_tag_id: {
+                      type: ['integer', 'null'],
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'セグメント3タグID',
+                      examples: [1],
+                    },
+                    scheduled_purchase_date: {
+                      type: ['string', 'null'],
+                      description: '購入予定日 (yyyy-mm-dd)',
+                      examples: ['2019-12-17'],
+                    },
+                    scheduled_purchase_end_date: {
+                      type: ['string', 'null'],
+                      description: '購入予定終了日 (yyyy-mm-dd)',
+                      examples: ['2019-12-20'],
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -22081,11 +30436,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: '購買申請の項目行ID（新規行の場合は指定しない）',
+                          examples: [1],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('購買申請の項目行ID（新規行の場合は指定しない）'),
                       v.metadata({ examples: [1] }),
@@ -22095,11 +30460,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(0n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 0,
+                          description: '行番号',
+                          examples: [0],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(0n),
+                        ),
                       ),
                       v.description('行番号'),
                       v.metadata({ examples: [0] }),
@@ -22108,10 +30483,19 @@ export const apiHandler = new Hono()
                   amount: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        description: '金額',
+                        examples: [1000],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                      ),
                     ),
                     v.description('金額'),
                     v.metadata({ examples: [1000] }),
@@ -22127,6 +30511,11 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: '選択された支払方法',
+                          items: { type: 'string', examples: ['cash'] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -22139,6 +30528,11 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                          items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -22146,11 +30540,20 @@ export const apiHandler = new Hono()
                           v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                examples: [1],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.metadata({ examples: [1] }),
                           ),
@@ -22163,6 +30566,33 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: 'ファイル添付項目の値一覧（配列）',
+                          items: {
+                            type: 'object',
+                            required: ['field_id'],
+                            properties: {
+                              field_id: {
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                description: 'ファイル添付項目ID',
+                                examples: [1],
+                              },
+                              receipt_ids: {
+                                type: 'array',
+                                description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                                items: {
+                                  type: 'integer',
+                                  format: 'int64',
+                                  minimum: 1,
+                                  examples: [1],
+                                },
+                              },
+                            },
+                          },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -22171,11 +30601,21 @@ export const apiHandler = new Hono()
                             field_id: v.pipe(
                               v.pipe(
                                 v.string(),
-                                v.regex(/^-?\d+$/),
-                                v.transform((input) => BigInt(input)),
-                                v.minValue(-9223372036854775808n),
-                                v.maxValue(9223372036854775807n),
-                                v.minValue(1n),
+                                v.metadata({
+                                  type: 'integer',
+                                  format: 'int64',
+                                  minimum: 1,
+                                  description: 'ファイル添付項目ID',
+                                  examples: [1],
+                                }),
+                                v.pipe(
+                                  v.string(),
+                                  v.regex(/^-?\d+$/),
+                                  v.transform((input) => BigInt(input)),
+                                  v.minValue(-9223372036854775808n),
+                                  v.maxValue(9223372036854775807n),
+                                  v.minValue(1n),
+                                ),
                               ),
                               v.description('ファイル添付項目ID'),
                               v.metadata({ examples: [1] }),
@@ -22184,6 +30624,16 @@ export const apiHandler = new Hono()
                               v.pipe(
                                 v.pipe(
                                   v.unknown(),
+                                  v.metadata({
+                                    type: 'array',
+                                    description: 'ファイルボックス（証憑ファイル）ID（配列）',
+                                    items: {
+                                      type: 'integer',
+                                      format: 'int64',
+                                      minimum: 1,
+                                      examples: [1],
+                                    },
+                                  }),
                                   v.transform((input) =>
                                     input === undefined || Array.isArray(input) ? input : [input],
                                   ),
@@ -22191,11 +30641,20 @@ export const apiHandler = new Hono()
                                     v.pipe(
                                       v.pipe(
                                         v.string(),
-                                        v.regex(/^-?\d+$/),
-                                        v.transform((input) => BigInt(input)),
-                                        v.minValue(-9223372036854775808n),
-                                        v.maxValue(9223372036854775807n),
-                                        v.minValue(1n),
+                                        v.metadata({
+                                          type: 'integer',
+                                          format: 'int64',
+                                          minimum: 1,
+                                          examples: [1],
+                                        }),
+                                        v.pipe(
+                                          v.string(),
+                                          v.regex(/^-?\d+$/),
+                                          v.transform((input) => BigInt(input)),
+                                          v.minValue(-9223372036854775808n),
+                                          v.maxValue(9223372036854775807n),
+                                          v.minValue(1n),
+                                        ),
                                       ),
                                       v.metadata({ examples: [1] }),
                                     ),
@@ -22214,6 +30673,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: '部門ID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -22234,6 +30700,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: '取引先ID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -22254,6 +30727,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: '品目ID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -22274,6 +30754,11 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: 'array',
+                          description: 'メモタグID（配列）',
+                          items: { type: 'integer', format: 'int64', minimum: 1, examples: [1] },
+                        }),
                         v.transform((input) =>
                           input === undefined || Array.isArray(input) ? input : [input],
                         ),
@@ -22281,11 +30766,20 @@ export const apiHandler = new Hono()
                           v.pipe(
                             v.pipe(
                               v.string(),
-                              v.regex(/^-?\d+$/),
-                              v.transform((input) => BigInt(input)),
-                              v.minValue(-9223372036854775808n),
-                              v.maxValue(9223372036854775807n),
-                              v.minValue(1n),
+                              v.metadata({
+                                type: 'integer',
+                                format: 'int64',
+                                minimum: 1,
+                                examples: [1],
+                              }),
+                              v.pipe(
+                                v.string(),
+                                v.regex(/^-?\d+$/),
+                                v.transform((input) => BigInt(input)),
+                                v.minValue(-9223372036854775808n),
+                                v.maxValue(9223372036854775807n),
+                                v.minValue(1n),
+                              ),
                             ),
                             v.metadata({ examples: [1] }),
                           ),
@@ -22298,6 +30792,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'セグメント1タグID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -22318,6 +30819,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'セグメント2タグID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -22338,6 +30846,13 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.unknown(),
+                        v.metadata({
+                          type: ['integer', 'null'],
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'セグメント3タグID',
+                          examples: [1],
+                        }),
                         v.transform((input) => (input === 'null' ? null : input)),
                         v.nullable(
                           v.pipe(
@@ -22378,6 +30893,73 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: 'array',
+                description: 'カスタム項目の値一覧（配列）',
+                items: {
+                  type: 'object',
+                  required: ['custom_form_part_id'],
+                  properties: {
+                    id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'カスタム項目値ID',
+                      examples: [1],
+                    },
+                    custom_form_part_id: {
+                      type: 'integer',
+                      format: 'int64',
+                      minimum: 1,
+                      description: 'カスタムフォーム項目ID',
+                      examples: [1],
+                    },
+                    json_value: {
+                      type: 'object',
+                      description: 'カスタム項目の値(項目種別により形式が異なる)',
+                      properties: {
+                        single_line_string: {
+                          type: ['string', 'null'],
+                          description: '1行テキスト',
+                        },
+                        multi_line_string: {
+                          type: ['string', 'null'],
+                          description: '複数行テキスト',
+                        },
+                        single_date: {
+                          type: ['string', 'null'],
+                          description: '日付 (yyyy-mm-dd)',
+                          examples: ['2019-12-17'],
+                        },
+                        date_range: {
+                          type: ['object', 'null'],
+                          description: '日付期間',
+                          properties: {
+                            start_date: {
+                              type: ['string', 'null'],
+                              description: '開始日 (yyyy-mm-dd)',
+                              examples: ['2019-12-17'],
+                            },
+                            end_date: {
+                              type: ['string', 'null'],
+                              description: '終了日 (yyyy-mm-dd)',
+                              examples: ['2019-12-20'],
+                            },
+                          },
+                        },
+                        number: { type: ['number', 'null'], description: '数値' },
+                        pulldown: { type: ['string', 'null'], description: 'プルダウン値' },
+                        checkbox: {
+                          type: 'array',
+                          description: 'チェックボックス値（配列）',
+                          items: { type: 'string' },
+                        },
+                        radio_button: { type: ['string', 'null'], description: 'ラジオボタン値' },
+                      },
+                    },
+                  },
+                },
+              }),
               v.transform((input) =>
                 input === undefined || Array.isArray(input) ? input : [input],
               ),
@@ -22387,11 +30969,21 @@ export const apiHandler = new Hono()
                     v.pipe(
                       v.pipe(
                         v.string(),
-                        v.regex(/^-?\d+$/),
-                        v.transform((input) => BigInt(input)),
-                        v.minValue(-9223372036854775808n),
-                        v.maxValue(9223372036854775807n),
-                        v.minValue(1n),
+                        v.metadata({
+                          type: 'integer',
+                          format: 'int64',
+                          minimum: 1,
+                          description: 'カスタム項目値ID',
+                          examples: [1],
+                        }),
+                        v.pipe(
+                          v.string(),
+                          v.regex(/^-?\d+$/),
+                          v.transform((input) => BigInt(input)),
+                          v.minValue(-9223372036854775808n),
+                          v.maxValue(9223372036854775807n),
+                          v.minValue(1n),
+                        ),
                       ),
                       v.description('カスタム項目値ID'),
                       v.metadata({ examples: [1] }),
@@ -22400,11 +30992,21 @@ export const apiHandler = new Hono()
                   custom_form_part_id: v.pipe(
                     v.pipe(
                       v.string(),
-                      v.regex(/^-?\d+$/),
-                      v.transform((input) => BigInt(input)),
-                      v.minValue(-9223372036854775808n),
-                      v.maxValue(9223372036854775807n),
-                      v.minValue(1n),
+                      v.metadata({
+                        type: 'integer',
+                        format: 'int64',
+                        minimum: 1,
+                        description: 'カスタムフォーム項目ID',
+                        examples: [1],
+                      }),
+                      v.pipe(
+                        v.string(),
+                        v.regex(/^-?\d+$/),
+                        v.transform((input) => BigInt(input)),
+                        v.minValue(-9223372036854775808n),
+                        v.maxValue(9223372036854775807n),
+                        v.minValue(1n),
+                      ),
                     ),
                     v.description('カスタムフォーム項目ID'),
                     v.metadata({ examples: [1] }),
@@ -22429,6 +31031,22 @@ export const apiHandler = new Hono()
                           date_range: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({
+                                type: ['object', 'null'],
+                                description: '日付期間',
+                                properties: {
+                                  start_date: {
+                                    type: ['string', 'null'],
+                                    description: '開始日 (yyyy-mm-dd)',
+                                    examples: ['2019-12-17'],
+                                  },
+                                  end_date: {
+                                    type: ['string', 'null'],
+                                    description: '終了日 (yyyy-mm-dd)',
+                                    examples: ['2019-12-20'],
+                                  },
+                                },
+                              }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.nullable(
                                 v.partial(
@@ -22452,12 +31070,13 @@ export const apiHandler = new Hono()
                           number: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({ type: ['number', 'null'], description: '数値' }),
                               v.transform((input) => (input === 'null' ? null : input)),
                               v.nullable(
                                 v.pipe(
                                   v.string(),
                                   v.regex(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
-                                  v.metadata({ type: 'number' }),
+                                  v.metadata({ type: 'number', description: '数値' }),
                                   v.transform((input) => Number(input)),
                                   v.number(),
                                   v.finite(),
@@ -22470,6 +31089,11 @@ export const apiHandler = new Hono()
                           checkbox: v.pipe(
                             v.pipe(
                               v.unknown(),
+                              v.metadata({
+                                type: 'array',
+                                description: 'チェックボックス値（配列）',
+                                items: { type: 'string' },
+                              }),
                               v.transform((input) =>
                                 input === undefined || Array.isArray(input) ? input : [input],
                               ),
@@ -22532,11 +31156,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22545,11 +31173,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22593,14 +31225,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        status: v.optional(v.picklist(['draft', 'active', 'deleted'])),
-        limit: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -22608,17 +31233,36 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
-            v.maxValue(500n),
+          ),
+        ),
+        status: v.optional(v.picklist(['draft', 'active', 'deleted'])),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 500 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(500n),
+            ),
           ),
         ),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
         ),
       }),
@@ -22667,11 +31311,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22680,11 +31328,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22732,11 +31384,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22747,11 +31403,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: '事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('事業所ID'),
           v.metadata({ examples: [1] }),
@@ -22767,6 +31433,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '次の承認ステップの承認者のユーザーID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -22787,6 +31460,13 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.unknown(),
+              v.metadata({
+                type: ['integer', 'null'],
+                format: 'int64',
+                minimum: 1,
+                description: '次の承認ステップの承認グループID',
+                examples: [1],
+              }),
               v.transform((input) => (input === 'null' ? null : input)),
               v.nullable(
                 v.pipe(
@@ -22853,11 +31533,15 @@ export const apiHandler = new Hono()
       v.object({
         purchase_request_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22866,11 +31550,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -22918,13 +31606,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        included_user_id: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -22932,6 +31614,20 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
+          ),
+        ),
+        included_user_id: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
         usage: v.optional(
@@ -22946,11 +31642,15 @@ export const apiHandler = new Hono()
         request_form_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
         ),
       }),
@@ -22997,11 +31697,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -23010,11 +31714,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -23068,12 +31776,16 @@ export const apiHandler = new Hono()
         segment_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(3n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -23085,11 +31797,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -23097,12 +31813,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(0n),
-              v.maxValue(9223372036854775808n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 0,
+                maximum: 9223372036854776000,
+                examples: [0],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(0n),
+                v.maxValue(9223372036854775808n),
+              ),
             ),
             v.metadata({ examples: [0] }),
           ),
@@ -23111,12 +31837,22 @@ export const apiHandler = new Hono()
           v.pipe(
             v.pipe(
               v.string(),
-              v.regex(/^-?\d+$/),
-              v.transform((input) => BigInt(input)),
-              v.minValue(-9223372036854775808n),
-              v.maxValue(9223372036854775807n),
-              v.minValue(1n),
-              v.maxValue(500n),
+              v.metadata({
+                type: 'integer',
+                format: 'int64',
+                minimum: 1,
+                maximum: 500,
+                examples: [20],
+              }),
+              v.pipe(
+                v.string(),
+                v.regex(/^-?\d+$/),
+                v.transform((input) => BigInt(input)),
+                v.minValue(-9223372036854775808n),
+                v.maxValue(9223372036854775807n),
+                v.minValue(1n),
+                v.maxValue(500n),
+              ),
             ),
             v.metadata({ examples: [20] }),
           ),
@@ -23164,12 +31900,16 @@ export const apiHandler = new Hono()
         segment_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(3n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -23182,11 +31922,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: 'セグメントタグを作成・更新する対象の事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('セグメントタグを作成・更新する対象の事業所ID'),
           v.metadata({ examples: [1] }),
@@ -23277,23 +32027,31 @@ export const apiHandler = new Hono()
         segment_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(3n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -23306,11 +32064,21 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              minimum: 1,
+              description: 'セグメントタグを作成・更新する対象の事業所ID',
+              examples: [1],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.description('セグメントタグを作成・更新する対象の事業所ID'),
           v.metadata({ examples: [1] }),
@@ -23398,23 +32166,31 @@ export const apiHandler = new Hono()
         segment_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(3n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
         id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [101] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [101] }),
         ),
@@ -23426,11 +32202,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -23479,12 +32259,16 @@ export const apiHandler = new Hono()
         segment_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(3n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 3, examples: [1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(3n),
+            ),
           ),
           v.metadata({ examples: [1] }),
         ),
@@ -23599,11 +32383,15 @@ export const apiHandler = new Hono()
         company_id: v.pipe(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, examples: [1000001] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+            ),
           ),
           v.metadata({ examples: [1000001] }),
         ),
@@ -23611,23 +32399,31 @@ export const apiHandler = new Hono()
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
-            v.maxValue(2147483647n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0, maximum: 2147483647 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+              v.maxValue(2147483647n),
+            ),
           ),
         ),
         limit: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(1n),
-            v.maxValue(200n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 200 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(200n),
+            ),
           ),
         ),
       }),
@@ -24026,13 +32822,7 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
-        ),
-        limit: v.optional(
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
           v.pipe(
             v.string(),
             v.regex(/^-?\d+$/),
@@ -24040,18 +32830,36 @@ export const apiHandler = new Hono()
             v.minValue(-9223372036854775808n),
             v.maxValue(9223372036854775807n),
             v.minValue(1n),
-            v.maxValue(100n),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 1, maximum: 100 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(1n),
+              v.maxValue(100n),
+            ),
           ),
           '30',
         ),
         offset: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
-            v.minValue(0n),
+            v.metadata({ type: 'integer', format: 'int64', minimum: 0 }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+              v.minValue(0n),
+            ),
           ),
           '0',
         ),
@@ -24061,112 +32869,160 @@ export const apiHandler = new Hono()
         act: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.union([
-              v.literal(0n),
-              v.literal(1n),
-              v.literal(2n),
-              v.literal(3n),
-              v.literal(4n),
-              v.literal(5n),
-              v.literal(6n),
-              v.literal(7n),
-              v.literal(8n),
-              v.literal(9n),
-              v.literal(10n),
-              v.literal(11n),
-              v.literal(12n),
-            ]),
+            v.metadata({
+              type: 'integer',
+              format: 'int64',
+              enum: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.union([
+                v.literal(0n),
+                v.literal(1n),
+                v.literal(2n),
+                v.literal(3n),
+                v.literal(4n),
+                v.literal(5n),
+                v.literal(6n),
+                v.literal(7n),
+                v.literal(8n),
+                v.literal(9n),
+                v.literal(10n),
+                v.literal(11n),
+                v.literal(12n),
+              ]),
+            ),
           ),
         ),
         created_by: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.union([v.literal(0n), v.literal(1n)]),
+            v.metadata({ type: 'integer', format: 'int64', enum: [0, 1] }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.union([v.literal(0n), v.literal(1n)]),
+            ),
           ),
         ),
         min_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         max_amount: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         min_priority: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         max_priority: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         min_corrected_wallet_txn_count: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         max_corrected_wallet_txn_count: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         min_corrected_wallet_txn_count_percentage: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         max_corrected_wallet_txn_count_percentage: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         card_label_id: v.optional(
           v.pipe(
             v.string(),
-            v.regex(/^-?\d+$/),
-            v.transform((input) => BigInt(input)),
-            v.minValue(-9223372036854775808n),
-            v.maxValue(9223372036854775807n),
+            v.metadata({ type: 'integer', format: 'int64' }),
+            v.pipe(
+              v.string(),
+              v.regex(/^-?\d+$/),
+              v.transform((input) => BigInt(input)),
+              v.minValue(-9223372036854775808n),
+              v.maxValue(9223372036854775807n),
+            ),
           ),
         ),
         entry_side_str: v.optional(v.picklist(['income', 'expense'])),
@@ -24539,11 +33395,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -25142,11 +34002,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -25155,11 +34019,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -25534,11 +34402,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -25547,11 +34419,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -25822,11 +34698,15 @@ export const apiHandler = new Hono()
       v.object({
         id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
@@ -25835,11 +34715,15 @@ export const apiHandler = new Hono()
       v.object({
         company_id: v.pipe(
           v.string(),
-          v.regex(/^-?\d+$/),
-          v.transform((input) => BigInt(input)),
-          v.minValue(-9223372036854775808n),
-          v.maxValue(9223372036854775807n),
-          v.minValue(1n),
+          v.metadata({ type: 'integer', format: 'int64', minimum: 1 }),
+          v.pipe(
+            v.string(),
+            v.regex(/^-?\d+$/),
+            v.transform((input) => BigInt(input)),
+            v.minValue(-9223372036854775808n),
+            v.maxValue(9223372036854775807n),
+            v.minValue(1n),
+          ),
         ),
       }),
     ),
