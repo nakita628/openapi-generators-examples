@@ -23903,6 +23903,1240 @@ export function usePostOrganizationProjectsProjectIdServiceAccountsServiceAccoun
   }
 }
 
+export function getGetOrganizationHealthAlertsAlertIdKey(
+  params: Parameters<typeof client.organization.health.alerts>[0],
+) {
+  return ['organization', '/organization/health/alerts/{alert_id}', params] as const
+}
+
+export function useGetOrganizationHealthAlertsAlertId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.health.alerts>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<ReturnType<typeof client.organization.health.alerts>['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationHealthAlertsAlertIdKey(params)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization.health.alerts(params).get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationHealthAlertsAlertId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.health.alerts>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<ReturnType<typeof client.organization.health.alerts>['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationHealthAlertsAlertIdKey(params)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization.health.alerts(params).get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationHealthAlertRulesKey(
+  options?: Parameters<typeof client.organization.health.alert_rules.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['organization', '/organization/health/alert_rules', keyArgs] as const
+}
+
+export function useGetOrganizationHealthAlertRules<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>['error'],
+    null
+  >,
+>(options?: {
+  swr?: SWRConfiguration<
+    Extract<
+      Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+      { error: null }
+    >['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: Parameters<typeof client.organization.health.alert_rules.get>[0]
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationHealthAlertRulesKey(clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization.health.alert_rules.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationHealthAlertRules<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>['error'],
+    null
+  >,
+>(options?: {
+  swr?: SWRConfiguration<
+    Extract<
+      Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+      { error: null }
+    >['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: Parameters<typeof client.organization.health.alert_rules.get>[0]
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationHealthAlertRulesKey(clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization.health.alert_rules.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostOrganizationHealthAlertRulesKey() {
+  return ['organization', '/organization/health/alert_rules', 'POST'] as const
+}
+
+export function usePostOrganizationHealthAlertRules<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>['error'],
+    null
+  >,
+>(options?: {
+  mutation?: SWRMutationConfiguration<
+    Extract<
+      Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    Key,
+    {
+      body: Parameters<typeof client.organization.health.alert_rules.post>[0]
+      options?: Parameters<typeof client.organization.health.alert_rules.post>[1]
+    }
+  > & { swrKey?: Key; throwOnError?: boolean }
+}) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostOrganizationHealthAlertRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<typeof client.organization.health.alert_rules.post>[0]
+        options?: Parameters<typeof client.organization.health.alert_rules.post>[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<typeof client.organization.health.alert_rules.post>[0]
+            options?: Parameters<typeof client.organization.health.alert_rules.post>[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.organization.health.alert_rules.post(
+          arg.body,
+          arg.options,
+        )
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationHealthAlertRulesAlertRuleIdKey(
+  params: Parameters<typeof client.organization.health.alert_rules>[0],
+) {
+  return ['organization', '/organization/health/alert_rules/{alert_rule_id}', params] as const
+}
+
+export function useGetOrganizationHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.health.alert_rules>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationHealthAlertRulesAlertRuleIdKey(params)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization.health
+          .alert_rules(params)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.health.alert_rules>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['get']>[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationHealthAlertRulesAlertRuleIdKey(params)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization.health
+          .alert_rules(params)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostOrganizationHealthAlertRulesAlertRuleIdKey() {
+  return ['organization', '/organization/health/alert_rules/{alert_rule_id}', 'POST'] as const
+}
+
+export function usePostOrganizationHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.health.alert_rules>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[0]
+        options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostOrganizationHealthAlertRulesAlertRuleIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[0]
+        options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.organization.health.alert_rules>['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.organization.health
+          .alert_rules(params)
+          .post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteOrganizationHealthAlertRulesAlertRuleIdKey() {
+  return ['organization', '/organization/health/alert_rules/{alert_rule_id}', 'DELETE'] as const
+}
+
+export function useDeleteOrganizationHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.health.alert_rules>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['delete']>[0]
+        options: Parameters<ReturnType<typeof client.organization.health.alert_rules>['delete']>[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteOrganizationHealthAlertRulesAlertRuleIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>>,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['delete']>[0]
+        options: Parameters<ReturnType<typeof client.organization.health.alert_rules>['delete']>[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<typeof client.organization.health.alert_rules>['delete']
+            >[0]
+            options: Parameters<
+              ReturnType<typeof client.organization.health.alert_rules>['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.organization.health
+          .alert_rules(params)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationProjectsProjectIdHealthAlertsAlertIdKey(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alerts']>[0],
+) {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alerts/{alert_id}',
+    params,
+    params2,
+  ] as const
+}
+
+export function useGetOrganizationProjectsProjectIdHealthAlertsAlertId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alerts']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationProjectsProjectIdHealthAlertsAlertIdKey(params, params2)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alerts(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationProjectsProjectIdHealthAlertsAlertId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alerts']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationProjectsProjectIdHealthAlertsAlertIdKey(params, params2)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alerts(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationProjectsProjectIdHealthAlertRulesKey(
+  params: Parameters<typeof client.organization.projects>[0],
+  options?: Parameters<
+    ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules',
+    params,
+    keyArgs,
+  ] as const
+}
+
+export function useGetOrganizationProjectsProjectIdHealthAlertRules<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationProjectsProjectIdHealthAlertRulesKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationProjectsProjectIdHealthAlertRules<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationProjectsProjectIdHealthAlertRulesKey(params, clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostOrganizationProjectsProjectIdHealthAlertRulesKey() {
+  return ['organization', '/organization/projects/{project_id}/health/alert_rules', 'POST'] as const
+}
+
+export function usePostOrganizationProjectsProjectIdHealthAlertRules<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']>
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostOrganizationProjectsProjectIdHealthAlertRulesKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules.post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getGetOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0],
+) {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    params,
+    params2,
+  ] as const
+}
+
+export function useGetOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey(params, params2)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0],
+  options?: {
+    swr?: SWRConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    > & { swrKey?: Key; enabled?: boolean }
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+    >[0]
+  },
+) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey(params, params2)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['get']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules(params2)
+          .get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function getPostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey() {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    'POST',
+  ] as const
+}
+
+export function usePostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['post']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['post']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getPostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['post']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['post']
+        >[0]
+        options?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['post']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['post']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules(params2)
+          .post(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
+export function getDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey() {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    'DELETE',
+  ] as const
+}
+
+export function useDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: Parameters<typeof client.organization.projects>[0],
+  params2: Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0],
+  options?: {
+    mutation?: SWRMutationConfiguration<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['delete']
+        >[0]
+        options: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['delete']
+        >[1]
+      }
+    > & { swrKey?: Key; throwOnError?: boolean }
+  },
+) {
+  const { mutation: mutationOptions } = options ?? {}
+  const { swrKey: customKey, ...restMutationOptions } = mutationOptions ?? {}
+  const swrKey = customKey ?? getDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdKey()
+  return {
+    swrKey,
+    ...useSWRMutation<
+      Extract<
+        Awaited<
+          ReturnType<
+            ReturnType<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']
+            >['delete']
+          >
+        >,
+        { error: null }
+      >['data'],
+      TError,
+      Key,
+      {
+        body?: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['delete']
+        >[0]
+        options: Parameters<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['delete']
+        >[1]
+      }
+    >(
+      swrKey,
+      async (
+        _key: Key,
+        {
+          arg,
+        }: {
+          arg: {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['delete']
+            >[0]
+            options: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['delete']
+            >[1]
+          }
+        },
+      ) => {
+        const { data, error } = await client.organization
+          .projects(params)
+          .health.alert_rules(params2)
+          .delete(arg.body, arg.options)
+        if (error) throw error
+        return data
+      },
+      restMutationOptions,
+    ),
+  }
+}
+
 export function getPostContentProvenanceChecksKey() {
   return ['content_provenance_checks', '/content_provenance_checks', 'POST'] as const
 }

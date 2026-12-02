@@ -3,20 +3,25 @@ import * as z from 'zod'
 import {
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AuditLogEventTypeSchema,
   CertificateSchema,
   CreateExternalStorageBodySchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
   DeleteCertificateResponseSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DiscoveryVerificationParamSchema,
+  ErrorRateConditionParamsSchema,
   ExternalKeyPurposeSchema,
   ExternalKeyResourceSchema,
   ExternalStorageDeletedResourceSchema,
@@ -31,6 +36,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedToolPermissionUpdateSchema,
   InviteDeleteResponseSchema,
   InviteListResponseSchema,
@@ -87,18 +95,23 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
   RoleDeletedResourceSchema,
   RoleListResourceSchema,
   RoleSchema,
+  RuleTypeSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   SpendAlertNotificationChannelSchema,
   SpendLimitEmailNotificationChannelParamsSchema,
   ToggleCertificatesRequestSchema,
   TransformationParamSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UploadCertificateRequestSchema,
@@ -1801,6 +1814,221 @@ export const organizationRouter = t.router({
       }),
     )
     .output(ServiceAccountApiKeyBodySchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertsAlertId: t.procedure
+    .input(
+      z.object({
+        alert_id: z
+          .string()
+          .meta({ description: "The notification ID from the webhook's data.id." }),
+      }),
+    )
+    .output(HealthAlertResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRules: t.procedure
+    .input(
+      z.object({
+        type: RuleTypeSchema.exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        limit: z.int().min(1).max(100).exactOptional(),
+        page: z.string().max(8192).exactOptional(),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRules: t.procedure
+    .input(CreateHealthAlertRuleBodySchema)
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) }))
+    .output(HealthAlertRuleResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        expected_version: z.int().min(1),
+        name: z.string().min(1).max(256).exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        condition: z
+          .xor([
+            z.intersection(
+              ErrorRateConditionParamsSchema,
+              z.object({ type: z.literal('ErrorRateConditionParams') }),
+            ),
+            z.intersection(
+              PromptCacheHitRateConditionParamsSchema,
+              z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+            ),
+            z.intersection(
+              RateLimitUtilizationConditionParamsSchema,
+              z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+            ),
+            z.intersection(
+              ServiceTierFallbackConditionParamsSchema,
+              z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+            ),
+          ])
+          .meta({
+            description:
+              'Update settings for the current condition type. To change the type, create a new alert rule.',
+          })
+          .exactOptional(),
+        filters: AlertRuleFiltersParamsSchema.exactOptional(),
+        notifications: UpdateAlertRuleNotificationsParamsSchema.meta({
+          description:
+            'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+        }).exactOptional(),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        expected_version: z.int().min(1),
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertsAlertId: t.procedure
+    .input(
+      z.object({
+        alert_id: z
+          .string()
+          .meta({ description: "The notification ID from the webhook's data.id." }),
+        project_id: z.string().min(1).max(128),
+      }),
+    )
+    .output(HealthAlertResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      z.object({
+        project_id: z.string().min(1).max(128),
+        type: RuleTypeSchema.exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        limit: z.int().min(1).max(100).exactOptional(),
+        page: z.string().max(8192).exactOptional(),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      z.object({
+        project_id: z.string().min(1).max(128),
+        name: z.string().min(1).max(256),
+        condition: z.xor([
+          z.intersection(
+            ErrorRateConditionParamsSchema,
+            z.object({ type: z.literal('ErrorRateConditionParams') }),
+          ),
+          z.intersection(
+            PromptCacheHitRateConditionParamsSchema,
+            z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+          ),
+          z.intersection(
+            RateLimitUtilizationConditionParamsSchema,
+            z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+          ),
+          z.intersection(
+            ServiceTierFallbackConditionParamsSchema,
+            z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+          ),
+        ]),
+        enabled: z.union([z.boolean(), z.null()]).exactOptional(),
+        filters: z.union([AlertRuleFiltersParamsSchema, z.null()]).exactOptional(),
+        notifications: z.union([AlertRuleNotificationsParamsSchema, z.null()]).exactOptional(),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        project_id: z.string().min(1).max(128),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        project_id: z.string().min(1).max(128),
+        expected_version: z.int().min(1),
+        name: z.string().min(1).max(256).exactOptional(),
+        enabled: z.boolean().exactOptional(),
+        condition: z
+          .xor([
+            z.intersection(
+              ErrorRateConditionParamsSchema,
+              z.object({ type: z.literal('ErrorRateConditionParams') }),
+            ),
+            z.intersection(
+              PromptCacheHitRateConditionParamsSchema,
+              z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+            ),
+            z.intersection(
+              RateLimitUtilizationConditionParamsSchema,
+              z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+            ),
+            z.intersection(
+              ServiceTierFallbackConditionParamsSchema,
+              z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+            ),
+          ])
+          .meta({
+            description:
+              'Update settings for the current condition type. To change the type, create a new alert rule.',
+          })
+          .exactOptional(),
+        filters: AlertRuleFiltersParamsSchema.exactOptional(),
+        notifications: UpdateAlertRuleNotificationsParamsSchema.meta({
+          description:
+            'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+        }).exactOptional(),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        project_id: z.string().min(1).max(128),
+        expected_version: z.int().min(1),
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

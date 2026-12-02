@@ -174,12 +174,14 @@ import {
   APIEntitiesImpersonationTokenSchema,
   APIEntitiesImpersonationTokenWithTokenSchema,
   APIEntitiesImportOfflineExportSchema,
+  APIEntitiesImportOfflineImportSchema,
   APIEntitiesIntegrationBasicSchema,
   APIEntitiesIntegrationSchema,
   APIEntitiesInvitationSchema,
   APIEntitiesIssuableMetricImageSchema,
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
+  APIEntitiesIssueDetailsSchema,
   APIEntitiesIssueLinkSchema,
   APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
@@ -2008,6 +2010,7 @@ export const getApiV4AiDuoWorkflowsWorkflowsIdEvents = os
         v.number(),
         v.safeInteger(),
       ),
+      event_type: v.optional(v.nullable(v.literal('mailbox_message'))),
     }),
   )
   .output(v.array(APIEntitiesAiDuoWorkflowsEventSchema))
@@ -12535,7 +12538,7 @@ export const getApiV4GroupsIdEpics = os
     tags: ['Epics'],
     summary: 'List all group epics',
     description:
-      'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.',
+      'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.',
   })
   .input(
     v.object({
@@ -12781,7 +12784,7 @@ export const getApiV4GroupsIdEpics = os
     tags: ['Epics'],
     summary: 'List all group epics',
     description:
-      'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.',
+      'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.',
   })
   .input(
     v.object({
@@ -13074,7 +13077,8 @@ export const postApiV4GroupsIdEpics = os
     path: '/api/v4/groups/{id}/(-/)epics',
     tags: ['Epics'],
     summary: 'Create a new epic',
-    description: 'Creates a new epic',
+    description:
+      'Creates a new epic. `start_date` and `end_date` are composite values and should not be set directly. They are deprecated aliases for `start_date_fixed` and `due_date_fixed`. To set the dates, use `start_date_is_fixed`, `start_date_fixed`, `due_date_is_fixed`, and `due_date_fixed`.',
     successStatus: 201,
   })
   .input(
@@ -13356,7 +13360,8 @@ export const deleteApiV4GroupsIdEpicsEpicIid = os
     path: '/api/v4/groups/{id}/(-/)epics/{epic_iid}',
     tags: ['Epics'],
     summary: 'Destroy an epic',
-    description: 'Deletes an epic',
+    description:
+      'Deletes an epic. Child epics are not deleted. They are detached from the deleted epic.',
     successStatus: 204,
   })
   .input(
@@ -13556,7 +13561,7 @@ export const postApiV4GroupsIdEpicsEpicIidIssuesEpicIssueId = os
     tags: ['Epics'],
     summary: 'Add an issue to an epic',
     description:
-      'Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic.',
+      'Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic. Each request adds one child item. This endpoint shares a rate limit of 300 child items added every minute for each user with the other ways of adding child items. An administrator can change this limit with the `work_item_hierarchy_add_children_limit` application setting. When the limit is reached, `429 Too Many Requests` is returned. The rate limit is behind a feature flag named `work_item_hierarchy_add_children_limits`, disabled by default. The `assignee` field in the response is deprecated. Use `assignees` instead.',
     successStatus: 201,
   })
   .input(
@@ -13679,7 +13684,8 @@ export const deleteApiV4GroupsIdEpicsEpicIidIssuesEpicIssueId = os
     path: '/api/v4/groups/{id}/(-/)epics/{epic_iid}/issues/{epic_issue_id}',
     tags: ['Epics'],
     summary: 'Remove an issue from the epic',
-    description: 'Removes an issue from the epic. Does not delete the issue.',
+    description:
+      'Removes an issue from the epic. Does not delete the issue. The `assignee` field in the response is deprecated. Use `assignees` instead.',
   })
   .input(
     v.object({
@@ -13728,7 +13734,7 @@ export const getApiV4GroupsIdEpicsEpicIidIssues = os
     tags: ['Epics'],
     summary: 'List all issues for an epic',
     description:
-      'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.',
+      'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.',
   })
   .input(
     v.object({
@@ -13810,7 +13816,7 @@ export const getApiV4GroupsIdEpicsEpicIidIssues = os
     tags: ['Epics'],
     summary: 'List all issues for an epic',
     description:
-      'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.',
+      'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.',
   })
   .input(
     v.object({
@@ -16937,7 +16943,10 @@ export const postApiV4GroupsIdBoards = os
   .input(
     v.object({
       id: v.string(),
-      name: v.pipe(v.nullable(v.string()), v.description('Name of the board.')),
+      name: v.pipe(
+        v.nullable(v.string()),
+        v.description('Name of the board. Maximum 255 characters.'),
+      ),
     }),
   )
   .output(APIEntitiesBoardSchema)
@@ -16986,7 +16995,9 @@ export const putApiV4GroupsIdBoardsBoardId = os
         v.number(),
         v.safeInteger(),
       ),
-      name: v.optional(v.pipe(v.nullable(v.string()), v.description('Name of the board.'))),
+      name: v.optional(
+        v.pipe(v.nullable(v.string()), v.description('Name of the board. Maximum 255 characters.')),
+      ),
       hide_backlog_list: v.optional(
         v.pipe(v.nullable(v.boolean()), v.description('If `true`, hides the Open list.')),
       ),
@@ -17002,16 +17013,23 @@ export const putApiV4GroupsIdBoardsBoardId = os
       milestone_id: v.optional(
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
-          v.description('The ID of a milestone to associate with board'),
+          v.description(
+            'The ID of a milestone to associate with board. Premium and Ultimate only.',
+          ),
         ),
       ),
       labels: v.optional(
-        v.pipe(v.nullable(v.string()), v.description('Comma-separated list of label names')),
+        v.pipe(
+          v.nullable(v.string()),
+          v.description(
+            'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+          ),
+        ),
       ),
       weight: v.optional(
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
-          v.description('The weight of the board'),
+          v.description('The weight to scope the board to. Premium and Ultimate only.'),
         ),
       ),
     }),
@@ -21356,7 +21374,7 @@ export const getApiV4Todos = os
     tags: ['To-dos'],
     summary: 'List all to-do items',
     description:
-      'Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request.',
+      'Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request. This endpoint is rate-limited for each user. The default is 300 requests every minute, configurable with the `todos_list_api_limit` application setting. Set the limit to `0` to turn it off. After you reach the limit, you receive `429 Too Many Requests`. The rate limit is behind the `todos_list_api_rate_limit` feature flag.',
   })
   .input(
     v.object({
@@ -21514,7 +21532,8 @@ export const postApiV4TodosIdMarkAsDone = os
     path: '/api/v4/todos/{id}/mark_as_done',
     tags: ['To-dos'],
     summary: 'Mark a to-do item as done',
-    description: 'Marks a to-do item for the current user as done.',
+    description:
+      'Marks a to-do item for the current user as done. The to-do item marked as done is returned in the response.',
     successStatus: 201,
   })
   .input(
@@ -21881,7 +21900,7 @@ export const postApiV4ProjectsIdMergeRequestsSubscribableIdSubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Subscribe to a merge request',
     description:
-      'Subscribes the currently authenticated user to a specified merge request. They will receive notifications on changes to this item.',
+      'Subscribes the currently authenticated user to a specified merge request. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21895,7 +21914,7 @@ export const postApiV4ProjectsIdMergeRequestsSubscribableIdUnsubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Unsubscribe to a merge request',
     description:
-      'Unsubscribes the currently authenticated user from a specified merge request. They will no longer receive notifications on changes to this item.',
+      'Unsubscribes the currently authenticated user from a specified merge request. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21909,7 +21928,7 @@ export const postApiV4ProjectsIdIssuesSubscribableIdSubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Subscribe to an issue',
     description:
-      'Subscribes the currently authenticated user to a specified issue. They will receive notifications on changes to this item.',
+      'Subscribes the currently authenticated user to a specified issue. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21923,7 +21942,7 @@ export const postApiV4ProjectsIdIssuesSubscribableIdUnsubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Unsubscribe to an issue',
     description:
-      'Unsubscribes the currently authenticated user from a specified issue. They will no longer receive notifications on changes to this item.',
+      'Unsubscribes the currently authenticated user from a specified issue. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21937,7 +21956,7 @@ export const postApiV4ProjectsIdLabelsSubscribableIdSubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Subscribe to a project label',
     description:
-      'Subscribes the currently authenticated user to a specified project label. They will receive notifications on changes to this item.',
+      'Subscribes the currently authenticated user to a specified project label. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21951,7 +21970,7 @@ export const postApiV4ProjectsIdLabelsSubscribableIdUnsubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Unsubscribe to a project label',
     description:
-      'Unsubscribes the currently authenticated user from a specified project label. They will no longer receive notifications on changes to this item.',
+      'Unsubscribes the currently authenticated user from a specified project label. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21965,7 +21984,7 @@ export const postApiV4GroupsIdLabelsSubscribableIdSubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Subscribe to a group label',
     description:
-      'Subscribes the currently authenticated user to a specified group label. They will receive notifications on changes to this item.',
+      'Subscribes the currently authenticated user to a specified group label. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -21979,7 +21998,7 @@ export const postApiV4GroupsIdLabelsSubscribableIdUnsubscribe = os
     tags: ['Resource subscriptions'],
     summary: 'Unsubscribe to a group label',
     description:
-      'Unsubscribes the currently authenticated user from a specified group label. They will no longer receive notifications on changes to this item.',
+      'Unsubscribes the currently authenticated user from a specified group label. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
     successStatus: 201,
   })
   .input(v.object({ id: v.string(), subscribable_id: v.string() }))
@@ -24194,7 +24213,7 @@ export const deleteApiV4ProjectsIdMilestonesMilestoneId = os
     tags: ['Milestones'],
     summary: 'Delete a project milestone',
     description:
-      'Deletes a specified project milestone. Only for users with the Planner, Reporter, Developer, Maintainer, or Owner role for the project.',
+      'Deletes a specified project milestone. Only for users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the project.',
     successStatus: 204,
   })
   .input(
@@ -27479,7 +27498,8 @@ export const deleteApiV4GroupsIdMilestonesMilestoneId = os
     path: '/api/v4/groups/{id}/milestones/{milestone_id}',
     tags: ['Milestones'],
     summary: 'Delete a group milestone',
-    description: 'Deletes the specified group milestone.',
+    description:
+      'Deletes the specified group milestone. Only for users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the group.',
     successStatus: 204,
     successDescription: '204 No Content',
   })
@@ -27504,7 +27524,8 @@ export const getApiV4GroupsIdMilestonesMilestoneIdIssues = os
     path: '/api/v4/groups/{id}/milestones/{milestone_id}/issues',
     tags: ['Milestones'],
     summary: 'List all issues assigned to a single milestone',
-    description: 'Lists all issues assigned to a specified group milestone.',
+    description:
+      'Lists all issues assigned to a specified group milestone. Does not return issues from subgroups.',
   })
   .input(
     v.object({
@@ -27808,12 +27829,15 @@ export const postApiV4ProjectsIdLabels = os
         v.pipe(v.nullable(v.string()), v.description('Description of the label.')),
       ),
       archived: v.optional(
-        v.pipe(v.nullable(v.boolean()), v.description('Whether the label is archived')),
+        v.pipe(
+          v.nullable(v.boolean()),
+          v.description('Whether the label is archived. Default is `false`.'),
+        ),
       ),
       priority: v.optional(
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
-          v.description('The priority of the label'),
+          v.description('The priority of the label. Must be `0` or greater.'),
         ),
       ),
     }),
@@ -27895,7 +27919,7 @@ export const putApiV4ProjectsIdLabels = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+            'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
           ),
         ),
       ),
@@ -28060,7 +28084,7 @@ export const putApiV4ProjectsIdLabelsName = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+            'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
           ),
         ),
       ),
@@ -28075,7 +28099,8 @@ export const deleteApiV4ProjectsIdLabelsName = os
     path: '/api/v4/projects/{id}/labels/{name}',
     tags: ['Labels'],
     summary: 'Delete a project label',
-    description: 'Deletes a specified label from a project.',
+    description:
+      'Deletes a specified label from a project. This endpoint has a rate limit of 500 requests per minute for each user by default. The limit is shared with deleting group labels and with deleting labels in the UI. Administrators can change the limit with the `label_delete_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `label_delete_rate_limit`, disabled by default.',
   })
   .input(
     v.object({
@@ -28313,7 +28338,10 @@ export const postApiV4GroupsIdLabels = os
         v.pipe(v.nullable(v.string()), v.description('Description of the label.')),
       ),
       archived: v.optional(
-        v.pipe(v.nullable(v.boolean()), v.description('Whether the label is archived')),
+        v.pipe(
+          v.nullable(v.boolean()),
+          v.description('Whether the label is archived. Default is `false`.'),
+        ),
       ),
     }),
   )
@@ -28327,7 +28355,8 @@ export const putApiV4GroupsIdLabels = os
     tags: ['Labels'],
     summary: 'Update a group label',
     description:
-      'Updates an existing group label. At least one parameter is required to update the group label.',
+      'Updates an existing group label. At least one parameter is required to update the group label. Deprecated. Use PUT /groups/:id/labels/:name instead.',
+    deprecated: true,
   })
   .input(
     v.object({
@@ -28391,7 +28420,9 @@ export const deleteApiV4GroupsIdLabels = os
     path: '/api/v4/groups/{id}/labels',
     tags: ['Labels'],
     summary: 'Delete a group label',
-    description: 'Deletes a specified group label.',
+    description:
+      'Deletes a specified group label. Deprecated. Use DELETE /groups/:id/labels/:name instead.',
+    deprecated: true,
   })
   .input(v.object({ id: v.string(), name: v.nullable(v.string()) }))
   .output(APIEntitiesGroupLabelSchema)
@@ -28528,7 +28559,8 @@ export const deleteApiV4GroupsIdLabelsName = os
     path: '/api/v4/groups/{id}/labels/{name}',
     tags: ['Labels'],
     summary: 'Delete a group label',
-    description: 'Deletes a specified group label.',
+    description:
+      'Deletes a specified group label. This endpoint has a rate limit of 500 requests per minute for each user by default. The limit is shared with deleting project labels and with deleting labels in the UI. Administrators can change the limit with the `label_delete_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `label_delete_rate_limit`, disabled by default.',
   })
   .input(v.object({ id: v.string(), name: v.string() }))
   .output(APIEntitiesGroupLabelSchema)
@@ -28609,7 +28641,8 @@ export const postApiV4GroupsIdBoardsBoardIdLists = os
     path: '/api/v4/groups/{id}/boards/{board_id}/lists',
     tags: ['Boards'],
     summary: 'Create a group issue board list',
-    description: 'Creates a group issue board list for a specified board.',
+    description:
+      'Creates a group issue board list for a specified board. For status lists, the response includes a `status` object.',
     successStatus: 201,
   })
   .input(
@@ -28635,7 +28668,7 @@ export const postApiV4GroupsIdBoardsBoardIdLists = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+            'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           ),
         ),
       ),
@@ -28659,7 +28692,7 @@ export const postApiV4GroupsIdBoardsBoardIdLists = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+            'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           ),
         ),
       ),
@@ -30658,7 +30691,10 @@ export const postApiV4ProjectsIdBoards = os
           v.safeInteger(),
         ),
       ]),
-      name: v.pipe(v.nullable(v.string()), v.description('The board name')),
+      name: v.pipe(
+        v.nullable(v.string()),
+        v.description('The board name. Maximum 255 characters.'),
+      ),
     }),
   )
   .output(APIEntitiesBoardSchema)
@@ -30727,7 +30763,9 @@ export const putApiV4ProjectsIdBoardsBoardId = os
         v.number(),
         v.safeInteger(),
       ),
-      name: v.optional(v.pipe(v.nullable(v.string()), v.description('Name of the board.'))),
+      name: v.optional(
+        v.pipe(v.nullable(v.string()), v.description('Name of the board. Maximum 255 characters.')),
+      ),
       hide_backlog_list: v.optional(
         v.pipe(v.nullable(v.boolean()), v.description('If `true`, hides the Open list.')),
       ),
@@ -30743,16 +30781,23 @@ export const putApiV4ProjectsIdBoardsBoardId = os
       milestone_id: v.optional(
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
-          v.description('The ID of a milestone to associate with board'),
+          v.description(
+            'The ID of a milestone to associate with board. Premium and Ultimate only.',
+          ),
         ),
       ),
       labels: v.optional(
-        v.pipe(v.nullable(v.string()), v.description('Comma-separated list of label names')),
+        v.pipe(
+          v.nullable(v.string()),
+          v.description(
+            'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+          ),
+        ),
       ),
       weight: v.optional(
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
-          v.description('The weight of the board'),
+          v.description('The weight to scope the board to. Premium and Ultimate only.'),
         ),
       ),
     }),
@@ -30879,7 +30924,8 @@ export const postApiV4ProjectsIdBoardsBoardIdLists = os
     path: '/api/v4/projects/{id}/boards/{board_id}/lists',
     tags: ['Boards'],
     summary: 'Create an issue board list',
-    description: 'Creates an issue board list.',
+    description:
+      'Creates an issue board list. For status lists, the response includes a `status` object.',
     successStatus: 201,
   })
   .input(
@@ -30915,7 +30961,7 @@ export const postApiV4ProjectsIdBoardsBoardIdLists = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+            'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           ),
         ),
       ),
@@ -30939,7 +30985,7 @@ export const postApiV4ProjectsIdBoardsBoardIdLists = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+            'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           ),
         ),
       ),
@@ -31042,7 +31088,8 @@ export const deleteApiV4ProjectsIdBoardsBoardIdListsListId = os
     path: '/api/v4/projects/{id}/boards/{board_id}/lists/{list_id}',
     tags: ['Boards'],
     summary: 'Delete a list from an issue board',
-    description: 'Deletes a specified list from an issue board.',
+    description:
+      'Deletes a specified list from an issue board. Only for administrators and users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the project.',
   })
   .input(
     v.object({
@@ -31326,7 +31373,8 @@ export const putApiV4GroupsIdWikisSlug = os
     path: '/api/v4/groups/{id}/wikis/{slug}',
     tags: ['Wikis'],
     summary: 'Update a wiki page for a group',
-    description: 'Updates a specified wiki page for a group.',
+    description:
+      'Updates a specified wiki page for a group. At least one of `content`, `title`, or `format` is required.',
   })
   .input(
     v.object({
@@ -31583,7 +31631,8 @@ export const putApiV4ProjectsIdWikisSlug = os
     path: '/api/v4/projects/{id}/wikis/{slug}',
     tags: ['Wikis'],
     summary: 'Update a wiki page for a project',
-    description: 'Updates a specified wiki page for a project.',
+    description:
+      'Updates a specified wiki page for a project. At least one of `content`, `title`, or `format` is required.',
   })
   .input(
     v.object({
@@ -47997,7 +48046,7 @@ export const getApiV4OfflineExports = os
     tags: ['Offline transfers'],
     summary: 'List all offline transfer exports',
     description:
-      'Lists all offline transfer exports. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+      'Lists all offline transfer exports. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
   })
   .input(
     v.object({
@@ -48059,7 +48108,7 @@ export const postApiV4OfflineExports = os
     tags: ['Offline transfers'],
     summary: 'Start a new offline transfer export',
     description:
-      'Initiates a new offline transfer export. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+      'Initiates a new offline transfer export. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
     successStatus: 201,
   })
   .input(PostApiV4OfflineExportsRequestSchema)
@@ -48072,7 +48121,7 @@ export const getApiV4OfflineExportsId = os
     tags: ['Offline transfers'],
     summary: 'Get offline transfer export details',
     description:
-      'Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+      'Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
   })
   .input(
     v.object({
@@ -48088,6 +48137,70 @@ export const getApiV4OfflineExportsId = os
   )
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
+export const getApiV4OfflineImports = os
+  .route({
+    method: 'GET',
+    path: '/api/v4/offline_imports',
+    tags: ['Offline transfers'],
+    summary: 'List all offline transfer imports',
+    description:
+      'Lists the offline transfer imports started by the authenticated user. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
+  })
+  .input(
+    v.object({
+      page: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.nullable(
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
+                  v.transform((input) => Number(input)),
+                  v.number(),
+                  v.safeInteger(),
+                ),
+              ),
+            ),
+            '1',
+          ),
+          v.metadata({ default: 1 }),
+        ),
+      ),
+      per_page: v.optional(
+        v.pipe(
+          v.optional(
+            v.pipe(
+              v.unknown(),
+              v.transform((input) => (input === 'null' ? null : input)),
+              v.nullable(
+                v.pipe(
+                  v.string(),
+                  v.regex(/^-?(?:0|[1-9]\d*)$/),
+                  v.metadata({ type: 'integer' }),
+                  v.transform((input) => Number(input)),
+                  v.number(),
+                  v.safeInteger(),
+                ),
+              ),
+            ),
+            '20',
+          ),
+          v.metadata({ default: 20 }),
+        ),
+      ),
+      sort: v.optional(v.optional(v.nullable(v.picklist(['asc', 'desc'])), 'desc')),
+      status: v.optional(
+        v.nullable(v.picklist(['created', 'started', 'finished', 'timeout', 'failed', 'canceled'])),
+      ),
+    }),
+  )
+  .output(v.array(APIEntitiesImportOfflineImportSchema))
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
 export const postApiV4OfflineImports = os
   .route({
     method: 'POST',
@@ -48095,7 +48208,7 @@ export const postApiV4OfflineImports = os
     tags: ['Offline transfers'],
     summary: 'Start a new offline transfer import',
     description:
-      'Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+      'Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
     successStatus: 201,
   })
   .input(PostApiV4OfflineImportsRequestSchema)
@@ -49856,7 +49969,7 @@ export const postApiV4UserPushSubscriptions = os
     tags: ['Mobile push subscriptions'],
     summary: 'Register a mobile device for push notifications',
     description:
-      "Idempotently registers the calling user's device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user.",
+      "Idempotently registers the calling user's device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user. Re-registering also refreshes the `last_seen_at` timestamp, so clients re-register on every application start. When the token is already registered, attributes omitted from the request keep their stored values. Each user can register up to 20 devices. Subscriptions not seen for 90 days are removed automatically. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`, disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3.",
     successStatus: 201,
   })
   .input(PostApiV4UserPushSubscriptionsRequestSchema)
@@ -49870,7 +49983,7 @@ export const deleteApiV4UserPushSubscriptions = os
     tags: ['Mobile push subscriptions'],
     summary: 'Unregister a mobile device from push notifications',
     description:
-      'Deletes every push subscription for the given device token, including subscriptions that other users registered.',
+      "Deletes every push subscription for the given device token, including subscriptions that other users registered. For example, call this endpoint when a user signs out. If a previous user's sign-out request did not reach GitLab, this call also stops that user's notifications on the device. The token is passed in the request body so it does not appear in access logs. Returns `404 Not Found` when no subscription exists for the token. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`, disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3.",
     successStatus: 204,
   })
   .input(v.object({ device_token: v.nullable(v.string()) }))
@@ -51662,7 +51775,7 @@ export const getApiV4ProjectsIdMergeRequestsMergeRequestIidTimeStats = os
     tags: ['Merge requests'],
     summary: 'Retrieve time tracking stats for a merge request',
     description:
-      'Retrieves time tracking stats for a specified merge request, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`).',
+      'Retrieves time tracking stats for a specified merge request, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`). If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.',
   })
   .input(
     v.object({
@@ -52518,6 +52631,14 @@ export const putApiV4ProjectsIdMergeRequestsMergeRequestIid = os
           v.nullable(v.boolean()),
           v.description(
             "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+          ),
+        ),
+      ),
+      lock_version: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+          v.description(
+            'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
           ),
         ),
       ),
@@ -55750,7 +55871,7 @@ export const getApiV4IssuesStatistics = os
     tags: ['Issues'],
     summary: 'Retrieve issues statistics for the currently authenticated user',
     description:
-      'Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`.',
+      'Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.',
   })
   .input(
     v.object({
@@ -56126,7 +56247,7 @@ export const getApiV4Issues = os
     tags: ['Issues'],
     summary: 'List all issues for the currently authenticated user',
     description:
-      'Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`.',
+      'Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.',
   })
   .input(
     v.object({
@@ -56641,7 +56762,8 @@ export const getApiV4IssuesId = os
     path: '/api/v4/issues/{id}',
     tags: ['Issues'],
     summary: 'Retrieve an issue',
-    description: 'Retrieves a specified issue. Administrators only.',
+    description:
+      'Retrieves a specified issue. Administrators only. In most cases, you should authenticate with a personal access token.',
   })
   .input(v.object({ id: v.string() }))
   .output(APIEntitiesIssueSchema)
@@ -57686,7 +57808,7 @@ export const getApiV4ProjectsIdIssuesIssueIidTimeStats = os
     tags: ['Issues'],
     summary: 'Retrieve time tracking stats for an issue',
     description:
-      'Retrieves time tracking stats for a specified issue, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`).',
+      'Retrieves time tracking stats for a specified issue, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`). If the project is private or the issue is confidential, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.',
   })
   .input(
     v.object({
@@ -57721,7 +57843,7 @@ export const getApiV4ProjectsIdIssues = os
     tags: ['Projects'],
     summary: 'List all project issues',
     description:
-      'Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.',
+      'Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token. Supports offset-based and keyset-based pagination. Keyset-based pagination is recommended for consecutive pages of results, and is available only when `order_by` is `created_at`, `due_date`, `relative_position`, `title`, or `updated_at`.',
   })
   .input(
     v.object({
@@ -58223,7 +58345,8 @@ export const postApiV4ProjectsIdIssues = os
     path: '/api/v4/projects/{id}/issues',
     tags: ['Projects'],
     summary: 'Create an issue',
-    description: 'Creates an issue for a specified project.',
+    description:
+      'Creates an issue for a specified project. If the project has issues turned off, `403 Forbidden` is returned.',
     successStatus: 201,
   })
   .input(
@@ -58267,7 +58390,7 @@ export const postApiV4ProjectsIdIssues = os
         v.pipe(
           v.nullable(v.string()),
           v.description(
-            'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+            'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
           ),
         ),
       ),
@@ -58305,7 +58428,7 @@ export const postApiV4ProjectsIdIssues = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+            'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
           ),
         ),
       ),
@@ -58313,7 +58436,7 @@ export const postApiV4ProjectsIdIssues = os
         v.pipe(
           v.nullable(v.pipe(v.string(), v.maxCodePoints(255))),
           v.description(
-            'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+            'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
           ),
         ),
       ),
@@ -58321,7 +58444,7 @@ export const postApiV4ProjectsIdIssues = os
         v.pipe(
           v.nullable(v.array(v.string())),
           v.description(
-            'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+            'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
           ),
         ),
       ),
@@ -58329,7 +58452,7 @@ export const postApiV4ProjectsIdIssues = os
         v.pipe(
           v.nullable(v.array(v.string())),
           v.description(
-            'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+            'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
           ),
         ),
       ),
@@ -58354,7 +58477,12 @@ export const postApiV4ProjectsIdIssues = os
         ),
       ),
       confidential: v.optional(
-        v.pipe(v.boolean(), v.description('If `true`, the issue is confidential.')),
+        v.pipe(
+          v.boolean(),
+          v.description(
+            'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+          ),
+        ),
       ),
       discussion_locked: v.optional(
         v.pipe(
@@ -58370,7 +58498,7 @@ export const postApiV4ProjectsIdIssues = os
             v.picklist(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket']),
           ),
           v.description(
-            'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+            'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
           ),
         ),
       ),
@@ -58385,7 +58513,9 @@ export const postApiV4ProjectsIdIssues = os
       weight: v.optional(
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
-          v.description('The weight of the issue'),
+          v.description(
+            'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
+          ),
         ),
       ),
       epic_id: v.optional(
@@ -58406,7 +58536,7 @@ export const postApiV4ProjectsIdIssues = os
       ),
     }),
   )
-  .output(APIEntitiesIssueSchema)
+  .output(APIEntitiesIssueDetailsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const getApiV4ProjectsIdIssuesStatistics = os
@@ -58826,7 +58956,7 @@ export const getApiV4ProjectsIdIssuesIssueIid = os
       ),
     }),
   )
-  .output(APIEntitiesIssueSchema)
+  .output(APIEntitiesIssueDetailsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const putApiV4ProjectsIdIssuesIssueIid = os
@@ -58889,6 +59019,14 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
           ),
         ),
       ),
+      lock_version: v.optional(
+        v.pipe(
+          v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+          v.description(
+            'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          ),
+        ),
+      ),
       description: v.optional(
         v.pipe(
           v.nullable(v.string()),
@@ -58917,7 +59055,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -58925,7 +59063,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
         v.pipe(
           v.nullable(v.pipe(v.string(), v.maxCodePoints(255))),
           v.description(
-            'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -58933,7 +59071,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
         v.pipe(
           v.nullable(v.array(v.string())),
           v.description(
-            'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -58941,7 +59079,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
         v.pipe(
           v.nullable(v.array(v.string())),
           v.description(
-            'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -58973,7 +59111,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
         v.pipe(
           v.boolean(),
           v.description(
-            'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -58991,7 +59129,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
             v.picklist(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket']),
           ),
           v.description(
-            'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -59007,7 +59145,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
         v.pipe(
           v.nullable(v.pipe(v.number(), v.integer())),
           v.description(
-            'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+            'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           ),
         ),
       ),
@@ -59037,7 +59175,7 @@ export const putApiV4ProjectsIdIssuesIssueIid = os
       ),
     }),
   )
-  .output(APIEntitiesIssueSchema)
+  .output(APIEntitiesIssueDetailsSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })
 
 export const deleteApiV4ProjectsIdIssuesIssueIid = os
@@ -59046,7 +59184,8 @@ export const deleteApiV4ProjectsIdIssuesIssueIid = os
     path: '/api/v4/projects/{id}/issues/{issue_iid}',
     tags: ['Projects'],
     summary: 'Delete an issue',
-    description: 'Deletes a specified issue.',
+    description:
+      'Deletes a specified issue. Users with the Planner or Owner role can delete any issue. Other project members can delete the issues they authored.',
     successStatus: 204,
   })
   .input(
@@ -59324,7 +59463,8 @@ export const getApiV4ProjectsIdIssuesIssueIidUserAgentDetail = os
     path: '/api/v4/projects/{id}/issues/{issue_iid}/user_agent_detail',
     tags: ['Issues'],
     summary: 'Retrieve user agent details for an issue',
-    description: 'Retrieves user agent details for an issue.',
+    description:
+      'Retrieves the user agent string and IP address of the user who created a specified issue. Used for spam tracking. Administrators only.',
   })
   .input(
     v.object({
@@ -85757,7 +85897,8 @@ export const getApiV4ProjectsIdPipelinesPipelineIdVariables = os
     path: '/api/v4/projects/{id}/pipelines/{pipeline_id}/variables',
     tags: ['Pipelines'],
     summary: 'List all pipeline variables',
-    description: 'Lists all pipeline variables for a specified pipeline.',
+    description:
+      'Lists all pipeline variables for a specified pipeline. Returns all variables in one response unless the `page` or `per_page` pagination parameter is set.',
   })
   .input(
     v.object({
@@ -85769,6 +85910,38 @@ export const getApiV4ProjectsIdPipelinesPipelineIdVariables = os
         v.transform((input) => Number(input)),
         v.number(),
         v.safeInteger(),
+      ),
+      page: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => (input === 'null' ? null : input)),
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+            ),
+          ),
+        ),
+      ),
+      per_page: v.optional(
+        v.pipe(
+          v.unknown(),
+          v.transform((input) => (input === 'null' ? null : input)),
+          v.nullable(
+            v.pipe(
+              v.string(),
+              v.regex(/^-?(?:0|[1-9]\d*)$/),
+              v.metadata({ type: 'integer' }),
+              v.transform((input) => Number(input)),
+              v.number(),
+              v.safeInteger(),
+            ),
+          ),
+        ),
       ),
     }),
   )

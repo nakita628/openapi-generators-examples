@@ -43,6 +43,9 @@ import {
   UpdateProjectSpendLimitBodySchema,
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
+  RuleTypeSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
 } from '../components'
 
 export const organizationHandler = new Hono()
@@ -3486,5 +3489,313 @@ export const organizationHandler = new Hono()
       ),
     ),
     sValidator('json', Schema.toStandardSchemaV1(CreateProjectServiceAccountApiKeyBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_id: Schema.String.annotate({
+            description: "The notification ID from the webhook's data.id.",
+          }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          type: Schema.optionalKey(RuleTypeSchema),
+          enabled: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            ).pipe(
+              Schema.decodeTo(
+                Schema.Boolean,
+                SchemaTransformation.transform({
+                  decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                  encode: (output) => (output ? 'true' : 'false'),
+                }),
+              ),
+            ),
+          ),
+          limit: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length <= 8192, {
+                expected: 'a string of at most 8192 characters',
+              }),
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    sValidator('json', Schema.toStandardSchemaV1(CreateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+        }),
+      ),
+    ),
+    sValidator('json', Schema.toStandardSchemaV1(UpdateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          expected_version: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_id: Schema.String.annotate({
+            description: "The notification ID from the webhook's data.id.",
+          }),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          type: Schema.optionalKey(RuleTypeSchema),
+          enabled: Schema.optionalKey(
+            Schema.String.check(
+              Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            ).pipe(
+              Schema.decodeTo(
+                Schema.Boolean,
+                SchemaTransformation.transform({
+                  decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+                  encode: (output) => (output ? 'true' : 'false'),
+                }),
+              ),
+            ),
+          ),
+          limit: Schema.optionalKey(
+            Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+              .pipe(
+                Schema.decodeTo(
+                  Schema.Finite,
+                  SchemaTransformation.transform({
+                    decode: (input) => Number(input),
+                    encode: (output) => String(output),
+                  }),
+                ),
+              )
+              .check(
+                Schema.isInt(),
+                Schema.isGreaterThanOrEqualTo(1),
+                Schema.isLessThanOrEqualTo(100),
+              ),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length <= 8192, {
+                expected: 'a string of at most 8192 characters',
+              }),
+            ),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator('json', Schema.toStandardSchemaV1(CreateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator('json', Schema.toStandardSchemaV1(UpdateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    ),
+    sValidator(
+      'query',
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          expected_version: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+            .pipe(
+              Schema.decodeTo(
+                Schema.Finite,
+                SchemaTransformation.transform({
+                  decode: (input) => Number(input),
+                  encode: (output) => String(output),
+                }),
+              ),
+            )
+            .check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+        }),
+      ),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

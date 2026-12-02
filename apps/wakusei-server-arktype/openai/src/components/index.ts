@@ -17889,14 +17889,13 @@ export const RealtimeSessionCreateRequestGASchema = type({
       'transcription?': AudioTranscriptionSchema.describe(
         'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
       ),
-      'noise_reduction?': type('unknown')
-        .narrow(
-          (data: unknown) =>
-            !Array.isArray(data) &&
-            typeof data !== 'string' &&
-            typeof data !== 'number' &&
-            typeof data !== 'boolean',
-        )
+      'noise_reduction?': type(
+        type({
+          'type?': NoiseReductionTypeSchema,
+          'strength?': RealtimeNoiseReductionStrengthSchema,
+        }),
+      )
+        .or('null')
         .describe(
           'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
         ),
@@ -18416,14 +18415,13 @@ export const RealtimeTranscriptionSessionCreateRequestGASchema = type({
       'transcription?': AudioTranscriptionSchema.describe(
         'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
       ),
-      'noise_reduction?': type('unknown')
-        .narrow(
-          (data: unknown) =>
-            !Array.isArray(data) &&
-            typeof data !== 'string' &&
-            typeof data !== 'number' &&
-            typeof data !== 'boolean',
-        )
+      'noise_reduction?': type(
+        type({
+          'type?': NoiseReductionTypeSchema,
+          'strength?': RealtimeNoiseReductionStrengthSchema,
+        }),
+      )
+        .or('null')
         .describe(
           'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
         ),
@@ -24482,6 +24480,42 @@ export const WebhookFineTuningJobSucceededSchema = type({
 
 export type WebhookFineTuningJobSucceededSchema = typeof WebhookFineTuningJobSucceededSchema.infer
 
+export const WebhookHealthAlertResolvedSchema = type({
+  created_at: type('number.integer').describe(
+    'The Unix timestamp (in seconds) of when the event was created.\n',
+  ),
+  id: type('string').describe('The unique ID of the event.\n'),
+  data: type({
+    id: type('string').describe('The ID of the immutable health alert notification.\n'),
+  }).describe('Event data payload.\n'),
+  object: type("'event'").describe('The object of the event. Always `event`.\n'),
+  type: type("'health.alert.resolved'").describe(
+    'The type of the event. Always `health.alert.resolved`.\n',
+  ),
+}).describe(
+  'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+)
+
+export type WebhookHealthAlertResolvedSchema = typeof WebhookHealthAlertResolvedSchema.infer
+
+export const WebhookHealthAlertTriggeredSchema = type({
+  created_at: type('number.integer').describe(
+    'The Unix timestamp (in seconds) of when the event was created.\n',
+  ),
+  id: type('string').describe('The unique ID of the event.\n'),
+  data: type({
+    id: type('string').describe('The ID of the immutable health alert notification.\n'),
+  }).describe('Event data payload.\n'),
+  object: type("'event'").describe('The object of the event. Always `event`.\n'),
+  type: type("'health.alert.triggered'").describe(
+    'The type of the event. Always `health.alert.triggered`.\n',
+  ),
+}).describe(
+  'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+)
+
+export type WebhookHealthAlertTriggeredSchema = typeof WebhookHealthAlertTriggeredSchema.infer
+
 export const WebhookLiveCallIncomingSchema = type({
   created_at: type('number.integer').describe(
     'The Unix timestamp (in seconds) of when the event was created.\n',
@@ -25762,6 +25796,441 @@ export const ServiceAccountApiKeyBodySchema = type({
 })
 
 export type ServiceAccountApiKeyBodySchema = typeof ServiceAccountApiKeyBodySchema.infer
+
+export const HealthAlertObjectSchema = type("'health.alert' | 'service_health.alert'")
+
+export type HealthAlertObjectSchema = typeof HealthAlertObjectSchema.infer
+
+export const TransitionTypeSchema = type("'triggered' | 'resolved'")
+
+export type TransitionTypeSchema = typeof TransitionTypeSchema.infer
+
+export const AlertDimensionsSchema = type({
+  project_id: 'string | null',
+  model: 'string | null',
+  service_tier: 'string | null',
+  'observability_tag?': 'string',
+  'http_status?': type('number.integer').describe(
+    'Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.',
+  ),
+})
+
+export type AlertDimensionsSchema = typeof AlertDimensionsSchema.infer
+
+export const AlertWindowSchema = type({
+  started_at: type('number.integer').describe('Inclusive window start, in Unix seconds.'),
+  ended_at: type('number.integer').describe('Exclusive window end, in Unix seconds.'),
+})
+
+export type AlertWindowSchema = typeof AlertWindowSchema.infer
+
+export const ErrorRateMeasurementSchema = type({
+  type: "'error_rate'",
+  value: 'number',
+  threshold: 'number',
+  request_count: type('number.integer').describe(
+    'All matching requests, including successes and other HTTP statuses.',
+  ),
+  error_count: type('number.integer').describe(
+    'Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.',
+  ),
+})
+
+export type ErrorRateMeasurementSchema = typeof ErrorRateMeasurementSchema.infer
+
+export const PromptCacheHitRateMeasurementSchema = type({
+  type: "'prompt_cache_hit_rate'",
+  value: 'number',
+  threshold: 'number',
+  input_token_count: 'number.integer',
+  cached_input_token_count: 'number.integer',
+})
+
+export type PromptCacheHitRateMeasurementSchema = typeof PromptCacheHitRateMeasurementSchema.infer
+
+export const RateLimitMetricSchema = type("'rpm' | 'tpm'")
+
+export type RateLimitMetricSchema = typeof RateLimitMetricSchema.infer
+
+export const RateLimitUtilizationMeasurementSchema = type({
+  type: "'rate_limit_utilization'",
+  value: type('number').describe(
+    'Peak utilization of the enforced bucket in the evaluated minute.',
+  ),
+  threshold: 'number',
+  metric: RateLimitMetricSchema,
+  rate_limit_scope: type('string').describe(
+    'Enforced quota scope, which can be shared by multiple models.',
+  ),
+  consecutive_minutes: type('number.integer').describe(
+    'Configured consecutive breaching minutes required to trigger.',
+  ),
+})
+
+export type RateLimitUtilizationMeasurementSchema =
+  typeof RateLimitUtilizationMeasurementSchema.infer
+
+export const FallbackSourceTierSchema = type("'fast'")
+
+export type FallbackSourceTierSchema = typeof FallbackSourceTierSchema.infer
+
+export const ServiceTierFallbackRateMeasurementSchema = type({
+  type: "'service_tier_fallback_rate'",
+  value: type('number').describe('Fallback count divided by eligible attempt count.'),
+  threshold: 'number',
+  source_tier: FallbackSourceTierSchema.describe('Effective requested service tier.'),
+  eligible_attempt_count: type('number.integer').describe(
+    'Eligible routing attempts in the evaluated window.',
+  ),
+  fallback_count: type('number.integer').describe(
+    'Eligible attempts downgraded to standard due to capacity.',
+  ),
+})
+
+export type ServiceTierFallbackRateMeasurementSchema =
+  typeof ServiceTierFallbackRateMeasurementSchema.infer
+
+export const HealthAlertResourceSchema = type({
+  id: 'string',
+  object: HealthAlertObjectSchema,
+  created_at: type('number.integer').describe('Initial notification persistence, in Unix seconds.'),
+  type: TransitionTypeSchema,
+  alert_rule_id: 'string',
+  occurred_at: type('number.integer').describe('Evaluated transition time, in Unix seconds.'),
+  'group_by?': type('string[]').describe('Present only on legacy notifications.'),
+  dimensions: AlertDimensionsSchema,
+  window: AlertWindowSchema,
+  measurement: type(
+    type(
+      type(type(ErrorRateMeasurementSchema).and({ type: "'ErrorRateMeasurement'" })).or(
+        type(PromptCacheHitRateMeasurementSchema).and({ type: "'PromptCacheHitRateMeasurement'" }),
+      ),
+    ).or(
+      type(RateLimitUtilizationMeasurementSchema).and({
+        type: "'RateLimitUtilizationMeasurement'",
+      }),
+    ),
+  ).or(
+    type(ServiceTierFallbackRateMeasurementSchema).and({
+      type: "'ServiceTierFallbackRateMeasurement'",
+    }),
+  ),
+})
+
+export type HealthAlertResourceSchema = typeof HealthAlertResourceSchema.infer
+
+export const RuleTypeSchema = type(
+  "'error_rate' | 'prompt_cache_hit_rate' | 'rate_limit_utilization' | 'service_tier_fallback_rate'",
+)
+
+export type RuleTypeSchema = typeof RuleTypeSchema.infer
+
+export const ErrorStatusClassSchema = type("'all' | '4xx' | '5xx'")
+
+export type ErrorStatusClassSchema = typeof ErrorStatusClassSchema.infer
+
+export const ErrorRateConditionSchema = type({
+  type: "'error_rate'",
+  threshold: 'number',
+  window_seconds: 'number.integer',
+  status_class: ErrorStatusClassSchema,
+  status_codes: 'number.integer[] | null',
+})
+
+export type ErrorRateConditionSchema = typeof ErrorRateConditionSchema.infer
+
+export const PromptCacheHitRateConditionSchema = type({
+  type: "'prompt_cache_hit_rate'",
+  threshold: 'number',
+})
+
+export type PromptCacheHitRateConditionSchema = typeof PromptCacheHitRateConditionSchema.infer
+
+export const RateLimitMetric1Schema = type("'rpm' | 'tpm'")
+
+export type RateLimitMetric1Schema = typeof RateLimitMetric1Schema.infer
+
+export const RateLimitUtilizationConditionSchema = type({
+  type: "'rate_limit_utilization'",
+  threshold: 'number',
+  metric: RateLimitMetric1Schema,
+  consecutive_minutes: 'number.integer',
+})
+
+export type RateLimitUtilizationConditionSchema = typeof RateLimitUtilizationConditionSchema.infer
+
+export const SourceTierSchema = type("'fast'")
+
+export type SourceTierSchema = typeof SourceTierSchema.infer
+
+export const ServiceTierFallbackConditionSchema = type({
+  type: "'service_tier_fallback_rate'",
+  threshold: 'number',
+  source_tier: SourceTierSchema,
+})
+
+export type ServiceTierFallbackConditionSchema = typeof ServiceTierFallbackConditionSchema.infer
+
+export const ServiceTier2Schema = type("'default' | 'priority' | 'flex' | 'scale'")
+
+export type ServiceTier2Schema = typeof ServiceTier2Schema.infer
+
+export const AlertRuleFiltersSchema = type({
+  project_ids: 'string[]',
+  models: 'string[]',
+  service_tiers: type(ServiceTier2Schema).array(),
+  observability_tags: 'string[]',
+})
+
+export type AlertRuleFiltersSchema = typeof AlertRuleFiltersSchema.infer
+
+export const WebhookSchema = type({ enabled: 'boolean' })
+
+export type WebhookSchema = typeof WebhookSchema.infer
+
+export const EmailSchema = type({
+  enabled: 'boolean',
+  org_owners: 'boolean',
+  project_owners: 'boolean',
+  addresses: 'string[]',
+})
+
+export type EmailSchema = typeof EmailSchema.infer
+
+export const AlertRuleNotificationsSchema = type({ webhook: WebhookSchema, email: EmailSchema })
+
+export type AlertRuleNotificationsSchema = typeof AlertRuleNotificationsSchema.infer
+
+export const HealthAlertRuleResourceSchema = type({
+  id: 'string',
+  object: "'health.alert_rule'",
+  organization_id: 'string',
+  name: 'string',
+  enabled: 'boolean',
+  condition: type(
+    type(
+      type(type(ErrorRateConditionSchema).and({ type: "'ErrorRateCondition'" })).or(
+        type(PromptCacheHitRateConditionSchema).and({ type: "'PromptCacheHitRateCondition'" }),
+      ),
+    ).or(
+      type(RateLimitUtilizationConditionSchema).and({ type: "'RateLimitUtilizationCondition'" }),
+    ),
+  ).or(type(ServiceTierFallbackConditionSchema).and({ type: "'ServiceTierFallbackCondition'" })),
+  filters: AlertRuleFiltersSchema,
+  notifications: AlertRuleNotificationsSchema,
+  version: 'number.integer',
+  created_at: 'number.integer',
+  updated_at: 'number.integer',
+})
+
+export type HealthAlertRuleResourceSchema = typeof HealthAlertRuleResourceSchema.infer
+
+export const HealthAlertRulePageResourceSchema = type({
+  object: "'page'",
+  data: type(HealthAlertRuleResourceSchema).array(),
+  has_more: 'boolean',
+  next: 'string | null',
+})
+
+export type HealthAlertRulePageResourceSchema = typeof HealthAlertRulePageResourceSchema.infer
+
+export const ErrorRateConditionParamsSchema = type({
+  type: "'error_rate'",
+  threshold: 'number >= 0 & number <= 1',
+  window_seconds: type('number.integer >= 300 & number.integer <= 1800').describe(
+    'Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).',
+  ),
+  'status_class?': ErrorStatusClassSchema,
+  'status_codes?': type(
+    type(type('number.integer >= 400 & number.integer <= 599').array()).and(
+      type('1 <= unknown[] <= 100'),
+    ),
+  ).or('null'),
+})
+
+export type ErrorRateConditionParamsSchema = typeof ErrorRateConditionParamsSchema.infer
+
+export const PromptCacheHitRateConditionParamsSchema = type({
+  type: "'prompt_cache_hit_rate'",
+  threshold: 'number >= 0 & number <= 1',
+})
+
+export type PromptCacheHitRateConditionParamsSchema =
+  typeof PromptCacheHitRateConditionParamsSchema.infer
+
+export const RateLimitUtilizationConditionParamsSchema = type({
+  type: "'rate_limit_utilization'",
+  metric: RateLimitMetric1Schema,
+  'threshold?': 'number >= 0 & number <= 1 | null',
+  'consecutive_minutes?': 'number.integer >= 1 & number.integer <= 60 | null',
+})
+
+export type RateLimitUtilizationConditionParamsSchema =
+  typeof RateLimitUtilizationConditionParamsSchema.infer
+
+export const ServiceTierFallbackConditionParamsSchema = type({
+  type: "'service_tier_fallback_rate'",
+  threshold: 'number >= 0 & number <= 1',
+  'source_tier?': type(SourceTierSchema).or('null'),
+})
+
+export type ServiceTierFallbackConditionParamsSchema =
+  typeof ServiceTierFallbackConditionParamsSchema.infer
+
+export const AlertRuleFiltersParamsSchema = type({
+  'project_ids?': type(
+    type(
+      type(
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      ).array(),
+    ).and(type('unknown[] <= 200')),
+  ).or('null'),
+  'models?': type(
+    type(
+      type(
+        type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+      ).array(),
+    ).and(type('unknown[] <= 64')),
+  ).or('null'),
+  'service_tiers?': type(type(type(ServiceTier2Schema).array()).and(type('unknown[] <= 16'))).or(
+    'null',
+  ),
+  'observability_tags?': type(type(type('string').and(/^[a-z0-9][a-z0-9._-]{0,63}$/)).array()).and(
+    type('unknown[] <= 64'),
+  ),
+})
+
+export type AlertRuleFiltersParamsSchema = typeof AlertRuleFiltersParamsSchema.infer
+
+export const WebhookParamsSchema = type({ 'enabled?': 'boolean' })
+
+export type WebhookParamsSchema = typeof WebhookParamsSchema.infer
+
+export const EmailParamsSchema = type({
+  'enabled?': 'boolean',
+  'org_owners?': 'boolean',
+  'project_owners?': 'boolean',
+  'addresses?': type(
+    type(
+      type('string')
+        .narrow((data, ctx) => [...data].length >= 3 || ctx.mustBe('at least 3 characters'))
+        .narrow((data, ctx) => [...data].length <= 320 || ctx.mustBe('at most 320 characters')),
+    ).array(),
+  ).and(type('unknown[] <= 20')),
+})
+
+export type EmailParamsSchema = typeof EmailParamsSchema.infer
+
+export const AlertRuleNotificationsParamsSchema = type({
+  'webhook?': WebhookParamsSchema,
+  'email?': EmailParamsSchema,
+})
+
+export type AlertRuleNotificationsParamsSchema = typeof AlertRuleNotificationsParamsSchema.infer
+
+export const CreateHealthAlertRuleBodySchema = type({
+  name: type('string')
+    .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+    .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+  condition: type(
+    type(
+      type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
+        type(PromptCacheHitRateConditionParamsSchema).and({
+          type: "'PromptCacheHitRateConditionParams'",
+        }),
+      ),
+    ).or(
+      type(RateLimitUtilizationConditionParamsSchema).and({
+        type: "'RateLimitUtilizationConditionParams'",
+      }),
+    ),
+  ).or(
+    type(ServiceTierFallbackConditionParamsSchema).and({
+      type: "'ServiceTierFallbackConditionParams'",
+    }),
+  ),
+  'enabled?': 'boolean | null',
+  'filters?': type(AlertRuleFiltersParamsSchema).or('null'),
+  'notifications?': type(AlertRuleNotificationsParamsSchema).or('null'),
+})
+
+export type CreateHealthAlertRuleBodySchema = typeof CreateHealthAlertRuleBodySchema.infer
+
+export const UpdateWebhookParamsSchema = type({ 'enabled?': 'boolean' })
+
+export type UpdateWebhookParamsSchema = typeof UpdateWebhookParamsSchema.infer
+
+export const UpdateEmailParamsSchema = type({
+  'enabled?': 'boolean',
+  'org_owners?': 'boolean',
+  'project_owners?': 'boolean',
+  'addresses?': type(
+    type(
+      type('string')
+        .narrow((data, ctx) => [...data].length >= 3 || ctx.mustBe('at least 3 characters'))
+        .narrow((data, ctx) => [...data].length <= 320 || ctx.mustBe('at most 320 characters')),
+    ).array(),
+  ).and(type('unknown[] <= 20')),
+})
+
+export type UpdateEmailParamsSchema = typeof UpdateEmailParamsSchema.infer
+
+export const UpdateAlertRuleNotificationsParamsSchema = type({
+  'webhook?': UpdateWebhookParamsSchema,
+  'email?': UpdateEmailParamsSchema,
+}).describe(
+  'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+)
+
+export type UpdateAlertRuleNotificationsParamsSchema =
+  typeof UpdateAlertRuleNotificationsParamsSchema.infer
+
+export const UpdateHealthAlertRuleBodySchema = type({
+  expected_version: 'number.integer >= 1',
+  'name?': type('string')
+    .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+    .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+  'enabled?': 'boolean',
+  'condition?': type(
+    type(
+      type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
+        type(PromptCacheHitRateConditionParamsSchema).and({
+          type: "'PromptCacheHitRateConditionParams'",
+        }),
+      ),
+    ).or(
+      type(RateLimitUtilizationConditionParamsSchema).and({
+        type: "'RateLimitUtilizationConditionParams'",
+      }),
+    ),
+  )
+    .or(
+      type(ServiceTierFallbackConditionParamsSchema).and({
+        type: "'ServiceTierFallbackConditionParams'",
+      }),
+    )
+    .describe(
+      'Update settings for the current condition type. To change the type, create a new alert rule.',
+    ),
+  'filters?': AlertRuleFiltersParamsSchema,
+  'notifications?': UpdateAlertRuleNotificationsParamsSchema.describe(
+    'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+  ),
+})
+
+export type UpdateHealthAlertRuleBodySchema = typeof UpdateHealthAlertRuleBodySchema.infer
+
+export const DeletedHealthAlertRuleResourceSchema = type({
+  id: 'string',
+  object: "'health.alert_rule.deleted'",
+  deleted: 'boolean',
+})
+
+export type DeletedHealthAlertRuleResourceSchema = typeof DeletedHealthAlertRuleResourceSchema.infer
 
 export const CreateContentProvenanceBodySchema = type({
   file: type('File').describe(
@@ -27931,9 +28400,7 @@ export const MultiAgentConfigResourceSchema = type({
 export type MultiAgentConfigResourceSchema = typeof MultiAgentConfigResourceSchema.infer
 
 export const CompactionResourceSchema = type({
-  async: type('boolean').describe(
-    'Whether context is compacted in the background. Defaults to false.',
-  ),
+  async: type('boolean').describe('Always false. Context compaction is blocking.'),
   '+': 'reject',
 }).describe("The effective settings for compacting the agent's context.")
 
@@ -28630,7 +29097,7 @@ export type MultiAgentConfigCurrentParamSchema = typeof MultiAgentConfigCurrentP
 
 export const CompactionParamSchema = type({
   'async?': type('boolean | null').describe(
-    'Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.',
+    'Accepted for compatibility and ignored. Context compaction is always blocking.',
   ),
   '+': 'reject',
 }).describe("Settings for compacting the agent's context.")
@@ -28984,11 +29451,7 @@ export const SessionAgentConfigParamSchema = type({
   'multi_agent?': type(MultiAgentConfigCurrentParamSchema)
     .or('null')
     .describe('Configuration for creating and coordinating subagents.'),
-  'compaction?': type(CompactionParamSchema)
-    .or('null')
-    .describe(
-      'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-    ),
+  'compaction?': type(CompactionParamSchema).or('null').describe('Context compaction settings.'),
   'tools?': type(
     type(type(AgentToolConfigParamSchema).array()).and(type('0 <= unknown[] <= 16384')),
   )
@@ -29973,7 +30436,7 @@ export const EnvironmentFileResourceSchema = type({
     .narrow((data, ctx) => data >= 0n || ctx.mustBe('at least 0'))
     .describe('The file size in bytes.'),
   '+': 'reject',
-}).describe('A live file in an execution environment.')
+}).describe('A file accepted for or present in an execution environment.')
 
 export type EnvironmentFileResourceSchema = typeof EnvironmentFileResourceSchema.infer
 
@@ -31730,9 +32193,7 @@ export const CreateAgentParamsSchema = type({
     .describe(
       'Configuration for creating and coordinating subagents. Subagent tools are disabled by default.',
     ),
-  'compaction?': type(CompactionParamSchema)
-    .or('null')
-    .describe('Context compaction settings. Omission or null uses blocking compaction.'),
+  'compaction?': type(CompactionParamSchema).or('null').describe('Context compaction settings.'),
   '+': 'reject',
 }).describe('Parameters for creating a reusable agent.')
 
@@ -31771,11 +32232,7 @@ export const UpdateAgentParamsSchema = type({
   'multi_agent?': type(MultiAgentConfigCurrentParamSchema)
     .or('null')
     .describe('Configuration for creating and coordinating subagents.'),
-  'compaction?': type(CompactionParamSchema)
-    .or('null')
-    .describe(
-      'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-    ),
+  'compaction?': type(CompactionParamSchema).or('null').describe('Context compaction settings.'),
   'metadata?': type(
     type({
       '[string]': type('string')
@@ -35412,6 +35869,8 @@ export const WebhookEndpointListResourceSchema = type({
 export type WebhookEndpointListResourceSchema = typeof WebhookEndpointListResourceSchema.infer
 
 export const ProjectEventTypeEnumSchema = type.enumerated(
+  'health.alert.triggered',
+  'health.alert.resolved',
   'batch.completed',
   'batch.failed',
   'batch.expired',

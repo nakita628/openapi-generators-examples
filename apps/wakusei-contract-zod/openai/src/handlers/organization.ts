@@ -325,3 +325,30 @@ export const postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApi
   os.postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApiKeys.handler(
     async ({ input }) => { throw new Error('Not implemented') },
   )
+export const getOrganizationHealthAlertsAlertId = os.getOrganizationHealthAlertsAlertId.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const getOrganizationHealthAlertRules = os.getOrganizationHealthAlertRules.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const postOrganizationHealthAlertRules = os.postOrganizationHealthAlertRules.handler(
+  async ({ input }) => { throw new Error('Not implemented') },
+)
+export const getOrganizationHealthAlertRulesAlertRuleId =
+  os.getOrganizationHealthAlertRulesAlertRuleId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationHealthAlertRulesAlertRuleId =
+  os.postOrganizationHealthAlertRulesAlertRuleId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteOrganizationHealthAlertRulesAlertRuleId =
+  os.deleteOrganizationHealthAlertRulesAlertRuleId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationProjectsProjectIdHealthAlertsAlertId =
+  os.getOrganizationProjectsProjectIdHealthAlertsAlertId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationProjectsProjectIdHealthAlertRules =
+  os.getOrganizationProjectsProjectIdHealthAlertRules.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationProjectsProjectIdHealthAlertRules =
+  os.postOrganizationProjectsProjectIdHealthAlertRules.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId =
+  os.getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId =
+  os.postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId =
+  os.deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId.handler(async ({ input }) => { throw new Error('Not implemented') })

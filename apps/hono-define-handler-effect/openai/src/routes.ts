@@ -40461,34 +40461,29 @@ export const RealtimeSessionCreateRequestGASchema = Schema.Struct({
     }),
   ),
   audio: Schema.Struct({
-    input: Schema.optionalKey(
-      Schema.Struct({
-        format: Schema.optionalKey(
-          RealtimeAudioFormatsSchema.annotate({ description: 'The format of the input audio.' }),
-        ),
-        transcription: Schema.optionalKey(
-          AudioTranscriptionSchema.annotate({
-            description:
-              'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
-          }),
-        ),
-        noise_reduction: Schema.optionalKey(
-          Schema.Unknown.check(
-            Schema.makeFilter(
-              (input) =>
-                !Array.isArray(input) &&
-                typeof input !== 'string' &&
-                typeof input !== 'number' &&
-                typeof input !== 'boolean',
-            ),
-          ).annotate({
-            description:
-              'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-          }),
-        ),
-        turn_detection: Schema.optionalKey(RealtimeTurnDetectionSchema),
-      }),
-    ),
+    input: Schema.Struct({
+      format: Schema.optionalKey(
+        RealtimeAudioFormatsSchema.annotate({ description: 'The format of the input audio.' }),
+      ),
+      transcription: Schema.optionalKey(
+        AudioTranscriptionSchema.annotate({
+          description:
+            'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
+        }),
+      ),
+      noise_reduction: Schema.NullOr(
+        Schema.Struct({
+          type: Schema.optionalKey(NoiseReductionTypeSchema),
+          strength: Schema.optionalKey(RealtimeNoiseReductionStrengthSchema),
+        }),
+      )
+        .pipe(Schema.withDecodingDefault(Effect.succeed(null)))
+        .annotate({
+          description:
+            'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+        }),
+      turn_detection: Schema.optionalKey(RealtimeTurnDetectionSchema),
+    }),
     output: Schema.Struct({
       format: Schema.optionalKey(
         RealtimeAudioFormatsSchema.annotate({ description: 'The format of the output audio.' }),
@@ -41396,36 +41391,29 @@ export const RealtimeTranscriptionSessionCreateRequestGASchema = Schema.Struct({
     description:
       'The type of session to create. Always `transcription` for transcription sessions.\n',
   }),
-  audio: Schema.optionalKey(
-    Schema.Struct({
-      input: Schema.optionalKey(
-        Schema.Struct({
-          format: Schema.optionalKey(RealtimeAudioFormatsSchema),
-          transcription: Schema.optionalKey(
-            AudioTranscriptionSchema.annotate({
-              description:
-                'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
-            }),
-          ),
-          noise_reduction: Schema.optionalKey(
-            Schema.Unknown.check(
-              Schema.makeFilter(
-                (input) =>
-                  !Array.isArray(input) &&
-                  typeof input !== 'string' &&
-                  typeof input !== 'number' &&
-                  typeof input !== 'boolean',
-              ),
-            ).annotate({
-              description:
-                'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-            }),
-          ),
-          turn_detection: Schema.optionalKey(RealtimeTurnDetectionSchema),
+  audio: Schema.Struct({
+    input: Schema.Struct({
+      format: Schema.optionalKey(RealtimeAudioFormatsSchema),
+      transcription: Schema.optionalKey(
+        AudioTranscriptionSchema.annotate({
+          description:
+            'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
         }),
       ),
-    }).annotate({ description: 'Configuration for input and output audio.\n' }),
-  ),
+      noise_reduction: Schema.NullOr(
+        Schema.Struct({
+          type: Schema.optionalKey(NoiseReductionTypeSchema),
+          strength: Schema.optionalKey(RealtimeNoiseReductionStrengthSchema),
+        }),
+      )
+        .pipe(Schema.withDecodingDefault(Effect.succeed(null)))
+        .annotate({
+          description:
+            'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+        }),
+      turn_detection: Schema.optionalKey(RealtimeTurnDetectionSchema),
+    }),
+  }).annotate({ description: 'Configuration for input and output audio.\n' }),
   include: Schema.optionalKey(
     Schema.Array(Schema.Literal('item.input_audio_transcription.logprobs')).annotate({
       description:
@@ -51207,6 +51195,54 @@ export type WebhookFineTuningJobSucceeded = Schema.Schema.Type<
   typeof WebhookFineTuningJobSucceededSchema
 >
 
+export const WebhookHealthAlertResolvedSchema = Schema.Struct({
+  created_at: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'The Unix timestamp (in seconds) of when the event was created.\n',
+  }),
+  id: Schema.String.annotate({ description: 'The unique ID of the event.\n' }),
+  data: Schema.Struct({
+    id: Schema.String.annotate({
+      description: 'The ID of the immutable health alert notification.\n',
+    }),
+  }).annotate({ description: 'Event data payload.\n' }),
+  object: Schema.Literal('event').annotate({
+    description: 'The object of the event. Always `event`.\n',
+  }),
+  type: Schema.Literal('health.alert.resolved').annotate({
+    description: 'The type of the event. Always `health.alert.resolved`.\n',
+  }),
+}).annotate({
+  description:
+    'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+})
+
+export type WebhookHealthAlertResolved = Schema.Schema.Type<typeof WebhookHealthAlertResolvedSchema>
+
+export const WebhookHealthAlertTriggeredSchema = Schema.Struct({
+  created_at: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'The Unix timestamp (in seconds) of when the event was created.\n',
+  }),
+  id: Schema.String.annotate({ description: 'The unique ID of the event.\n' }),
+  data: Schema.Struct({
+    id: Schema.String.annotate({
+      description: 'The ID of the immutable health alert notification.\n',
+    }),
+  }).annotate({ description: 'Event data payload.\n' }),
+  object: Schema.Literal('event').annotate({
+    description: 'The object of the event. Always `event`.\n',
+  }),
+  type: Schema.Literal('health.alert.triggered').annotate({
+    description: 'The type of the event. Always `health.alert.triggered`.\n',
+  }),
+}).annotate({
+  description:
+    'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+})
+
+export type WebhookHealthAlertTriggered = Schema.Schema.Type<
+  typeof WebhookHealthAlertTriggeredSchema
+>
+
 export const WebhookLiveCallIncomingSchema = Schema.Struct({
   created_at: Schema.Number.check(Schema.isInt()).annotate({
     description: 'The Unix timestamp (in seconds) of when the event was created.\n',
@@ -53273,6 +53309,991 @@ export const ServiceAccountApiKeyBodySchema = Schema.Struct({
 })
 
 export type ServiceAccountApiKeyBody = Schema.Schema.Type<typeof ServiceAccountApiKeyBodySchema>
+
+export const HealthAlertObjectSchema = Schema.Literals(['health.alert', 'service_health.alert'])
+
+export type HealthAlertObject = Schema.Schema.Type<typeof HealthAlertObjectSchema>
+
+export const TransitionTypeSchema = Schema.Literals(['triggered', 'resolved'])
+
+export type TransitionType = Schema.Schema.Type<typeof TransitionTypeSchema>
+
+export const AlertDimensionsSchema = Schema.Struct({
+  project_id: Schema.Union([Schema.String, Schema.Null]),
+  model: Schema.Union([Schema.String, Schema.Null]),
+  service_tier: Schema.Union([Schema.String, Schema.Null]),
+  observability_tag: Schema.optionalKey(Schema.String),
+  http_status: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.',
+    }),
+  ),
+})
+
+export type AlertDimensions = Schema.Schema.Type<typeof AlertDimensionsSchema>
+
+export const AlertWindowSchema = Schema.Struct({
+  started_at: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Inclusive window start, in Unix seconds.',
+  }),
+  ended_at: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Exclusive window end, in Unix seconds.',
+  }),
+})
+
+export type AlertWindow = Schema.Schema.Type<typeof AlertWindowSchema>
+
+export const ErrorRateMeasurementSchema = Schema.Struct({
+  type: Schema.Literal('error_rate').pipe(Schema.withDecodingDefault(Effect.succeed('error_rate'))),
+  value: Schema.Number,
+  threshold: Schema.Number,
+  request_count: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'All matching requests, including successes and other HTTP statuses.',
+  }),
+  error_count: Schema.Number.check(Schema.isInt()).annotate({
+    description:
+      'Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.',
+  }),
+})
+
+export type ErrorRateMeasurement = Schema.Schema.Type<typeof ErrorRateMeasurementSchema>
+
+export const PromptCacheHitRateMeasurementSchema = Schema.Struct({
+  type: Schema.Literal('prompt_cache_hit_rate').pipe(
+    Schema.withDecodingDefault(Effect.succeed('prompt_cache_hit_rate')),
+  ),
+  value: Schema.Number,
+  threshold: Schema.Number,
+  input_token_count: Schema.Number.check(Schema.isInt()),
+  cached_input_token_count: Schema.Number.check(Schema.isInt()),
+})
+
+export type PromptCacheHitRateMeasurement = Schema.Schema.Type<
+  typeof PromptCacheHitRateMeasurementSchema
+>
+
+export const RateLimitMetricSchema = Schema.Literals(['rpm', 'tpm'])
+
+export type RateLimitMetric = Schema.Schema.Type<typeof RateLimitMetricSchema>
+
+export const RateLimitUtilizationMeasurementSchema = Schema.Struct({
+  type: Schema.Literal('rate_limit_utilization').pipe(
+    Schema.withDecodingDefault(Effect.succeed('rate_limit_utilization')),
+  ),
+  value: Schema.Number.annotate({
+    description: 'Peak utilization of the enforced bucket in the evaluated minute.',
+  }),
+  threshold: Schema.Number,
+  metric: RateLimitMetricSchema,
+  rate_limit_scope: Schema.String.annotate({
+    description: 'Enforced quota scope, which can be shared by multiple models.',
+  }),
+  consecutive_minutes: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Configured consecutive breaching minutes required to trigger.',
+  }),
+})
+
+export type RateLimitUtilizationMeasurement = Schema.Schema.Type<
+  typeof RateLimitUtilizationMeasurementSchema
+>
+
+export const FallbackSourceTierSchema = Schema.Literal('fast')
+
+export type FallbackSourceTier = Schema.Schema.Type<typeof FallbackSourceTierSchema>
+
+export const ServiceTierFallbackRateMeasurementSchema = Schema.Struct({
+  type: Schema.Literal('service_tier_fallback_rate').pipe(
+    Schema.withDecodingDefault(Effect.succeed('service_tier_fallback_rate')),
+  ),
+  value: Schema.Number.annotate({
+    description: 'Fallback count divided by eligible attempt count.',
+  }),
+  threshold: Schema.Number,
+  source_tier: FallbackSourceTierSchema.annotate({
+    description: 'Effective requested service tier.',
+  }),
+  eligible_attempt_count: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Eligible routing attempts in the evaluated window.',
+  }),
+  fallback_count: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Eligible attempts downgraded to standard due to capacity.',
+  }),
+})
+
+export type ServiceTierFallbackRateMeasurement = Schema.Schema.Type<
+  typeof ServiceTierFallbackRateMeasurementSchema
+>
+
+export const HealthAlertResourceSchema = Schema.Struct({
+  id: Schema.String,
+  object: HealthAlertObjectSchema,
+  created_at: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Initial notification persistence, in Unix seconds.',
+  }),
+  type: TransitionTypeSchema,
+  alert_rule_id: Schema.String,
+  occurred_at: Schema.Number.check(Schema.isInt()).annotate({
+    description: 'Evaluated transition time, in Unix seconds.',
+  }),
+  group_by: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({ description: 'Present only on legacy notifications.' }),
+  ),
+  dimensions: AlertDimensionsSchema,
+  window: AlertWindowSchema,
+  measurement: Schema.Union([
+    (() => {
+      const M0 = ErrorRateMeasurementSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateMeasurement') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = PromptCacheHitRateMeasurementSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateMeasurement') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = RateLimitUtilizationMeasurementSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationMeasurement') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = ServiceTierFallbackRateMeasurementSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackRateMeasurement') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+  ]),
+})
+
+export type HealthAlertResource = Schema.Schema.Type<typeof HealthAlertResourceSchema>
+
+export const RuleTypeSchema = Schema.Literals([
+  'error_rate',
+  'prompt_cache_hit_rate',
+  'rate_limit_utilization',
+  'service_tier_fallback_rate',
+])
+
+export type RuleType = Schema.Schema.Type<typeof RuleTypeSchema>
+
+export const ErrorStatusClassSchema = Schema.Literals(['all', '4xx', '5xx'])
+
+export type ErrorStatusClass = Schema.Schema.Type<typeof ErrorStatusClassSchema>
+
+export const ErrorRateConditionSchema = Schema.Struct({
+  type: Schema.Literal('error_rate').pipe(Schema.withDecodingDefault(Effect.succeed('error_rate'))),
+  threshold: Schema.Number,
+  window_seconds: Schema.Number.check(Schema.isInt()),
+  status_class: ErrorStatusClassSchema,
+  status_codes: Schema.Union([Schema.Array(Schema.Number.check(Schema.isInt())), Schema.Null]),
+})
+
+export type ErrorRateCondition = Schema.Schema.Type<typeof ErrorRateConditionSchema>
+
+export const PromptCacheHitRateConditionSchema = Schema.Struct({
+  type: Schema.Literal('prompt_cache_hit_rate').pipe(
+    Schema.withDecodingDefault(Effect.succeed('prompt_cache_hit_rate')),
+  ),
+  threshold: Schema.Number,
+})
+
+export type PromptCacheHitRateCondition = Schema.Schema.Type<
+  typeof PromptCacheHitRateConditionSchema
+>
+
+export const RateLimitMetric1Schema = Schema.Literals(['rpm', 'tpm'])
+
+export type RateLimitMetric1 = Schema.Schema.Type<typeof RateLimitMetric1Schema>
+
+export const RateLimitUtilizationConditionSchema = Schema.Struct({
+  type: Schema.Literal('rate_limit_utilization').pipe(
+    Schema.withDecodingDefault(Effect.succeed('rate_limit_utilization')),
+  ),
+  threshold: Schema.Number,
+  metric: RateLimitMetric1Schema,
+  consecutive_minutes: Schema.Number.check(Schema.isInt()),
+})
+
+export type RateLimitUtilizationCondition = Schema.Schema.Type<
+  typeof RateLimitUtilizationConditionSchema
+>
+
+export const SourceTierSchema = Schema.Literal('fast')
+
+export type SourceTier = Schema.Schema.Type<typeof SourceTierSchema>
+
+export const ServiceTierFallbackConditionSchema = Schema.Struct({
+  type: Schema.Literal('service_tier_fallback_rate').pipe(
+    Schema.withDecodingDefault(Effect.succeed('service_tier_fallback_rate')),
+  ),
+  threshold: Schema.Number,
+  source_tier: SourceTierSchema,
+})
+
+export type ServiceTierFallbackCondition = Schema.Schema.Type<
+  typeof ServiceTierFallbackConditionSchema
+>
+
+export const ServiceTier2Schema = Schema.Literals(['default', 'priority', 'flex', 'scale'])
+
+export type ServiceTier2 = Schema.Schema.Type<typeof ServiceTier2Schema>
+
+export const AlertRuleFiltersSchema = Schema.Struct({
+  project_ids: Schema.Array(Schema.String),
+  models: Schema.Array(Schema.String),
+  service_tiers: Schema.Array(ServiceTier2Schema),
+  observability_tags: Schema.Array(Schema.String),
+})
+
+export type AlertRuleFilters = Schema.Schema.Type<typeof AlertRuleFiltersSchema>
+
+export const WebhookSchema = Schema.Struct({ enabled: Schema.Boolean })
+
+export type Webhook = Schema.Schema.Type<typeof WebhookSchema>
+
+export const EmailSchema = Schema.Struct({
+  enabled: Schema.Boolean,
+  org_owners: Schema.Boolean,
+  project_owners: Schema.Boolean,
+  addresses: Schema.Array(Schema.String),
+})
+
+export type Email = Schema.Schema.Type<typeof EmailSchema>
+
+export const AlertRuleNotificationsSchema = Schema.Struct({
+  webhook: WebhookSchema,
+  email: EmailSchema,
+})
+
+export type AlertRuleNotifications = Schema.Schema.Type<typeof AlertRuleNotificationsSchema>
+
+export const HealthAlertRuleResourceSchema = Schema.Struct({
+  id: Schema.String,
+  object: Schema.Literal('health.alert_rule').pipe(
+    Schema.withDecodingDefault(Effect.succeed('health.alert_rule')),
+  ),
+  organization_id: Schema.String,
+  name: Schema.String,
+  enabled: Schema.Boolean,
+  condition: Schema.Union([
+    (() => {
+      const M0 = ErrorRateConditionSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateCondition') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = PromptCacheHitRateConditionSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateCondition') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = RateLimitUtilizationConditionSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationCondition') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = ServiceTierFallbackConditionSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackCondition') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+  ]),
+  filters: AlertRuleFiltersSchema,
+  notifications: AlertRuleNotificationsSchema,
+  version: Schema.Number.check(Schema.isInt()),
+  created_at: Schema.Number.check(Schema.isInt()),
+  updated_at: Schema.Number.check(Schema.isInt()),
+})
+
+export type HealthAlertRuleResource = Schema.Schema.Type<typeof HealthAlertRuleResourceSchema>
+
+export const HealthAlertRulePageResourceSchema = Schema.Struct({
+  object: Schema.Literal('page').pipe(Schema.withDecodingDefault(Effect.succeed('page'))),
+  data: Schema.Array(HealthAlertRuleResourceSchema),
+  has_more: Schema.Boolean,
+  next: Schema.Union([Schema.String, Schema.Null]),
+})
+
+export type HealthAlertRulePageResource = Schema.Schema.Type<
+  typeof HealthAlertRulePageResourceSchema
+>
+
+export const ErrorRateConditionParamsSchema = Schema.Struct({
+  type: Schema.Literal('error_rate').pipe(Schema.withDecodingDefault(Effect.succeed('error_rate'))),
+  threshold: Schema.Number.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1)),
+  window_seconds: Schema.Number.check(
+    Schema.isInt(),
+    Schema.isGreaterThanOrEqualTo(300),
+    Schema.isLessThanOrEqualTo(1800),
+  ).annotate({
+    description: 'Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).',
+  }),
+  status_class: Schema.optionalKey(ErrorStatusClassSchema),
+  status_codes: Schema.optionalKey(
+    Schema.Union([
+      Schema.Array(
+        Schema.Number.check(
+          Schema.isInt(),
+          Schema.isGreaterThanOrEqualTo(400),
+          Schema.isLessThanOrEqualTo(599),
+        ),
+      ).check(Schema.isMinLength(1), Schema.isMaxLength(100)),
+      Schema.Null,
+    ]),
+  ),
+})
+
+export type ErrorRateConditionParams = Schema.Schema.Type<typeof ErrorRateConditionParamsSchema>
+
+export const PromptCacheHitRateConditionParamsSchema = Schema.Struct({
+  type: Schema.Literal('prompt_cache_hit_rate').pipe(
+    Schema.withDecodingDefault(Effect.succeed('prompt_cache_hit_rate')),
+  ),
+  threshold: Schema.Number.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1)),
+})
+
+export type PromptCacheHitRateConditionParams = Schema.Schema.Type<
+  typeof PromptCacheHitRateConditionParamsSchema
+>
+
+export const RateLimitUtilizationConditionParamsSchema = Schema.Struct({
+  type: Schema.Literal('rate_limit_utilization').pipe(
+    Schema.withDecodingDefault(Effect.succeed('rate_limit_utilization')),
+  ),
+  metric: RateLimitMetric1Schema,
+  threshold: Schema.optionalKey(
+    Schema.Union([
+      Schema.Number.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1)),
+      Schema.Null,
+    ]),
+  ),
+  consecutive_minutes: Schema.optionalKey(
+    Schema.Union([
+      Schema.Number.check(
+        Schema.isInt(),
+        Schema.isGreaterThanOrEqualTo(1),
+        Schema.isLessThanOrEqualTo(60),
+      ),
+      Schema.Null,
+    ]),
+  ),
+})
+
+export type RateLimitUtilizationConditionParams = Schema.Schema.Type<
+  typeof RateLimitUtilizationConditionParamsSchema
+>
+
+export const ServiceTierFallbackConditionParamsSchema = Schema.Struct({
+  type: Schema.Literal('service_tier_fallback_rate').pipe(
+    Schema.withDecodingDefault(Effect.succeed('service_tier_fallback_rate')),
+  ),
+  threshold: Schema.Number.check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1)),
+  source_tier: Schema.optionalKey(Schema.Union([SourceTierSchema, Schema.Null])),
+})
+
+export type ServiceTierFallbackConditionParams = Schema.Schema.Type<
+  typeof ServiceTierFallbackConditionParamsSchema
+>
+
+export const AlertRuleFiltersParamsSchema = Schema.Struct({
+  project_ids: Schema.optionalKey(
+    Schema.Union([
+      Schema.Array(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length >= 1, {
+            expected: 'a string of at least 1 character',
+          }),
+          Schema.makeFilter((input) => [...input].length <= 128, {
+            expected: 'a string of at most 128 characters',
+          }),
+        ),
+      ).check(Schema.isMaxLength(200)),
+      Schema.Null,
+    ]),
+  ),
+  models: Schema.optionalKey(
+    Schema.Union([
+      Schema.Array(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length >= 1, {
+            expected: 'a string of at least 1 character',
+          }),
+          Schema.makeFilter((input) => [...input].length <= 256, {
+            expected: 'a string of at most 256 characters',
+          }),
+        ),
+      ).check(Schema.isMaxLength(64)),
+      Schema.Null,
+    ]),
+  ),
+  service_tiers: Schema.optionalKey(
+    Schema.Union([Schema.Array(ServiceTier2Schema).check(Schema.isMaxLength(16)), Schema.Null]),
+  ),
+  observability_tags: Schema.optionalKey(
+    Schema.Array(Schema.String.check(Schema.isPattern(/^[a-z0-9][a-z0-9._-]{0,63}$/))).check(
+      Schema.isMaxLength(64),
+    ),
+  ),
+})
+
+export type AlertRuleFiltersParams = Schema.Schema.Type<typeof AlertRuleFiltersParamsSchema>
+
+export const WebhookParamsSchema = Schema.Struct({ enabled: Schema.optionalKey(Schema.Boolean) })
+
+export type WebhookParams = Schema.Schema.Type<typeof WebhookParamsSchema>
+
+export const EmailParamsSchema = Schema.Struct({
+  enabled: Schema.optionalKey(Schema.Boolean),
+  org_owners: Schema.optionalKey(Schema.Boolean),
+  project_owners: Schema.optionalKey(Schema.Boolean),
+  addresses: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 3, {
+          expected: 'a string of at least 3 characters',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 320, {
+          expected: 'a string of at most 320 characters',
+        }),
+      ),
+    ).check(Schema.isMaxLength(20)),
+  ),
+})
+
+export type EmailParams = Schema.Schema.Type<typeof EmailParamsSchema>
+
+export const AlertRuleNotificationsParamsSchema = Schema.Struct({
+  webhook: Schema.optionalKey(WebhookParamsSchema),
+  email: Schema.optionalKey(EmailParamsSchema),
+})
+
+export type AlertRuleNotificationsParams = Schema.Schema.Type<
+  typeof AlertRuleNotificationsParamsSchema
+>
+
+export const CreateHealthAlertRuleBodySchema = Schema.Struct({
+  name: Schema.String.check(
+    Schema.makeFilter((input) => [...input].length >= 1, {
+      expected: 'a string of at least 1 character',
+    }),
+    Schema.makeFilter((input) => [...input].length <= 256, {
+      expected: 'a string of at most 256 characters',
+    }),
+  ),
+  condition: Schema.Union([
+    (() => {
+      const M0 = ErrorRateConditionParamsSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = PromptCacheHitRateConditionParamsSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateConditionParams') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = RateLimitUtilizationConditionParamsSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationConditionParams') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+    (() => {
+      const M0 = ServiceTierFallbackConditionParamsSchema
+      const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackConditionParams') })
+      const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+        Schema.is(M0)(input) && Schema.is(M1)(input)
+      return Schema.Unknown.pipe(
+        Schema.decodeTo(Schema.declare(isAll), {
+          decode: SchemaGetter.transformEffect((input) =>
+            Effect.all([
+              Schema.decodeUnknownEffect(M0)(input),
+              Schema.decodeUnknownEffect(M1)(input),
+            ]).pipe(
+              Effect.mapError((error) => error.issue),
+              Effect.flatMap((values) => {
+                const merged = values.every(
+                  (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                )
+                  ? Object.assign({}, ...values)
+                  : values[0]
+                return isAll(merged)
+                  ? Effect.succeed(merged)
+                  : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+              }),
+            ),
+          ),
+          encode: SchemaGetter.passthrough({ strict: false }),
+        }),
+      )
+    })(),
+  ]),
+  enabled: Schema.optionalKey(Schema.Union([Schema.Boolean, Schema.Null])),
+  filters: Schema.optionalKey(Schema.Union([AlertRuleFiltersParamsSchema, Schema.Null])),
+  notifications: Schema.optionalKey(
+    Schema.Union([AlertRuleNotificationsParamsSchema, Schema.Null]),
+  ),
+})
+
+export type CreateHealthAlertRuleBody = Schema.Schema.Type<typeof CreateHealthAlertRuleBodySchema>
+
+export const UpdateWebhookParamsSchema = Schema.Struct({
+  enabled: Schema.optionalKey(Schema.Boolean),
+})
+
+export type UpdateWebhookParams = Schema.Schema.Type<typeof UpdateWebhookParamsSchema>
+
+export const UpdateEmailParamsSchema = Schema.Struct({
+  enabled: Schema.optionalKey(Schema.Boolean),
+  org_owners: Schema.optionalKey(Schema.Boolean),
+  project_owners: Schema.optionalKey(Schema.Boolean),
+  addresses: Schema.optionalKey(
+    Schema.Array(
+      Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 3, {
+          expected: 'a string of at least 3 characters',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 320, {
+          expected: 'a string of at most 320 characters',
+        }),
+      ),
+    ).check(Schema.isMaxLength(20)),
+  ),
+})
+
+export type UpdateEmailParams = Schema.Schema.Type<typeof UpdateEmailParamsSchema>
+
+export const UpdateAlertRuleNotificationsParamsSchema = Schema.Struct({
+  webhook: Schema.optionalKey(UpdateWebhookParamsSchema),
+  email: Schema.optionalKey(UpdateEmailParamsSchema),
+}).annotate({
+  description:
+    'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+})
+
+export type UpdateAlertRuleNotificationsParams = Schema.Schema.Type<
+  typeof UpdateAlertRuleNotificationsParamsSchema
+>
+
+export const UpdateHealthAlertRuleBodySchema = Schema.Struct({
+  expected_version: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+  name: Schema.optionalKey(
+    Schema.String.check(
+      Schema.makeFilter((input) => [...input].length >= 1, {
+        expected: 'a string of at least 1 character',
+      }),
+      Schema.makeFilter((input) => [...input].length <= 256, {
+        expected: 'a string of at most 256 characters',
+      }),
+    ),
+  ),
+  enabled: Schema.optionalKey(Schema.Boolean),
+  condition: Schema.optionalKey(
+    Schema.Union([
+      (() => {
+        const M0 = ErrorRateConditionParamsSchema
+        const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+          Schema.is(M0)(input) && Schema.is(M1)(input)
+        return Schema.Unknown.pipe(
+          Schema.decodeTo(Schema.declare(isAll), {
+            decode: SchemaGetter.transformEffect((input) =>
+              Effect.all([
+                Schema.decodeUnknownEffect(M0)(input),
+                Schema.decodeUnknownEffect(M1)(input),
+              ]).pipe(
+                Effect.mapError((error) => error.issue),
+                Effect.flatMap((values) => {
+                  const merged = values.every(
+                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                  )
+                    ? Object.assign({}, ...values)
+                    : values[0]
+                  return isAll(merged)
+                    ? Effect.succeed(merged)
+                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                }),
+              ),
+            ),
+            encode: SchemaGetter.passthrough({ strict: false }),
+          }),
+        )
+      })(),
+      (() => {
+        const M0 = PromptCacheHitRateConditionParamsSchema
+        const M1 = Schema.Struct({ type: Schema.Literal('PromptCacheHitRateConditionParams') })
+        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+          Schema.is(M0)(input) && Schema.is(M1)(input)
+        return Schema.Unknown.pipe(
+          Schema.decodeTo(Schema.declare(isAll), {
+            decode: SchemaGetter.transformEffect((input) =>
+              Effect.all([
+                Schema.decodeUnknownEffect(M0)(input),
+                Schema.decodeUnknownEffect(M1)(input),
+              ]).pipe(
+                Effect.mapError((error) => error.issue),
+                Effect.flatMap((values) => {
+                  const merged = values.every(
+                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                  )
+                    ? Object.assign({}, ...values)
+                    : values[0]
+                  return isAll(merged)
+                    ? Effect.succeed(merged)
+                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                }),
+              ),
+            ),
+            encode: SchemaGetter.passthrough({ strict: false }),
+          }),
+        )
+      })(),
+      (() => {
+        const M0 = RateLimitUtilizationConditionParamsSchema
+        const M1 = Schema.Struct({ type: Schema.Literal('RateLimitUtilizationConditionParams') })
+        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+          Schema.is(M0)(input) && Schema.is(M1)(input)
+        return Schema.Unknown.pipe(
+          Schema.decodeTo(Schema.declare(isAll), {
+            decode: SchemaGetter.transformEffect((input) =>
+              Effect.all([
+                Schema.decodeUnknownEffect(M0)(input),
+                Schema.decodeUnknownEffect(M1)(input),
+              ]).pipe(
+                Effect.mapError((error) => error.issue),
+                Effect.flatMap((values) => {
+                  const merged = values.every(
+                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                  )
+                    ? Object.assign({}, ...values)
+                    : values[0]
+                  return isAll(merged)
+                    ? Effect.succeed(merged)
+                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                }),
+              ),
+            ),
+            encode: SchemaGetter.passthrough({ strict: false }),
+          }),
+        )
+      })(),
+      (() => {
+        const M0 = ServiceTierFallbackConditionParamsSchema
+        const M1 = Schema.Struct({ type: Schema.Literal('ServiceTierFallbackConditionParams') })
+        const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+          Schema.is(M0)(input) && Schema.is(M1)(input)
+        return Schema.Unknown.pipe(
+          Schema.decodeTo(Schema.declare(isAll), {
+            decode: SchemaGetter.transformEffect((input) =>
+              Effect.all([
+                Schema.decodeUnknownEffect(M0)(input),
+                Schema.decodeUnknownEffect(M1)(input),
+              ]).pipe(
+                Effect.mapError((error) => error.issue),
+                Effect.flatMap((values) => {
+                  const merged = values.every(
+                    (value) => typeof value === 'object' && value !== null && !Array.isArray(value),
+                  )
+                    ? Object.assign({}, ...values)
+                    : values[0]
+                  return isAll(merged)
+                    ? Effect.succeed(merged)
+                    : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                }),
+              ),
+            ),
+            encode: SchemaGetter.passthrough({ strict: false }),
+          }),
+        )
+      })(),
+    ]).annotate({
+      description:
+        'Update settings for the current condition type. To change the type, create a new alert rule.',
+    }),
+  ),
+  filters: Schema.optionalKey(AlertRuleFiltersParamsSchema),
+  notifications: Schema.optionalKey(
+    UpdateAlertRuleNotificationsParamsSchema.annotate({
+      description:
+        'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+    }),
+  ),
+})
+
+export type UpdateHealthAlertRuleBody = Schema.Schema.Type<typeof UpdateHealthAlertRuleBodySchema>
+
+export const DeletedHealthAlertRuleResourceSchema = Schema.Struct({
+  id: Schema.String,
+  object: Schema.Literal('health.alert_rule.deleted').pipe(
+    Schema.withDecodingDefault(Effect.succeed('health.alert_rule.deleted')),
+  ),
+  deleted: Schema.Boolean,
+})
+
+export type DeletedHealthAlertRuleResource = Schema.Schema.Type<
+  typeof DeletedHealthAlertRuleResourceSchema
+>
 
 export const CreateContentProvenanceBodySchema = Schema.Struct({
   file: Schema.instanceOf(File).annotate({
@@ -58622,7 +59643,7 @@ export type MultiAgentConfigResource = Schema.Schema.Type<typeof MultiAgentConfi
 export const CompactionResourceSchema = Schema.StructWithRest(
   Schema.Struct({
     async: Schema.Boolean.annotate({
-      description: 'Whether context is compacted in the background. Defaults to false.',
+      description: 'Always false. Context compaction is blocking.',
     }),
   }),
   [Schema.Record(Schema.String, Schema.Unknown)],
@@ -60359,7 +61380,7 @@ export const CompactionParamSchema = Schema.StructWithRest(
     async: Schema.optionalKey(
       Schema.NullOr(Schema.Boolean).annotate({
         description:
-          'Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.',
+          'Accepted for compatibility and ignored. Context compaction is always blocking.',
       }),
     ),
   }),
@@ -61180,8 +62201,7 @@ export const SessionAgentConfigParamSchema = Schema.StructWithRest(
     ),
     compaction: Schema.optionalKey(
       Schema.Union([CompactionParamSchema, Schema.Null]).annotate({
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
+        description: 'Context compaction settings.',
       }),
     ),
     tools: Schema.optionalKey(
@@ -63603,7 +64623,7 @@ export const EnvironmentFileResourceSchema = Schema.StructWithRest(
       ),
     ),
   )
-  .annotate({ description: 'A live file in an execution environment.' })
+  .annotate({ description: 'A file accepted for or present in an execution environment.' })
 
 export type EnvironmentFileResource = Schema.Schema.Type<typeof EnvironmentFileResourceSchema>
 
@@ -67926,7 +68946,7 @@ export const CreateAgentParamsSchema = Schema.StructWithRest(
     ),
     compaction: Schema.optionalKey(
       Schema.Union([CompactionParamSchema, Schema.Null]).annotate({
-        description: 'Context compaction settings. Omission or null uses blocking compaction.',
+        description: 'Context compaction settings.',
       }),
     ),
   }),
@@ -68013,8 +69033,7 @@ export const UpdateAgentParamsSchema = Schema.StructWithRest(
     ),
     compaction: Schema.optionalKey(
       Schema.Union([CompactionParamSchema, Schema.Null]).annotate({
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
+        description: 'Context compaction settings.',
       }),
     ),
     metadata: Schema.optionalKey(
@@ -76800,6 +77819,8 @@ export type WebhookEndpointListResource = Schema.Schema.Type<
 >
 
 export const ProjectEventTypeEnumSchema = Schema.Literals([
+  'health.alert.triggered',
+  'health.alert.resolved',
   'batch.completed',
   'batch.failed',
   'batch.expired',
@@ -102066,6 +103087,264 @@ export const postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApi
     response: Schema.toStandardSchemaV1(ServiceAccountApiKeyBodySchema),
   })
 
+export const getOrganizationHealthAlertsAlertIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_id: Schema.String.annotate({
+        description: "The notification ID from the webhook's data.id.",
+      }),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(HealthAlertResourceSchema),
+})
+
+export const getOrganizationHealthAlertRulesHandler = defineHandler({
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      type: Schema.optionalKey(RuleTypeSchema),
+      enabled: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        ).pipe(
+          Schema.decodeTo(
+            Schema.Boolean,
+            SchemaTransformation.transform({
+              decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+              encode: (output) => (output ? 'true' : 'false'),
+            }),
+          ),
+        ),
+      ),
+      limit: Schema.optionalKey(
+        Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+          .pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          )
+          .check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1), Schema.isLessThanOrEqualTo(100)),
+      ),
+      page: Schema.optionalKey(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length <= 8192, {
+            expected: 'a string of at most 8192 characters',
+          }),
+        ),
+      ),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(HealthAlertRulePageResourceSchema),
+})
+
+export const postOrganizationHealthAlertRulesHandler = defineHandler({
+  json: Schema.toStandardSchemaV1(CreateHealthAlertRuleBodySchema),
+  response: Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema),
+})
+
+export const getOrganizationHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema),
+})
+
+export const postOrganizationHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+    }),
+  ),
+  json: Schema.toStandardSchemaV1(UpdateHealthAlertRuleBodySchema),
+  response: Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema),
+})
+
+export const deleteOrganizationHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+    }),
+  ),
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      expected_version: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+        .pipe(
+          Schema.decodeTo(
+            Schema.Finite,
+            SchemaTransformation.transform({
+              decode: (input) => Number(input),
+              encode: (output) => String(output),
+            }),
+          ),
+        )
+        .check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(DeletedHealthAlertRuleResourceSchema),
+})
+
+export const getOrganizationProjectsProjectIdHealthAlertsAlertIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_id: Schema.String.annotate({
+        description: "The notification ID from the webhook's data.id.",
+      }),
+      project_id: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 128, {
+          expected: 'a string of at most 128 characters',
+        }),
+      ),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(HealthAlertResourceSchema),
+})
+
+export const getOrganizationProjectsProjectIdHealthAlertRulesHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      project_id: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 128, {
+          expected: 'a string of at most 128 characters',
+        }),
+      ),
+    }),
+  ),
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      type: Schema.optionalKey(RuleTypeSchema),
+      enabled: Schema.optionalKey(
+        Schema.String.check(
+          Schema.isPattern(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+        ).pipe(
+          Schema.decodeTo(
+            Schema.Boolean,
+            SchemaTransformation.transform({
+              decode: (input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input),
+              encode: (output) => (output ? 'true' : 'false'),
+            }),
+          ),
+        ),
+      ),
+      limit: Schema.optionalKey(
+        Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+          .pipe(
+            Schema.decodeTo(
+              Schema.Finite,
+              SchemaTransformation.transform({
+                decode: (input) => Number(input),
+                encode: (output) => String(output),
+              }),
+            ),
+          )
+          .check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1), Schema.isLessThanOrEqualTo(100)),
+      ),
+      page: Schema.optionalKey(
+        Schema.String.check(
+          Schema.makeFilter((input) => [...input].length <= 8192, {
+            expected: 'a string of at most 8192 characters',
+          }),
+        ),
+      ),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(HealthAlertRulePageResourceSchema),
+})
+
+export const postOrganizationProjectsProjectIdHealthAlertRulesHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      project_id: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 128, {
+          expected: 'a string of at most 128 characters',
+        }),
+      ),
+    }),
+  ),
+  json: Schema.toStandardSchemaV1(CreateHealthAlertRuleBodySchema),
+  response: Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema),
+})
+
+export const getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+      project_id: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 128, {
+          expected: 'a string of at most 128 characters',
+        }),
+      ),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema),
+})
+
+export const postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+      project_id: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 128, {
+          expected: 'a string of at most 128 characters',
+        }),
+      ),
+    }),
+  ),
+  json: Schema.toStandardSchemaV1(UpdateHealthAlertRuleBodySchema),
+  response: Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema),
+})
+
+export const deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+      project_id: Schema.String.check(
+        Schema.makeFilter((input) => [...input].length >= 1, {
+          expected: 'a string of at least 1 character',
+        }),
+        Schema.makeFilter((input) => [...input].length <= 128, {
+          expected: 'a string of at most 128 characters',
+        }),
+      ),
+    }),
+  ),
+  query: Schema.toStandardSchemaV1(
+    Schema.Struct({
+      expected_version: Schema.String.check(Schema.isPattern(/^-?(?:0|[1-9]\d*)$/))
+        .pipe(
+          Schema.decodeTo(
+            Schema.Finite,
+            SchemaTransformation.transform({
+              decode: (input) => Number(input),
+              encode: (output) => String(output),
+            }),
+          ),
+        )
+        .check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+    }),
+  ),
+  response: Schema.toStandardSchemaV1(DeletedHealthAlertRuleResourceSchema),
+})
+
 export const getProjectsProjectIdGroupsGroupIdRolesHandler = defineHandler({
   param: Schema.toStandardSchemaV1(
     Schema.Struct({ project_id: Schema.String, group_id: Schema.String }),
@@ -102402,20 +103681,45 @@ export const postRealtimeCallsHandler = defineHandler({
                     'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                 }),
               ),
-              noise_reduction: Schema.optionalKey(
-                Schema.Unknown.check(
-                  Schema.makeFilter(
-                    (input) =>
-                      !Array.isArray(input) &&
-                      typeof input !== 'string' &&
-                      typeof input !== 'number' &&
-                      typeof input !== 'boolean',
+              noise_reduction: Schema.Unknown.pipe(
+                Schema.decodeTo(
+                  Schema.Unknown,
+                  SchemaTransformation.transform<unknown, unknown>({
+                    decode: (input) => (input === 'null' ? null : input),
+                    encode: (output) => output,
+                  }),
+                ),
+                Schema.decodeTo(
+                  Schema.NullOr(
+                    Schema.Struct({
+                      type: Schema.optionalKey(NoiseReductionTypeSchema),
+                      strength: Schema.String.check(
+                        Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                      )
+                        .pipe(
+                          Schema.decodeTo(
+                            Schema.Finite,
+                            SchemaTransformation.transform({
+                              decode: (input) => Number(input),
+                              encode: (output) => String(output),
+                            }),
+                          ),
+                        )
+                        .check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1))
+                        .pipe(Schema.withDecodingDefaultType(Effect.succeed(1)))
+                        .annotate({
+                          description:
+                            'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                        }),
+                    }),
                   ),
-                ).annotate({
+                ),
+              )
+                .pipe(Schema.withDecodingDefaultType(Effect.succeed(null)))
+                .annotate({
                   description:
                     'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
                 }),
-              ),
               turn_detection: Schema.Unknown.pipe(
                 Schema.decodeTo(
                   Schema.Unknown,

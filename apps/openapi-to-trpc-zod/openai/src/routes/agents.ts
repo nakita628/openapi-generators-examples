@@ -536,10 +536,7 @@ export const agentsRouter = t.router({
           .exactOptional(),
         compaction: z
           .union([CompactionParamSchema, z.null()])
-          .meta({
-            description:
-              'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-          })
+          .meta({ description: 'Context compaction settings.' })
           .exactOptional(),
         metadata: z
           .record(z.string(), z.string().min(0).max(512))

@@ -3,11 +3,13 @@ import { type } from 'arktype'
 import {
   AudioTranscriptionSchema,
   MCPToolSchema,
+  NoiseReductionTypeSchema,
   PromptSchema,
   RealtimeAudioFormatsSchema,
   RealtimeCreateClientSecretRequestSchema,
   RealtimeCreateClientSecretResponseSchema,
   RealtimeFunctionToolSchema,
+  RealtimeNoiseReductionStrengthSchema,
   RealtimeReasoningSchema,
   RealtimeSessionCreateRequestSchema,
   RealtimeSessionCreateResponseSchema,
@@ -75,14 +77,13 @@ export const realtimeRouter = t.router({
             'transcription?': AudioTranscriptionSchema.describe(
               'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
             ),
-            'noise_reduction?': type('unknown')
-              .narrow(
-                (data: unknown) =>
-                  !Array.isArray(data) &&
-                  typeof data !== 'string' &&
-                  typeof data !== 'number' &&
-                  typeof data !== 'boolean',
-              )
+            'noise_reduction?': type(
+              type({
+                'type?': NoiseReductionTypeSchema,
+                'strength?': RealtimeNoiseReductionStrengthSchema,
+              }),
+            )
+              .or('null')
               .describe(
                 'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
               ),

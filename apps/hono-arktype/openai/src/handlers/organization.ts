@@ -43,6 +43,9 @@ import {
   UpdateProjectSpendLimitBodySchema,
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
+  RuleTypeSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
 } from '../components'
 
 export const organizationHandler = new Hono()
@@ -1761,5 +1764,176 @@ export const organizationHandler = new Hono()
       }),
     ),
     sValidator('json', CreateProjectServiceAccountApiKeyBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      type({
+        alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    sValidator(
+      'query',
+      type({
+        'type?': RuleTypeSchema,
+        'enabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1 & number.integer <= 100'),
+        'page?': type('string').narrow(
+          (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    sValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator('param', type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator('param', type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) })),
+    sValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator('param', type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) })),
+    sValidator(
+      'query',
+      type({
+        expected_version: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      type({
+        alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator(
+      'param',
+      type({
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    sValidator(
+      'query',
+      type({
+        'type?': RuleTypeSchema,
+        'enabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1 & number.integer <= 100'),
+        'page?': type('string').narrow(
+          (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator(
+      'param',
+      type({
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    sValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    sValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    sValidator(
+      'query',
+      type({
+        expected_version: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1'),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

@@ -3,11 +3,13 @@ import { Effect, Schema } from 'effect'
 import {
   AudioTranscriptionSchema,
   MCPToolSchema,
+  NoiseReductionTypeSchema,
   PromptSchema,
   RealtimeAudioFormatsSchema,
   RealtimeCreateClientSecretRequestSchema,
   RealtimeCreateClientSecretResponseSchema,
   RealtimeFunctionToolSchema,
+  RealtimeNoiseReductionStrengthSchema,
   RealtimeReasoningSchema,
   RealtimeSessionCreateRequestSchema,
   RealtimeSessionCreateResponseSchema,
@@ -79,36 +81,31 @@ export const realtimeRouter = t.router({
             }),
           ),
           audio: Schema.Struct({
-            input: Schema.optionalKey(
-              Schema.Struct({
-                format: Schema.optionalKey(
-                  RealtimeAudioFormatsSchema.annotate({
-                    description: 'The format of the input audio.',
-                  }),
-                ),
-                transcription: Schema.optionalKey(
-                  AudioTranscriptionSchema.annotate({
-                    description:
-                      'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
-                  }),
-                ),
-                noise_reduction: Schema.optionalKey(
-                  Schema.Unknown.check(
-                    Schema.makeFilter(
-                      (input) =>
-                        !Array.isArray(input) &&
-                        typeof input !== 'string' &&
-                        typeof input !== 'number' &&
-                        typeof input !== 'boolean',
-                    ),
-                  ).annotate({
-                    description:
-                      'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                  }),
-                ),
-                turn_detection: Schema.optionalKey(RealtimeTurnDetectionSchema),
-              }),
-            ),
+            input: Schema.Struct({
+              format: Schema.optionalKey(
+                RealtimeAudioFormatsSchema.annotate({
+                  description: 'The format of the input audio.',
+                }),
+              ),
+              transcription: Schema.optionalKey(
+                AudioTranscriptionSchema.annotate({
+                  description:
+                    'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
+                }),
+              ),
+              noise_reduction: Schema.NullOr(
+                Schema.Struct({
+                  type: Schema.optionalKey(NoiseReductionTypeSchema),
+                  strength: Schema.optionalKey(RealtimeNoiseReductionStrengthSchema),
+                }),
+              )
+                .pipe(Schema.withDecodingDefault(Effect.succeed(null)))
+                .annotate({
+                  description:
+                    'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                }),
+              turn_detection: Schema.optionalKey(RealtimeTurnDetectionSchema),
+            }),
             output: Schema.Struct({
               format: Schema.optionalKey(
                 RealtimeAudioFormatsSchema.annotate({

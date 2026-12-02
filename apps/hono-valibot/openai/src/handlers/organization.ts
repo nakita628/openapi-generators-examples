@@ -43,6 +43,9 @@ import {
   UpdateProjectSpendLimitBodySchema,
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
+  RuleTypeSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
 } from '../components'
 
 export const organizationHandler = new Hono()
@@ -2428,5 +2431,193 @@ export const organizationHandler = new Hono()
       }),
     ),
     sValidator('json', CreateProjectServiceAccountApiKeyBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      v.object({
+        alert_id: v.pipe(
+          v.string(),
+          v.description("The notification ID from the webhook's data.id."),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          type: RuleTypeSchema,
+          enabled: v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          limit: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(100),
+          ),
+          page: v.pipe(v.string(), v.maxCodePoints(8192)),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    sValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      v.object({ alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      v.object({ alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)) }),
+    ),
+    sValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      v.object({ alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)) }),
+    ),
+    sValidator(
+      'query',
+      v.object({
+        expected_version: v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      v.object({
+        alert_id: v.pipe(
+          v.string(),
+          v.description("The notification ID from the webhook's data.id."),
+        ),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator(
+      'param',
+      v.object({ project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)) }),
+    ),
+    sValidator(
+      'query',
+      v.partial(
+        v.object({
+          type: RuleTypeSchema,
+          enabled: v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+          limit: v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(100),
+          ),
+          page: v.pipe(v.string(), v.maxCodePoints(8192)),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator(
+      'param',
+      v.object({ project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)) }),
+    ),
+    sValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    ),
+    sValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    ),
+    sValidator(
+      'query',
+      v.object({
+        expected_version: v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+        ),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

@@ -219,6 +219,7 @@ import {
   APIEntitiesImpersonationTokenSchema,
   APIEntitiesImpersonationTokenWithTokenSchema,
   APIEntitiesImportOfflineExportSchema,
+  APIEntitiesImportOfflineImportSchema,
   APIEntitiesIntegrationSchema,
   APIEntitiesIntegrationBasicSchema,
   APIEntitiesInvitationSchema,
@@ -227,6 +228,7 @@ import {
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueSchema,
   APIEntitiesIssueBasicSchema,
+  APIEntitiesIssueDetailsSchema,
   APIEntitiesIssueLinkSchema,
   APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIterationSchema,
@@ -1346,6 +1348,7 @@ export const api = new Elysia()
     APIEntitiesImpersonationToken: APIEntitiesImpersonationTokenSchema,
     APIEntitiesImpersonationTokenWithToken: APIEntitiesImpersonationTokenWithTokenSchema,
     APIEntitiesImportOfflineExport: APIEntitiesImportOfflineExportSchema,
+    APIEntitiesImportOfflineImport: APIEntitiesImportOfflineImportSchema,
     APIEntitiesIntegration: APIEntitiesIntegrationSchema,
     APIEntitiesIntegrationBasic: APIEntitiesIntegrationBasicSchema,
     APIEntitiesInvitation: APIEntitiesInvitationSchema,
@@ -1354,6 +1357,7 @@ export const api = new Elysia()
     APIEntitiesIssuableTimeStats: APIEntitiesIssuableTimeStatsSchema,
     APIEntitiesIssue: APIEntitiesIssueSchema,
     APIEntitiesIssueBasic: APIEntitiesIssueBasicSchema,
+    APIEntitiesIssueDetails: APIEntitiesIssueDetailsSchema,
     APIEntitiesIssueLink: APIEntitiesIssueLinkSchema,
     APIEntitiesIssueNoteWithCommandSummary: APIEntitiesIssueNoteWithCommandSummarySchema,
     APIEntitiesIteration: APIEntitiesIterationSchema,
@@ -3320,8 +3324,9 @@ export const api = new Elysia()
       },
     },
   )
-  .get('/api/v4/ai/duo_workflows/workflows/:workflow_id/events', ({ params }) => { throw new Error('Not implemented') }, {
+  .get('/api/v4/ai/duo_workflows/workflows/:workflow_id/events', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4AiDuoWorkflowsWorkflowsIdEventsParams,
+    query: ApiModel.getApiV4AiDuoWorkflowsWorkflowsIdEventsQuery,
     response: {
       200: ApiModel.getApiV4AiDuoWorkflowsWorkflowsIdEventsResponse200,
       400: t.Void(),
@@ -6524,7 +6529,7 @@ export const api = new Elysia()
       tags: ['Epics'],
       summary: 'List all group epics',
       description:
-        'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.',
+        'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.',
       operationId: 'getApiV4GroupsIdEpics',
     },
   })
@@ -6542,7 +6547,7 @@ export const api = new Elysia()
       tags: ['Epics'],
       summary: 'List all group epics',
       description:
-        'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default.',
+        'Lists all epics for a specified group and its subgroups. Responses are paginated and return 20 results by default. `references.relative` is relative to the group the epic is requested from. When the epic is requested from its origin group, `relative` has the same format as `short`. When the epic is requested across groups, `relative` has the same format as `full`.',
       operationId: 'getApiV4GroupsIdDashEpics',
     },
   })
@@ -6579,7 +6584,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Epics'],
       summary: 'Create a new epic',
-      description: 'Creates a new epic',
+      description:
+        'Creates a new epic. `start_date` and `end_date` are composite values and should not be set directly. They are deprecated aliases for `start_date_fixed` and `due_date_fixed`. To set the dates, use `start_date_is_fixed`, `start_date_fixed`, `due_date_is_fixed`, and `due_date_fixed`.',
       operationId: 'postApiV4GroupsIdDashEpics',
     },
   })
@@ -6600,7 +6606,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Epics'],
       summary: 'Destroy an epic',
-      description: 'Deletes an epic',
+      description:
+        'Deletes an epic. Child epics are not deleted. They are detached from the deleted epic.',
       operationId: 'deleteApiV4GroupsIdDashEpicsEpicIid',
     },
   })
@@ -6708,12 +6715,13 @@ export const api = new Elysia()
       403: t.Void(),
       404: t.Void(),
       409: t.Void(),
+      429: t.Void(),
     },
     detail: {
       tags: ['Epics'],
       summary: 'Add an issue to an epic',
       description:
-        'Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic.',
+        'Adds a specified issue to an epic. If the issue already belongs to another epic, it is removed from the original epic. Each request adds one child item. This endpoint shares a rate limit of 300 child items added every minute for each user with the other ways of adding child items. An administrator can change this limit with the `work_item_hierarchy_add_children_limit` application setting. When the limit is reached, `429 Too Many Requests` is returned. The rate limit is behind a feature flag named `work_item_hierarchy_add_children_limits`, disabled by default. The `assignee` field in the response is deprecated. Use `assignees` instead.',
       operationId: 'postApiV4GroupsIdDashEpicsEpicIidIssuesIssueId',
     },
   })
@@ -6729,7 +6737,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Epics'],
       summary: 'Remove an issue from the epic',
-      description: 'Removes an issue from the epic. Does not delete the issue.',
+      description:
+        'Removes an issue from the epic. Does not delete the issue. The `assignee` field in the response is deprecated. Use `assignees` instead.',
       operationId: 'deleteApiV4GroupsIdDashEpicsEpicIidIssuesEpicIssueId',
     },
   })
@@ -6747,7 +6756,7 @@ export const api = new Elysia()
       tags: ['Epics'],
       summary: 'List all issues for an epic',
       description:
-        'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.',
+        'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.',
       operationId: 'getApiV4GroupsIdEpicsEpicIidIssues',
     },
   })
@@ -6765,7 +6774,7 @@ export const api = new Elysia()
       tags: ['Epics'],
       summary: 'List all issues for an epic',
       description:
-        'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default.',
+        'Lists all issues assigned to a specified epic that are available to the authenticated user. Responses are paginated and return 20 results by default. The `assignee` field in the response is deprecated. Use `assignees` instead.',
       operationId: 'getApiV4GroupsIdDashEpicsEpicIidIssues',
     },
   })
@@ -9502,7 +9511,7 @@ export const api = new Elysia()
       tags: ['To-dos'],
       summary: 'List all to-do items',
       description:
-        'Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request.',
+        'Lists all to-do items. When no filter is applied, it returns all pending to-do items for the current user. Different filters allow the user to refine the request. This endpoint is rate-limited for each user. The default is 300 requests every minute, configurable with the `todos_list_api_limit` application setting. Set the limit to `0` to turn it off. After you reach the limit, you receive `429 Too Many Requests`. The rate limit is behind the `todos_list_api_rate_limit` feature flag.',
       operationId: 'getApiV4Todos',
     },
   })
@@ -9518,7 +9527,8 @@ export const api = new Elysia()
     detail: {
       tags: ['To-dos'],
       summary: 'Mark a to-do item as done',
-      description: 'Marks a to-do item for the current user as done.',
+      description:
+        'Marks a to-do item for the current user as done. The to-do item marked as done is returned in the response.',
       operationId: 'postApiV4TodosIdMarkAsDone',
     },
   })
@@ -9648,7 +9658,7 @@ export const api = new Elysia()
         tags: ['Resource subscriptions'],
         summary: 'Subscribe to a merge request',
         description:
-          'Subscribes the currently authenticated user to a specified merge request. They will receive notifications on changes to this item.',
+          'Subscribes the currently authenticated user to a specified merge request. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
         operationId: 'postApiV4ProjectsIdMergeRequestsSubscribableIdSubscribe',
       },
     },
@@ -9670,7 +9680,7 @@ export const api = new Elysia()
         tags: ['Resource subscriptions'],
         summary: 'Unsubscribe to a merge request',
         description:
-          'Unsubscribes the currently authenticated user from a specified merge request. They will no longer receive notifications on changes to this item.',
+          'Unsubscribes the currently authenticated user from a specified merge request. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
         operationId: 'postApiV4ProjectsIdMergeRequestsSubscribableIdUnsubscribe',
       },
     },
@@ -9689,7 +9699,7 @@ export const api = new Elysia()
       tags: ['Resource subscriptions'],
       summary: 'Subscribe to an issue',
       description:
-        'Subscribes the currently authenticated user to a specified issue. They will receive notifications on changes to this item.',
+        'Subscribes the currently authenticated user to a specified issue. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
       operationId: 'postApiV4ProjectsIdIssuesSubscribableIdSubscribe',
     },
   })
@@ -9707,7 +9717,7 @@ export const api = new Elysia()
       tags: ['Resource subscriptions'],
       summary: 'Unsubscribe to an issue',
       description:
-        'Unsubscribes the currently authenticated user from a specified issue. They will no longer receive notifications on changes to this item.',
+        'Unsubscribes the currently authenticated user from a specified issue. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
       operationId: 'postApiV4ProjectsIdIssuesSubscribableIdUnsubscribe',
     },
   })
@@ -9725,7 +9735,7 @@ export const api = new Elysia()
       tags: ['Resource subscriptions'],
       summary: 'Subscribe to a project label',
       description:
-        'Subscribes the currently authenticated user to a specified project label. They will receive notifications on changes to this item.',
+        'Subscribes the currently authenticated user to a specified project label. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
       operationId: 'postApiV4ProjectsIdLabelsSubscribableIdSubscribe',
     },
   })
@@ -9743,7 +9753,7 @@ export const api = new Elysia()
       tags: ['Resource subscriptions'],
       summary: 'Unsubscribe to a project label',
       description:
-        'Unsubscribes the currently authenticated user from a specified project label. They will no longer receive notifications on changes to this item.',
+        'Unsubscribes the currently authenticated user from a specified project label. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
       operationId: 'postApiV4ProjectsIdLabelsSubscribableIdUnsubscribe',
     },
   })
@@ -9761,7 +9771,7 @@ export const api = new Elysia()
       tags: ['Resource subscriptions'],
       summary: 'Subscribe to a group label',
       description:
-        'Subscribes the currently authenticated user to a specified group label. They will receive notifications on changes to this item.',
+        'Subscribes the currently authenticated user to a specified group label. They will receive notifications on changes to this item. If the user is already subscribed, returns `304 Not Modified`.',
       operationId: 'postApiV4GroupsIdLabelsSubscribableIdSubscribe',
     },
   })
@@ -9779,13 +9789,18 @@ export const api = new Elysia()
       tags: ['Resource subscriptions'],
       summary: 'Unsubscribe to a group label',
       description:
-        'Unsubscribes the currently authenticated user from a specified group label. They will no longer receive notifications on changes to this item.',
+        'Unsubscribes the currently authenticated user from a specified group label. They will no longer receive notifications on changes to this item. If the user is not subscribed, returns `304 Not Modified`.',
       operationId: 'postApiV4GroupsIdLabelsSubscribableIdUnsubscribe',
     },
   })
   .get('/api/v4/snippet_repository_storage_moves', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4SnippetRepositoryStorageMovesQuery,
-    response: { 200: ApiModel.getApiV4SnippetRepositoryStorageMovesResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4SnippetRepositoryStorageMovesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'List all snippet repository storage moves',
@@ -9796,7 +9811,7 @@ export const api = new Elysia()
   })
   .post('/api/v4/snippet_repository_storage_moves', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4SnippetRepositoryStorageMovesRequest',
-    response: { 202: t.Void(), 400: t.Void() },
+    response: { 202: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Storage moves'],
       summary: 'Schedule repository storage moves for all snippets on a storage shard',
@@ -9807,7 +9822,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/snippet_repository_storage_moves/:repository_storage_move_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4SnippetRepositoryStorageMovesRepositoryStorageMoveIdParams,
-    response: { 200: 'APIEntitiesSnippetsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesSnippetsRepositoryStorageMove',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'Retrieve a snippet repository storage move',
@@ -9821,6 +9842,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4SnippetsIdRepositoryStorageMovesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -9834,7 +9857,13 @@ export const api = new Elysia()
   .post('/api/v4/snippets/:id/repository_storage_moves', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4SnippetsIdRepositoryStorageMovesParams,
     body: 'PostApiV4SnippetsIdRepositoryStorageMovesRequest',
-    response: { 201: 'APIEntitiesSnippetsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesSnippetsRepositoryStorageMove',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'Schedule a repository storage move for a snippet',
@@ -9847,7 +9876,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4SnippetsIdRepositoryStorageMovesRepositoryStorageMoveIdParams,
-      response: { 200: 'APIEntitiesSnippetsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesSnippetsRepositoryStorageMove',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Storage moves'],
         summary: 'Retrieve a repository storage move for a snippet',
@@ -10362,7 +10397,12 @@ export const api = new Elysia()
   )
   .get('/api/v4/project_repository_storage_moves', ({ query }) => { throw new Error('Not implemented') }, {
     query: ApiModel.getApiV4ProjectRepositoryStorageMovesQuery,
-    response: { 200: ApiModel.getApiV4ProjectRepositoryStorageMovesResponse200, 400: t.Void() },
+    response: {
+      200: ApiModel.getApiV4ProjectRepositoryStorageMovesResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'List all project repository storage moves',
@@ -10372,7 +10412,7 @@ export const api = new Elysia()
   })
   .post('/api/v4/project_repository_storage_moves', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4ProjectRepositoryStorageMovesRequest',
-    response: { 202: t.Void(), 400: t.Void() },
+    response: { 202: t.Void(), 400: t.Void(), 401: t.Void(), 403: t.Void() },
     detail: {
       tags: ['Storage moves'],
       summary: 'Create repository storage moves for all projects on a storage shard',
@@ -10383,7 +10423,13 @@ export const api = new Elysia()
   })
   .get('/api/v4/project_repository_storage_moves/:repository_storage_move_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectRepositoryStorageMovesRepositoryStorageMoveIdParams,
-    response: { 200: 'APIEntitiesProjectsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesProjectsRepositoryStorageMove',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'Retrieve a project repository storage move',
@@ -10397,6 +10443,8 @@ export const api = new Elysia()
     response: {
       200: ApiModel.getApiV4ProjectsIdRepositoryStorageMovesResponse200,
       400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
       404: t.Void(),
     },
     detail: {
@@ -10409,7 +10457,13 @@ export const api = new Elysia()
   .post('/api/v4/projects/:project_id/repository_storage_moves', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdRepositoryStorageMovesParams,
     body: 'PostApiV4ProjectsIdRepositoryStorageMovesRequest',
-    response: { 201: 'APIEntitiesProjectsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+    response: {
+      201: 'APIEntitiesProjectsRepositoryStorageMove',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Storage moves'],
       summary: 'Create a repository storage move for a project',
@@ -10422,7 +10476,13 @@ export const api = new Elysia()
     ({ params }) => { throw new Error('Not implemented') },
     {
       params: ApiModel.getApiV4ProjectsIdRepositoryStorageMovesRepositoryStorageMoveIdParams,
-      response: { 200: 'APIEntitiesProjectsRepositoryStorageMove', 400: t.Void(), 404: t.Void() },
+      response: {
+        200: 'APIEntitiesProjectsRepositoryStorageMove',
+        400: t.Void(),
+        401: t.Void(),
+        403: t.Void(),
+        404: t.Void(),
+      },
       detail: {
         tags: ['Storage moves'],
         summary: 'Retrieve a repository storage move for a project',
@@ -10485,7 +10545,7 @@ export const api = new Elysia()
       tags: ['Milestones'],
       summary: 'Delete a project milestone',
       description:
-        'Deletes a specified project milestone. Only for users with the Planner, Reporter, Developer, Maintainer, or Owner role for the project.',
+        'Deletes a specified project milestone. Only for users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the project.',
       operationId: 'deleteApiV4ProjectsIdMilestonesMilestoneId',
     },
   })
@@ -11340,7 +11400,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Milestones'],
       summary: 'Delete a group milestone',
-      description: 'Deletes the specified group milestone.',
+      description:
+        'Deletes the specified group milestone. Only for users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the group.',
       operationId: 'deleteApiV4GroupsIdMilestonesMilestoneId',
     },
   })
@@ -11355,7 +11416,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Milestones'],
       summary: 'List all issues assigned to a single milestone',
-      description: 'Lists all issues assigned to a specified group milestone.',
+      description:
+        'Lists all issues assigned to a specified group milestone. Does not return issues from subgroups.',
       operationId: 'getApiV4GroupsIdMilestonesMilestoneIdIssues',
     },
   })
@@ -11461,11 +11523,19 @@ export const api = new Elysia()
   })
   .delete('/api/v4/projects/:project_id/labels/:subscribable_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4ProjectsIdLabelsNameParams,
-    response: { 200: 'APIEntitiesProjectLabel', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesProjectLabel',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Labels'],
       summary: 'Delete a project label',
-      description: 'Deletes a specified label from a project.',
+      description:
+        'Deletes a specified label from a project. This endpoint has a rate limit of 500 requests per minute for each user by default. The limit is shared with deleting group labels and with deleting labels in the UI. Administrators can change the limit with the `label_delete_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `label_delete_rate_limit`, disabled by default.',
       operationId: 'deleteApiV4ProjectsIdLabelsName',
     },
   })
@@ -11510,7 +11580,7 @@ export const api = new Elysia()
       tags: ['Labels'],
       summary: 'Update a group label',
       description:
-        'Updates an existing group label. At least one parameter is required to update the group label.',
+        'Updates an existing group label. At least one parameter is required to update the group label. Deprecated. Use PUT /groups/:id/labels/:name instead.',
       operationId: 'putApiV4GroupsIdLabels',
     },
   })
@@ -11532,7 +11602,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Labels'],
       summary: 'Delete a group label',
-      description: 'Deletes a specified group label.',
+      description:
+        'Deletes a specified group label. Deprecated. Use DELETE /groups/:id/labels/:name instead.',
       operationId: 'deleteApiV4GroupsIdLabels',
     },
   })
@@ -11561,11 +11632,19 @@ export const api = new Elysia()
   })
   .delete('/api/v4/groups/:id/labels/:subscribable_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4GroupsIdLabelsNameParams,
-    response: { 200: 'APIEntitiesGroupLabel', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesGroupLabel',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      429: t.Void(),
+    },
     detail: {
       tags: ['Labels'],
       summary: 'Delete a group label',
-      description: 'Deletes a specified group label.',
+      description:
+        'Deletes a specified group label. This endpoint has a rate limit of 500 requests per minute for each user by default. The limit is shared with deleting project labels and with deleting labels in the UI. Administrators can change the limit with the `label_delete_limit` application setting. Exceeding the limit returns `429 Too Many Requests`. The rate limit is behind a feature flag named `label_delete_rate_limit`, disabled by default.',
       operationId: 'deleteApiV4GroupsIdLabelsName',
     },
   })
@@ -11592,7 +11671,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Boards'],
       summary: 'Create a group issue board list',
-      description: 'Creates a group issue board list for a specified board.',
+      description:
+        'Creates a group issue board list for a specified board. For status lists, the response includes a `status` object.',
       operationId: 'postApiV4GroupsIdBoardsBoardIdLists',
     },
   })
@@ -12384,7 +12464,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Boards'],
       summary: 'Create an issue board list',
-      description: 'Creates an issue board list.',
+      description:
+        'Creates an issue board list. For status lists, the response includes a `status` object.',
       operationId: 'postApiV4ProjectsIdBoardsBoardIdLists',
     },
   })
@@ -12415,7 +12496,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Boards'],
       summary: 'Delete a list from an issue board',
-      description: 'Deletes a specified list from an issue board.',
+      description:
+        'Deletes a specified list from an issue board. Only for administrators and users with the Planner, Reporter, Security Manager, Developer, Maintainer, or Owner role for the project.',
       operationId: 'deleteApiV4ProjectsIdBoardsBoardIdListsListId',
     },
   })
@@ -12524,7 +12606,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Wikis'],
       summary: 'Update a wiki page for a group',
-      description: 'Updates a specified wiki page for a group.',
+      description:
+        'Updates a specified wiki page for a group. At least one of `content`, `title`, or `format` is required.',
       operationId: 'putApiV4GroupsIdWikisSlug',
     },
   })
@@ -12590,7 +12673,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Wikis'],
       summary: 'Update a wiki page for a project',
-      description: 'Updates a specified wiki page for a project.',
+      description:
+        'Updates a specified wiki page for a project. At least one of `content`, `title`, or `format` is required.',
       operationId: 'putApiV4ProjectsIdWikisSlug',
     },
   })
@@ -17001,7 +17085,7 @@ export const api = new Elysia()
       tags: ['Offline transfers'],
       summary: 'List all offline transfer exports',
       description:
-        'Lists all offline transfer exports. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+        'Lists all offline transfer exports. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
       operationId: 'getApiV4OfflineExports',
     },
   })
@@ -17020,7 +17104,7 @@ export const api = new Elysia()
       tags: ['Offline transfers'],
       summary: 'Start a new offline transfer export',
       description:
-        'Initiates a new offline transfer export. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+        'Initiates a new offline transfer export. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
       operationId: 'postApiV4OfflineExports',
     },
   })
@@ -17031,8 +17115,25 @@ export const api = new Elysia()
       tags: ['Offline transfers'],
       summary: 'Get offline transfer export details',
       description:
-        'Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+        'Retrieves details of an offline transfer export. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
       operationId: 'getApiV4OfflineExportsId',
+    },
+  })
+  .get('/api/v4/offline_imports', ({ query }) => { throw new Error('Not implemented') }, {
+    query: ApiModel.getApiV4OfflineImportsQuery,
+    response: {
+      200: ApiModel.getApiV4OfflineImportsResponse200,
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
+    detail: {
+      tags: ['Offline transfers'],
+      summary: 'List all offline transfer imports',
+      description:
+        'Lists the offline transfer imports started by the authenticated user. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
+      operationId: 'getApiV4OfflineImports',
     },
   })
   .post('/api/v4/offline_imports', ({ body }) => { throw new Error('Not implemented') }, {
@@ -17049,7 +17150,7 @@ export const api = new Elysia()
       tags: ['Offline transfers'],
       summary: 'Start a new offline transfer import',
       description:
-        'Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/group/import/offline_transfer_migrations/',
+        'Initiates a new offline transfer import from object storage. For more information, see https://docs.gitlab.com/user/import/gitlab_instances/offline-transfer-migrations/',
       operationId: 'postApiV4OfflineImports',
     },
   })
@@ -17860,7 +17961,7 @@ export const api = new Elysia()
       tags: ['Mobile push subscriptions'],
       summary: 'Register a mobile device for push notifications',
       description:
-        "Idempotently registers the calling user's device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user.",
+        "Idempotently registers the calling user's device token for APNs push notifications. Re-registering an existing token refreshes its attributes; a token previously owned by another user is reassigned to the calling user. Re-registering also refreshes the `last_seen_at` timestamp, so clients re-register on every application start. When the token is already registered, attributes omitted from the request keep their stored values. Each user can register up to 20 devices. Subscriptions not seen for 90 days are removed automatically. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`, disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3.",
       operationId: 'postApiV4UserPushSubscriptions',
     },
   })
@@ -17871,7 +17972,7 @@ export const api = new Elysia()
       tags: ['Mobile push subscriptions'],
       summary: 'Unregister a mobile device from push notifications',
       description:
-        'Deletes every push subscription for the given device token, including subscriptions that other users registered.',
+        "Deletes every push subscription for the given device token, including subscriptions that other users registered. For example, call this endpoint when a user signs out. If a previous user's sign-out request did not reach GitLab, this call also stops that user's notifications on the device. The token is passed in the request body so it does not appear in access logs. Returns `404 Not Found` when no subscription exists for the token. Every notification carries the user's pending to-do count as the app badge. When a change to that count creates no to-do item (marking to-do items as done or restoring them, snoozing them, or deleting their target), a badge-only notification with no alert text and no sound is sent a few seconds later. One badge-only notification is sent per user and change window. Badge-only notifications were introduced in GitLab 19.6 and are behind a feature flag named `mobile_push_badge_sync`, disabled by default. This endpoint is behind a feature flag named `mobile_push_registration_api`, disabled by default. This feature was introduced in GitLab 19.3.",
       operationId: 'deleteApiV4UserPushSubscriptions',
     },
   })
@@ -18282,7 +18383,7 @@ export const api = new Elysia()
         tags: ['Merge requests'],
         summary: 'Retrieve time tracking stats for a merge request',
         description:
-          'Retrieves time tracking stats for a specified merge request, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`).',
+          'Retrieves time tracking stats for a specified merge request, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`). If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.',
         operationId: 'getApiV4ProjectsIdMergeRequestsMergeRequestIidTimeStats',
       },
     },
@@ -19374,7 +19475,7 @@ export const api = new Elysia()
       tags: ['Issues'],
       summary: 'Retrieve issues statistics for the currently authenticated user',
       description:
-        'Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`.',
+        'Retrieves statistics for issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To get all issues, set the `scope` attribute to `all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To get statistics for all issues in a group or project, use the group or project issues statistics endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.',
       operationId: 'getApiV4IssuesStatistics',
     },
   })
@@ -19385,7 +19486,7 @@ export const api = new Elysia()
       tags: ['Issues'],
       summary: 'List all issues for the currently authenticated user',
       description:
-        'Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`.',
+        'Lists all issues accessible by the currently authenticated user. By default, returns only issues created by the current user. To list all issues, use parameter `scope=all`. On GitLab.com, `scope=all` returns `400 Bad Request`. To list all issues in a group or project, use the group or project issues endpoint. This restriction is behind a feature flag named `restrict_global_issues_scope_all`, disabled by default.',
       operationId: 'getApiV4Issues',
     },
   })
@@ -19395,7 +19496,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Issues'],
       summary: 'Retrieve an issue',
-      description: 'Retrieves a specified issue. Administrators only.',
+      description:
+        'Retrieves a specified issue. Administrators only. In most cases, you should authenticate with a personal access token.',
       operationId: 'getApiV4IssuesId',
     },
   })
@@ -19507,7 +19609,7 @@ export const api = new Elysia()
       tags: ['Issues'],
       summary: 'Retrieve time tracking stats for an issue',
       description:
-        'Retrieves time tracking stats for a specified issue, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`).',
+        'Retrieves time tracking stats for a specified issue, including time estimate and time spent in seconds and human-readable format (for example, `1h 30m`). If the project is private or the issue is confidential, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.',
       operationId: 'getApiV4ProjectsIdIssuesIssueIidTimeStats',
     },
   })
@@ -19519,18 +19621,19 @@ export const api = new Elysia()
       tags: ['Projects'],
       summary: 'List all project issues',
       description:
-        'Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token.',
+        'Lists all issues for a specified project. If the project is private, you need to provide credentials to authorize. In most cases, you should authenticate with a personal access token. Supports offset-based and keyset-based pagination. Keyset-based pagination is recommended for consecutive pages of results, and is available only when `order_by` is `created_at`, `due_date`, `relative_position`, `title`, or `updated_at`.',
       operationId: 'getApiV4ProjectsIdIssues',
     },
   })
   .post('/api/v4/projects/:project_id/issues', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.postApiV4ProjectsIdIssuesParams,
     body: 'PostApiV4ProjectsIdIssuesRequest',
-    response: { 201: 'APIEntitiesIssue', 400: t.Void(), 404: t.Void() },
+    response: { 201: 'APIEntitiesIssueDetails', 400: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Projects'],
       summary: 'Create an issue',
-      description: 'Creates an issue for a specified project.',
+      description:
+        'Creates an issue for a specified project. If the project has issues turned off, `403 Forbidden` is returned.',
       operationId: 'postApiV4ProjectsIdIssues',
     },
   })
@@ -19547,7 +19650,7 @@ export const api = new Elysia()
   })
   .get('/api/v4/projects/:project_id/issues/:subscribable_id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdIssuesIssueIidParams,
-    response: { 200: 'APIEntitiesIssue', 400: t.Void(), 404: t.Void() },
+    response: { 200: 'APIEntitiesIssueDetails', 400: t.Void(), 404: t.Void() },
     detail: {
       tags: ['Projects'],
       summary: 'Retrieve a project issue',
@@ -19559,7 +19662,13 @@ export const api = new Elysia()
   .put('/api/v4/projects/:project_id/issues/:subscribable_id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4ProjectsIdIssuesIssueIidParams,
     body: 'PutApiV4ProjectsIdIssuesIssueIidRequest',
-    response: { 200: 'APIEntitiesIssue', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesIssueDetails',
+      400: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      409: t.Void(),
+    },
     detail: {
       tags: ['Projects'],
       summary: 'Update an issue',
@@ -19574,7 +19683,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Projects'],
       summary: 'Delete an issue',
-      description: 'Deletes a specified issue.',
+      description:
+        'Deletes a specified issue. Users with the Planner or Owner role can delete any issue. Other project members can delete the issues they authored.',
       operationId: 'deleteApiV4ProjectsIdIssuesIssueIid',
     },
   })
@@ -19672,7 +19782,8 @@ export const api = new Elysia()
       detail: {
         tags: ['Issues'],
         summary: 'Retrieve user agent details for an issue',
-        description: 'Retrieves user agent details for an issue.',
+        description:
+          'Retrieves the user agent string and IP address of the user who created a specified issue. Used for spam tracking. Administrators only.',
         operationId: 'getApiV4ProjectsIdIssuesIssueIidUserAgentDetail',
       },
     },
@@ -27571,8 +27682,9 @@ export const api = new Elysia()
       },
     },
   )
-  .get('/api/v4/projects/:project_id/pipelines/:pipeline_id/variables', ({ params }) => { throw new Error('Not implemented') }, {
+  .get('/api/v4/projects/:project_id/pipelines/:pipeline_id/variables', ({ params, query }) => { throw new Error('Not implemented') }, {
     params: ApiModel.getApiV4ProjectsIdPipelinesPipelineIdVariablesParams,
+    query: ApiModel.getApiV4ProjectsIdPipelinesPipelineIdVariablesQuery,
     response: {
       200: ApiModel.getApiV4ProjectsIdPipelinesPipelineIdVariablesResponse200,
       400: t.Void(),
@@ -27583,7 +27695,8 @@ export const api = new Elysia()
     detail: {
       tags: ['Pipelines'],
       summary: 'List all pipeline variables',
-      description: 'Lists all pipeline variables for a specified pipeline.',
+      description:
+        'Lists all pipeline variables for a specified pipeline. Returns all variables in one response unless the `page` or `per_page` pagination parameter is set.',
       operationId: 'getApiV4ProjectsIdPipelinesPipelineIdVariables',
     },
   })
@@ -30301,7 +30414,12 @@ export const api = new Elysia()
   })
   .post('/api/v4/broadcast_messages', ({ body }) => { throw new Error('Not implemented') }, {
     body: 'PostApiV4BroadcastMessagesRequest',
-    response: { 201: 'APIEntitiesSystemBroadcastMessage', 400: t.Void() },
+    response: {
+      201: 'APIEntitiesSystemBroadcastMessage',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+    },
     detail: {
       tags: ['Broadcast messages'],
       summary: 'Create a broadcast message',
@@ -30323,7 +30441,13 @@ export const api = new Elysia()
   .put('/api/v4/broadcast_messages/:id', ({ params, body }) => { throw new Error('Not implemented') }, {
     params: ApiModel.putApiV4BroadcastMessagesIdParams,
     body: 'PutApiV4BroadcastMessagesIdRequest',
-    response: { 200: 'APIEntitiesSystemBroadcastMessage', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesSystemBroadcastMessage',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+    },
     detail: {
       tags: ['Broadcast messages'],
       summary: 'Update a broadcast message',
@@ -30334,7 +30458,14 @@ export const api = new Elysia()
   })
   .delete('/api/v4/broadcast_messages/:id', ({ params }) => { throw new Error('Not implemented') }, {
     params: ApiModel.deleteApiV4BroadcastMessagesIdParams,
-    response: { 200: 'APIEntitiesSystemBroadcastMessage', 400: t.Void(), 404: t.Void() },
+    response: {
+      200: 'APIEntitiesSystemBroadcastMessage',
+      400: t.Void(),
+      401: t.Void(),
+      403: t.Void(),
+      404: t.Void(),
+      412: t.Void(),
+    },
     detail: {
       tags: ['Broadcast messages'],
       summary: 'Delete a broadcast message',

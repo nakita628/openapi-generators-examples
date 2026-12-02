@@ -23722,11 +23722,20 @@ export const RealtimeSessionCreateRequestGASchema = t.Object(
               format: t.Optional(RealtimeAudioFormatsSchema),
               transcription: t.Optional(AudioTranscriptionSchema),
               noise_reduction: t.Optional(
-                t.Not(t.Union([t.Array(t.Unknown()), t.String(), t.Number(), t.Boolean()]), {
-                  description:
-                    'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                  default: null,
-                }),
+                t.Union([
+                  t.Object(
+                    {
+                      type: t.Optional(NoiseReductionTypeSchema),
+                      strength: t.Optional(RealtimeNoiseReductionStrengthSchema),
+                    },
+                    {
+                      description:
+                        'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                      default: null,
+                    },
+                  ),
+                  t.Null(),
+                ]),
               ),
               turn_detection: t.Optional(RealtimeTurnDetectionSchema),
             }),
@@ -24369,11 +24378,20 @@ export const RealtimeTranscriptionSessionCreateRequestGASchema = t.Object(
               format: t.Optional(RealtimeAudioFormatsSchema),
               transcription: t.Optional(AudioTranscriptionSchema),
               noise_reduction: t.Optional(
-                t.Not(t.Union([t.Array(t.Unknown()), t.String(), t.Number(), t.Boolean()]), {
-                  description:
-                    'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                  default: null,
-                }),
+                t.Union([
+                  t.Object(
+                    {
+                      type: t.Optional(NoiseReductionTypeSchema),
+                      strength: t.Optional(RealtimeNoiseReductionStrengthSchema),
+                    },
+                    {
+                      description:
+                        'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                      default: null,
+                    },
+                  ),
+                  t.Null(),
+                ]),
               ),
               turn_detection: t.Optional(RealtimeTurnDetectionSchema),
             }),
@@ -32001,6 +32019,54 @@ export const WebhookFineTuningJobSucceededSchema = t.Object(
   },
 )
 
+export const WebhookHealthAlertResolvedSchema = t.Object(
+  {
+    created_at: t.Integer({
+      format: 'unixtime',
+      maximum: 9007199254740991,
+      description: 'The Unix timestamp (in seconds) of when the event was created.\n',
+    }),
+    id: t.String({ description: 'The unique ID of the event.\n' }),
+    data: t.Object(
+      { id: t.String({ description: 'The ID of the immutable health alert notification.\n' }) },
+      { description: 'Event data payload.\n' },
+    ),
+    object: t.Literal('event', { description: 'The object of the event. Always `event`.\n' }),
+    type: t.Literal('health.alert.resolved', {
+      description: 'The type of the event. Always `health.alert.resolved`.\n',
+    }),
+  },
+  {
+    title: 'health.alert.resolved',
+    description:
+      'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  },
+)
+
+export const WebhookHealthAlertTriggeredSchema = t.Object(
+  {
+    created_at: t.Integer({
+      format: 'unixtime',
+      maximum: 9007199254740991,
+      description: 'The Unix timestamp (in seconds) of when the event was created.\n',
+    }),
+    id: t.String({ description: 'The unique ID of the event.\n' }),
+    data: t.Object(
+      { id: t.String({ description: 'The ID of the immutable health alert notification.\n' }) },
+      { description: 'Event data payload.\n' },
+    ),
+    object: t.Literal('event', { description: 'The object of the event. Always `event`.\n' }),
+    type: t.Literal('health.alert.triggered', {
+      description: 'The type of the event. Always `health.alert.triggered`.\n',
+    }),
+  },
+  {
+    title: 'health.alert.triggered',
+    description:
+      'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  },
+)
+
 export const WebhookLiveCallIncomingSchema = t.Object(
   {
     created_at: t.Integer({
@@ -33464,6 +33530,326 @@ export const ServiceAccountApiKeyBodySchema = t.Object({
     ]),
   ),
   id: t.String({ description: 'The identifier of the API key.' }),
+})
+
+export const HealthAlertObjectSchema = t.UnionEnum(['health.alert', 'service_health.alert'], {
+  default: undefined,
+})
+
+export const TransitionTypeSchema = t.UnionEnum(['triggered', 'resolved'], { default: undefined })
+
+export const AlertDimensionsSchema = t.Object({
+  project_id: t.Union([t.String(), t.Null()]),
+  model: t.Union([t.String(), t.Null()]),
+  service_tier: t.Union([t.String(), t.Null()]),
+  observability_tag: t.Optional(t.String()),
+  http_status: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.',
+    }),
+  ),
+})
+
+export const AlertWindowSchema = t.Object({
+  started_at: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Inclusive window start, in Unix seconds.',
+  }),
+  ended_at: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Exclusive window end, in Unix seconds.',
+  }),
+})
+
+export const ErrorRateMeasurementSchema = t.Object({
+  type: t.Literal('error_rate', { default: 'error_rate' }),
+  value: t.Number(),
+  threshold: t.Number(),
+  request_count: t.Integer({
+    maximum: 9007199254740991,
+    description: 'All matching requests, including successes and other HTTP statuses.',
+  }),
+  error_count: t.Integer({
+    maximum: 9007199254740991,
+    description:
+      'Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.',
+  }),
+})
+
+export const PromptCacheHitRateMeasurementSchema = t.Object({
+  type: t.Literal('prompt_cache_hit_rate', { default: 'prompt_cache_hit_rate' }),
+  value: t.Number(),
+  threshold: t.Number(),
+  input_token_count: t.Integer({ maximum: 9007199254740991 }),
+  cached_input_token_count: t.Integer({ maximum: 9007199254740991 }),
+})
+
+export const RateLimitMetricSchema = t.UnionEnum(['rpm', 'tpm'], { default: undefined })
+
+export const RateLimitUtilizationMeasurementSchema = t.Object({
+  type: t.Literal('rate_limit_utilization', { default: 'rate_limit_utilization' }),
+  value: t.Number({
+    description: 'Peak utilization of the enforced bucket in the evaluated minute.',
+  }),
+  threshold: t.Number(),
+  metric: RateLimitMetricSchema,
+  rate_limit_scope: t.String({
+    description: 'Enforced quota scope, which can be shared by multiple models.',
+  }),
+  consecutive_minutes: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Configured consecutive breaching minutes required to trigger.',
+  }),
+})
+
+export const FallbackSourceTierSchema = t.Literal('fast')
+
+export const ServiceTierFallbackRateMeasurementSchema = t.Object({
+  type: t.Literal('service_tier_fallback_rate', { default: 'service_tier_fallback_rate' }),
+  value: t.Number({ description: 'Fallback count divided by eligible attempt count.' }),
+  threshold: t.Number(),
+  source_tier: FallbackSourceTierSchema,
+  eligible_attempt_count: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Eligible routing attempts in the evaluated window.',
+  }),
+  fallback_count: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Eligible attempts downgraded to standard due to capacity.',
+  }),
+})
+
+export const HealthAlertResourceSchema = t.Object({
+  id: t.String(),
+  object: HealthAlertObjectSchema,
+  created_at: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Initial notification persistence, in Unix seconds.',
+  }),
+  type: TransitionTypeSchema,
+  alert_rule_id: t.String(),
+  occurred_at: t.Integer({
+    maximum: 9007199254740991,
+    description: 'Evaluated transition time, in Unix seconds.',
+  }),
+  group_by: t.Optional(
+    t.Array(t.String(), { description: 'Present only on legacy notifications.' }),
+  ),
+  dimensions: AlertDimensionsSchema,
+  window: AlertWindowSchema,
+  measurement: t.Union([
+    ErrorRateMeasurementSchema,
+    PromptCacheHitRateMeasurementSchema,
+    RateLimitUtilizationMeasurementSchema,
+    ServiceTierFallbackRateMeasurementSchema,
+  ]),
+})
+
+export const RuleTypeSchema = t.UnionEnum(
+  ['error_rate', 'prompt_cache_hit_rate', 'rate_limit_utilization', 'service_tier_fallback_rate'],
+  { default: undefined },
+)
+
+export const ErrorStatusClassSchema = t.UnionEnum(['all', '4xx', '5xx'], { default: undefined })
+
+export const ErrorRateConditionSchema = t.Object({
+  type: t.Literal('error_rate', { default: 'error_rate' }),
+  threshold: t.Number(),
+  window_seconds: t.Integer({ maximum: 9007199254740991 }),
+  status_class: ErrorStatusClassSchema,
+  status_codes: t.Union([t.Array(t.Integer({ maximum: 9007199254740991 })), t.Null()]),
+})
+
+export const PromptCacheHitRateConditionSchema = t.Object({
+  type: t.Literal('prompt_cache_hit_rate', { default: 'prompt_cache_hit_rate' }),
+  threshold: t.Number(),
+})
+
+export const RateLimitMetric1Schema = t.UnionEnum(['rpm', 'tpm'], { default: undefined })
+
+export const RateLimitUtilizationConditionSchema = t.Object({
+  type: t.Literal('rate_limit_utilization', { default: 'rate_limit_utilization' }),
+  threshold: t.Number(),
+  metric: RateLimitMetric1Schema,
+  consecutive_minutes: t.Integer({ maximum: 9007199254740991 }),
+})
+
+export const SourceTierSchema = t.Literal('fast')
+
+export const ServiceTierFallbackConditionSchema = t.Object({
+  type: t.Literal('service_tier_fallback_rate', { default: 'service_tier_fallback_rate' }),
+  threshold: t.Number(),
+  source_tier: SourceTierSchema,
+})
+
+export const ServiceTier2Schema = t.UnionEnum(['default', 'priority', 'flex', 'scale'], {
+  default: undefined,
+})
+
+export const AlertRuleFiltersSchema = t.Object({
+  project_ids: t.Array(t.String()),
+  models: t.Array(t.String()),
+  service_tiers: t.Array(ServiceTier2Schema),
+  observability_tags: t.Array(t.String()),
+})
+
+export const WebhookSchema = t.Object({ enabled: t.Boolean() })
+
+export const EmailSchema = t.Object({
+  enabled: t.Boolean(),
+  org_owners: t.Boolean(),
+  project_owners: t.Boolean(),
+  addresses: t.Array(t.String()),
+})
+
+export const AlertRuleNotificationsSchema = t.Object({ webhook: WebhookSchema, email: EmailSchema })
+
+export const HealthAlertRuleResourceSchema = t.Object({
+  id: t.String(),
+  object: t.Literal('health.alert_rule', { default: 'health.alert_rule' }),
+  organization_id: t.String(),
+  name: t.String(),
+  enabled: t.Boolean(),
+  condition: t.Union([
+    ErrorRateConditionSchema,
+    PromptCacheHitRateConditionSchema,
+    RateLimitUtilizationConditionSchema,
+    ServiceTierFallbackConditionSchema,
+  ]),
+  filters: AlertRuleFiltersSchema,
+  notifications: AlertRuleNotificationsSchema,
+  version: t.Integer({ maximum: 9007199254740991 }),
+  created_at: t.Integer({ maximum: 9007199254740991 }),
+  updated_at: t.Integer({ maximum: 9007199254740991 }),
+})
+
+export const HealthAlertRulePageResourceSchema = t.Object({
+  object: t.Literal('page', { default: 'page' }),
+  data: t.Array(HealthAlertRuleResourceSchema),
+  has_more: t.Boolean(),
+  next: t.Union([t.String(), t.Null()]),
+})
+
+export const ErrorRateConditionParamsSchema = t.Object({
+  type: t.Literal('error_rate', { default: 'error_rate' }),
+  threshold: t.Number({ minimum: 0, maximum: 1 }),
+  window_seconds: t.Integer({
+    minimum: 300,
+    maximum: 1800,
+    description: 'Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).',
+  }),
+  status_class: t.Optional(ErrorStatusClassSchema),
+  status_codes: t.Optional(
+    t.Union([
+      t.Array(t.Integer({ minimum: 400, maximum: 599 }), { minItems: 1, maxItems: 100 }),
+      t.Null(),
+    ]),
+  ),
+})
+
+export const PromptCacheHitRateConditionParamsSchema = t.Object({
+  type: t.Literal('prompt_cache_hit_rate', { default: 'prompt_cache_hit_rate' }),
+  threshold: t.Number({ minimum: 0, maximum: 1 }),
+})
+
+export const RateLimitUtilizationConditionParamsSchema = t.Object({
+  type: t.Literal('rate_limit_utilization', { default: 'rate_limit_utilization' }),
+  metric: RateLimitMetric1Schema,
+  threshold: t.Optional(t.Union([t.Number({ minimum: 0, maximum: 1 }), t.Null()])),
+  consecutive_minutes: t.Optional(t.Union([t.Integer({ minimum: 1, maximum: 60 }), t.Null()])),
+})
+
+export const ServiceTierFallbackConditionParamsSchema = t.Object({
+  type: t.Literal('service_tier_fallback_rate', { default: 'service_tier_fallback_rate' }),
+  threshold: t.Number({ minimum: 0, maximum: 1 }),
+  source_tier: t.Optional(t.Union([SourceTierSchema, t.Null()])),
+})
+
+export const AlertRuleFiltersParamsSchema = t.Object({
+  project_ids: t.Optional(
+    t.Union([t.Array(t.String({ minLength: 1, maxLength: 128 }), { maxItems: 200 }), t.Null()]),
+  ),
+  models: t.Optional(
+    t.Union([t.Array(t.String({ minLength: 1, maxLength: 256 }), { maxItems: 64 }), t.Null()]),
+  ),
+  service_tiers: t.Optional(t.Union([t.Array(ServiceTier2Schema, { maxItems: 16 }), t.Null()])),
+  observability_tags: t.Optional(
+    t.Array(t.String({ pattern: '^[a-z0-9][a-z0-9._-]{0,63}$' }), { maxItems: 64 }),
+  ),
+})
+
+export const WebhookParamsSchema = t.Object({ enabled: t.Optional(t.Boolean()) })
+
+export const EmailParamsSchema = t.Object({
+  enabled: t.Optional(t.Boolean()),
+  org_owners: t.Optional(t.Boolean()),
+  project_owners: t.Optional(t.Boolean()),
+  addresses: t.Optional(t.Array(t.String({ minLength: 3, maxLength: 320 }), { maxItems: 20 })),
+})
+
+export const AlertRuleNotificationsParamsSchema = t.Object({
+  webhook: t.Optional(WebhookParamsSchema),
+  email: t.Optional(EmailParamsSchema),
+})
+
+export const CreateHealthAlertRuleBodySchema = t.Object({
+  name: t.String({ minLength: 1, maxLength: 256 }),
+  condition: t.Union([
+    ErrorRateConditionParamsSchema,
+    PromptCacheHitRateConditionParamsSchema,
+    RateLimitUtilizationConditionParamsSchema,
+    ServiceTierFallbackConditionParamsSchema,
+  ]),
+  enabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  filters: t.Optional(t.Union([AlertRuleFiltersParamsSchema, t.Null()])),
+  notifications: t.Optional(t.Union([AlertRuleNotificationsParamsSchema, t.Null()])),
+})
+
+export const UpdateWebhookParamsSchema = t.Object({ enabled: t.Optional(t.Boolean()) })
+
+export const UpdateEmailParamsSchema = t.Object({
+  enabled: t.Optional(t.Boolean()),
+  org_owners: t.Optional(t.Boolean()),
+  project_owners: t.Optional(t.Boolean()),
+  addresses: t.Optional(t.Array(t.String({ minLength: 3, maxLength: 320 }), { maxItems: 20 })),
+})
+
+export const UpdateAlertRuleNotificationsParamsSchema = t.Object(
+  { webhook: t.Optional(UpdateWebhookParamsSchema), email: t.Optional(UpdateEmailParamsSchema) },
+  {
+    description:
+      'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+  },
+)
+
+export const UpdateHealthAlertRuleBodySchema = t.Object({
+  expected_version: t.Integer({ minimum: 1, maximum: 9007199254740991 }),
+  name: t.Optional(t.String({ minLength: 1, maxLength: 256 })),
+  enabled: t.Optional(t.Boolean()),
+  condition: t.Optional(
+    t.Union(
+      [
+        ErrorRateConditionParamsSchema,
+        PromptCacheHitRateConditionParamsSchema,
+        RateLimitUtilizationConditionParamsSchema,
+        ServiceTierFallbackConditionParamsSchema,
+      ],
+      {
+        description:
+          'Update settings for the current condition type. To change the type, create a new alert rule.',
+      },
+    ),
+  ),
+  filters: t.Optional(AlertRuleFiltersParamsSchema),
+  notifications: t.Optional(UpdateAlertRuleNotificationsParamsSchema),
+})
+
+export const DeletedHealthAlertRuleResourceSchema = t.Object({
+  id: t.String(),
+  object: t.Literal('health.alert_rule.deleted', { default: 'health.alert_rule.deleted' }),
+  deleted: t.Boolean(),
 })
 
 export const CreateContentProvenanceBodySchema = t.Object({
@@ -35825,11 +36211,7 @@ export const MultiAgentConfigResourceSchema = t.Object(
 )
 
 export const CompactionResourceSchema = t.Object(
-  {
-    async: t.Boolean({
-      description: 'Whether context is compacted in the background. Defaults to false.',
-    }),
-  },
+  { async: t.Boolean({ description: 'Always false. Context compaction is blocking.' }) },
   {
     additionalProperties: false,
     description: "The effective settings for compacting the agent's context.",
@@ -36536,7 +36918,7 @@ export const CompactionParamSchema = t.Object(
       t.Union([
         t.Boolean({
           description:
-            'Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.',
+            'Accepted for compatibility and ignored. Context compaction is always blocking.',
         }),
         t.Null(),
       ]),
@@ -36935,10 +37317,7 @@ export const SessionAgentConfigParamSchema = t.Object(
       }),
     ),
     compaction: t.Optional(
-      t.Union([CompactionParamSchema, t.Null()], {
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-      }),
+      t.Union([CompactionParamSchema, t.Null()], { description: 'Context compaction settings.' }),
     ),
     tools: t.Optional(
       t.Union([
@@ -37942,7 +38321,10 @@ export const EnvironmentFileResourceSchema = t.Object(
       description: 'The file size in bytes.',
     }),
   },
-  { additionalProperties: false, description: 'A live file in an execution environment.' },
+  {
+    additionalProperties: false,
+    description: 'A file accepted for or present in an execution environment.',
+  },
 )
 
 export const EnvironmentFileListResourceSchema = t.Object(
@@ -39642,9 +40024,7 @@ export const CreateAgentParamsSchema = t.Object(
       }),
     ),
     compaction: t.Optional(
-      t.Union([CompactionParamSchema, t.Null()], {
-        description: 'Context compaction settings. Omission or null uses blocking compaction.',
-      }),
+      t.Union([CompactionParamSchema, t.Null()], { description: 'Context compaction settings.' }),
     ),
   },
   { additionalProperties: false, description: 'Parameters for creating a reusable agent.' },
@@ -39693,10 +40073,7 @@ export const UpdateAgentParamsSchema = t.Object(
       }),
     ),
     compaction: t.Optional(
-      t.Union([CompactionParamSchema, t.Null()], {
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-      }),
+      t.Union([CompactionParamSchema, t.Null()], { description: 'Context compaction settings.' }),
     ),
     metadata: t.Optional(
       t.Union([
@@ -43241,6 +43618,8 @@ export const WebhookEndpointListResourceSchema = t.Object({
 
 export const ProjectEventTypeEnumSchema = t.UnionEnum(
   [
+    'health.alert.triggered',
+    'health.alert.resolved',
     'batch.completed',
     'batch.failed',
     'batch.expired',

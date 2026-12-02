@@ -23612,6 +23612,1173 @@ export function usePostOrganizationProjectsProjectIdServiceAccountsServiceAccoun
   )
 }
 
+export function getOrganizationHealthAlertsAlertIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alerts>[0]>,
+) {
+  return ['organization', '/organization/health/alerts/{alert_id}', toValue(params)] as const
+}
+
+export function getOrganizationHealthAlertsAlertIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alerts>[0]>,
+  options?: Parameters<ReturnType<typeof client.organization.health.alerts>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getOrganizationHealthAlertsAlertIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.organization.health
+        .alerts(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useOrganizationHealthAlertsAlertId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alerts>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.organization.health.alerts>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getOrganizationHealthAlertsAlertIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.organization.health.alerts>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getOrganizationHealthAlertsAlertIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.organization.health
+          .alerts(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getOrganizationHealthAlertRulesQueryKey(
+  options?: Parameters<typeof client.organization.health.alert_rules.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['organization', '/organization/health/alert_rules', keyArgs] as const
+}
+
+export function getOrganizationHealthAlertRulesQueryOptions(
+  options?: Parameters<typeof client.organization.health.alert_rules.get>[0],
+) {
+  return {
+    queryKey: getOrganizationHealthAlertRulesQueryKey(options),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.organization.health.alert_rules.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useOrganizationHealthAlertRules<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>['error'],
+    null
+  >,
+>(
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<typeof client.organization.health.alert_rules.get>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getOrganizationHealthAlertRulesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.organization.health.alert_rules.get>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: getOrganizationHealthAlertRulesQueryKey(clientOptions),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.organization.health.alert_rules.get({
+          ...clientOptions,
+          fetch: { ...clientOptions?.fetch, signal },
+        })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostOrganizationHealthAlertRulesMutationKey() {
+  return ['organization', '/organization/health/alert_rules', 'POST'] as const
+}
+
+export function getPostOrganizationHealthAlertRulesMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>() {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<typeof client.organization.health.alert_rules.post>[0]
+      options?: Parameters<typeof client.organization.health.alert_rules.post>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostOrganizationHealthAlertRulesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.organization.health.alert_rules.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostOrganizationHealthAlertRules<
+  TError = Exclude<
+    Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.organization.health.alert_rules.post>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<typeof client.organization.health.alert_rules.post>[0]
+            options?: Parameters<typeof client.organization.health.alert_rules.post>[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostOrganizationHealthAlertRulesMutationOptions<
+    TError,
+    TOnMutateResult
+  >()
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getOrganizationHealthAlertRulesAlertRuleIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>,
+) {
+  return [
+    'organization',
+    '/organization/health/alert_rules/{alert_rule_id}',
+    toValue(params),
+  ] as const
+}
+
+export function getOrganizationHealthAlertRulesAlertRuleIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>,
+  options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['get']>[0],
+) {
+  return {
+    queryKey: computed(() => getOrganizationHealthAlertRulesAlertRuleIdQueryKey(params)),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.organization.health
+        .alert_rules(toValue(params))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useOrganizationHealthAlertRulesAlertRuleId<
+  TData = Extract<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['get']>>,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getOrganizationHealthAlertRulesAlertRuleIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['get']>[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() => getOrganizationHealthAlertRulesAlertRuleIdQueryKey(params)),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.organization.health
+          .alert_rules(toValue(params))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostOrganizationHealthAlertRulesAlertRuleIdMutationKey() {
+  return ['organization', '/organization/health/alert_rules/{alert_rule_id}', 'POST'] as const
+}
+
+export function getPostOrganizationHealthAlertRulesAlertRuleIdMutationOptions<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[0]
+      options?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostOrganizationHealthAlertRulesAlertRuleIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.organization.health
+        .alert_rules(toValue(params))
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostOrganizationHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['post']>>,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<ReturnType<typeof client.organization.health.alert_rules>['post']>[0]
+            options?: Parameters<
+              ReturnType<typeof client.organization.health.alert_rules>['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostOrganizationHealthAlertRulesAlertRuleIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteOrganizationHealthAlertRulesAlertRuleIdMutationKey() {
+  return ['organization', '/organization/health/alert_rules/{alert_rule_id}', 'DELETE'] as const
+}
+
+export function getDeleteOrganizationHealthAlertRulesAlertRuleIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>>,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<ReturnType<typeof client.organization.health.alert_rules>['delete']>[0]
+      options: Parameters<ReturnType<typeof client.organization.health.alert_rules>['delete']>[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteOrganizationHealthAlertRulesAlertRuleIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.organization.health
+        .alert_rules(toValue(params))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteOrganizationHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.health.alert_rules>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<ReturnType<typeof client.organization.health.alert_rules>['delete']>
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<typeof client.organization.health.alert_rules>['delete']
+            >[0]
+            options: Parameters<
+              ReturnType<typeof client.organization.health.alert_rules>['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getDeleteOrganizationHealthAlertRulesAlertRuleIdMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getOrganizationProjectsProjectIdHealthAlertsAlertIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alerts']>[0]
+  >,
+) {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alerts/{alert_id}',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function getOrganizationProjectsProjectIdHealthAlertsAlertIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alerts']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getOrganizationProjectsProjectIdHealthAlertsAlertIdQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.organization
+        .projects(toValue(params))
+        .health.alerts(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useOrganizationProjectsProjectIdHealthAlertsAlertId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alerts']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.organization.projects>['health']['alerts']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.organization.projects>['health']['alerts']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getOrganizationProjectsProjectIdHealthAlertsAlertIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alerts']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getOrganizationProjectsProjectIdHealthAlertsAlertIdQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.organization
+          .projects(toValue(params))
+          .health.alerts(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getOrganizationProjectsProjectIdHealthAlertRulesQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  options?: Parameters<
+    ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+  >[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules',
+    toValue(params),
+    keyArgs,
+  ] as const
+}
+
+export function getOrganizationProjectsProjectIdHealthAlertRulesQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  options?: Parameters<
+    ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getOrganizationProjectsProjectIdHealthAlertRulesQueryKey(params, options),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.organization
+        .projects(toValue(params))
+        .health.alert_rules.get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useOrganizationProjectsProjectIdHealthAlertRules<
+  TData = Extract<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']>
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']>
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getOrganizationProjectsProjectIdHealthAlertRulesQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<typeof client.organization.projects>['health']['alert_rules']['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getOrganizationProjectsProjectIdHealthAlertRulesQueryKey(params, clientOptions),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.organization
+          .projects(toValue(params))
+          .health.alert_rules.get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostOrganizationProjectsProjectIdHealthAlertRulesMutationKey() {
+  return ['organization', '/organization/projects/{project_id}/health/alert_rules', 'POST'] as const
+}
+
+export function getPostOrganizationProjectsProjectIdHealthAlertRulesMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']>
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostOrganizationProjectsProjectIdHealthAlertRulesMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.organization
+        .projects(toValue(params))
+        .health.alert_rules.post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostOrganizationProjectsProjectIdHealthAlertRules<
+  TError = Exclude<
+    Awaited<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']>
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<typeof client.organization.projects>['health']['alert_rules']['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults = getPostOrganizationProjectsProjectIdHealthAlertRulesMutationOptions<
+    TError,
+    TOnMutateResult
+  >(params)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdQueryKey(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+) {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    toValue(params),
+    toValue(params2),
+  ] as const
+}
+
+export function getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdQueryOptions(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+  >[0],
+) {
+  return {
+    queryKey: computed(() =>
+      getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdQueryKey(params, params2),
+    ),
+    queryFn: async ({ signal }: QueryFunctionContext) => {
+      const { data, error } = await client.organization
+        .projects(toValue(params))
+        .health.alert_rules(toValue(params2))
+        .get({ ...options, fetch: { ...options?.fetch, signal } })
+      if (error) throw error
+      return data
+    },
+  }
+}
+
+export function useOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TData = Extract<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+      >
+    >,
+    { error: null }
+  >['data'],
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+      >
+    >['error'],
+    null
+  >,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+  options?: {
+    query?: Omit<
+      Extract<
+        UseQueryOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.organization.projects>['health']['alert_rules']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.organization.projects>['health']['alert_rules']
+                >['get']
+              >
+            >,
+            { error: null }
+          >['data'],
+          ReturnType<typeof getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdQueryKey>
+        >,
+        { queryKey: unknown }
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<
+      ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['get']
+    >[0]
+  },
+  queryClient?: QueryClient,
+) {
+  const { query: queryOptions, options: clientOptions } = options ?? {}
+  return useQuery(
+    {
+      ...queryOptions,
+      queryKey: computed(() =>
+        getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdQueryKey(params, params2),
+      ),
+      queryFn: async ({ signal }) => {
+        const { data, error } = await client.organization
+          .projects(toValue(params))
+          .health.alert_rules(toValue(params2))
+          .get({ ...clientOptions, fetch: { ...clientOptions?.fetch, signal } })
+        if (error) throw error
+        return data
+      },
+    },
+    queryClient,
+  )
+}
+
+export function getPostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationKey() {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    'POST',
+  ] as const
+}
+
+export function getPostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['post']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body: Parameters<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['post']
+      >[0]
+      options?: Parameters<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['post']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getPostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.organization
+        .projects(toValue(params))
+        .health.alert_rules(toValue(params2))
+        .post(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function usePostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<ReturnType<typeof client.organization.projects>['health']['alert_rules']>['post']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.organization.projects>['health']['alert_rules']
+                >['post']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['post']
+            >[0]
+            options?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['post']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getPostOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
+export function getDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationKey() {
+  return [
+    'organization',
+    '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    'DELETE',
+  ] as const
+}
+
+export function getDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationOptions<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+) {
+  return mutationOptions<
+    Extract<
+      Awaited<
+        ReturnType<
+          ReturnType<
+            ReturnType<typeof client.organization.projects>['health']['alert_rules']
+          >['delete']
+        >
+      >,
+      { error: null }
+    >['data'],
+    TError,
+    {
+      body?: Parameters<
+        ReturnType<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']
+        >['delete']
+      >[0]
+      options: Parameters<
+        ReturnType<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']
+        >['delete']
+      >[1]
+    },
+    TOnMutateResult
+  >({
+    mutationKey: getDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationKey(),
+    mutationFn: async ({ body, options }) => {
+      const { data, error } = await client.organization
+        .projects(toValue(params))
+        .health.alert_rules(toValue(params2))
+        .delete(body, options)
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function useDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId<
+  TError = Exclude<
+    Awaited<
+      ReturnType<
+        ReturnType<
+          ReturnType<typeof client.organization.projects>['health']['alert_rules']
+        >['delete']
+      >
+    >['error'],
+    null
+  >,
+  TOnMutateResult = unknown,
+>(
+  params: MaybeRefOrGetter<Parameters<typeof client.organization.projects>[0]>,
+  params2: MaybeRefOrGetter<
+    Parameters<ReturnType<typeof client.organization.projects>['health']['alert_rules']>[0]
+  >,
+  options?: {
+    mutation?: Omit<
+      Extract<
+        UseMutationOptions<
+          Extract<
+            Awaited<
+              ReturnType<
+                ReturnType<
+                  ReturnType<typeof client.organization.projects>['health']['alert_rules']
+                >['delete']
+              >
+            >,
+            { error: null }
+          >['data'],
+          TError,
+          {
+            body?: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['delete']
+            >[0]
+            options: Parameters<
+              ReturnType<
+                ReturnType<typeof client.organization.projects>['health']['alert_rules']
+              >['delete']
+            >[1]
+          },
+          TOnMutateResult
+        >,
+        { mutationFn?: unknown }
+      >,
+      'mutationFn'
+    >
+  },
+  queryClient?: QueryClient,
+) {
+  const { mutation } = options ?? {}
+  const mutationDefaults =
+    getDeleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdMutationOptions<
+      TError,
+      TOnMutateResult
+    >(params, params2)
+  return useMutation(
+    {
+      ...mutation,
+      ...mutationDefaults,
+      mutationKey: mutation?.mutationKey ?? mutationDefaults.mutationKey,
+    },
+    queryClient,
+  )
+}
+
 export function getPostContentProvenanceChecksMutationKey() {
   return ['content_provenance_checks', '/content_provenance_checks', 'POST'] as const
 }

@@ -2293,6 +2293,7 @@ export const deleteApiV4OrganizationsIdUsersUserId =
 export const getApiV4OfflineExports = os.getApiV4OfflineExports.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const postApiV4OfflineExports = os.postApiV4OfflineExports.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const getApiV4OfflineExportsId = os.getApiV4OfflineExportsId.handler(async ({ input }) => { throw new Error('Not implemented') })
+export const getApiV4OfflineImports = os.getApiV4OfflineImports.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const postApiV4OfflineImports = os.postApiV4OfflineImports.handler(async ({ input }) => { throw new Error('Not implemented') })
 export const getApiV4ProjectsIdPackagesNugetIndex = os.getApiV4ProjectsIdPackagesNugetIndex.handler(
   async ({ input }) => { throw new Error('Not implemented') },

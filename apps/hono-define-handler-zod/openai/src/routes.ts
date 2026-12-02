@@ -27413,14 +27413,12 @@ export const RealtimeSessionCreateRequestGASchema = z
                 'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
             }).exactOptional(),
             noise_reduction: z
-              .any()
-              .refine(
-                (val) =>
-                  !Array.isArray(val) &&
-                  typeof val !== 'string' &&
-                  typeof val !== 'number' &&
-                  typeof val !== 'boolean',
-              )
+              .object({
+                type: NoiseReductionTypeSchema.exactOptional(),
+                strength: RealtimeNoiseReductionStrengthSchema.exactOptional(),
+              })
+              .nullable()
+              .default(null)
               .meta({
                 description:
                   'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
@@ -28150,14 +28148,12 @@ export const RealtimeTranscriptionSessionCreateRequestGASchema = z
                 'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
             }).exactOptional(),
             noise_reduction: z
-              .any()
-              .refine(
-                (val) =>
-                  !Array.isArray(val) &&
-                  typeof val !== 'string' &&
-                  typeof val !== 'number' &&
-                  typeof val !== 'boolean',
-              )
+              .object({
+                type: NoiseReductionTypeSchema.exactOptional(),
+                strength: RealtimeNoiseReductionStrengthSchema.exactOptional(),
+              })
+              .nullable()
+              .default(null)
               .meta({
                 description:
                   'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
@@ -36005,6 +36001,56 @@ export const WebhookFineTuningJobSucceededSchema = z
 
 export type WebhookFineTuningJobSucceeded = z.infer<typeof WebhookFineTuningJobSucceededSchema>
 
+export const WebhookHealthAlertResolvedSchema = z
+  .object({
+    created_at: z
+      .int()
+      .meta({ description: 'The Unix timestamp (in seconds) of when the event was created.\n' }),
+    id: z.string().meta({ description: 'The unique ID of the event.\n' }),
+    data: z
+      .object({
+        id: z
+          .string()
+          .meta({ description: 'The ID of the immutable health alert notification.\n' }),
+      })
+      .meta({ description: 'Event data payload.\n' }),
+    object: z.literal('event').meta({ description: 'The object of the event. Always `event`.\n' }),
+    type: z
+      .literal('health.alert.resolved')
+      .meta({ description: 'The type of the event. Always `health.alert.resolved`.\n' }),
+  })
+  .meta({
+    description:
+      'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  })
+
+export type WebhookHealthAlertResolved = z.infer<typeof WebhookHealthAlertResolvedSchema>
+
+export const WebhookHealthAlertTriggeredSchema = z
+  .object({
+    created_at: z
+      .int()
+      .meta({ description: 'The Unix timestamp (in seconds) of when the event was created.\n' }),
+    id: z.string().meta({ description: 'The unique ID of the event.\n' }),
+    data: z
+      .object({
+        id: z
+          .string()
+          .meta({ description: 'The ID of the immutable health alert notification.\n' }),
+      })
+      .meta({ description: 'Event data payload.\n' }),
+    object: z.literal('event').meta({ description: 'The object of the event. Always `event`.\n' }),
+    type: z
+      .literal('health.alert.triggered')
+      .meta({ description: 'The type of the event. Always `health.alert.triggered`.\n' }),
+  })
+  .meta({
+    description:
+      'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  })
+
+export type WebhookHealthAlertTriggered = z.infer<typeof WebhookHealthAlertTriggeredSchema>
+
 export const WebhookLiveCallIncomingSchema = z
   .object({
     created_at: z
@@ -37701,6 +37747,445 @@ export const ServiceAccountApiKeyBodySchema = z.object({
 })
 
 export type ServiceAccountApiKeyBody = z.infer<typeof ServiceAccountApiKeyBodySchema>
+
+export const HealthAlertObjectSchema = z.enum(['health.alert', 'service_health.alert'])
+
+export type HealthAlertObject = z.infer<typeof HealthAlertObjectSchema>
+
+export const TransitionTypeSchema = z.enum(['triggered', 'resolved'])
+
+export type TransitionType = z.infer<typeof TransitionTypeSchema>
+
+export const AlertDimensionsSchema = z.object({
+  project_id: z.union([z.string(), z.null()]),
+  model: z.union([z.string(), z.null()]),
+  service_tier: z.union([z.string(), z.null()]),
+  observability_tag: z.string().exactOptional(),
+  http_status: z
+    .int()
+    .meta({
+      description:
+        'Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.',
+    })
+    .exactOptional(),
+})
+
+export type AlertDimensions = z.infer<typeof AlertDimensionsSchema>
+
+export const AlertWindowSchema = z.object({
+  started_at: z.int().meta({ description: 'Inclusive window start, in Unix seconds.' }),
+  ended_at: z.int().meta({ description: 'Exclusive window end, in Unix seconds.' }),
+})
+
+export type AlertWindow = z.infer<typeof AlertWindowSchema>
+
+export const ErrorRateMeasurementSchema = z.object({
+  type: z.literal('error_rate').default('error_rate'),
+  value: z.number(),
+  threshold: z.number(),
+  request_count: z
+    .int()
+    .meta({ description: 'All matching requests, including successes and other HTTP statuses.' }),
+  error_count: z
+    .int()
+    .meta({
+      description:
+        'Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.',
+    }),
+})
+
+export type ErrorRateMeasurement = z.infer<typeof ErrorRateMeasurementSchema>
+
+export const PromptCacheHitRateMeasurementSchema = z.object({
+  type: z.literal('prompt_cache_hit_rate').default('prompt_cache_hit_rate'),
+  value: z.number(),
+  threshold: z.number(),
+  input_token_count: z.int(),
+  cached_input_token_count: z.int(),
+})
+
+export type PromptCacheHitRateMeasurement = z.infer<typeof PromptCacheHitRateMeasurementSchema>
+
+export const RateLimitMetricSchema = z.enum(['rpm', 'tpm'])
+
+export type RateLimitMetric = z.infer<typeof RateLimitMetricSchema>
+
+export const RateLimitUtilizationMeasurementSchema = z.object({
+  type: z.literal('rate_limit_utilization').default('rate_limit_utilization'),
+  value: z
+    .number()
+    .meta({ description: 'Peak utilization of the enforced bucket in the evaluated minute.' }),
+  threshold: z.number(),
+  metric: RateLimitMetricSchema,
+  rate_limit_scope: z
+    .string()
+    .meta({ description: 'Enforced quota scope, which can be shared by multiple models.' }),
+  consecutive_minutes: z
+    .int()
+    .meta({ description: 'Configured consecutive breaching minutes required to trigger.' }),
+})
+
+export type RateLimitUtilizationMeasurement = z.infer<typeof RateLimitUtilizationMeasurementSchema>
+
+export const FallbackSourceTierSchema = z.literal('fast')
+
+export type FallbackSourceTier = z.infer<typeof FallbackSourceTierSchema>
+
+export const ServiceTierFallbackRateMeasurementSchema = z.object({
+  type: z.literal('service_tier_fallback_rate').default('service_tier_fallback_rate'),
+  value: z.number().meta({ description: 'Fallback count divided by eligible attempt count.' }),
+  threshold: z.number(),
+  source_tier: FallbackSourceTierSchema.meta({ description: 'Effective requested service tier.' }),
+  eligible_attempt_count: z
+    .int()
+    .meta({ description: 'Eligible routing attempts in the evaluated window.' }),
+  fallback_count: z
+    .int()
+    .meta({ description: 'Eligible attempts downgraded to standard due to capacity.' }),
+})
+
+export type ServiceTierFallbackRateMeasurement = z.infer<
+  typeof ServiceTierFallbackRateMeasurementSchema
+>
+
+export const HealthAlertResourceSchema = z.object({
+  id: z.string(),
+  object: HealthAlertObjectSchema,
+  created_at: z.int().meta({ description: 'Initial notification persistence, in Unix seconds.' }),
+  type: TransitionTypeSchema,
+  alert_rule_id: z.string(),
+  occurred_at: z.int().meta({ description: 'Evaluated transition time, in Unix seconds.' }),
+  group_by: z
+    .array(z.string())
+    .meta({ description: 'Present only on legacy notifications.' })
+    .exactOptional(),
+  dimensions: AlertDimensionsSchema,
+  window: AlertWindowSchema,
+  measurement: z.xor([
+    z.intersection(
+      ErrorRateMeasurementSchema,
+      z.object({ type: z.literal('ErrorRateMeasurement') }),
+    ),
+    z.intersection(
+      PromptCacheHitRateMeasurementSchema,
+      z.object({ type: z.literal('PromptCacheHitRateMeasurement') }),
+    ),
+    z.intersection(
+      RateLimitUtilizationMeasurementSchema,
+      z.object({ type: z.literal('RateLimitUtilizationMeasurement') }),
+    ),
+    z.intersection(
+      ServiceTierFallbackRateMeasurementSchema,
+      z.object({ type: z.literal('ServiceTierFallbackRateMeasurement') }),
+    ),
+  ]),
+})
+
+export type HealthAlertResource = z.infer<typeof HealthAlertResourceSchema>
+
+export const RuleTypeSchema = z.enum([
+  'error_rate',
+  'prompt_cache_hit_rate',
+  'rate_limit_utilization',
+  'service_tier_fallback_rate',
+])
+
+export type RuleType = z.infer<typeof RuleTypeSchema>
+
+export const ErrorStatusClassSchema = z.enum(['all', '4xx', '5xx'])
+
+export type ErrorStatusClass = z.infer<typeof ErrorStatusClassSchema>
+
+export const ErrorRateConditionSchema = z.object({
+  type: z.literal('error_rate').default('error_rate'),
+  threshold: z.number(),
+  window_seconds: z.int(),
+  status_class: ErrorStatusClassSchema,
+  status_codes: z.union([z.array(z.int()), z.null()]),
+})
+
+export type ErrorRateCondition = z.infer<typeof ErrorRateConditionSchema>
+
+export const PromptCacheHitRateConditionSchema = z.object({
+  type: z.literal('prompt_cache_hit_rate').default('prompt_cache_hit_rate'),
+  threshold: z.number(),
+})
+
+export type PromptCacheHitRateCondition = z.infer<typeof PromptCacheHitRateConditionSchema>
+
+export const RateLimitMetric1Schema = z.enum(['rpm', 'tpm'])
+
+export type RateLimitMetric1 = z.infer<typeof RateLimitMetric1Schema>
+
+export const RateLimitUtilizationConditionSchema = z.object({
+  type: z.literal('rate_limit_utilization').default('rate_limit_utilization'),
+  threshold: z.number(),
+  metric: RateLimitMetric1Schema,
+  consecutive_minutes: z.int(),
+})
+
+export type RateLimitUtilizationCondition = z.infer<typeof RateLimitUtilizationConditionSchema>
+
+export const SourceTierSchema = z.literal('fast')
+
+export type SourceTier = z.infer<typeof SourceTierSchema>
+
+export const ServiceTierFallbackConditionSchema = z.object({
+  type: z.literal('service_tier_fallback_rate').default('service_tier_fallback_rate'),
+  threshold: z.number(),
+  source_tier: SourceTierSchema,
+})
+
+export type ServiceTierFallbackCondition = z.infer<typeof ServiceTierFallbackConditionSchema>
+
+export const ServiceTier2Schema = z.enum(['default', 'priority', 'flex', 'scale'])
+
+export type ServiceTier2 = z.infer<typeof ServiceTier2Schema>
+
+export const AlertRuleFiltersSchema = z.object({
+  project_ids: z.array(z.string()),
+  models: z.array(z.string()),
+  service_tiers: z.array(ServiceTier2Schema),
+  observability_tags: z.array(z.string()),
+})
+
+export type AlertRuleFilters = z.infer<typeof AlertRuleFiltersSchema>
+
+export const WebhookSchema = z.object({ enabled: z.boolean() })
+
+export type Webhook = z.infer<typeof WebhookSchema>
+
+export const EmailSchema = z.object({
+  enabled: z.boolean(),
+  org_owners: z.boolean(),
+  project_owners: z.boolean(),
+  addresses: z.array(z.string()),
+})
+
+export type Email = z.infer<typeof EmailSchema>
+
+export const AlertRuleNotificationsSchema = z.object({ webhook: WebhookSchema, email: EmailSchema })
+
+export type AlertRuleNotifications = z.infer<typeof AlertRuleNotificationsSchema>
+
+export const HealthAlertRuleResourceSchema = z.object({
+  id: z.string(),
+  object: z.literal('health.alert_rule').default('health.alert_rule'),
+  organization_id: z.string(),
+  name: z.string(),
+  enabled: z.boolean(),
+  condition: z.xor([
+    z.intersection(ErrorRateConditionSchema, z.object({ type: z.literal('ErrorRateCondition') })),
+    z.intersection(
+      PromptCacheHitRateConditionSchema,
+      z.object({ type: z.literal('PromptCacheHitRateCondition') }),
+    ),
+    z.intersection(
+      RateLimitUtilizationConditionSchema,
+      z.object({ type: z.literal('RateLimitUtilizationCondition') }),
+    ),
+    z.intersection(
+      ServiceTierFallbackConditionSchema,
+      z.object({ type: z.literal('ServiceTierFallbackCondition') }),
+    ),
+  ]),
+  filters: AlertRuleFiltersSchema,
+  notifications: AlertRuleNotificationsSchema,
+  version: z.int(),
+  created_at: z.int(),
+  updated_at: z.int(),
+})
+
+export type HealthAlertRuleResource = z.infer<typeof HealthAlertRuleResourceSchema>
+
+export const HealthAlertRulePageResourceSchema = z.object({
+  object: z.literal('page').default('page'),
+  data: z.array(HealthAlertRuleResourceSchema),
+  has_more: z.boolean(),
+  next: z.union([z.string(), z.null()]),
+})
+
+export type HealthAlertRulePageResource = z.infer<typeof HealthAlertRulePageResourceSchema>
+
+export const ErrorRateConditionParamsSchema = z.object({
+  type: z.literal('error_rate').default('error_rate'),
+  threshold: z.number().min(0).max(1),
+  window_seconds: z
+    .int()
+    .min(300)
+    .max(1800)
+    .meta({
+      description:
+        'Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).',
+    }),
+  status_class: ErrorStatusClassSchema.exactOptional(),
+  status_codes: z
+    .union([z.array(z.int().min(400).max(599)).min(1).max(100), z.null()])
+    .exactOptional(),
+})
+
+export type ErrorRateConditionParams = z.infer<typeof ErrorRateConditionParamsSchema>
+
+export const PromptCacheHitRateConditionParamsSchema = z.object({
+  type: z.literal('prompt_cache_hit_rate').default('prompt_cache_hit_rate'),
+  threshold: z.number().min(0).max(1),
+})
+
+export type PromptCacheHitRateConditionParams = z.infer<
+  typeof PromptCacheHitRateConditionParamsSchema
+>
+
+export const RateLimitUtilizationConditionParamsSchema = z.object({
+  type: z.literal('rate_limit_utilization').default('rate_limit_utilization'),
+  metric: RateLimitMetric1Schema,
+  threshold: z.union([z.number().min(0).max(1), z.null()]).exactOptional(),
+  consecutive_minutes: z.union([z.int().min(1).max(60), z.null()]).exactOptional(),
+})
+
+export type RateLimitUtilizationConditionParams = z.infer<
+  typeof RateLimitUtilizationConditionParamsSchema
+>
+
+export const ServiceTierFallbackConditionParamsSchema = z.object({
+  type: z.literal('service_tier_fallback_rate').default('service_tier_fallback_rate'),
+  threshold: z.number().min(0).max(1),
+  source_tier: z.union([SourceTierSchema, z.null()]).exactOptional(),
+})
+
+export type ServiceTierFallbackConditionParams = z.infer<
+  typeof ServiceTierFallbackConditionParamsSchema
+>
+
+export const AlertRuleFiltersParamsSchema = z.object({
+  project_ids: z.union([z.array(z.string().min(1).max(128)).max(200), z.null()]).exactOptional(),
+  models: z.union([z.array(z.string().min(1).max(256)).max(64), z.null()]).exactOptional(),
+  service_tiers: z.union([z.array(ServiceTier2Schema).max(16), z.null()]).exactOptional(),
+  observability_tags: z
+    .array(z.string().regex(/^[a-z0-9][a-z0-9._-]{0,63}$/))
+    .max(64)
+    .exactOptional(),
+})
+
+export type AlertRuleFiltersParams = z.infer<typeof AlertRuleFiltersParamsSchema>
+
+export const WebhookParamsSchema = z.object({ enabled: z.boolean().exactOptional() })
+
+export type WebhookParams = z.infer<typeof WebhookParamsSchema>
+
+export const EmailParamsSchema = z.object({
+  enabled: z.boolean().exactOptional(),
+  org_owners: z.boolean().exactOptional(),
+  project_owners: z.boolean().exactOptional(),
+  addresses: z.array(z.string().min(3).max(320)).max(20).exactOptional(),
+})
+
+export type EmailParams = z.infer<typeof EmailParamsSchema>
+
+export const AlertRuleNotificationsParamsSchema = z.object({
+  webhook: WebhookParamsSchema.exactOptional(),
+  email: EmailParamsSchema.exactOptional(),
+})
+
+export type AlertRuleNotificationsParams = z.infer<typeof AlertRuleNotificationsParamsSchema>
+
+export const CreateHealthAlertRuleBodySchema = z.object({
+  name: z.string().min(1).max(256),
+  condition: z.xor([
+    z.intersection(
+      ErrorRateConditionParamsSchema,
+      z.object({ type: z.literal('ErrorRateConditionParams') }),
+    ),
+    z.intersection(
+      PromptCacheHitRateConditionParamsSchema,
+      z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+    ),
+    z.intersection(
+      RateLimitUtilizationConditionParamsSchema,
+      z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+    ),
+    z.intersection(
+      ServiceTierFallbackConditionParamsSchema,
+      z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+    ),
+  ]),
+  enabled: z.union([z.boolean(), z.null()]).exactOptional(),
+  filters: z.union([AlertRuleFiltersParamsSchema, z.null()]).exactOptional(),
+  notifications: z.union([AlertRuleNotificationsParamsSchema, z.null()]).exactOptional(),
+})
+
+export type CreateHealthAlertRuleBody = z.infer<typeof CreateHealthAlertRuleBodySchema>
+
+export const UpdateWebhookParamsSchema = z.object({ enabled: z.boolean().exactOptional() })
+
+export type UpdateWebhookParams = z.infer<typeof UpdateWebhookParamsSchema>
+
+export const UpdateEmailParamsSchema = z.object({
+  enabled: z.boolean().exactOptional(),
+  org_owners: z.boolean().exactOptional(),
+  project_owners: z.boolean().exactOptional(),
+  addresses: z.array(z.string().min(3).max(320)).max(20).exactOptional(),
+})
+
+export type UpdateEmailParams = z.infer<typeof UpdateEmailParamsSchema>
+
+export const UpdateAlertRuleNotificationsParamsSchema = z
+  .object({
+    webhook: UpdateWebhookParamsSchema.exactOptional(),
+    email: UpdateEmailParamsSchema.exactOptional(),
+  })
+  .meta({
+    description:
+      'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+  })
+
+export type UpdateAlertRuleNotificationsParams = z.infer<
+  typeof UpdateAlertRuleNotificationsParamsSchema
+>
+
+export const UpdateHealthAlertRuleBodySchema = z.object({
+  expected_version: z.int().min(1),
+  name: z.string().min(1).max(256).exactOptional(),
+  enabled: z.boolean().exactOptional(),
+  condition: z
+    .xor([
+      z.intersection(
+        ErrorRateConditionParamsSchema,
+        z.object({ type: z.literal('ErrorRateConditionParams') }),
+      ),
+      z.intersection(
+        PromptCacheHitRateConditionParamsSchema,
+        z.object({ type: z.literal('PromptCacheHitRateConditionParams') }),
+      ),
+      z.intersection(
+        RateLimitUtilizationConditionParamsSchema,
+        z.object({ type: z.literal('RateLimitUtilizationConditionParams') }),
+      ),
+      z.intersection(
+        ServiceTierFallbackConditionParamsSchema,
+        z.object({ type: z.literal('ServiceTierFallbackConditionParams') }),
+      ),
+    ])
+    .meta({
+      description:
+        'Update settings for the current condition type. To change the type, create a new alert rule.',
+    })
+    .exactOptional(),
+  filters: AlertRuleFiltersParamsSchema.exactOptional(),
+  notifications: UpdateAlertRuleNotificationsParamsSchema.meta({
+    description:
+      'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+  }).exactOptional(),
+})
+
+export type UpdateHealthAlertRuleBody = z.infer<typeof UpdateHealthAlertRuleBodySchema>
+
+export const DeletedHealthAlertRuleResourceSchema = z.object({
+  id: z.string(),
+  object: z.literal('health.alert_rule.deleted').default('health.alert_rule.deleted'),
+  deleted: z.boolean(),
+})
+
+export type DeletedHealthAlertRuleResource = z.infer<typeof DeletedHealthAlertRuleResourceSchema>
 
 export const CreateContentProvenanceBodySchema = z.object({
   file: z
@@ -40436,9 +40921,7 @@ export type MultiAgentConfigResource = z.infer<typeof MultiAgentConfigResourceSc
 
 export const CompactionResourceSchema = z
   .strictObject({
-    async: z
-      .boolean()
-      .meta({ description: 'Whether context is compacted in the background. Defaults to false.' }),
+    async: z.boolean().meta({ description: 'Always false. Context compaction is blocking.' }),
   })
   .meta({ description: "The effective settings for compacting the agent's context." })
 
@@ -41249,7 +41732,7 @@ export const CompactionParamSchema = z
       .nullable()
       .meta({
         description:
-          'Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.',
+          'Accepted for compatibility and ignored. Context compaction is always blocking.',
       })
       .exactOptional(),
   })
@@ -41649,10 +42132,7 @@ export const SessionAgentConfigParamSchema = z
       .exactOptional(),
     compaction: z
       .union([CompactionParamSchema, z.null()])
-      .meta({
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-      })
+      .meta({ description: 'Context compaction settings.' })
       .exactOptional(),
     tools: z
       .array(AgentToolConfigParamSchema)
@@ -42817,7 +43297,7 @@ export const EnvironmentFileResourceSchema = z
       .pipe(z.int64().min(0n))
       .meta({ description: 'The file size in bytes.' }),
   })
-  .meta({ description: 'A live file in an execution environment.' })
+  .meta({ description: 'A file accepted for or present in an execution environment.' })
 
 export type EnvironmentFileResource = z.infer<typeof EnvironmentFileResourceSchema>
 
@@ -44755,9 +45235,7 @@ export const CreateAgentParamsSchema = z
       .exactOptional(),
     compaction: z
       .union([CompactionParamSchema, z.null()])
-      .meta({
-        description: 'Context compaction settings. Omission or null uses blocking compaction.',
-      })
+      .meta({ description: 'Context compaction settings.' })
       .exactOptional(),
   })
   .meta({ description: 'Parameters for creating a reusable agent.' })
@@ -44811,10 +45289,7 @@ export const UpdateAgentParamsSchema = z
       .exactOptional(),
     compaction: z
       .union([CompactionParamSchema, z.null()])
-      .meta({
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-      })
+      .meta({ description: 'Context compaction settings.' })
       .exactOptional(),
     metadata: z
       .record(z.string(), z.string().min(0).max(512))
@@ -48861,6 +49336,8 @@ export const WebhookEndpointListResourceSchema = z.object({
 export type WebhookEndpointListResource = z.infer<typeof WebhookEndpointListResourceSchema>
 
 export const ProjectEventTypeEnumSchema = z.enum([
+  'health.alert.triggered',
+  'health.alert.resolved',
   'batch.completed',
   'batch.failed',
   'batch.expired',
@@ -63503,6 +63980,116 @@ export const postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApi
     response: ServiceAccountApiKeyBodySchema,
   })
 
+export const getOrganizationHealthAlertsAlertIdHandler = defineHandler({
+  param: z.object({
+    alert_id: z.string().meta({ description: "The notification ID from the webhook's data.id." }),
+  }),
+  response: HealthAlertResourceSchema,
+})
+
+export const getOrganizationHealthAlertRulesHandler = defineHandler({
+  query: z.object({
+    type: RuleTypeSchema.exactOptional(),
+    enabled: z.stringbool().exactOptional(),
+    limit: z
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int().min(1).max(100),
+      )
+      .exactOptional(),
+    page: z.string().max(8192).exactOptional(),
+  }),
+  response: HealthAlertRulePageResourceSchema,
+})
+
+export const postOrganizationHealthAlertRulesHandler = defineHandler({
+  json: CreateHealthAlertRuleBodySchema,
+  response: HealthAlertRuleResourceSchema,
+})
+
+export const getOrganizationHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) }),
+  response: HealthAlertRuleResourceSchema,
+})
+
+export const postOrganizationHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) }),
+  json: UpdateHealthAlertRuleBodySchema,
+  response: HealthAlertRuleResourceSchema,
+})
+
+export const deleteOrganizationHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) }),
+  query: z.object({
+    expected_version: z.preprocess(
+      (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+      z.number().int().min(1),
+    ),
+  }),
+  response: DeletedHealthAlertRuleResourceSchema,
+})
+
+export const getOrganizationProjectsProjectIdHealthAlertsAlertIdHandler = defineHandler({
+  param: z.object({
+    alert_id: z.string().meta({ description: "The notification ID from the webhook's data.id." }),
+    project_id: z.string().min(1).max(128),
+  }),
+  response: HealthAlertResourceSchema,
+})
+
+export const getOrganizationProjectsProjectIdHealthAlertRulesHandler = defineHandler({
+  param: z.object({ project_id: z.string().min(1).max(128) }),
+  query: z.object({
+    type: RuleTypeSchema.exactOptional(),
+    enabled: z.stringbool().exactOptional(),
+    limit: z
+      .preprocess(
+        (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+        z.number().int().min(1).max(100),
+      )
+      .exactOptional(),
+    page: z.string().max(8192).exactOptional(),
+  }),
+  response: HealthAlertRulePageResourceSchema,
+})
+
+export const postOrganizationProjectsProjectIdHealthAlertRulesHandler = defineHandler({
+  param: z.object({ project_id: z.string().min(1).max(128) }),
+  json: CreateHealthAlertRuleBodySchema,
+  response: HealthAlertRuleResourceSchema,
+})
+
+export const getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: z.object({
+    alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+    project_id: z.string().min(1).max(128),
+  }),
+  response: HealthAlertRuleResourceSchema,
+})
+
+export const postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: z.object({
+    alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+    project_id: z.string().min(1).max(128),
+  }),
+  json: UpdateHealthAlertRuleBodySchema,
+  response: HealthAlertRuleResourceSchema,
+})
+
+export const deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler = defineHandler({
+  param: z.object({
+    alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+    project_id: z.string().min(1).max(128),
+  }),
+  query: z.object({
+    expected_version: z.preprocess(
+      (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+      z.number().int().min(1),
+    ),
+  }),
+  response: DeletedHealthAlertRuleResourceSchema,
+})
+
 export const getProjectsProjectIdGroupsGroupIdRolesHandler = defineHandler({
   param: z.object({ project_id: z.string(), group_id: z.string() }),
   query: z.object({
@@ -63782,18 +64369,34 @@ export const postRealtimeCallsHandler = defineHandler({
                     })
                     .exactOptional(),
                   noise_reduction: z
-                    .any()
-                    .refine(
-                      (val) =>
-                        !Array.isArray(val) &&
-                        typeof val !== 'string' &&
-                        typeof val !== 'number' &&
-                        typeof val !== 'boolean',
+                    .preprocess(
+                      (val) => (val === 'null' ? null : val),
+                      z
+                        .object({
+                          type: NoiseReductionTypeSchema.exactOptional(),
+                          strength: z
+                            .preprocess(
+                              (val) =>
+                                typeof val === 'string' &&
+                                /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                                  ? Number(val)
+                                  : val,
+                              z.number().min(0).max(1),
+                            )
+                            .default(1)
+                            .meta({
+                              description:
+                                'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                            })
+                            .exactOptional(),
+                        })
+                        .nullable()
+                        .default(null)
+                        .meta({
+                          description:
+                            'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                        }),
                     )
-                    .meta({
-                      description:
-                        'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                    })
                     .exactOptional(),
                   turn_detection: z
                     .preprocess(

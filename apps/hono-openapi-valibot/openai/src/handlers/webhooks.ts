@@ -20,6 +20,8 @@ import {
   WebhookFineTuningJobCancelledSchema,
   WebhookFineTuningJobFailedSchema,
   WebhookFineTuningJobSucceededSchema,
+  WebhookHealthAlertResolvedSchema,
+  WebhookHealthAlertTriggeredSchema,
   WebhookLiveCallIncomingSchema,
   WebhookLiveTransportConnectedSchema,
   WebhookLiveTransportIncomingSchema,
@@ -303,6 +305,36 @@ export const webhooksHandler = new Hono()
       },
     }),
     validator('json', WebhookFineTuningJobSucceededSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/health_alert_resolved',
+    describeRoute({
+      description:
+        'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+      responses: {
+        '200': {
+          description:
+            'Return a 200 status code to acknowledge receipt of the event. Non-200\nstatus codes will be retried.\n',
+        },
+      },
+    }),
+    validator('json', WebhookHealthAlertResolvedSchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/health_alert_triggered',
+    describeRoute({
+      description:
+        'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+      responses: {
+        '200': {
+          description:
+            'Return a 200 status code to acknowledge receipt of the event. Non-200\nstatus codes will be retried.\n',
+        },
+      },
+    }),
+    validator('json', WebhookHealthAlertTriggeredSchema),
     (c) => { throw new Error('Not implemented') },
   )
   .post(

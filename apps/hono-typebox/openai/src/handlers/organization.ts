@@ -43,6 +43,9 @@ import {
   UpdateProjectSpendLimitBodySchema,
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
+  RuleTypeSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
 } from '../components'
 
 export const organizationHandler = new Hono()
@@ -2143,5 +2146,219 @@ export const organizationHandler = new Hono()
       }),
     ),
     tbValidator('json', CreateProjectServiceAccountApiKeyBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        alert_id: Type.String({ description: "The notification ID from the webhook's data.id." }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    tbValidator(
+      'query',
+      Type.Object({
+        type: Type.Optional(RuleTypeSchema),
+        enabled: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= 1,
+                () => 'must be >= 1',
+              ),
+              (value) => Number(value) <= 100,
+              () => 'must be <= 100',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        page: Type.Optional(Type.String({ maxLength: 8192 })),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    tbValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    tbValidator(
+      'param',
+      Type.Object({ alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }) }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    tbValidator(
+      'param',
+      Type.Object({ alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }) }),
+    ),
+    tbValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    tbValidator(
+      'param',
+      Type.Object({ alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }) }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        expected_version: Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+            (value) => Number(value) >= 1,
+            () => 'must be >= 1',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        alert_id: Type.String({ description: "The notification ID from the webhook's data.id." }),
+        project_id: Type.String({ minLength: 1, maxLength: 128 }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    tbValidator(
+      'param',
+      Type.Object({ project_id: Type.String({ minLength: 1, maxLength: 128 }) }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        type: Type.Optional(RuleTypeSchema),
+        enabled: Type.Optional(
+          Codec(
+            Type.String({
+              pattern:
+                '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+            }),
+          )
+            .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+            .Encode((value) => (value ? 'true' : 'false')),
+        ),
+        limit: Type.Optional(
+          Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.Refine(
+                  Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                  (value) => Number.isSafeInteger(Number(value)),
+                  () => 'must be a safe integer',
+                ),
+                (value) => Number(value) >= 1,
+                () => 'must be >= 1',
+              ),
+              (value) => Number(value) <= 100,
+              () => 'must be <= 100',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        ),
+        page: Type.Optional(Type.String({ maxLength: 8192 })),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    tbValidator(
+      'param',
+      Type.Object({ project_id: Type.String({ minLength: 1, maxLength: 128 }) }),
+    ),
+    tbValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+        project_id: Type.String({ minLength: 1, maxLength: 128 }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+        project_id: Type.String({ minLength: 1, maxLength: 128 }),
+      }),
+    ),
+    tbValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    tbValidator(
+      'param',
+      Type.Object({
+        alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+        project_id: Type.String({ minLength: 1, maxLength: 128 }),
+      }),
+    ),
+    tbValidator(
+      'query',
+      Type.Object({
+        expected_version: Codec(
+          Type.Refine(
+            Type.Refine(
+              Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+              (value) => Number.isSafeInteger(Number(value)),
+              () => 'must be a safe integer',
+            ),
+            (value) => Number(value) >= 1,
+            () => 'must be >= 1',
+          ),
+        )
+          .Decode((value) => Number(value))
+          .Encode((value) => String(value)),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

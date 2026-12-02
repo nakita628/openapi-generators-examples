@@ -43,6 +43,9 @@ import {
   UpdateProjectSpendLimitBodySchema,
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
+  RuleTypeSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
 } from '../components'
 
 export const organizationHandler = new Hono()
@@ -1968,5 +1971,148 @@ export const organizationHandler = new Hono()
       }),
     ),
     sValidator('json', CreateProjectServiceAccountApiKeyBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      z.object({
+        alert_id: z
+          .string()
+          .meta({ description: "The notification ID from the webhook's data.id." }),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    sValidator(
+      'query',
+      z.object({
+        type: RuleTypeSchema.exactOptional(),
+        enabled: z.stringbool().exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .exactOptional(),
+        page: z.string().max(8192).exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    sValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator('param', z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator('param', z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) })),
+    sValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    sValidator('param', z.object({ alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/) })),
+    sValidator(
+      'query',
+      z.object({
+        expected_version: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    sValidator(
+      'param',
+      z.object({
+        alert_id: z
+          .string()
+          .meta({ description: "The notification ID from the webhook's data.id." }),
+        project_id: z.string().min(1).max(128),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator('param', z.object({ project_id: z.string().min(1).max(128) })),
+    sValidator(
+      'query',
+      z.object({
+        type: RuleTypeSchema.exactOptional(),
+        enabled: z.stringbool().exactOptional(),
+        limit: z
+          .preprocess(
+            (val) =>
+              typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val,
+            z.number().int().min(1).max(100),
+          )
+          .exactOptional(),
+        page: z.string().max(8192).exactOptional(),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    sValidator('param', z.object({ project_id: z.string().min(1).max(128) })),
+    sValidator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        project_id: z.string().min(1).max(128),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        project_id: z.string().min(1).max(128),
+      }),
+    ),
+    sValidator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    sValidator(
+      'param',
+      z.object({
+        alert_rule_id: z.string().regex(/^alertrule_[0-9a-f]{32}$/),
+        project_id: z.string().min(1).max(128),
+      }),
+    ),
+    sValidator(
+      'query',
+      z.object({
+        expected_version: z.preprocess(
+          (val) => (typeof val === 'string' && /^-?(?:0|[1-9]\d*)$/.test(val) ? Number(val) : val),
+          z.number().int().min(1),
+        ),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

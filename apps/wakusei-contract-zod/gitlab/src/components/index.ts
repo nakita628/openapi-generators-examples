@@ -1380,27 +1380,61 @@ export const APIEntitiesMilestoneSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
+    .meta({ description: 'ID of the milestone.' })
     .exactOptional(),
   iid: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
+    .meta({ description: 'Internal ID of the milestone in the project or group.' })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
+    .meta({
+      description:
+        'ID of the project the milestone belongs to. Returned only for project milestones.',
+    })
     .exactOptional(),
-  group_id: z.string().exactOptional(),
-  title: z.string().exactOptional(),
-  description: z.string().exactOptional(),
-  state: z.string().exactOptional(),
-  created_at: z.string().exactOptional(),
-  updated_at: z.string().exactOptional(),
-  due_date: z.string().exactOptional(),
-  start_date: z.string().exactOptional(),
-  expired: z.boolean().exactOptional(),
-  web_url: z.string().exactOptional(),
+  group_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({
+      description: 'ID of the group the milestone belongs to. Returned only for group milestones.',
+    })
+    .exactOptional(),
+  title: z.string().meta({ description: 'Name of the milestone.' }).exactOptional(),
+  description: z
+    .string()
+    .meta({ description: 'Description of the milestone. `null` if it has none.' })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ description: 'State of the milestone, `active` or `closed`.' })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Date and time when the milestone was created.' })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Date and time when the milestone was last updated.' })
+    .exactOptional(),
+  due_date: z.iso
+    .date()
+    .meta({ description: 'Due date of the milestone. `null` if it has none.' })
+    .exactOptional(),
+  start_date: z.iso
+    .date()
+    .meta({ description: 'Start date of the milestone. `null` if it has none.' })
+    .exactOptional(),
+  expired: z
+    .boolean()
+    .meta({ description: 'If `true`, the milestone has expired.' })
+    .exactOptional(),
+  web_url: z.string().meta({ description: 'Web URL of the milestone.' }).exactOptional(),
 })
 
 export type APIEntitiesMilestoneSchema = z.infer<typeof APIEntitiesMilestoneSchema>
@@ -1410,17 +1444,24 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
@@ -1428,19 +1469,32 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = z.object({
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   web_url: z
     .string()
@@ -1627,12 +1681,12 @@ export const APIEntitiesGroupSchema = z.object({
     .exactOptional(),
   two_factor_grace_period: z.int().exactOptional(),
   project_creation_level: z.string().exactOptional(),
-  auto_devops_enabled: z.string().exactOptional(),
+  auto_devops_enabled: z.boolean().nullable().exactOptional(),
   subgroup_creation_level: z.string().exactOptional(),
   emails_disabled: z.boolean().exactOptional(),
   emails_enabled: z.boolean().exactOptional(),
   show_diff_preview_in_email: z.boolean().exactOptional(),
-  mentions_disabled: z.string().exactOptional(),
+  mentions_disabled: z.boolean().nullable().exactOptional(),
   lfs_enabled: z.boolean().exactOptional(),
   archived: z.boolean().exactOptional(),
   math_rendering_limits_enabled: z.boolean().exactOptional(),
@@ -1648,7 +1702,12 @@ export const APIEntitiesGroupSchema = z.object({
   full_name: z.string().exactOptional(),
   full_path: z.string().exactOptional(),
   created_at: z.string().exactOptional(),
-  parent_id: z.string().exactOptional(),
+  parent_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
   organization_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
@@ -1659,15 +1718,15 @@ export const APIEntitiesGroupSchema = z.object({
   custom_attributes: z.array(APIEntitiesCustomAttributeSchema).exactOptional(),
   statistics: z
     .object({
-      storage_size: z.string().exactOptional(),
-      repository_size: z.string().exactOptional(),
-      wiki_size: z.string().exactOptional(),
-      lfs_objects_size: z.string().exactOptional(),
-      job_artifacts_size: z.string().exactOptional(),
-      pipeline_artifacts_size: z.string().exactOptional(),
-      packages_size: z.string().exactOptional(),
-      snippets_size: z.string().exactOptional(),
-      uploads_size: z.string().exactOptional(),
+      storage_size: z.int().exactOptional(),
+      repository_size: z.int().exactOptional(),
+      wiki_size: z.int().exactOptional(),
+      lfs_objects_size: z.int().exactOptional(),
+      job_artifacts_size: z.int().exactOptional(),
+      pipeline_artifacts_size: z.int().exactOptional(),
+      packages_size: z.int().exactOptional(),
+      snippets_size: z.int().exactOptional(),
+      uploads_size: z.int().exactOptional(),
     })
     .exactOptional(),
   marked_for_deletion_on: z.string().exactOptional(),
@@ -1676,10 +1735,14 @@ export const APIEntitiesGroupSchema = z.object({
       'Storage statistics for a top-level group. Returned only when `statistics` is `true` and the user is an administrator. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/469254) in GitLab 17.4.',
   }).exactOptional(),
   ldap_cn: z.string().exactOptional(),
-  ldap_access: z.string().exactOptional(),
+  ldap_access: z.int().nullable().exactOptional(),
   ldap_group_links: z.array(APIEntitiesLdapGroupLinkSchema).exactOptional(),
   saml_group_links: z.array(APIEntitiesSamlGroupLinkSchema).exactOptional(),
-  file_template_project_id: z.string().exactOptional(),
+  file_template_project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   wiki_access_level: z.string().exactOptional(),
   repository_storage: z.string().exactOptional(),
   duo_core_features_enabled: z
@@ -1717,15 +1780,15 @@ export const APIEntitiesGroupSchema = z.object({
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
     })
     .exactOptional(),
-  auto_duo_code_review_enabled: z.string().exactOptional(),
+  auto_duo_code_review_enabled: z.boolean().exactOptional(),
   duo_code_review_level_allowed: z.boolean().exactOptional(),
   duo_code_review_default_level: z
     .string()
     .meta({ examples: ['lite'] })
     .exactOptional(),
-  duo_code_review_decisions_enabled: z.string().exactOptional(),
-  web_based_commit_signing_enabled: z.string().exactOptional(),
-  allow_personal_snippets: z.string().exactOptional(),
+  duo_code_review_decisions_enabled: z.boolean().exactOptional(),
+  web_based_commit_signing_enabled: z.boolean().exactOptional(),
+  allow_personal_snippets: z.boolean().exactOptional(),
   duo_namespace_access_rules: z.array(z.object({})).exactOptional(),
   built_in_project_templates_enabled: z.boolean().exactOptional(),
   lock_built_in_project_templates_enabled: z.boolean().exactOptional(),
@@ -1844,19 +1907,19 @@ export type APIEntitiesVulnerabilityArchiveExportSchema = z.infer<
 export const APIEntitiesIssuableTimeStatsSchema = z.object({
   time_estimate: z
     .int()
-    .meta({ examples: [12600] })
+    .meta({ description: 'Estimated time to complete, in seconds.', examples: [12600] })
     .exactOptional(),
   total_time_spent: z
     .int()
-    .meta({ examples: [3600] })
+    .meta({ description: 'Total time spent, in seconds.', examples: [3600] })
     .exactOptional(),
   human_time_estimate: z
     .string()
-    .meta({ examples: ['3h 30m'] })
+    .meta({ description: 'Human-readable `time_estimate`, like `3h 30m`.', examples: ['3h 30m'] })
     .exactOptional(),
   human_total_time_spent: z
     .string()
-    .meta({ examples: ['1h'] })
+    .meta({ description: 'Human-readable `total_time_spent`, like `3h 30m`.', examples: ['1h'] })
     .exactOptional(),
 })
 
@@ -1865,11 +1928,17 @@ export type APIEntitiesIssuableTimeStatsSchema = z.infer<typeof APIEntitiesIssua
 export const APIEntitiesTaskCompletionStatusSchema = z.object({
   count: z
     .int()
-    .meta({ examples: [5] })
+    .meta({
+      description: 'Total number of task list items in the description. `0` if there are none.',
+      examples: [5],
+    })
     .exactOptional(),
   completed_count: z
     .int()
-    .meta({ examples: [3] })
+    .meta({
+      description: 'Number of completed task list items in the description. `0` if there are none.',
+      examples: [3],
+    })
     .exactOptional(),
 })
 
@@ -1882,86 +1951,152 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   closed_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
     .exactOptional(),
-  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
   labels: z
     .array(z.string())
-    .meta({ examples: [['bug']] })
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
     .exactOptional(),
-  milestone: APIEntitiesMilestoneSchema.exactOptional(),
-  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
-  author: APIEntitiesUserBasicSchema.exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
   type: z
     .enum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'])
     .meta({ description: 'The type of the issue.', examples: ['ISSUE'] })
     .exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  user_notes_count: z.int().exactOptional(),
-  merge_requests_count: z.int().exactOptional(),
-  upvotes: z.int().exactOptional(),
-  downvotes: z.int().exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
   start_date: z.iso
     .date()
     .meta({ examples: ['2022-11-18'] })
     .exactOptional(),
   due_date: z.iso
     .date()
-    .meta({ examples: ['2022-11-20'] })
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
     .exactOptional(),
-  confidential: z.boolean().exactOptional(),
-  discussion_locked: z.boolean().exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
   issue_type: z
     .string()
-    .meta({ examples: ['issue'] })
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
     .exactOptional(),
   web_url: z
     .string()
-    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
     .exactOptional(),
-  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
-  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [5] })
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
     .exactOptional(),
   blocking_issues_count: z
     .int()
-    .meta({ examples: [2] })
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
     .exactOptional(),
   vulnerability_link_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
@@ -2082,86 +2217,152 @@ export const APIEntitiesIssueBasicSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   closed_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
     .exactOptional(),
-  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
   labels: z
     .array(z.string())
-    .meta({ examples: [['bug']] })
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
     .exactOptional(),
-  milestone: APIEntitiesMilestoneSchema.exactOptional(),
-  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
-  author: APIEntitiesUserBasicSchema.exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
   type: z
     .enum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'])
     .meta({ description: 'The type of the issue.', examples: ['ISSUE'] })
     .exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  user_notes_count: z.int().exactOptional(),
-  merge_requests_count: z.int().exactOptional(),
-  upvotes: z.int().exactOptional(),
-  downvotes: z.int().exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
   start_date: z.iso
     .date()
     .meta({ examples: ['2022-11-18'] })
     .exactOptional(),
   due_date: z.iso
     .date()
-    .meta({ examples: ['2022-11-20'] })
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
     .exactOptional(),
-  confidential: z.boolean().exactOptional(),
-  discussion_locked: z.boolean().exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
   issue_type: z
     .string()
-    .meta({ examples: ['issue'] })
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
     .exactOptional(),
   web_url: z
     .string()
-    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
     .exactOptional(),
-  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
-  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [5] })
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
     .exactOptional(),
   blocking_issues_count: z
     .int()
-    .meta({ examples: [2] })
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
     .exactOptional(),
 })
 
@@ -2318,9 +2519,17 @@ export const UserEntitySchema = z.object({
 export type UserEntitySchema = z.infer<typeof UserEntitySchema>
 
 export const VulnerabilitiesFeedbackEntitySchema = z.object({
-  id: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   created_at: z.string().exactOptional(),
-  project_id: z.string().exactOptional(),
+  project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   author: UserEntitySchema.exactOptional(),
   comment_details: z
     .object({
@@ -2335,7 +2544,7 @@ export const VulnerabilitiesFeedbackEntitySchema = z.object({
     .exactOptional(),
   issue_iid: z.string().exactOptional(),
   issue_url: z.string().exactOptional(),
-  merge_request_iid: z.string().exactOptional(),
+  merge_request_iid: z.int().exactOptional(),
   merge_request_path: z.string().exactOptional(),
   category: z.string().exactOptional(),
   feedback_type: z.string().exactOptional(),
@@ -2456,7 +2665,7 @@ export type VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema = z.infer<
 >
 
 export const VulnerabilitiesMergeRequestLinkEntitySchema = z.object({
-  merge_request_iid: z.string().exactOptional(),
+  merge_request_iid: z.int().exactOptional(),
   merge_request_path: z.string().exactOptional(),
   state: z.string().exactOptional(),
   author: VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema.exactOptional(),
@@ -2525,7 +2734,7 @@ export const VulnerabilitiesFindingEntitySchema = z.object({
   state: z.string().exactOptional(),
   scan: z.string().exactOptional(),
   blob_path: z.string().exactOptional(),
-  found_by_pipeline: z.object({ iid: z.string().exactOptional() }).exactOptional(),
+  found_by_pipeline: z.object({ iid: z.int().nullable().exactOptional() }).exactOptional(),
   ai_resolution_enabled: z.string().exactOptional(),
   matches_auto_dismiss_policy: z.string().exactOptional(),
   auto_severity_override: z.string().exactOptional(),
@@ -2897,15 +3106,27 @@ export type APIEntitiesMergeRequestAuthorSchema = z.infer<
 export const APIEntitiesIssuableReferencesSchema = z.object({
   short: z
     .string()
-    .meta({ examples: ['&6'] })
+    .meta({
+      description:
+        'Shortest possible reference, like `!123` for a merge request. When fetched from its own project or group, identical to `relative`.',
+      examples: ['&6'],
+    })
     .exactOptional(),
   relative: z
     .string()
-    .meta({ examples: ['&6'] })
+    .meta({
+      description:
+        'Reference relative to the requested project or group, like `!123` in the same project or `other-project!123` in another project of the same group.',
+      examples: ['&6'],
+    })
     .exactOptional(),
   full: z
     .string()
-    .meta({ examples: ['test&6'] })
+    .meta({
+      description:
+        'Complete reference, including the full project or group path, like `gitlab-org/gitlab!123`. When requested across groups or projects, identical to `relative`.',
+      examples: ['test&6'],
+    })
     .exactOptional(),
 })
 
@@ -2918,37 +3139,60 @@ export const APIEntitiesMergeRequestBasicSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   merged_by: APIEntitiesUserBasicSchema.meta({
     description:
@@ -3521,17 +3765,24 @@ export const APIEntitiesMergeRequestSimpleSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
@@ -3539,19 +3790,32 @@ export const APIEntitiesMergeRequestSimpleSchema = z.object({
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   web_url: z
     .string()
@@ -6048,11 +6312,19 @@ export const APIEntitiesEpicBoardSchema = z.object({
 export type APIEntitiesEpicBoardSchema = z.infer<typeof APIEntitiesEpicBoardSchema>
 
 export const EpicBaseEntitySchema = z.object({
-  id: z.string().exactOptional(),
-  iid: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
+  iid: z.int().exactOptional(),
   title: z.string().exactOptional(),
   url: z.string().exactOptional(),
-  group_id: z.string().exactOptional(),
+  group_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   human_readable_end_date: z.string().exactOptional(),
   human_readable_timestamp: z.string().exactOptional(),
 })
@@ -6064,86 +6336,152 @@ export const APIEntitiesEpicIssueSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   closed_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
     .exactOptional(),
-  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
   labels: z
     .array(z.string())
-    .meta({ examples: [['bug']] })
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
     .exactOptional(),
-  milestone: APIEntitiesMilestoneSchema.exactOptional(),
-  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
-  author: APIEntitiesUserBasicSchema.exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
   type: z
     .enum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'])
     .meta({ description: 'The type of the issue.', examples: ['ISSUE'] })
     .exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  user_notes_count: z.int().exactOptional(),
-  merge_requests_count: z.int().exactOptional(),
-  upvotes: z.int().exactOptional(),
-  downvotes: z.int().exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
   start_date: z.iso
     .date()
     .meta({ examples: ['2022-11-18'] })
     .exactOptional(),
   due_date: z.iso
     .date()
-    .meta({ examples: ['2022-11-20'] })
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
     .exactOptional(),
-  confidential: z.boolean().exactOptional(),
-  discussion_locked: z.boolean().exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
   issue_type: z
     .string()
-    .meta({ examples: ['issue'] })
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
     .exactOptional(),
   web_url: z
     .string()
-    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
     .exactOptional(),
-  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
-  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [5] })
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
     .exactOptional(),
   blocking_issues_count: z
     .int()
-    .meta({ examples: [2] })
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
     .exactOptional(),
   has_tasks: z
     .boolean()
@@ -6204,10 +6542,23 @@ export const APIEntitiesEpicIssueSchema = z.object({
     .string()
     .meta({ examples: ['user@example.com'] })
     .exactOptional(),
-  epic_iid: z.string().exactOptional(),
-  epic: EpicBaseEntitySchema.exactOptional(),
-  iteration: APIEntitiesIterationSchema.exactOptional(),
-  health_status: z.string().exactOptional(),
+  epic_iid: z
+    .int()
+    .meta({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    })
+    .exactOptional(),
+  epic: EpicBaseEntitySchema.meta({
+    description: 'Epic the issue belongs to. Premium and Ultimate only.',
+  }).exactOptional(),
+  iteration: APIEntitiesIterationSchema.meta({
+    description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+  }).exactOptional(),
+  health_status: z
+    .string()
+    .meta({ description: 'Health status of the issue. Ultimate only.' })
+    .exactOptional(),
   epic_issue_id: z
     .int()
     .meta({ description: 'ID of the epic-issue relation', examples: [123] })
@@ -6585,37 +6936,60 @@ export const APIEntitiesMergeRequestSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   merged_by: APIEntitiesUserBasicSchema.meta({
     description:
@@ -6941,6 +7315,14 @@ export const APIEntitiesMergeRequestSchema = z.object({
     .meta({
       description:
         "If `true`, the merge request is the author's first contribution to the project.",
+    })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .meta({
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+      examples: [3],
     })
     .exactOptional(),
   user: z
@@ -7947,12 +8329,20 @@ export const APIEntitiesBoardSchema = z.object({
   project: APIEntitiesBasicProjectDetailsSchema.exactOptional(),
   lists: z.array(APIEntitiesListSchema).exactOptional(),
   group: APIEntitiesBasicGroupDetailsSchema.exactOptional(),
-  milestone: z.object({}).exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  labels: z.array(APIEntitiesLabelBasicSchema).exactOptional(),
+  milestone: z
+    .object({})
+    .meta({ description: 'Milestone scope of the board. Premium and Ultimate only.' })
+    .exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'Assignee scope of the board. Premium and Ultimate only.',
+  }).exactOptional(),
+  labels: z
+    .array(APIEntitiesLabelBasicSchema)
+    .meta({ description: 'Label scope of the board. Premium and Ultimate only.' })
+    .exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [0] })
+    .meta({ description: 'Weight scope of the board. Premium and Ultimate only.', examples: [0] })
     .exactOptional(),
 })
 
@@ -8550,9 +8940,13 @@ export const APIEntitiesUserWithAdminSchema = z.object({
     .array(APIEntitiesScimIdentitySchema)
     .meta({ description: 'SCIM identities of the user.' })
     .exactOptional(),
-  is_admin: z.string().exactOptional(),
+  is_admin: z.boolean().exactOptional(),
   note: z.string().exactOptional(),
-  namespace_id: z.string().exactOptional(),
+  namespace_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   provisioned_by_project_id: z
     .int()
     .meta({
@@ -8576,7 +8970,12 @@ export const APIEntitiesUserWithAdminSchema = z.object({
     .int()
     .meta({ description: 'ID of the group that provisioned the user. Premium and Ultimate only.' })
     .exactOptional(),
-  enterprise_group_id: z.string().exactOptional(),
+  enterprise_group_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
   enterprise_group_associated_at: z.string().exactOptional(),
 })
 
@@ -8736,7 +9135,11 @@ export const APIEntitiesEmailSchema = z.object({
 export type APIEntitiesEmailSchema = z.infer<typeof APIEntitiesEmailSchema>
 
 export const APIEntitiesMembershipSchema = z.object({
-  source_id: z.string().exactOptional(),
+  source_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   source_name: z.string().exactOptional(),
   source_type: z.string().exactOptional(),
   access_level: z
@@ -9213,86 +9616,152 @@ export const APIEntitiesIssueSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   closed_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
     .exactOptional(),
-  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
   labels: z
     .array(z.string())
-    .meta({ examples: [['bug']] })
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
     .exactOptional(),
-  milestone: APIEntitiesMilestoneSchema.exactOptional(),
-  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
-  author: APIEntitiesUserBasicSchema.exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
   type: z
     .enum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'])
     .meta({ description: 'The type of the issue.', examples: ['ISSUE'] })
     .exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  user_notes_count: z.int().exactOptional(),
-  merge_requests_count: z.int().exactOptional(),
-  upvotes: z.int().exactOptional(),
-  downvotes: z.int().exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
   start_date: z.iso
     .date()
     .meta({ examples: ['2022-11-18'] })
     .exactOptional(),
   due_date: z.iso
     .date()
-    .meta({ examples: ['2022-11-20'] })
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
     .exactOptional(),
-  confidential: z.boolean().exactOptional(),
-  discussion_locked: z.boolean().exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
   issue_type: z
     .string()
-    .meta({ examples: ['issue'] })
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
     .exactOptional(),
   web_url: z
     .string()
-    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
     .exactOptional(),
-  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
-  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [5] })
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
     .exactOptional(),
   blocking_issues_count: z
     .int()
-    .meta({ examples: [2] })
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
     .exactOptional(),
   has_tasks: z
     .boolean()
@@ -9353,10 +9822,23 @@ export const APIEntitiesIssueSchema = z.object({
     .string()
     .meta({ examples: ['user@example.com'] })
     .exactOptional(),
-  epic_iid: z.string().exactOptional(),
-  epic: EpicBaseEntitySchema.exactOptional(),
-  iteration: APIEntitiesIterationSchema.exactOptional(),
-  health_status: z.string().exactOptional(),
+  epic_iid: z
+    .int()
+    .meta({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    })
+    .exactOptional(),
+  epic: EpicBaseEntitySchema.meta({
+    description: 'Epic the issue belongs to. Premium and Ultimate only.',
+  }).exactOptional(),
+  iteration: APIEntitiesIterationSchema.meta({
+    description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+  }).exactOptional(),
+  health_status: z
+    .string()
+    .meta({ description: 'Health status of the issue. Ultimate only.' })
+    .exactOptional(),
 })
 
 export type APIEntitiesIssueSchema = z.infer<typeof APIEntitiesIssueSchema>
@@ -12087,50 +12569,85 @@ export const APIEntitiesWorkItemSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   closed_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
     .exactOptional(),
-  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
   labels: z
     .array(z.string())
-    .meta({ examples: [['bug']] })
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
     .exactOptional(),
-  milestone: APIEntitiesMilestoneSchema.exactOptional(),
-  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
-  author: APIEntitiesUserBasicSchema.exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
   type: z
     .string()
     .meta({
@@ -12139,38 +12656,69 @@ export const APIEntitiesWorkItemSchema = z.object({
       examples: ['TASK'],
     })
     .exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  user_notes_count: z.int().exactOptional(),
-  merge_requests_count: z.int().exactOptional(),
-  upvotes: z.int().exactOptional(),
-  downvotes: z.int().exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
   start_date: z.iso
     .date()
     .meta({ examples: ['2022-11-18'] })
     .exactOptional(),
   due_date: z.iso
     .date()
-    .meta({ examples: ['2022-11-20'] })
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
     .exactOptional(),
-  confidential: z.boolean().exactOptional(),
-  discussion_locked: z.boolean().exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
   issue_type: z
     .string()
-    .meta({ examples: ['issue'] })
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
     .exactOptional(),
   web_url: z
     .string()
-    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
     .exactOptional(),
-  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
-  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [5] })
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
     .exactOptional(),
   blocking_issues_count: z
     .int()
-    .meta({ examples: [2] })
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
     .exactOptional(),
   has_tasks: z
     .boolean()
@@ -12231,10 +12779,23 @@ export const APIEntitiesWorkItemSchema = z.object({
     .string()
     .meta({ examples: ['user@example.com'] })
     .exactOptional(),
-  epic_iid: z.string().exactOptional(),
-  epic: EpicBaseEntitySchema.exactOptional(),
-  iteration: APIEntitiesIterationSchema.exactOptional(),
-  health_status: z.string().exactOptional(),
+  epic_iid: z
+    .int()
+    .meta({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    })
+    .exactOptional(),
+  epic: EpicBaseEntitySchema.meta({
+    description: 'Epic the issue belongs to. Premium and Ultimate only.',
+  }).exactOptional(),
+  iteration: APIEntitiesIterationSchema.meta({
+    description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+  }).exactOptional(),
+  health_status: z
+    .string()
+    .meta({ description: 'Health status of the issue. Ultimate only.' })
+    .exactOptional(),
 })
 
 export type APIEntitiesWorkItemSchema = z.infer<typeof APIEntitiesWorkItemSchema>
@@ -12820,27 +13381,61 @@ export const APIEntitiesMilestoneWithStatsSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
+    .meta({ description: 'ID of the milestone.' })
     .exactOptional(),
   iid: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
+    .meta({ description: 'Internal ID of the milestone in the project or group.' })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
+    .meta({
+      description:
+        'ID of the project the milestone belongs to. Returned only for project milestones.',
+    })
     .exactOptional(),
-  group_id: z.string().exactOptional(),
-  title: z.string().exactOptional(),
-  description: z.string().exactOptional(),
-  state: z.string().exactOptional(),
-  created_at: z.string().exactOptional(),
-  updated_at: z.string().exactOptional(),
-  due_date: z.string().exactOptional(),
-  start_date: z.string().exactOptional(),
-  expired: z.boolean().exactOptional(),
-  web_url: z.string().exactOptional(),
+  group_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({
+      description: 'ID of the group the milestone belongs to. Returned only for group milestones.',
+    })
+    .exactOptional(),
+  title: z.string().meta({ description: 'Name of the milestone.' }).exactOptional(),
+  description: z
+    .string()
+    .meta({ description: 'Description of the milestone. `null` if it has none.' })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({ description: 'State of the milestone, `active` or `closed`.' })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Date and time when the milestone was created.' })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ description: 'Date and time when the milestone was last updated.' })
+    .exactOptional(),
+  due_date: z.iso
+    .date()
+    .meta({ description: 'Due date of the milestone. `null` if it has none.' })
+    .exactOptional(),
+  start_date: z.iso
+    .date()
+    .meta({ description: 'Start date of the milestone. `null` if it has none.' })
+    .exactOptional(),
+  expired: z
+    .boolean()
+    .meta({ description: 'If `true`, the milestone has expired.' })
+    .exactOptional(),
+  web_url: z.string().meta({ description: 'Web URL of the milestone.' }).exactOptional(),
   issue_stats: z
     .object({
       total: z
@@ -14104,8 +14699,8 @@ export const APIEntitiesProjectWithAccessSchema = z.object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     })
     .exactOptional(),
-  auto_duo_code_review_enabled: z.string().exactOptional(),
-  duo_code_review_decisions_enabled: z.string().exactOptional(),
+  auto_duo_code_review_enabled: z.boolean().exactOptional(),
+  duo_code_review_decisions_enabled: z.boolean().exactOptional(),
   duo_code_review_level_allowed: z.boolean().exactOptional(),
   duo_code_review_default_level: z
     .string()
@@ -14145,8 +14740,8 @@ export const APIEntitiesProjectWithAccessSchema = z.object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     })
     .exactOptional(),
-  duo_secret_detection_fp_enabled: z.string().exactOptional(),
-  duo_dependency_bump_breaking_changes_enabled: z.string().exactOptional(),
+  duo_secret_detection_fp_enabled: z.boolean().exactOptional(),
+  duo_dependency_bump_breaking_changes_enabled: z.boolean().exactOptional(),
   duo_sast_vr_workflow_enabled: z
     .boolean()
     .meta({
@@ -15202,8 +15797,8 @@ export const APIEntitiesProjectSchema = z.object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     })
     .exactOptional(),
-  auto_duo_code_review_enabled: z.string().exactOptional(),
-  duo_code_review_decisions_enabled: z.string().exactOptional(),
+  auto_duo_code_review_enabled: z.boolean().exactOptional(),
+  duo_code_review_decisions_enabled: z.boolean().exactOptional(),
   duo_code_review_level_allowed: z.boolean().exactOptional(),
   duo_code_review_default_level: z
     .string()
@@ -15243,8 +15838,8 @@ export const APIEntitiesProjectSchema = z.object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     })
     .exactOptional(),
-  duo_secret_detection_fp_enabled: z.string().exactOptional(),
-  duo_dependency_bump_breaking_changes_enabled: z.string().exactOptional(),
+  duo_secret_detection_fp_enabled: z.boolean().exactOptional(),
+  duo_dependency_bump_breaking_changes_enabled: z.boolean().exactOptional(),
   duo_sast_vr_workflow_enabled: z
     .boolean()
     .meta({
@@ -16328,8 +16923,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = z.object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     })
     .exactOptional(),
-  auto_duo_code_review_enabled: z.string().exactOptional(),
-  duo_code_review_decisions_enabled: z.string().exactOptional(),
+  auto_duo_code_review_enabled: z.boolean().exactOptional(),
+  duo_code_review_decisions_enabled: z.boolean().exactOptional(),
   duo_code_review_level_allowed: z.boolean().exactOptional(),
   duo_code_review_default_level: z
     .string()
@@ -16369,8 +16964,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = z.object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     })
     .exactOptional(),
-  duo_secret_detection_fp_enabled: z.string().exactOptional(),
-  duo_dependency_bump_breaking_changes_enabled: z.string().exactOptional(),
+  duo_secret_detection_fp_enabled: z.boolean().exactOptional(),
+  duo_dependency_bump_breaking_changes_enabled: z.boolean().exactOptional(),
   duo_sast_vr_workflow_enabled: z
     .boolean()
     .meta({
@@ -17442,8 +18037,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = z.object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     })
     .exactOptional(),
-  auto_duo_code_review_enabled: z.string().exactOptional(),
-  duo_code_review_decisions_enabled: z.string().exactOptional(),
+  auto_duo_code_review_enabled: z.boolean().exactOptional(),
+  duo_code_review_decisions_enabled: z.boolean().exactOptional(),
   duo_code_review_level_allowed: z.boolean().exactOptional(),
   duo_code_review_default_level: z
     .string()
@@ -17483,8 +18078,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = z.object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     })
     .exactOptional(),
-  duo_secret_detection_fp_enabled: z.string().exactOptional(),
-  duo_dependency_bump_breaking_changes_enabled: z.string().exactOptional(),
+  duo_secret_detection_fp_enabled: z.boolean().exactOptional(),
+  duo_dependency_bump_breaking_changes_enabled: z.boolean().exactOptional(),
   duo_sast_vr_workflow_enabled: z
     .boolean()
     .meta({
@@ -18681,7 +19276,11 @@ export type APIEntitiesPlatformKubernetesSchema = z.infer<
 >
 
 export const APIEntitiesProviderGcpSchema = z.object({
-  cluster_id: z.string().exactOptional(),
+  cluster_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   status_name: z.string().exactOptional(),
   gcp_project_id: z.string().exactOptional(),
   zone: z.string().exactOptional(),
@@ -18693,17 +19292,21 @@ export const APIEntitiesProviderGcpSchema = z.object({
 export type APIEntitiesProviderGcpSchema = z.infer<typeof APIEntitiesProviderGcpSchema>
 
 export const APIEntitiesClusterSchema = z.object({
-  id: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   name: z.string().exactOptional(),
   created_at: z.string().exactOptional(),
   domain: z.string().exactOptional(),
-  enabled: z.string().exactOptional(),
-  managed: z.string().exactOptional(),
+  enabled: z.boolean().exactOptional(),
+  managed: z.boolean().exactOptional(),
   provider_type: z.string().exactOptional(),
   platform_type: z.string().exactOptional(),
   environment_scope: z.string().exactOptional(),
   cluster_type: z.string().exactOptional(),
-  namespace_per_environment: z.string().exactOptional(),
+  namespace_per_environment: z.boolean().exactOptional(),
   user: APIEntitiesUserBasicSchema.exactOptional(),
   platform_kubernetes: APIEntitiesPlatformKubernetesSchema.exactOptional(),
   provider_gcp: APIEntitiesProviderGcpSchema.exactOptional(),
@@ -18713,17 +19316,21 @@ export const APIEntitiesClusterSchema = z.object({
 export type APIEntitiesClusterSchema = z.infer<typeof APIEntitiesClusterSchema>
 
 export const APIEntitiesClusterProjectSchema = z.object({
-  id: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   name: z.string().exactOptional(),
   created_at: z.string().exactOptional(),
   domain: z.string().exactOptional(),
-  enabled: z.string().exactOptional(),
-  managed: z.string().exactOptional(),
+  enabled: z.boolean().exactOptional(),
+  managed: z.boolean().exactOptional(),
   provider_type: z.string().exactOptional(),
   platform_type: z.string().exactOptional(),
   environment_scope: z.string().exactOptional(),
   cluster_type: z.string().exactOptional(),
-  namespace_per_environment: z.string().exactOptional(),
+  namespace_per_environment: z.boolean().exactOptional(),
   user: APIEntitiesUserBasicSchema.exactOptional(),
   platform_kubernetes: APIEntitiesPlatformKubernetesSchema.exactOptional(),
   provider_gcp: APIEntitiesProviderGcpSchema.exactOptional(),
@@ -19241,6 +19848,43 @@ export const APIEntitiesBulkImportSchema = z.object({
 })
 
 export type APIEntitiesBulkImportSchema = z.infer<typeof APIEntitiesBulkImportSchema>
+
+export const APIEntitiesImportOfflineImportSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  status: z
+    .enum(['created', 'started', 'finished', 'timeout', 'failed', 'canceled'])
+    .meta({ examples: ['finished'] })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2012-05-28T04:42:42-07:00'] })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2012-05-28T04:42:42-07:00'] })
+    .exactOptional(),
+  has_failures: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  bucket: z
+    .string()
+    .meta({ examples: ['gitlab-exports'] })
+    .exactOptional(),
+  export_prefix: z
+    .string()
+    .meta({ examples: ['2012-05-28_04-42-42_export_ab12cd34'] })
+    .exactOptional(),
+})
+
+export type APIEntitiesImportOfflineImportSchema = z.infer<
+  typeof APIEntitiesImportOfflineImportSchema
+>
 
 export const APIEntitiesNugetServiceIndexSchema = z.object({
   version: z
@@ -20087,37 +20731,60 @@ export const APIEntitiesMergeRequestApprovalsSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   merge_status: z
     .string()
@@ -20273,37 +20940,60 @@ export const APIEntitiesApprovalStateSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   merge_status: z
     .string()
@@ -20617,37 +21307,60 @@ export const APIEntitiesMergeRequestChangesSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   merged_by: APIEntitiesUserBasicSchema.meta({
     description:
@@ -20975,6 +21688,14 @@ export const APIEntitiesMergeRequestChangesSchema = z.object({
         "If `true`, the merge request is the author's first contribution to the project.",
     })
     .exactOptional(),
+  lock_version: z
+    .int()
+    .meta({
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+      examples: [3],
+    })
+    .exactOptional(),
   user: z
     .object({
       can_merge: z
@@ -21073,8 +21794,8 @@ export const APIEntitiesMemberSchema = z.object({
   group_saml_identity: APIEntitiesIdentitySchema.exactOptional(),
   group_scim_identity: APIEntitiesScimIdentitySchema.exactOptional(),
   email: z.string().exactOptional(),
-  is_using_seat: z.string().exactOptional(),
-  override: z.string().exactOptional(),
+  is_using_seat: z.boolean().nullable().exactOptional(),
+  override: z.boolean().exactOptional(),
   membership_state: z.string().exactOptional(),
   member_role: APIEntitiesMemberRoleSchema.exactOptional(),
 })
@@ -21327,124 +22048,157 @@ export const APIEntitiesSSHKeyWithUserSchema = z.object({
 
 export type APIEntitiesSSHKeyWithUserSchema = z.infer<typeof APIEntitiesSSHKeyWithUserSchema>
 
-export const APIEntitiesIssuableMetricImageSchema = z.object({
+export const APIEntitiesIssueDetailsSchema = z.object({
   id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [1] })
-    .exactOptional(),
-  created_at: z.iso
-    .datetime({ offset: true })
-    .meta({ examples: ['2022-01-31T15:10:45.080Z'] })
-    .exactOptional(),
-  filename: z
-    .string()
-    .meta({ examples: ['image.png'] })
-    .exactOptional(),
-  file_path: z
-    .string()
-    .meta({ examples: ['/uploads/-/system/issuable_metric_image/file/1/image.png'] })
-    .exactOptional(),
-  url: z
-    .string()
-    .meta({ examples: ['https://gitlab.example.com/example'] })
-    .exactOptional(),
-  url_text: z
-    .string()
-    .meta({ examples: ['Example URL'] })
-    .exactOptional(),
-})
-
-export type APIEntitiesIssuableMetricImageSchema = z.infer<
-  typeof APIEntitiesIssuableMetricImageSchema
->
-
-export const APIEntitiesRelatedIssueSchema = z.object({
-  id: z
-    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
-    .transform((val) => BigInt(val))
-    .pipe(z.int64())
-    .meta({ examples: [84] })
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
     .exactOptional(),
   iid: z
     .int()
-    .meta({ examples: [14] })
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
     .exactOptional(),
   project_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [4] })
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
     .exactOptional(),
   title: z
     .string()
-    .meta({ examples: ['Impedit et ut et dolores vero provident ullam est'] })
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
     .exactOptional(),
   description: z
     .string()
-    .meta({ examples: ['Repellendus impedit et vel velit dignissimos.'] })
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
     .exactOptional(),
   state: z
     .string()
-    .meta({ examples: ['closed'] })
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
     .exactOptional(),
   created_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-08-17T12:46:35.053Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
     .exactOptional(),
   updated_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-14T17:22:01.470Z'] })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
     .exactOptional(),
   closed_at: z.iso
     .datetime({ offset: true })
-    .meta({ examples: ['2022-11-15T08:30:55.232Z'] })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
     .exactOptional(),
-  closed_by: APIEntitiesUserBasicSchema.exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
   labels: z
     .array(z.string())
-    .meta({ examples: [['bug']] })
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
     .exactOptional(),
-  milestone: APIEntitiesMilestoneSchema.exactOptional(),
-  assignees: z.array(APIEntitiesUserBasicSchema).exactOptional(),
-  author: APIEntitiesUserBasicSchema.exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
   type: z
     .enum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'])
     .meta({ description: 'The type of the issue.', examples: ['ISSUE'] })
     .exactOptional(),
-  assignee: APIEntitiesUserBasicSchema.exactOptional(),
-  user_notes_count: z.int().exactOptional(),
-  merge_requests_count: z.int().exactOptional(),
-  upvotes: z.int().exactOptional(),
-  downvotes: z.int().exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
   start_date: z.iso
     .date()
     .meta({ examples: ['2022-11-18'] })
     .exactOptional(),
   due_date: z.iso
     .date()
-    .meta({ examples: ['2022-11-20'] })
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
     .exactOptional(),
-  confidential: z.boolean().exactOptional(),
-  discussion_locked: z.boolean().exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
   issue_type: z
     .string()
-    .meta({ examples: ['issue'] })
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
     .exactOptional(),
   web_url: z
     .string()
-    .meta({ examples: ['http://example.com/example/example/issues/14'] })
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
     .exactOptional(),
-  time_stats: APIEntitiesIssuableTimeStatsSchema.exactOptional(),
-  task_completion_status: APIEntitiesTaskCompletionStatusSchema.exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
   weight: z
     .int()
-    .meta({ examples: [5] })
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
     .exactOptional(),
   blocking_issues_count: z
     .int()
-    .meta({ examples: [2] })
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
     .exactOptional(),
   has_tasks: z
     .boolean()
@@ -21505,10 +22259,296 @@ export const APIEntitiesRelatedIssueSchema = z.object({
     .string()
     .meta({ examples: ['user@example.com'] })
     .exactOptional(),
-  epic_iid: z.string().exactOptional(),
-  epic: EpicBaseEntitySchema.exactOptional(),
-  iteration: APIEntitiesIterationSchema.exactOptional(),
-  health_status: z.string().exactOptional(),
+  epic_iid: z
+    .int()
+    .meta({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    })
+    .exactOptional(),
+  epic: EpicBaseEntitySchema.meta({
+    description: 'Epic the issue belongs to. Premium and Ultimate only.',
+  }).exactOptional(),
+  iteration: APIEntitiesIterationSchema.meta({
+    description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+  }).exactOptional(),
+  health_status: z
+    .string()
+    .meta({ description: 'Health status of the issue. Ultimate only.' })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .meta({
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits.',
+      examples: [3],
+    })
+    .exactOptional(),
+})
+
+export type APIEntitiesIssueDetailsSchema = z.infer<typeof APIEntitiesIssueDetailsSchema>
+
+export const APIEntitiesIssuableMetricImageSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({ examples: ['2022-01-31T15:10:45.080Z'] })
+    .exactOptional(),
+  filename: z
+    .string()
+    .meta({ examples: ['image.png'] })
+    .exactOptional(),
+  file_path: z
+    .string()
+    .meta({ examples: ['/uploads/-/system/issuable_metric_image/file/1/image.png'] })
+    .exactOptional(),
+  url: z
+    .string()
+    .meta({ examples: ['https://gitlab.example.com/example'] })
+    .exactOptional(),
+  url_text: z
+    .string()
+    .meta({ examples: ['Example URL'] })
+    .exactOptional(),
+})
+
+export type APIEntitiesIssuableMetricImageSchema = z.infer<
+  typeof APIEntitiesIssuableMetricImageSchema
+>
+
+export const APIEntitiesRelatedIssueSchema = z.object({
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ description: 'ID of the issue or merge request.', examples: [84] })
+    .exactOptional(),
+  iid: z
+    .int()
+    .meta({
+      description: 'Internal ID of the issue or merge request in the project.',
+      examples: [14],
+    })
+    .exactOptional(),
+  project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      examples: [4],
+    })
+    .exactOptional(),
+  title: z
+    .string()
+    .meta({
+      description: 'Title of the issue or merge request.',
+      examples: ['Impedit et ut et dolores vero provident ullam est'],
+    })
+    .exactOptional(),
+  description: z
+    .string()
+    .meta({
+      description: 'Description of the issue or merge request.',
+      examples: ['Repellendus impedit et vel velit dignissimos.'],
+    })
+    .exactOptional(),
+  state: z
+    .string()
+    .meta({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      examples: ['closed'],
+    })
+    .exactOptional(),
+  created_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was created.',
+      examples: ['2022-08-17T12:46:35.053Z'],
+    })
+    .exactOptional(),
+  updated_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      examples: ['2022-11-14T17:22:01.470Z'],
+    })
+    .exactOptional(),
+  closed_at: z.iso
+    .datetime({ offset: true })
+    .meta({
+      description: 'Timestamp of when the issue was closed.',
+      examples: ['2022-11-15T08:30:55.232Z'],
+    })
+    .exactOptional(),
+  closed_by: APIEntitiesUserBasicSchema.meta({
+    description: 'User who closed the issue.',
+  }).exactOptional(),
+  labels: z
+    .array(z.string())
+    .meta({ description: 'Labels of the issue.', examples: [['bug']] })
+    .exactOptional(),
+  milestone: APIEntitiesMilestoneSchema.meta({
+    description: 'Milestone of the issue.',
+  }).exactOptional(),
+  assignees: z
+    .array(APIEntitiesUserBasicSchema)
+    .meta({ description: 'Users assigned to the issue.' })
+    .exactOptional(),
+  author: APIEntitiesUserBasicSchema.meta({
+    description: 'User who created the issue.',
+  }).exactOptional(),
+  type: z
+    .enum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'])
+    .meta({ description: 'The type of the issue.', examples: ['ISSUE'] })
+    .exactOptional(),
+  assignee: APIEntitiesUserBasicSchema.meta({
+    description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  }).exactOptional(),
+  user_notes_count: z
+    .int()
+    .meta({ description: 'Number of user notes on the issue.' })
+    .exactOptional(),
+  merge_requests_count: z
+    .int()
+    .meta({ description: 'Number of merge requests that close the issue on merge.' })
+    .exactOptional(),
+  upvotes: z
+    .int()
+    .meta({ description: 'Number of upvotes the issue has received.' })
+    .exactOptional(),
+  downvotes: z
+    .int()
+    .meta({ description: 'Number of downvotes the issue has received.' })
+    .exactOptional(),
+  start_date: z.iso
+    .date()
+    .meta({ examples: ['2022-11-18'] })
+    .exactOptional(),
+  due_date: z.iso
+    .date()
+    .meta({ description: 'Due date of the issue.', examples: ['2022-11-20'] })
+    .exactOptional(),
+  confidential: z
+    .boolean()
+    .meta({ description: 'Whether the issue is confidential.' })
+    .exactOptional(),
+  discussion_locked: z
+    .boolean()
+    .meta({ description: 'Whether comments on the issue are locked to members only.' })
+    .exactOptional(),
+  issue_type: z
+    .string()
+    .meta({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      examples: ['issue'],
+    })
+    .exactOptional(),
+  web_url: z
+    .string()
+    .meta({
+      description: 'Web URL of the issue.',
+      examples: ['http://example.com/example/example/issues/14'],
+    })
+    .exactOptional(),
+  time_stats: APIEntitiesIssuableTimeStatsSchema.meta({
+    description: 'Time statistics for the issue.',
+  }).exactOptional(),
+  task_completion_status: APIEntitiesTaskCompletionStatusSchema.meta({
+    description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+  }).exactOptional(),
+  weight: z
+    .int()
+    .meta({ description: 'Weight of the issue. Premium and Ultimate only.', examples: [5] })
+    .exactOptional(),
+  blocking_issues_count: z
+    .int()
+    .meta({ description: 'Number of issues the issue is blocking.', examples: [2] })
+    .exactOptional(),
+  has_tasks: z
+    .boolean()
+    .meta({ examples: [true] })
+    .exactOptional(),
+  task_status: z
+    .string()
+    .meta({ examples: ['2 of 4 tasks completed'] })
+    .exactOptional(),
+  _links: z
+    .object({
+      self: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/2'] })
+        .exactOptional(),
+      notes: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/2/notes'] })
+        .exactOptional(),
+      award_emoji: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/2/award_emoji'] })
+        .exactOptional(),
+      project: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1'] })
+        .exactOptional(),
+      closed_as_duplicate_of: z
+        .string()
+        .meta({ examples: ['http://example.com/api/v4/projects/1/issues/75'] })
+        .exactOptional(),
+    })
+    .exactOptional(),
+  references: APIEntitiesIssuableReferencesSchema.exactOptional(),
+  severity: z
+    .enum(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'])
+    .meta({ description: 'The severity of the issue.' })
+    .exactOptional(),
+  subscribed: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  moved_to_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .meta({ examples: [1] })
+    .exactOptional(),
+  imported: z
+    .boolean()
+    .meta({ examples: [false] })
+    .exactOptional(),
+  imported_from: z
+    .string()
+    .meta({ examples: ['github'] })
+    .exactOptional(),
+  service_desk_reply_to: z
+    .string()
+    .meta({ examples: ['user@example.com'] })
+    .exactOptional(),
+  epic_iid: z
+    .int()
+    .meta({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    })
+    .exactOptional(),
+  epic: EpicBaseEntitySchema.meta({
+    description: 'Epic the issue belongs to. Premium and Ultimate only.',
+  }).exactOptional(),
+  iteration: APIEntitiesIterationSchema.meta({
+    description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+  }).exactOptional(),
+  health_status: z
+    .string()
+    .meta({ description: 'Health status of the issue. Ultimate only.' })
+    .exactOptional(),
   issue_link_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
@@ -21536,13 +22576,25 @@ export const APIEntitiesIssueLinkSchema = z.object({
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
     .pipe(z.int64())
-    .meta({ examples: [1] })
+    .meta({
+      description:
+        'ID of the issue link. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/585093) in GitLab 18.9.',
+      examples: [1],
+    })
     .exactOptional(),
-  source_issue: APIEntitiesIssueBasicSchema.exactOptional(),
-  target_issue: APIEntitiesIssueBasicSchema.exactOptional(),
+  source_issue: APIEntitiesIssueBasicSchema.meta({
+    description: 'Source issue of the relationship.',
+  }).exactOptional(),
+  target_issue: APIEntitiesIssueBasicSchema.meta({
+    description: 'Target issue of the relationship.',
+  }).exactOptional(),
   link_type: z
     .string()
-    .meta({ examples: ['relates_to'] })
+    .meta({
+      description:
+        'Type of the relationship. Possible values are `relates_to`, `blocks` and `is_blocked_by`.',
+      examples: ['relates_to'],
+    })
     .exactOptional(),
 })
 
@@ -21875,17 +22927,21 @@ export const APIEntitiesCiVariableSchema = z.object({
 export type APIEntitiesCiVariableSchema = z.infer<typeof APIEntitiesCiVariableSchema>
 
 export const APIEntitiesClusterGroupSchema = z.object({
-  id: z.string().exactOptional(),
+  id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   name: z.string().exactOptional(),
   created_at: z.string().exactOptional(),
   domain: z.string().exactOptional(),
-  enabled: z.string().exactOptional(),
-  managed: z.string().exactOptional(),
+  enabled: z.boolean().exactOptional(),
+  managed: z.boolean().exactOptional(),
   provider_type: z.string().exactOptional(),
   platform_type: z.string().exactOptional(),
   environment_scope: z.string().exactOptional(),
   cluster_type: z.string().exactOptional(),
-  namespace_per_environment: z.string().exactOptional(),
+  namespace_per_environment: z.boolean().exactOptional(),
   user: APIEntitiesUserBasicSchema.exactOptional(),
   platform_kubernetes: APIEntitiesPlatformKubernetesSchema.exactOptional(),
   provider_gcp: APIEntitiesProviderGcpSchema.exactOptional(),
@@ -24918,12 +25974,12 @@ export const APIEntitiesGroupDetailSchema = z.object({
     .exactOptional(),
   two_factor_grace_period: z.int().exactOptional(),
   project_creation_level: z.string().exactOptional(),
-  auto_devops_enabled: z.string().exactOptional(),
+  auto_devops_enabled: z.boolean().nullable().exactOptional(),
   subgroup_creation_level: z.string().exactOptional(),
   emails_disabled: z.boolean().exactOptional(),
   emails_enabled: z.boolean().exactOptional(),
   show_diff_preview_in_email: z.boolean().exactOptional(),
-  mentions_disabled: z.string().exactOptional(),
+  mentions_disabled: z.boolean().nullable().exactOptional(),
   lfs_enabled: z.boolean().exactOptional(),
   archived: z.boolean().exactOptional(),
   math_rendering_limits_enabled: z.boolean().exactOptional(),
@@ -24939,7 +25995,12 @@ export const APIEntitiesGroupDetailSchema = z.object({
   full_name: z.string().exactOptional(),
   full_path: z.string().exactOptional(),
   created_at: z.string().exactOptional(),
-  parent_id: z.string().exactOptional(),
+  parent_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .nullable()
+    .exactOptional(),
   organization_id: z
     .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
     .transform((val) => BigInt(val))
@@ -24950,15 +26011,15 @@ export const APIEntitiesGroupDetailSchema = z.object({
   custom_attributes: z.array(APIEntitiesCustomAttributeSchema).exactOptional(),
   statistics: z
     .object({
-      storage_size: z.string().exactOptional(),
-      repository_size: z.string().exactOptional(),
-      wiki_size: z.string().exactOptional(),
-      lfs_objects_size: z.string().exactOptional(),
-      job_artifacts_size: z.string().exactOptional(),
-      pipeline_artifacts_size: z.string().exactOptional(),
-      packages_size: z.string().exactOptional(),
-      snippets_size: z.string().exactOptional(),
-      uploads_size: z.string().exactOptional(),
+      storage_size: z.int().exactOptional(),
+      repository_size: z.int().exactOptional(),
+      wiki_size: z.int().exactOptional(),
+      lfs_objects_size: z.int().exactOptional(),
+      job_artifacts_size: z.int().exactOptional(),
+      pipeline_artifacts_size: z.int().exactOptional(),
+      packages_size: z.int().exactOptional(),
+      snippets_size: z.int().exactOptional(),
+      uploads_size: z.int().exactOptional(),
     })
     .exactOptional(),
   marked_for_deletion_on: z.string().exactOptional(),
@@ -24967,10 +26028,14 @@ export const APIEntitiesGroupDetailSchema = z.object({
       'Storage statistics for a top-level group. Returned only when `statistics` is `true` and the user is an administrator. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/469254) in GitLab 17.4.',
   }).exactOptional(),
   ldap_cn: z.string().exactOptional(),
-  ldap_access: z.string().exactOptional(),
+  ldap_access: z.int().nullable().exactOptional(),
   ldap_group_links: z.array(APIEntitiesLdapGroupLinkSchema).exactOptional(),
   saml_group_links: z.array(APIEntitiesSamlGroupLinkSchema).exactOptional(),
-  file_template_project_id: z.string().exactOptional(),
+  file_template_project_id: z
+    .union([z.bigint(), z.number().int(), z.string().regex(/^-?\d+$/)])
+    .transform((val) => BigInt(val))
+    .pipe(z.int64())
+    .exactOptional(),
   wiki_access_level: z.string().exactOptional(),
   repository_storage: z.string().exactOptional(),
   duo_core_features_enabled: z
@@ -25008,15 +26073,15 @@ export const APIEntitiesGroupDetailSchema = z.object({
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
     })
     .exactOptional(),
-  auto_duo_code_review_enabled: z.string().exactOptional(),
+  auto_duo_code_review_enabled: z.boolean().exactOptional(),
   duo_code_review_level_allowed: z.boolean().exactOptional(),
   duo_code_review_default_level: z
     .string()
     .meta({ examples: ['lite'] })
     .exactOptional(),
-  duo_code_review_decisions_enabled: z.string().exactOptional(),
-  web_based_commit_signing_enabled: z.string().exactOptional(),
-  allow_personal_snippets: z.string().exactOptional(),
+  duo_code_review_decisions_enabled: z.boolean().exactOptional(),
+  web_based_commit_signing_enabled: z.boolean().exactOptional(),
+  allow_personal_snippets: z.boolean().exactOptional(),
   duo_namespace_access_rules: z.array(z.object({})).exactOptional(),
   built_in_project_templates_enabled: z.boolean().exactOptional(),
   lock_built_in_project_templates_enabled: z.boolean().exactOptional(),
@@ -25051,10 +26116,10 @@ export const APIEntitiesGroupDetailSchema = z.object({
     .exactOptional(),
   projects: z.array(APIEntitiesProjectSchema).exactOptional(),
   shared_projects: z.array(APIEntitiesProjectSchema).exactOptional(),
-  shared_runners_minutes_limit: z.string().exactOptional(),
-  extra_shared_runners_minutes_limit: z.string().exactOptional(),
-  prevent_forking_outside_group: z.string().exactOptional(),
-  service_access_tokens_expiration_enforced: z.string().exactOptional(),
+  shared_runners_minutes_limit: z.int().nullable().exactOptional(),
+  extra_shared_runners_minutes_limit: z.int().nullable().exactOptional(),
+  prevent_forking_outside_group: z.boolean().nullable().exactOptional(),
+  service_access_tokens_expiration_enforced: z.boolean().nullable().exactOptional(),
   experiment_features_enabled: z
     .boolean()
     .meta({
@@ -25068,17 +26133,17 @@ export const APIEntitiesGroupDetailSchema = z.object({
   }).exactOptional(),
   duo_remote_flows_enabled: z.boolean().exactOptional(),
   lock_duo_remote_flows_enabled: z.boolean().exactOptional(),
-  membership_lock: z.string().exactOptional(),
+  membership_lock: z.boolean().exactOptional(),
   ip_restriction_ranges: z.string().exactOptional(),
   allowed_email_domains_list: z.string().exactOptional(),
-  only_allow_merge_if_pipeline_succeeds: z.string().exactOptional(),
-  allow_merge_on_skipped_pipeline: z.string().exactOptional(),
-  only_allow_merge_if_all_discussions_are_resolved: z.string().exactOptional(),
-  unique_project_download_limit: z.string().exactOptional(),
-  unique_project_download_limit_interval_in_seconds: z.string().exactOptional(),
+  only_allow_merge_if_pipeline_succeeds: z.boolean().nullable().exactOptional(),
+  allow_merge_on_skipped_pipeline: z.boolean().nullable().exactOptional(),
+  only_allow_merge_if_all_discussions_are_resolved: z.boolean().nullable().exactOptional(),
+  unique_project_download_limit: z.int().nullable().exactOptional(),
+  unique_project_download_limit_interval_in_seconds: z.int().nullable().exactOptional(),
   unique_project_download_limit_allowlist: z.array(z.string()).exactOptional(),
   unique_project_download_limit_alertlist: z.array(z.int()).exactOptional(),
-  auto_ban_user_on_excessive_projects_download: z.string().exactOptional(),
+  auto_ban_user_on_excessive_projects_download: z.boolean().nullable().exactOptional(),
 })
 
 export type APIEntitiesGroupDetailSchema = z.infer<typeof APIEntitiesGroupDetailSchema>
@@ -32695,7 +33760,7 @@ export type PostApiV4AdminMemberRolesRequestSchema = z.infer<
 >
 
 export const PostApiV4GroupsIdBoardsRequestSchema = z.object({
-  name: z.string().nullable().meta({ description: 'Name of the board.' }),
+  name: z.string().nullable().meta({ description: 'Name of the board. Maximum 255 characters.' }),
 })
 
 export type PostApiV4GroupsIdBoardsRequestSchema = z.infer<
@@ -32703,7 +33768,11 @@ export type PostApiV4GroupsIdBoardsRequestSchema = z.infer<
 >
 
 export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = z.object({
-  name: z.string().nullable().meta({ description: 'Name of the board.' }).exactOptional(),
+  name: z
+    .string()
+    .nullable()
+    .meta({ description: 'Name of the board. Maximum 255 characters.' })
+    .exactOptional(),
   hide_backlog_list: z
     .boolean()
     .nullable()
@@ -32722,14 +33791,23 @@ export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = z.object({
   milestone_id: z
     .int()
     .nullable()
-    .meta({ description: 'The ID of a milestone to associate with board' })
+    .meta({
+      description: 'The ID of a milestone to associate with board. Premium and Ultimate only.',
+    })
     .exactOptional(),
   labels: z
     .string()
     .nullable()
-    .meta({ description: 'Comma-separated list of label names' })
+    .meta({
+      description:
+        'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+    })
     .exactOptional(),
-  weight: z.int().nullable().meta({ description: 'The weight of the board' }).exactOptional(),
+  weight: z
+    .int()
+    .nullable()
+    .meta({ description: 'The weight to scope the board to. Premium and Ultimate only.' })
+    .exactOptional(),
 })
 
 export type PutApiV4GroupsIdBoardsBoardIdRequestSchema = z.infer<
@@ -40496,9 +41574,13 @@ export const PostApiV4ProjectsIdLabelsRequestSchema = z.object({
   archived: z
     .boolean()
     .nullable()
-    .meta({ description: 'Whether the label is archived' })
+    .meta({ description: 'Whether the label is archived. Default is `false`.' })
     .exactOptional(),
-  priority: z.int().nullable().meta({ description: 'The priority of the label' }).exactOptional(),
+  priority: z
+    .int()
+    .nullable()
+    .meta({ description: 'The priority of the label. Must be `0` or greater.' })
+    .exactOptional(),
 })
 
 export type PostApiV4ProjectsIdLabelsRequestSchema = z.infer<
@@ -40558,7 +41640,7 @@ export const PutApiV4ProjectsIdLabelsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+        'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
     })
     .exactOptional(),
 })
@@ -40605,7 +41687,7 @@ export const PutApiV4ProjectsIdLabelsNameRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+        'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
     })
     .exactOptional(),
 })
@@ -40639,7 +41721,7 @@ export const PostApiV4GroupsIdLabelsRequestSchema = z.object({
   archived: z
     .boolean()
     .nullable()
-    .meta({ description: 'Whether the label is archived' })
+    .meta({ description: 'Whether the label is archived. Default is `false`.' })
     .exactOptional(),
 })
 
@@ -40754,7 +41836,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     })
     .exactOptional(),
   iteration_id: z
@@ -40778,7 +41860,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     })
     .exactOptional(),
 })
@@ -41363,7 +42445,7 @@ export type PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdReq
   z.infer<typeof PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdRequestSchema>
 
 export const PostApiV4ProjectsIdBoardsRequestSchema = z.object({
-  name: z.string().nullable().meta({ description: 'The board name' }),
+  name: z.string().nullable().meta({ description: 'The board name. Maximum 255 characters.' }),
 })
 
 export type PostApiV4ProjectsIdBoardsRequestSchema = z.infer<
@@ -41371,7 +42453,11 @@ export type PostApiV4ProjectsIdBoardsRequestSchema = z.infer<
 >
 
 export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = z.object({
-  name: z.string().nullable().meta({ description: 'Name of the board.' }).exactOptional(),
+  name: z
+    .string()
+    .nullable()
+    .meta({ description: 'Name of the board. Maximum 255 characters.' })
+    .exactOptional(),
   hide_backlog_list: z
     .boolean()
     .nullable()
@@ -41390,14 +42476,23 @@ export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = z.object({
   milestone_id: z
     .int()
     .nullable()
-    .meta({ description: 'The ID of a milestone to associate with board' })
+    .meta({
+      description: 'The ID of a milestone to associate with board. Premium and Ultimate only.',
+    })
     .exactOptional(),
   labels: z
     .string()
     .nullable()
-    .meta({ description: 'Comma-separated list of label names' })
+    .meta({
+      description:
+        'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+    })
     .exactOptional(),
-  weight: z.int().nullable().meta({ description: 'The weight of the board' }).exactOptional(),
+  weight: z
+    .int()
+    .nullable()
+    .meta({ description: 'The weight to scope the board to. Premium and Ultimate only.' })
+    .exactOptional(),
 })
 
 export type PutApiV4ProjectsIdBoardsBoardIdRequestSchema = z.infer<
@@ -41418,7 +42513,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     })
     .exactOptional(),
   iteration_id: z
@@ -41442,7 +42537,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     })
     .exactOptional(),
 })
@@ -41546,7 +42641,13 @@ export type PutApiV4GroupsIdWikisSlugRequestSchema = z.infer<
 
 export const PostApiV4GroupsIdWikisAttachmentsRequestSchema = z.object({
   file: z.file().nullable().meta({ description: 'The attachment file to be uploaded' }),
-  branch: z.string().nullable().meta({ description: 'The name of the branch' }).exactOptional(),
+  branch: z
+    .string()
+    .nullable()
+    .meta({
+      description: 'The name of the branch. Defaults to the wiki repository default branch.',
+    })
+    .exactOptional(),
 })
 
 export type PostApiV4GroupsIdWikisAttachmentsRequestSchema = z.infer<
@@ -41624,7 +42725,13 @@ export type PutApiV4ProjectsIdWikisSlugRequestSchema = z.infer<
 
 export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = z.object({
   file: z.file().nullable().meta({ description: 'The attachment file to be uploaded' }),
-  branch: z.string().nullable().meta({ description: 'The name of the branch' }).exactOptional(),
+  branch: z
+    .string()
+    .nullable()
+    .meta({
+      description: 'The name of the branch. Defaults to the wiki repository default branch.',
+    })
+    .exactOptional(),
 })
 
 export type PostApiV4ProjectsIdWikisAttachmentsRequestSchema = z.infer<
@@ -49280,7 +50387,7 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = z.object({
   platform: z
     .enum(['ios', 'macos'])
     .nullable()
-    .meta({ description: 'The device platform' })
+    .meta({ description: 'The device platform. New registrations default to `ios`.' })
     .exactOptional(),
   apns_environment: z
     .enum(['production', 'sandbox'])
@@ -49307,7 +50414,10 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = z.object({
   payload_mode: z
     .enum(['full', 'id_only'])
     .nullable()
-    .meta({ description: 'Whether notifications carry the full content or only identifiers' })
+    .meta({
+      description:
+        'Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.',
+    })
     .exactOptional(),
   content_key: z
     .string()
@@ -49607,6 +50717,15 @@ export const PutApiV4ProjectsIdMergeRequestsMergeRequestIidRequestSchema = z.obj
     .meta({
       description:
         "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+    })
+    .exactOptional(),
+  lock_version: z
+    .int()
+    .min(0)
+    .max(2147483647)
+    .meta({
+      description:
+        'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
     })
     .exactOptional(),
   assignee_id: z
@@ -50105,7 +51224,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+        'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
     })
     .exactOptional(),
   iid: z
@@ -50141,7 +51260,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
     })
     .exactOptional(),
   milestone: z
@@ -50150,7 +51269,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+        'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
     })
     .exactOptional(),
   labels: z
@@ -50158,7 +51277,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
     })
     .exactOptional(),
   add_labels: z
@@ -50166,7 +51285,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
     })
     .exactOptional(),
   remove_labels: z
@@ -50189,7 +51308,10 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .exactOptional(),
   confidential: z
     .boolean()
-    .meta({ description: 'If `true`, the issue is confidential.' })
+    .meta({
+      description:
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+    })
     .exactOptional(),
   discussion_locked: z
     .boolean()
@@ -50204,7 +51326,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
     })
     .exactOptional(),
   severity: z
@@ -50215,7 +51337,13 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = z.object({
         'The severity of the issue. Only applies to incidents. Accepts: unknown, low, medium, high, critical',
     })
     .exactOptional(),
-  weight: z.int().nullable().meta({ description: 'The weight of the issue' }).exactOptional(),
+  weight: z
+    .int()
+    .nullable()
+    .meta({
+      description: 'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
+    })
+    .exactOptional(),
   epic_id: z
     .int()
     .nullable()
@@ -50263,6 +51391,15 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
         'Event to change the state of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
+  lock_version: z
+    .int()
+    .min(0)
+    .max(2147483647)
+    .meta({
+      description:
+        'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    })
+    .exactOptional(),
   description: z
     .string()
     .nullable()
@@ -50292,7 +51429,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   milestone: z
@@ -50301,7 +51438,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   labels: z
@@ -50309,7 +51446,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   add_labels: z
@@ -50317,7 +51454,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   remove_labels: z
@@ -50348,7 +51485,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .boolean()
     .meta({
       description:
-        'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   discussion_locked: z
@@ -50364,7 +51501,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   severity: z
@@ -50380,7 +51517,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = z.object({
     .nullable()
     .meta({
       description:
-        'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     })
     .exactOptional(),
   epic_id: z

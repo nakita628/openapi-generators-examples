@@ -3,20 +3,25 @@ import * as v from 'valibot'
 import {
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AuditLogEventTypeSchema,
   CertificateSchema,
   CreateExternalStorageBodySchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
   DeleteCertificateResponseSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DiscoveryVerificationParamSchema,
+  ErrorRateConditionParamsSchema,
   ExternalKeyPurposeSchema,
   ExternalKeyResourceSchema,
   ExternalStorageDeletedResourceSchema,
@@ -31,6 +36,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedToolPermissionUpdateSchema,
   InviteDeleteResponseSchema,
   InviteListResponseSchema,
@@ -87,18 +95,23 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
   RoleDeletedResourceSchema,
   RoleListResourceSchema,
   RoleSchema,
+  RuleTypeSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   SpendAlertNotificationChannelSchema,
   SpendLimitEmailNotificationChannelParamsSchema,
   ToggleCertificatesRequestSchema,
   TransformationParamSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UploadCertificateRequestSchema,
@@ -3927,4 +3940,345 @@ export const postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApi
     }),
   )
   .output(ServiceAccountApiKeyBodySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationHealthAlertsAlertId = os
+  .route({
+    method: 'GET',
+    path: '/organization/health/alerts/{alert_id}',
+    summary: 'Retrieve a health alert',
+    description: 'Retrieve an immutable trigger or recovery snapshot, retained for 30 days.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_id: v.pipe(
+        v.string(),
+        v.description("The notification ID from the webhook's data.id."),
+      ),
+    }),
+  )
+  .output(HealthAlertResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationHealthAlertRules = os
+  .route({
+    method: 'GET',
+    path: '/organization/health/alert_rules',
+    summary: 'List health alert rules',
+    description:
+      'List organization-owned health alert rules. Follow next even when a page has no data.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      type: v.optional(RuleTypeSchema),
+      enabled: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      limit: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+          v.maxValue(100),
+        ),
+      ),
+      page: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
+    }),
+  )
+  .output(HealthAlertRulePageResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationHealthAlertRules = os
+  .route({
+    method: 'POST',
+    path: '/organization/health/alert_rules',
+    summary: 'Create a health alert rule',
+    description: 'Create an organization-owned health alert rule.',
+    successDescription: 'Success',
+  })
+  .input(CreateHealthAlertRuleBodySchema)
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'GET',
+    path: '/organization/health/alert_rules/{alert_rule_id}',
+    summary: 'Retrieve a health alert rule',
+    description: 'Retrieve the current configuration of an organization-owned health alert rule.',
+    successDescription: 'Success',
+  })
+  .input(v.object({ alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)) }))
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'POST',
+    path: '/organization/health/alert_rules/{alert_rule_id}',
+    summary: 'Update a health alert rule',
+    description:
+      'Update an organization-owned health alert rule using its current version. Omitted fields are preserved.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+      expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+      name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+      enabled: v.optional(v.boolean()),
+      condition: v.optional(
+        v.pipe(
+          v.union([
+            v.intersect([
+              ErrorRateConditionParamsSchema,
+              v.object({ type: v.literal('ErrorRateConditionParams') }),
+            ]),
+            v.intersect([
+              PromptCacheHitRateConditionParamsSchema,
+              v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+            ]),
+            v.intersect([
+              RateLimitUtilizationConditionParamsSchema,
+              v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+            ]),
+            v.intersect([
+              ServiceTierFallbackConditionParamsSchema,
+              v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+            ]),
+          ]),
+          v.description(
+            'Update settings for the current condition type. To change the type, create a new alert rule.',
+          ),
+        ),
+      ),
+      filters: v.optional(AlertRuleFiltersParamsSchema),
+      notifications: v.optional(UpdateAlertRuleNotificationsParamsSchema),
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteOrganizationHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'DELETE',
+    path: '/organization/health/alert_rules/{alert_rule_id}',
+    summary: 'Delete a health alert rule',
+    description: 'Delete an organization-owned health alert rule using its current version.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+      expected_version: v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', minimum: 1 }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+        v.minValue(1),
+      ),
+    }),
+  )
+  .output(DeletedHealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationProjectsProjectIdHealthAlertsAlertId = os
+  .route({
+    method: 'GET',
+    path: '/organization/projects/{project_id}/health/alerts/{alert_id}',
+    summary: 'Retrieve a project health alert',
+    description:
+      'Retrieve a retained notification owned by this project using an organization Admin API key.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_id: v.pipe(
+        v.string(),
+        v.description("The notification ID from the webhook's data.id."),
+      ),
+      project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+    }),
+  )
+  .output(HealthAlertResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationProjectsProjectIdHealthAlertRules = os
+  .route({
+    method: 'GET',
+    path: '/organization/projects/{project_id}/health/alert_rules',
+    summary: 'List project health alert rules',
+    description:
+      'List health alert rules owned by this project. Follow next even when a page has no data.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      type: v.optional(RuleTypeSchema),
+      enabled: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+          v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+        ),
+      ),
+      limit: v.optional(
+        v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+          v.maxValue(100),
+        ),
+      ),
+      page: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
+    }),
+  )
+  .output(HealthAlertRulePageResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationProjectsProjectIdHealthAlertRules = os
+  .route({
+    method: 'POST',
+    path: '/organization/projects/{project_id}/health/alert_rules',
+    summary: 'Create a project health alert rule',
+    description:
+      'Create a project-owned health alert rule. Project filters are bound to the URL project.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+      condition: v.union([
+        v.intersect([
+          ErrorRateConditionParamsSchema,
+          v.object({ type: v.literal('ErrorRateConditionParams') }),
+        ]),
+        v.intersect([
+          PromptCacheHitRateConditionParamsSchema,
+          v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+        ]),
+        v.intersect([
+          RateLimitUtilizationConditionParamsSchema,
+          v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+        ]),
+        v.intersect([
+          ServiceTierFallbackConditionParamsSchema,
+          v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+        ]),
+      ]),
+      enabled: v.optional(v.union([v.boolean(), v.null()])),
+      filters: v.optional(v.union([AlertRuleFiltersParamsSchema, v.null()])),
+      notifications: v.optional(v.union([AlertRuleNotificationsParamsSchema, v.null()])),
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'GET',
+    path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    summary: 'Retrieve a project health alert rule',
+    description: 'Retrieve the current configuration of a health alert rule owned by this project.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+      project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'POST',
+    path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    summary: 'Update a project health alert rule',
+    description:
+      'Update a project-owned health alert rule using its current version. Omitted fields are preserved.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+      project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+      name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+      enabled: v.optional(v.boolean()),
+      condition: v.optional(
+        v.pipe(
+          v.union([
+            v.intersect([
+              ErrorRateConditionParamsSchema,
+              v.object({ type: v.literal('ErrorRateConditionParams') }),
+            ]),
+            v.intersect([
+              PromptCacheHitRateConditionParamsSchema,
+              v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+            ]),
+            v.intersect([
+              RateLimitUtilizationConditionParamsSchema,
+              v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+            ]),
+            v.intersect([
+              ServiceTierFallbackConditionParamsSchema,
+              v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+            ]),
+          ]),
+          v.description(
+            'Update settings for the current condition type. To change the type, create a new alert rule.',
+          ),
+        ),
+      ),
+      filters: v.optional(AlertRuleFiltersParamsSchema),
+      notifications: v.optional(UpdateAlertRuleNotificationsParamsSchema),
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'DELETE',
+    path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    summary: 'Delete a project health alert rule',
+    description: 'Delete a project-owned health alert rule using its current version.',
+    successDescription: 'Success',
+  })
+  .input(
+    v.object({
+      alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+      project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      expected_version: v.pipe(
+        v.string(),
+        v.regex(/^-?(?:0|[1-9]\d*)$/),
+        v.metadata({ type: 'integer', minimum: 1 }),
+        v.transform((input) => Number(input)),
+        v.number(),
+        v.safeInteger(),
+        v.minValue(1),
+      ),
+    }),
+  )
+  .output(DeletedHealthAlertRuleResourceSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })

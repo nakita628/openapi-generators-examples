@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { sValidator } from '@hono/standard-validator'
 import { Effect, Schema, SchemaTransformation } from 'effect'
 import {
+  NoiseReductionTypeSchema,
   RealtimeCallReferRequestSchema,
   RealtimeCallRejectRequestSchema,
   RealtimeCreateClientSecretRequestSchema,
@@ -206,20 +207,45 @@ export const realtimeHandler = new Hono()
                         'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                     }),
                   ),
-                  noise_reduction: Schema.optionalKey(
-                    Schema.Unknown.check(
-                      Schema.makeFilter(
-                        (input) =>
-                          !Array.isArray(input) &&
-                          typeof input !== 'string' &&
-                          typeof input !== 'number' &&
-                          typeof input !== 'boolean',
+                  noise_reduction: Schema.Unknown.pipe(
+                    Schema.decodeTo(
+                      Schema.Unknown,
+                      SchemaTransformation.transform<unknown, unknown>({
+                        decode: (input) => (input === 'null' ? null : input),
+                        encode: (output) => output,
+                      }),
+                    ),
+                    Schema.decodeTo(
+                      Schema.NullOr(
+                        Schema.Struct({
+                          type: Schema.optionalKey(NoiseReductionTypeSchema),
+                          strength: Schema.String.check(
+                            Schema.isPattern(/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/),
+                          )
+                            .pipe(
+                              Schema.decodeTo(
+                                Schema.Finite,
+                                SchemaTransformation.transform({
+                                  decode: (input) => Number(input),
+                                  encode: (output) => String(output),
+                                }),
+                              ),
+                            )
+                            .check(Schema.isGreaterThanOrEqualTo(0), Schema.isLessThanOrEqualTo(1))
+                            .pipe(Schema.withDecodingDefaultType(Effect.succeed(1)))
+                            .annotate({
+                              description:
+                                'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                            }),
+                        }),
                       ),
-                    ).annotate({
+                    ),
+                  )
+                    .pipe(Schema.withDecodingDefaultType(Effect.succeed(null)))
+                    .annotate({
                       description:
                         'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
                     }),
-                  ),
                   turn_detection: Schema.Unknown.pipe(
                     Schema.decodeTo(
                       Schema.Unknown,

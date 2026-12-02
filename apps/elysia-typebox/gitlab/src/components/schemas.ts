@@ -920,32 +920,103 @@ export const APIEntitiesAnalyticsGroupActivityNewMembersCountSchema = t.Object({
 })
 
 export const APIEntitiesMilestoneSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
-  iid: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
-  group_id: t.Optional(t.String()),
-  title: t.Optional(t.String()),
-  description: t.Optional(t.String()),
-  state: t.Optional(t.String()),
-  created_at: t.Optional(t.String()),
-  updated_at: t.Optional(t.String()),
-  due_date: t.Optional(t.String()),
-  start_date: t.Optional(t.String()),
-  expired: t.Optional(t.Boolean()),
-  web_url: t.Optional(t.String()),
+  id: t.Optional(
+    t.Integer({ format: 'int64', maximum: 9007199254740991, description: 'ID of the milestone.' }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'Internal ID of the milestone in the project or group.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description:
+        'ID of the project the milestone belongs to. Returned only for project milestones.',
+    }),
+  ),
+  group_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'ID of the group the milestone belongs to. Returned only for group milestones.',
+    }),
+  ),
+  title: t.Optional(t.String({ description: 'Name of the milestone.' })),
+  description: t.Optional(
+    t.String({ description: 'Description of the milestone. `null` if it has none.' }),
+  ),
+  state: t.Optional(t.String({ description: 'State of the milestone, `active` or `closed`.' })),
+  created_at: t.Optional(t.Date({ description: 'Date and time when the milestone was created.' })),
+  updated_at: t.Optional(
+    t.Date({ description: 'Date and time when the milestone was last updated.' }),
+  ),
+  due_date: t.Optional(
+    t.Date({ description: 'Due date of the milestone. `null` if it has none.' }),
+  ),
+  start_date: t.Optional(
+    t.Date({ description: 'Start date of the milestone. `null` if it has none.' }),
+  ),
+  expired: t.Optional(t.Boolean({ description: 'If `true`, the milestone has expired.' })),
+  web_url: t.Optional(t.String({ description: 'Web URL of the milestone.' })),
 })
 
 export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
   title: t.Optional(
     t.String({ example: 'Test MR 1580978354', description: 'Title of the merge request.' }),
   ),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   web_url: t.Optional(
     t.String({
       example: 'http://local.gitlab.test:8181/root/merge-train-race-condition/-/merge_requests/59',
@@ -1089,12 +1160,12 @@ export const APIEntitiesGroupSchema = t.Object({
   ),
   two_factor_grace_period: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   project_creation_level: t.Optional(t.String()),
-  auto_devops_enabled: t.Optional(t.String()),
+  auto_devops_enabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
   subgroup_creation_level: t.Optional(t.String()),
   emails_disabled: t.Optional(t.Boolean()),
   emails_enabled: t.Optional(t.Boolean()),
   show_diff_preview_in_email: t.Optional(t.Boolean()),
-  mentions_disabled: t.Optional(t.String()),
+  mentions_disabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
   lfs_enabled: t.Optional(t.Boolean()),
   archived: t.Optional(t.Boolean()),
   math_rendering_limits_enabled: t.Optional(t.Boolean()),
@@ -1110,31 +1181,33 @@ export const APIEntitiesGroupSchema = t.Object({
   full_name: t.Optional(t.String()),
   full_path: t.Optional(t.String()),
   created_at: t.Optional(t.String()),
-  parent_id: t.Optional(t.String()),
+  parent_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
   organization_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   shared_runners_setting: t.Optional(t.String()),
   max_artifacts_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   custom_attributes: t.Optional(t.Array(APIEntitiesCustomAttributeSchema)),
   statistics: t.Optional(
     t.Object({
-      storage_size: t.Optional(t.String()),
-      repository_size: t.Optional(t.String()),
-      wiki_size: t.Optional(t.String()),
-      lfs_objects_size: t.Optional(t.String()),
-      job_artifacts_size: t.Optional(t.String()),
-      pipeline_artifacts_size: t.Optional(t.String()),
-      packages_size: t.Optional(t.String()),
-      snippets_size: t.Optional(t.String()),
-      uploads_size: t.Optional(t.String()),
+      storage_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      repository_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      wiki_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      lfs_objects_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      job_artifacts_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      pipeline_artifacts_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      packages_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      snippets_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      uploads_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
     }),
   ),
   marked_for_deletion_on: t.Optional(t.String()),
   root_storage_statistics: t.Optional(APIEntitiesNamespaceRootStorageStatisticsSchema),
   ldap_cn: t.Optional(t.String()),
-  ldap_access: t.Optional(t.String()),
+  ldap_access: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
   ldap_group_links: t.Optional(t.Array(APIEntitiesLdapGroupLinkSchema)),
   saml_group_links: t.Optional(t.Array(APIEntitiesSamlGroupLinkSchema)),
-  file_template_project_id: t.Optional(t.String()),
+  file_template_project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   wiki_access_level: t.Optional(t.String()),
   repository_storage: t.Optional(t.String()),
   duo_core_features_enabled: t.Optional(
@@ -1167,12 +1240,12 @@ export const APIEntitiesGroupSchema = t.Object({
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: t.Optional(t.String()),
+  auto_duo_code_review_enabled: t.Optional(t.Boolean()),
   duo_code_review_level_allowed: t.Optional(t.Boolean()),
   duo_code_review_default_level: t.Optional(t.String({ example: 'lite' })),
-  duo_code_review_decisions_enabled: t.Optional(t.String()),
-  web_based_commit_signing_enabled: t.Optional(t.String()),
-  allow_personal_snippets: t.Optional(t.String()),
+  duo_code_review_decisions_enabled: t.Optional(t.Boolean()),
+  web_based_commit_signing_enabled: t.Optional(t.Boolean()),
+  allow_personal_snippets: t.Optional(t.Boolean()),
   duo_namespace_access_rules: t.Optional(t.Array(t.Object({}))),
   built_in_project_templates_enabled: t.Optional(t.Boolean()),
   lock_built_in_project_templates_enabled: t.Optional(t.Boolean()),
@@ -1236,31 +1309,115 @@ export const APIEntitiesVulnerabilityArchiveExportSchema = t.Object({
 })
 
 export const APIEntitiesIssuableTimeStatsSchema = t.Object({
-  time_estimate: t.Optional(t.Integer({ maximum: 9007199254740991, example: 12600 })),
-  total_time_spent: t.Optional(t.Integer({ maximum: 9007199254740991, example: 3600 })),
-  human_time_estimate: t.Optional(t.String({ example: '3h 30m' })),
-  human_total_time_spent: t.Optional(t.String({ example: '1h' })),
+  time_estimate: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 12600,
+      description: 'Estimated time to complete, in seconds.',
+    }),
+  ),
+  total_time_spent: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3600,
+      description: 'Total time spent, in seconds.',
+    }),
+  ),
+  human_time_estimate: t.Optional(
+    t.String({ example: '3h 30m', description: 'Human-readable `time_estimate`, like `3h 30m`.' }),
+  ),
+  human_total_time_spent: t.Optional(
+    t.String({ example: '1h', description: 'Human-readable `total_time_spent`, like `3h 30m`.' }),
+  ),
 })
 
 export const APIEntitiesTaskCompletionStatusSchema = t.Object({
-  count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  completed_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 3 })),
+  count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Total number of task list items in the description. `0` if there are none.',
+    }),
+  ),
+  completed_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description: 'Number of completed task list items in the description. `0` if there are none.',
+    }),
+  ),
 })
 
 export const APIEntitiesVulnerabilityRelatedIssueSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
-  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
   closed_by: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
   milestone: t.Optional(APIEntitiesMilestoneSchema),
-  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
   author: t.Optional(APIEntitiesUserBasicSchema),
   type: t.Optional(
     t.UnionEnum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'], {
@@ -1270,20 +1427,62 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = t.Object({
     }),
   ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: t.Optional(t.Date({ example: '2022-11-18' })),
-  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
-  confidential: t.Optional(t.Boolean()),
-  discussion_locked: t.Optional(t.Boolean()),
-  issue_type: t.Optional(t.String({ example: 'issue' })),
-  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
   time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
   task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
   vulnerability_link_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   vulnerability_link_type: t.Optional(t.String()),
 })
@@ -1350,19 +1549,75 @@ export const APIEntitiesVulnerabilitySchema = t.Object({
 })
 
 export const APIEntitiesIssueBasicSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
-  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
   closed_by: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
   milestone: t.Optional(APIEntitiesMilestoneSchema),
-  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
   author: t.Optional(APIEntitiesUserBasicSchema),
   type: t.Optional(
     t.UnionEnum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'], {
@@ -1372,20 +1627,62 @@ export const APIEntitiesIssueBasicSchema = t.Object({
     }),
   ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: t.Optional(t.Date({ example: '2022-11-18' })),
-  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
-  confidential: t.Optional(t.Boolean()),
-  discussion_locked: t.Optional(t.Boolean()),
-  issue_type: t.Optional(t.String({ example: 'issue' })),
-  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
   time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
   task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
 })
 
 export const APIEntitiesVulnerabilityIssueLinkSchema = t.Object({
@@ -1492,9 +1789,9 @@ export const UserEntitySchema = t.Object({
 })
 
 export const VulnerabilitiesFeedbackEntitySchema = t.Object({
-  id: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   created_at: t.Optional(t.String()),
-  project_id: t.Optional(t.String()),
+  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   author: t.Optional(UserEntitySchema),
   comment_details: t.Optional(
     t.Object({
@@ -1507,7 +1804,7 @@ export const VulnerabilitiesFeedbackEntitySchema = t.Object({
   pipeline: t.Optional(t.Object({ id: t.Optional(t.String()), path: t.Optional(t.String()) })),
   issue_iid: t.Optional(t.String()),
   issue_url: t.Optional(t.String()),
-  merge_request_iid: t.Optional(t.String()),
+  merge_request_iid: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   merge_request_path: t.Optional(t.String()),
   category: t.Optional(t.String()),
   feedback_type: t.Optional(t.String()),
@@ -1595,7 +1892,7 @@ export const VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema = t.Object(
 })
 
 export const VulnerabilitiesMergeRequestLinkEntitySchema = t.Object({
-  merge_request_iid: t.Optional(t.String()),
+  merge_request_iid: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   merge_request_path: t.Optional(t.String()),
   state: t.Optional(t.String()),
   author: t.Optional(VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema),
@@ -1654,7 +1951,9 @@ export const VulnerabilitiesFindingEntitySchema = t.Object({
   state: t.Optional(t.String()),
   scan: t.Optional(t.String()),
   blob_path: t.Optional(t.String()),
-  found_by_pipeline: t.Optional(t.Object({ iid: t.Optional(t.String()) })),
+  found_by_pipeline: t.Optional(
+    t.Object({ iid: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])) }),
+  ),
   ai_resolution_enabled: t.Optional(t.String()),
   matches_auto_dismiss_policy: t.Optional(t.String()),
   auto_severity_override: t.Optional(t.String()),
@@ -1854,20 +2153,85 @@ export const APIEntitiesMergeRequestAuthorSchema = t.Object({
 })
 
 export const APIEntitiesIssuableReferencesSchema = t.Object({
-  short: t.Optional(t.String({ example: '&6' })),
-  relative: t.Optional(t.String({ example: '&6' })),
-  full: t.Optional(t.String({ example: 'test&6' })),
+  short: t.Optional(
+    t.String({
+      example: '&6',
+      description:
+        'Shortest possible reference, like `!123` for a merge request. When fetched from its own project or group, identical to `relative`.',
+    }),
+  ),
+  relative: t.Optional(
+    t.String({
+      example: '&6',
+      description:
+        'Reference relative to the requested project or group, like `!123` in the same project or `other-project!123` in another project of the same group.',
+    }),
+  ),
+  full: t.Optional(
+    t.String({
+      example: 'test&6',
+      description:
+        'Complete reference, including the full project or group path, like `gitlab-org/gitlab!123`. When requested across groups or projects, identical to `relative`.',
+    }),
+  ),
 })
 
 export const APIEntitiesMergeRequestBasicSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   merged_by: t.Optional(APIEntitiesUserBasicSchema),
   merge_user: t.Optional(APIEntitiesUserBasicSchema),
   merged_at: t.Optional(
@@ -2237,16 +2601,58 @@ export const APIEntitiesMemberRoleSchema = t.Object({
 })
 
 export const APIEntitiesMergeRequestSimpleSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
   title: t.Optional(
     t.String({ example: 'Test MR 1580978354', description: 'Title of the merge request.' }),
   ),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   web_url: t.Optional(
     t.String({
       example: 'http://local.gitlab.test:8181/root/merge-train-race-condition/-/merge_requests/59',
@@ -4246,29 +4652,85 @@ export const APIEntitiesEpicBoardSchema = t.Object({
 })
 
 export const EpicBaseEntitySchema = t.Object({
-  id: t.Optional(t.String()),
-  iid: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
+  iid: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   title: t.Optional(t.String()),
   url: t.Optional(t.String()),
-  group_id: t.Optional(t.String()),
+  group_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   human_readable_end_date: t.Optional(t.String()),
   human_readable_timestamp: t.Optional(t.String()),
 })
 
 export const APIEntitiesEpicIssueSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
-  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
   closed_by: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
   milestone: t.Optional(APIEntitiesMilestoneSchema),
-  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
   author: t.Optional(APIEntitiesUserBasicSchema),
   type: t.Optional(
     t.UnionEnum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'], {
@@ -4278,20 +4740,62 @@ export const APIEntitiesEpicIssueSchema = t.Object({
     }),
   ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: t.Optional(t.Date({ example: '2022-11-18' })),
-  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
-  confidential: t.Optional(t.Boolean()),
-  discussion_locked: t.Optional(t.Boolean()),
-  issue_type: t.Optional(t.String({ example: 'issue' })),
-  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
   time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
   task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
   has_tasks: t.Optional(t.Boolean({ example: true })),
   task_status: t.Optional(t.String({ example: '2 of 4 tasks completed' })),
   _links: t.Optional(
@@ -4321,10 +4825,18 @@ export const APIEntitiesEpicIssueSchema = t.Object({
   imported: t.Optional(t.Boolean({ example: false })),
   imported_from: t.Optional(t.String({ example: 'github' })),
   service_desk_reply_to: t.Optional(t.String({ example: 'user@example.com' })),
-  epic_iid: t.Optional(t.String()),
+  epic_iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
   epic: t.Optional(EpicBaseEntitySchema),
   iteration: t.Optional(APIEntitiesIterationSchema),
-  health_status: t.Optional(t.String()),
+  health_status: t.Optional(
+    t.String({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
   epic_issue_id: t.Optional(
     t.Integer({
       maximum: 9007199254740991,
@@ -4581,14 +5093,61 @@ export const APIEntitiesDiffRefsSchema = t.Object({
 })
 
 export const APIEntitiesMergeRequestSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   merged_by: t.Optional(APIEntitiesUserBasicSchema),
   merge_user: t.Optional(APIEntitiesUserBasicSchema),
   merged_at: t.Optional(
@@ -4847,6 +5406,14 @@ export const APIEntitiesMergeRequestSchema = t.Object({
     t.Boolean({
       description:
         "If `true`, the merge request is the author's first contribution to the project.",
+    }),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
     }),
   ),
   user: t.Optional(
@@ -5495,10 +6062,22 @@ export const APIEntitiesBoardSchema = t.Object({
   project: t.Optional(APIEntitiesBasicProjectDetailsSchema),
   lists: t.Optional(t.Array(APIEntitiesListSchema)),
   group: t.Optional(APIEntitiesBasicGroupDetailsSchema),
-  milestone: t.Optional(t.Object({})),
+  milestone: t.Optional(
+    t.Object({}, { description: 'Milestone scope of the board. Premium and Ultimate only.' }),
+  ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(APIEntitiesLabelBasicSchema)),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 0 })),
+  labels: t.Optional(
+    t.Array(APIEntitiesLabelBasicSchema, {
+      description: 'Label scope of the board. Premium and Ultimate only.',
+    }),
+  ),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 0,
+      description: 'Weight scope of the board. Premium and Ultimate only.',
+    }),
+  ),
 })
 
 export const APIEntitiesMlMlflowKeyValueSchema = t.Object({
@@ -5935,9 +6514,9 @@ export const APIEntitiesUserWithAdminSchema = t.Object({
   scim_identities: t.Optional(
     t.Array(APIEntitiesScimIdentitySchema, { description: 'SCIM identities of the user.' }),
   ),
-  is_admin: t.Optional(t.String()),
+  is_admin: t.Optional(t.Boolean()),
   note: t.Optional(t.String()),
-  namespace_id: t.Optional(t.String()),
+  namespace_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   provisioned_by_project_id: t.Optional(
     t.Integer({
       maximum: 9007199254740991,
@@ -5958,7 +6537,9 @@ export const APIEntitiesUserWithAdminSchema = t.Object({
       description: 'ID of the group that provisioned the user. Premium and Ultimate only.',
     }),
   ),
-  enterprise_group_id: t.Optional(t.String()),
+  enterprise_group_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
   enterprise_group_associated_at: t.Optional(t.String()),
 })
 
@@ -6068,7 +6649,7 @@ export const APIEntitiesEmailSchema = t.Object({
 })
 
 export const APIEntitiesMembershipSchema = t.Object({
-  source_id: t.Optional(t.String()),
+  source_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   source_name: t.Optional(t.String()),
   source_type: t.Optional(t.String()),
   access_level: t.Optional(
@@ -6301,19 +6882,75 @@ export const APIEntitiesTemplateSchema = t.Object({
 })
 
 export const APIEntitiesIssueSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
-  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
   closed_by: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
   milestone: t.Optional(APIEntitiesMilestoneSchema),
-  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
   author: t.Optional(APIEntitiesUserBasicSchema),
   type: t.Optional(
     t.UnionEnum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'], {
@@ -6323,20 +6960,62 @@ export const APIEntitiesIssueSchema = t.Object({
     }),
   ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: t.Optional(t.Date({ example: '2022-11-18' })),
-  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
-  confidential: t.Optional(t.Boolean()),
-  discussion_locked: t.Optional(t.Boolean()),
-  issue_type: t.Optional(t.String({ example: 'issue' })),
-  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
   time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
   task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
   has_tasks: t.Optional(t.Boolean({ example: true })),
   task_status: t.Optional(t.String({ example: '2 of 4 tasks completed' })),
   _links: t.Optional(
@@ -6366,10 +7045,18 @@ export const APIEntitiesIssueSchema = t.Object({
   imported: t.Optional(t.Boolean({ example: false })),
   imported_from: t.Optional(t.String({ example: 'github' })),
   service_desk_reply_to: t.Optional(t.String({ example: 'user@example.com' })),
-  epic_iid: t.Optional(t.String()),
+  epic_iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
   epic: t.Optional(EpicBaseEntitySchema),
   iteration: t.Optional(APIEntitiesIterationSchema),
-  health_status: t.Optional(t.String()),
+  health_status: t.Optional(
+    t.String({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
 })
 
 export const APIEntitiesProjectLabelSchema = t.Object({
@@ -8499,19 +9186,75 @@ export const APIEntitiesBlobSchema = t.Object({
 })
 
 export const APIEntitiesWorkItemSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
-  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
   closed_by: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
   milestone: t.Optional(APIEntitiesMilestoneSchema),
-  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
   author: t.Optional(APIEntitiesUserBasicSchema),
   type: t.Optional(
     t.String({
@@ -8521,20 +9264,62 @@ export const APIEntitiesWorkItemSchema = t.Object({
     }),
   ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: t.Optional(t.Date({ example: '2022-11-18' })),
-  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
-  confidential: t.Optional(t.Boolean()),
-  discussion_locked: t.Optional(t.Boolean()),
-  issue_type: t.Optional(t.String({ example: 'issue' })),
-  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
   time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
   task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
   has_tasks: t.Optional(t.Boolean({ example: true })),
   task_status: t.Optional(t.String({ example: '2 of 4 tasks completed' })),
   _links: t.Optional(
@@ -8564,10 +9349,18 @@ export const APIEntitiesWorkItemSchema = t.Object({
   imported: t.Optional(t.Boolean({ example: false })),
   imported_from: t.Optional(t.String({ example: 'github' })),
   service_desk_reply_to: t.Optional(t.String({ example: 'user@example.com' })),
-  epic_iid: t.Optional(t.String()),
+  epic_iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
   epic: t.Optional(EpicBaseEntitySchema),
   iteration: t.Optional(APIEntitiesIterationSchema),
-  health_status: t.Optional(t.String()),
+  health_status: t.Optional(
+    t.String({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
 })
 
 export const APIEntitiesResourceMilestoneEventSchema = t.Object({
@@ -8952,19 +9745,48 @@ export const APIEntitiesReleasesLinkSchema = t.Object({
 })
 
 export const APIEntitiesMilestoneWithStatsSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
-  iid: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
-  group_id: t.Optional(t.String()),
-  title: t.Optional(t.String()),
-  description: t.Optional(t.String()),
-  state: t.Optional(t.String()),
-  created_at: t.Optional(t.String()),
-  updated_at: t.Optional(t.String()),
-  due_date: t.Optional(t.String()),
-  start_date: t.Optional(t.String()),
-  expired: t.Optional(t.Boolean()),
-  web_url: t.Optional(t.String()),
+  id: t.Optional(
+    t.Integer({ format: 'int64', maximum: 9007199254740991, description: 'ID of the milestone.' }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'Internal ID of the milestone in the project or group.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description:
+        'ID of the project the milestone belongs to. Returned only for project milestones.',
+    }),
+  ),
+  group_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      description: 'ID of the group the milestone belongs to. Returned only for group milestones.',
+    }),
+  ),
+  title: t.Optional(t.String({ description: 'Name of the milestone.' })),
+  description: t.Optional(
+    t.String({ description: 'Description of the milestone. `null` if it has none.' }),
+  ),
+  state: t.Optional(t.String({ description: 'State of the milestone, `active` or `closed`.' })),
+  created_at: t.Optional(t.Date({ description: 'Date and time when the milestone was created.' })),
+  updated_at: t.Optional(
+    t.Date({ description: 'Date and time when the milestone was last updated.' }),
+  ),
+  due_date: t.Optional(
+    t.Date({ description: 'Due date of the milestone. `null` if it has none.' }),
+  ),
+  start_date: t.Optional(
+    t.Date({ description: 'Start date of the milestone. `null` if it has none.' }),
+  ),
+  expired: t.Optional(t.Boolean({ description: 'If `true`, the milestone has expired.' })),
+  web_url: t.Optional(t.String({ description: 'Web URL of the milestone.' })),
   issue_stats: t.Optional(
     t.Object({
       total: t.Optional(t.Integer({ maximum: 9007199254740991, example: 10 })),
@@ -10048,8 +10870,8 @@ export const APIEntitiesProjectWithAccessSchema = t.Object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: t.Optional(t.String()),
-  duo_code_review_decisions_enabled: t.Optional(t.String()),
+  auto_duo_code_review_enabled: t.Optional(t.Boolean()),
+  duo_code_review_decisions_enabled: t.Optional(t.Boolean()),
   duo_code_review_level_allowed: t.Optional(t.Boolean()),
   duo_code_review_default_level: t.Optional(t.String({ example: 'lite' })),
   reviewer_assignment_strategy: t.Optional(
@@ -10081,8 +10903,8 @@ export const APIEntitiesProjectWithAccessSchema = t.Object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: t.Optional(t.String()),
-  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.String()),
+  duo_secret_detection_fp_enabled: t.Optional(t.Boolean()),
+  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.Boolean()),
   duo_sast_vr_workflow_enabled: t.Optional(
     t.Boolean({
       description:
@@ -10999,8 +11821,8 @@ export const APIEntitiesProjectSchema = t.Object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: t.Optional(t.String()),
-  duo_code_review_decisions_enabled: t.Optional(t.String()),
+  auto_duo_code_review_enabled: t.Optional(t.Boolean()),
+  duo_code_review_decisions_enabled: t.Optional(t.Boolean()),
   duo_code_review_level_allowed: t.Optional(t.Boolean()),
   duo_code_review_default_level: t.Optional(t.String({ example: 'lite' })),
   reviewer_assignment_strategy: t.Optional(
@@ -11032,8 +11854,8 @@ export const APIEntitiesProjectSchema = t.Object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: t.Optional(t.String()),
-  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.String()),
+  duo_secret_detection_fp_enabled: t.Optional(t.Boolean()),
+  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.Boolean()),
   duo_sast_vr_workflow_enabled: t.Optional(
     t.Boolean({
       description:
@@ -11964,8 +12786,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = t.Object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: t.Optional(t.String()),
-  duo_code_review_decisions_enabled: t.Optional(t.String()),
+  auto_duo_code_review_enabled: t.Optional(t.Boolean()),
+  duo_code_review_decisions_enabled: t.Optional(t.Boolean()),
   duo_code_review_level_allowed: t.Optional(t.Boolean()),
   duo_code_review_default_level: t.Optional(t.String({ example: 'lite' })),
   reviewer_assignment_strategy: t.Optional(
@@ -11997,8 +12819,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = t.Object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: t.Optional(t.String()),
-  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.String()),
+  duo_secret_detection_fp_enabled: t.Optional(t.Boolean()),
+  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.Boolean()),
   duo_sast_vr_workflow_enabled: t.Optional(
     t.Boolean({
       description:
@@ -12927,8 +13749,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = t.Object({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: t.Optional(t.String()),
-  duo_code_review_decisions_enabled: t.Optional(t.String()),
+  auto_duo_code_review_enabled: t.Optional(t.Boolean()),
+  duo_code_review_decisions_enabled: t.Optional(t.Boolean()),
   duo_code_review_level_allowed: t.Optional(t.Boolean()),
   duo_code_review_default_level: t.Optional(t.String({ example: 'lite' })),
   reviewer_assignment_strategy: t.Optional(
@@ -12960,8 +13782,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = t.Object({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: t.Optional(t.String()),
-  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.String()),
+  duo_secret_detection_fp_enabled: t.Optional(t.Boolean()),
+  duo_dependency_bump_breaking_changes_enabled: t.Optional(t.Boolean()),
   duo_sast_vr_workflow_enabled: t.Optional(
     t.Boolean({
       description:
@@ -13628,7 +14450,7 @@ export const APIEntitiesPlatformKubernetesSchema = t.Object({
 })
 
 export const APIEntitiesProviderGcpSchema = t.Object({
-  cluster_id: t.Optional(t.String()),
+  cluster_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   status_name: t.Optional(t.String()),
   gcp_project_id: t.Optional(t.String()),
   zone: t.Optional(t.String()),
@@ -13638,17 +14460,17 @@ export const APIEntitiesProviderGcpSchema = t.Object({
 })
 
 export const APIEntitiesClusterSchema = t.Object({
-  id: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   name: t.Optional(t.String()),
   created_at: t.Optional(t.String()),
   domain: t.Optional(t.String()),
-  enabled: t.Optional(t.String()),
-  managed: t.Optional(t.String()),
+  enabled: t.Optional(t.Boolean()),
+  managed: t.Optional(t.Boolean()),
   provider_type: t.Optional(t.String()),
   platform_type: t.Optional(t.String()),
   environment_scope: t.Optional(t.String()),
   cluster_type: t.Optional(t.String()),
-  namespace_per_environment: t.Optional(t.String()),
+  namespace_per_environment: t.Optional(t.Boolean()),
   user: t.Optional(APIEntitiesUserBasicSchema),
   platform_kubernetes: t.Optional(APIEntitiesPlatformKubernetesSchema),
   provider_gcp: t.Optional(APIEntitiesProviderGcpSchema),
@@ -13656,17 +14478,17 @@ export const APIEntitiesClusterSchema = t.Object({
 })
 
 export const APIEntitiesClusterProjectSchema = t.Object({
-  id: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   name: t.Optional(t.String()),
   created_at: t.Optional(t.String()),
   domain: t.Optional(t.String()),
-  enabled: t.Optional(t.String()),
-  managed: t.Optional(t.String()),
+  enabled: t.Optional(t.Boolean()),
+  managed: t.Optional(t.Boolean()),
   provider_type: t.Optional(t.String()),
   platform_type: t.Optional(t.String()),
   environment_scope: t.Optional(t.String()),
   cluster_type: t.Optional(t.String()),
-  namespace_per_environment: t.Optional(t.String()),
+  namespace_per_environment: t.Optional(t.Boolean()),
   user: t.Optional(APIEntitiesUserBasicSchema),
   platform_kubernetes: t.Optional(APIEntitiesPlatformKubernetesSchema),
   provider_gcp: t.Optional(APIEntitiesProviderGcpSchema),
@@ -13966,6 +14788,21 @@ export const APIEntitiesBulkImportSchema = t.Object({
   created_at: t.Optional(t.Date({ example: '2012-05-28T04:42:42-07:00' })),
   updated_at: t.Optional(t.Date({ example: '2012-05-28T04:42:42-07:00' })),
   has_failures: t.Optional(t.Boolean({ example: false })),
+})
+
+export const APIEntitiesImportOfflineImportSchema = t.Object({
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  status: t.Optional(
+    t.UnionEnum(['created', 'started', 'finished', 'timeout', 'failed', 'canceled'], {
+      example: 'finished',
+      default: undefined,
+    }),
+  ),
+  created_at: t.Optional(t.Date({ example: '2012-05-28T04:42:42-07:00' })),
+  updated_at: t.Optional(t.Date({ example: '2012-05-28T04:42:42-07:00' })),
+  has_failures: t.Optional(t.Boolean({ example: false })),
+  bucket: t.Optional(t.String({ example: 'gitlab-exports' })),
+  export_prefix: t.Optional(t.String({ example: '2012-05-28_04-42-42_export_ab12cd34' })),
 })
 
 export const APIEntitiesNugetServiceIndexSchema = t.Object({
@@ -14549,14 +15386,61 @@ export const APIEntitiesApprovalsSchema = t.Object({
 })
 
 export const APIEntitiesMergeRequestApprovalsSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   merge_status: t.Optional(
     t.String({
       example: 'can_be_merged',
@@ -14680,14 +15564,61 @@ export const APIEntitiesMergeRequestApprovalStateSchema = t.Object({
 })
 
 export const APIEntitiesApprovalStateSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   merge_status: t.Optional(
     t.String({
       example: 'can_be_merged',
@@ -14922,14 +15853,61 @@ export const APIEntitiesCommitWithLinkSchema = t.Object({
 })
 
 export const APIEntitiesMergeRequestChangesSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
   merged_by: t.Optional(APIEntitiesUserBasicSchema),
   merge_user: t.Optional(APIEntitiesUserBasicSchema),
   merged_at: t.Optional(
@@ -15190,6 +16168,14 @@ export const APIEntitiesMergeRequestChangesSchema = t.Object({
         "If `true`, the merge request is the author's first contribution to the project.",
     }),
   ),
+  lock_version: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+    }),
+  ),
   user: t.Optional(
     t.Object(
       {
@@ -15269,8 +16255,8 @@ export const APIEntitiesMemberSchema = t.Object({
   group_saml_identity: t.Optional(APIEntitiesIdentitySchema),
   group_scim_identity: t.Optional(APIEntitiesScimIdentitySchema),
   email: t.Optional(t.String()),
-  is_using_seat: t.Optional(t.String()),
-  override: t.Optional(t.String()),
+  is_using_seat: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  override: t.Optional(t.Boolean()),
   membership_state: t.Optional(t.String()),
   member_role: t.Optional(APIEntitiesMemberRoleSchema),
 })
@@ -15429,31 +16415,76 @@ export const APIEntitiesSSHKeyWithUserSchema = t.Object({
   user: t.Optional(APIEntitiesUserPublicSchema),
 })
 
-export const APIEntitiesIssuableMetricImageSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
-  created_at: t.Optional(t.Date({ example: '2022-01-31T15:10:45.080Z' })),
-  filename: t.Optional(t.String({ example: 'image.png' })),
-  file_path: t.Optional(
-    t.String({ example: '/uploads/-/system/issuable_metric_image/file/1/image.png' }),
+export const APIEntitiesIssueDetailsSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
   ),
-  url: t.Optional(t.String({ example: 'https://gitlab.example.com/example' })),
-  url_text: t.Optional(t.String({ example: 'Example URL' })),
-})
-
-export const APIEntitiesRelatedIssueSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 84 })),
-  iid: t.Optional(t.Integer({ maximum: 9007199254740991, example: 14 })),
-  project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 4 })),
-  title: t.Optional(t.String({ example: 'Impedit et ut et dolores vero provident ullam est' })),
-  description: t.Optional(t.String({ example: 'Repellendus impedit et vel velit dignissimos.' })),
-  state: t.Optional(t.String({ example: 'closed' })),
-  created_at: t.Optional(t.Date({ example: '2022-08-17T12:46:35.053Z' })),
-  updated_at: t.Optional(t.Date({ example: '2022-11-14T17:22:01.470Z' })),
-  closed_at: t.Optional(t.Date({ example: '2022-11-15T08:30:55.232Z' })),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
   closed_by: t.Optional(APIEntitiesUserBasicSchema),
-  labels: t.Optional(t.Array(t.String(), { example: ['bug'] })),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
   milestone: t.Optional(APIEntitiesMilestoneSchema),
-  assignees: t.Optional(t.Array(APIEntitiesUserBasicSchema)),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
   author: t.Optional(APIEntitiesUserBasicSchema),
   type: t.Optional(
     t.UnionEnum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'], {
@@ -15463,20 +16494,62 @@ export const APIEntitiesRelatedIssueSchema = t.Object({
     }),
   ),
   assignee: t.Optional(APIEntitiesUserBasicSchema),
-  user_notes_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  merge_requests_count: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  upvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
-  downvotes: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: t.Optional(t.Date({ example: '2022-11-18' })),
-  due_date: t.Optional(t.Date({ example: '2022-11-20' })),
-  confidential: t.Optional(t.Boolean()),
-  discussion_locked: t.Optional(t.Boolean()),
-  issue_type: t.Optional(t.String({ example: 'issue' })),
-  web_url: t.Optional(t.String({ example: 'http://example.com/example/example/issues/14' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
   time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
   task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
-  weight: t.Optional(t.Integer({ maximum: 9007199254740991, example: 5 })),
-  blocking_issues_count: t.Optional(t.Integer({ maximum: 9007199254740991, example: 2 })),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
   has_tasks: t.Optional(t.Boolean({ example: true })),
   task_status: t.Optional(t.String({ example: '2 of 4 tasks completed' })),
   _links: t.Optional(
@@ -15506,10 +16579,215 @@ export const APIEntitiesRelatedIssueSchema = t.Object({
   imported: t.Optional(t.Boolean({ example: false })),
   imported_from: t.Optional(t.String({ example: 'github' })),
   service_desk_reply_to: t.Optional(t.String({ example: 'user@example.com' })),
-  epic_iid: t.Optional(t.String()),
+  epic_iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
   epic: t.Optional(EpicBaseEntitySchema),
   iteration: t.Optional(APIEntitiesIterationSchema),
-  health_status: t.Optional(t.String()),
+  health_status: t.Optional(
+    t.String({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 3,
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits.',
+    }),
+  ),
+})
+
+export const APIEntitiesIssuableMetricImageSchema = t.Object({
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  created_at: t.Optional(t.Date({ example: '2022-01-31T15:10:45.080Z' })),
+  filename: t.Optional(t.String({ example: 'image.png' })),
+  file_path: t.Optional(
+    t.String({ example: '/uploads/-/system/issuable_metric_image/file/1/image.png' }),
+  ),
+  url: t.Optional(t.String({ example: 'https://gitlab.example.com/example' })),
+  url_text: t.Optional(t.String({ example: 'Example URL' })),
+})
+
+export const APIEntitiesRelatedIssueSchema = t.Object({
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 84,
+      description: 'ID of the issue or merge request.',
+    }),
+  ),
+  iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 14,
+      description: 'Internal ID of the issue or merge request in the project.',
+    }),
+  ),
+  project_id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 4,
+      description:
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    }),
+  ),
+  title: t.Optional(
+    t.String({
+      example: 'Impedit et ut et dolores vero provident ullam est',
+      description: 'Title of the issue or merge request.',
+    }),
+  ),
+  description: t.Optional(
+    t.String({
+      example: 'Repellendus impedit et vel velit dignissimos.',
+      description: 'Description of the issue or merge request.',
+    }),
+  ),
+  state: t.Optional(
+    t.String({
+      example: 'closed',
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+    }),
+  ),
+  created_at: t.Optional(
+    t.Date({
+      example: '2022-08-17T12:46:35.053Z',
+      description: 'Timestamp of when the issue or merge request was created.',
+    }),
+  ),
+  updated_at: t.Optional(
+    t.Date({
+      example: '2022-11-14T17:22:01.470Z',
+      description: 'Timestamp of when the issue or merge request was last updated.',
+    }),
+  ),
+  closed_at: t.Optional(
+    t.Date({
+      example: '2022-11-15T08:30:55.232Z',
+      description: 'Timestamp of when the issue was closed.',
+    }),
+  ),
+  closed_by: t.Optional(APIEntitiesUserBasicSchema),
+  labels: t.Optional(
+    t.Array(t.String(), { example: ['bug'], description: 'Labels of the issue.' }),
+  ),
+  milestone: t.Optional(APIEntitiesMilestoneSchema),
+  assignees: t.Optional(
+    t.Array(APIEntitiesUserBasicSchema, { description: 'Users assigned to the issue.' }),
+  ),
+  author: t.Optional(APIEntitiesUserBasicSchema),
+  type: t.Optional(
+    t.UnionEnum(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET'], {
+      example: 'ISSUE',
+      description: 'The type of the issue.',
+      default: undefined,
+    }),
+  ),
+  assignee: t.Optional(APIEntitiesUserBasicSchema),
+  user_notes_count: t.Optional(
+    t.Integer({ maximum: 9007199254740991, description: 'Number of user notes on the issue.' }),
+  ),
+  merge_requests_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
+  start_date: t.Optional(t.Date({ example: '2022-11-18' })),
+  due_date: t.Optional(t.Date({ example: '2022-11-20', description: 'Due date of the issue.' })),
+  confidential: t.Optional(t.Boolean({ description: 'Whether the issue is confidential.' })),
+  discussion_locked: t.Optional(
+    t.Boolean({ description: 'Whether comments on the issue are locked to members only.' }),
+  ),
+  issue_type: t.Optional(
+    t.String({
+      example: 'issue',
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+    }),
+  ),
+  web_url: t.Optional(
+    t.String({
+      example: 'http://example.com/example/example/issues/14',
+      description: 'Web URL of the issue.',
+    }),
+  ),
+  time_stats: t.Optional(APIEntitiesIssuableTimeStatsSchema),
+  task_completion_status: t.Optional(APIEntitiesTaskCompletionStatusSchema),
+  weight: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 5,
+      description: 'Weight of the issue. Premium and Ultimate only.',
+    }),
+  ),
+  blocking_issues_count: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      example: 2,
+      description: 'Number of issues the issue is blocking.',
+    }),
+  ),
+  has_tasks: t.Optional(t.Boolean({ example: true })),
+  task_status: t.Optional(t.String({ example: '2 of 4 tasks completed' })),
+  _links: t.Optional(
+    t.Object({
+      self: t.Optional(t.String({ example: 'http://example.com/api/v4/projects/1/issues/2' })),
+      notes: t.Optional(
+        t.String({ example: 'http://example.com/api/v4/projects/1/issues/2/notes' }),
+      ),
+      award_emoji: t.Optional(
+        t.String({ example: 'http://example.com/api/v4/projects/1/issues/2/award_emoji' }),
+      ),
+      project: t.Optional(t.String({ example: 'http://example.com/api/v4/projects/1' })),
+      closed_as_duplicate_of: t.Optional(
+        t.String({ example: 'http://example.com/api/v4/projects/1/issues/75' }),
+      ),
+    }),
+  ),
+  references: t.Optional(APIEntitiesIssuableReferencesSchema),
+  severity: t.Optional(
+    t.UnionEnum(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL'], {
+      description: 'The severity of the issue.',
+      default: undefined,
+    }),
+  ),
+  subscribed: t.Optional(t.Boolean({ example: false })),
+  moved_to_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  imported: t.Optional(t.Boolean({ example: false })),
+  imported_from: t.Optional(t.String({ example: 'github' })),
+  service_desk_reply_to: t.Optional(t.String({ example: 'user@example.com' })),
+  epic_iid: t.Optional(
+    t.Integer({
+      maximum: 9007199254740991,
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
+  epic: t.Optional(EpicBaseEntitySchema),
+  iteration: t.Optional(APIEntitiesIterationSchema),
+  health_status: t.Optional(
+    t.String({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
   issue_link_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
   link_type: t.Optional(t.String({ example: 'relates_to' })),
   link_created_at: t.Optional(t.Date({ example: '2022-01-31T15:10:44.988Z' })),
@@ -15517,10 +16795,24 @@ export const APIEntitiesRelatedIssueSchema = t.Object({
 })
 
 export const APIEntitiesIssueLinkSchema = t.Object({
-  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991, example: 1 })),
+  id: t.Optional(
+    t.Integer({
+      format: 'int64',
+      maximum: 9007199254740991,
+      example: 1,
+      description:
+        'ID of the issue link. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/585093) in GitLab 18.9.',
+    }),
+  ),
   source_issue: t.Optional(APIEntitiesIssueBasicSchema),
   target_issue: t.Optional(APIEntitiesIssueBasicSchema),
-  link_type: t.Optional(t.String({ example: 'relates_to' })),
+  link_type: t.Optional(
+    t.String({
+      example: 'relates_to',
+      description:
+        'Type of the relationship. Possible values are `relates_to`, `blocks` and `is_blocked_by`.',
+    }),
+  ),
 })
 
 export const APIEntitiesInvitationSchema = t.Object({
@@ -15732,17 +17024,17 @@ export const APIEntitiesCiVariableSchema = t.Object({
 })
 
 export const APIEntitiesClusterGroupSchema = t.Object({
-  id: t.Optional(t.String()),
+  id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   name: t.Optional(t.String()),
   created_at: t.Optional(t.String()),
   domain: t.Optional(t.String()),
-  enabled: t.Optional(t.String()),
-  managed: t.Optional(t.String()),
+  enabled: t.Optional(t.Boolean()),
+  managed: t.Optional(t.Boolean()),
   provider_type: t.Optional(t.String()),
   platform_type: t.Optional(t.String()),
   environment_scope: t.Optional(t.String()),
   cluster_type: t.Optional(t.String()),
-  namespace_per_environment: t.Optional(t.String()),
+  namespace_per_environment: t.Optional(t.Boolean()),
   user: t.Optional(APIEntitiesUserBasicSchema),
   platform_kubernetes: t.Optional(APIEntitiesPlatformKubernetesSchema),
   provider_gcp: t.Optional(APIEntitiesProviderGcpSchema),
@@ -17454,12 +18746,12 @@ export const APIEntitiesGroupDetailSchema = t.Object({
   ),
   two_factor_grace_period: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   project_creation_level: t.Optional(t.String()),
-  auto_devops_enabled: t.Optional(t.String()),
+  auto_devops_enabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
   subgroup_creation_level: t.Optional(t.String()),
   emails_disabled: t.Optional(t.Boolean()),
   emails_enabled: t.Optional(t.Boolean()),
   show_diff_preview_in_email: t.Optional(t.Boolean()),
-  mentions_disabled: t.Optional(t.String()),
+  mentions_disabled: t.Optional(t.Union([t.Boolean(), t.Null()])),
   lfs_enabled: t.Optional(t.Boolean()),
   archived: t.Optional(t.Boolean()),
   math_rendering_limits_enabled: t.Optional(t.Boolean()),
@@ -17475,31 +18767,33 @@ export const APIEntitiesGroupDetailSchema = t.Object({
   full_name: t.Optional(t.String()),
   full_path: t.Optional(t.String()),
   created_at: t.Optional(t.String()),
-  parent_id: t.Optional(t.String()),
+  parent_id: t.Optional(
+    t.Union([t.Integer({ format: 'int64', maximum: 9007199254740991 }), t.Null()]),
+  ),
   organization_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   shared_runners_setting: t.Optional(t.String()),
   max_artifacts_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
   custom_attributes: t.Optional(t.Array(APIEntitiesCustomAttributeSchema)),
   statistics: t.Optional(
     t.Object({
-      storage_size: t.Optional(t.String()),
-      repository_size: t.Optional(t.String()),
-      wiki_size: t.Optional(t.String()),
-      lfs_objects_size: t.Optional(t.String()),
-      job_artifacts_size: t.Optional(t.String()),
-      pipeline_artifacts_size: t.Optional(t.String()),
-      packages_size: t.Optional(t.String()),
-      snippets_size: t.Optional(t.String()),
-      uploads_size: t.Optional(t.String()),
+      storage_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      repository_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      wiki_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      lfs_objects_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      job_artifacts_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      pipeline_artifacts_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      packages_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      snippets_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
+      uploads_size: t.Optional(t.Integer({ maximum: 9007199254740991 })),
     }),
   ),
   marked_for_deletion_on: t.Optional(t.String()),
   root_storage_statistics: t.Optional(APIEntitiesNamespaceRootStorageStatisticsSchema),
   ldap_cn: t.Optional(t.String()),
-  ldap_access: t.Optional(t.String()),
+  ldap_access: t.Optional(t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()])),
   ldap_group_links: t.Optional(t.Array(APIEntitiesLdapGroupLinkSchema)),
   saml_group_links: t.Optional(t.Array(APIEntitiesSamlGroupLinkSchema)),
-  file_template_project_id: t.Optional(t.String()),
+  file_template_project_id: t.Optional(t.Integer({ format: 'int64', maximum: 9007199254740991 })),
   wiki_access_level: t.Optional(t.String()),
   repository_storage: t.Optional(t.String()),
   duo_core_features_enabled: t.Optional(
@@ -17532,12 +18826,12 @@ export const APIEntitiesGroupDetailSchema = t.Object({
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: t.Optional(t.String()),
+  auto_duo_code_review_enabled: t.Optional(t.Boolean()),
   duo_code_review_level_allowed: t.Optional(t.Boolean()),
   duo_code_review_default_level: t.Optional(t.String({ example: 'lite' })),
-  duo_code_review_decisions_enabled: t.Optional(t.String()),
-  web_based_commit_signing_enabled: t.Optional(t.String()),
-  allow_personal_snippets: t.Optional(t.String()),
+  duo_code_review_decisions_enabled: t.Optional(t.Boolean()),
+  web_based_commit_signing_enabled: t.Optional(t.Boolean()),
+  allow_personal_snippets: t.Optional(t.Boolean()),
   duo_namespace_access_rules: t.Optional(t.Array(t.Object({}))),
   built_in_project_templates_enabled: t.Optional(t.Boolean()),
   lock_built_in_project_templates_enabled: t.Optional(t.Boolean()),
@@ -17563,10 +18857,14 @@ export const APIEntitiesGroupDetailSchema = t.Object({
   ),
   projects: t.Optional(t.Array(APIEntitiesProjectSchema)),
   shared_projects: t.Optional(t.Array(APIEntitiesProjectSchema)),
-  shared_runners_minutes_limit: t.Optional(t.String()),
-  extra_shared_runners_minutes_limit: t.Optional(t.String()),
-  prevent_forking_outside_group: t.Optional(t.String()),
-  service_access_tokens_expiration_enforced: t.Optional(t.String()),
+  shared_runners_minutes_limit: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  extra_shared_runners_minutes_limit: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  prevent_forking_outside_group: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  service_access_tokens_expiration_enforced: t.Optional(t.Union([t.Boolean(), t.Null()])),
   experiment_features_enabled: t.Optional(
     t.Boolean({
       description:
@@ -17576,19 +18874,23 @@ export const APIEntitiesGroupDetailSchema = t.Object({
   ai_settings: t.Optional(APIEntitiesAiSettingsSchema),
   duo_remote_flows_enabled: t.Optional(t.Boolean()),
   lock_duo_remote_flows_enabled: t.Optional(t.Boolean()),
-  membership_lock: t.Optional(t.String()),
+  membership_lock: t.Optional(t.Boolean()),
   ip_restriction_ranges: t.Optional(t.String()),
   allowed_email_domains_list: t.Optional(t.String()),
-  only_allow_merge_if_pipeline_succeeds: t.Optional(t.String()),
-  allow_merge_on_skipped_pipeline: t.Optional(t.String()),
-  only_allow_merge_if_all_discussions_are_resolved: t.Optional(t.String()),
-  unique_project_download_limit: t.Optional(t.String()),
-  unique_project_download_limit_interval_in_seconds: t.Optional(t.String()),
+  only_allow_merge_if_pipeline_succeeds: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  allow_merge_on_skipped_pipeline: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  only_allow_merge_if_all_discussions_are_resolved: t.Optional(t.Union([t.Boolean(), t.Null()])),
+  unique_project_download_limit: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
+  unique_project_download_limit_interval_in_seconds: t.Optional(
+    t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+  ),
   unique_project_download_limit_allowlist: t.Optional(t.Array(t.String())),
   unique_project_download_limit_alertlist: t.Optional(
     t.Array(t.Integer({ maximum: 9007199254740991 })),
   ),
-  auto_ban_user_on_excessive_projects_download: t.Optional(t.String()),
+  auto_ban_user_on_excessive_projects_download: t.Optional(t.Union([t.Boolean(), t.Null()])),
 })
 
 export const APIEntitiesSshCertificateSchema = t.Object({
@@ -25521,11 +26823,16 @@ export const PostApiV4AdminMemberRolesRequestSchema = t.Object({
 })
 
 export const PostApiV4GroupsIdBoardsRequestSchema = t.Object({
-  name: t.Union([t.String({ description: 'Name of the board.' }), t.Null()]),
+  name: t.Union([
+    t.String({ description: 'Name of the board. Maximum 255 characters.' }),
+    t.Null(),
+  ]),
 })
 
 export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = t.Object({
-  name: t.Optional(t.Union([t.String({ description: 'Name of the board.' }), t.Null()])),
+  name: t.Optional(
+    t.Union([t.String({ description: 'Name of the board. Maximum 255 characters.' }), t.Null()]),
+  ),
   hide_backlog_list: t.Optional(
     t.Union([t.Boolean({ description: 'If `true`, hides the Open list.' }), t.Null()]),
   ),
@@ -25545,17 +26852,26 @@ export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = t.Object({
     t.Union([
       t.Integer({
         maximum: 9007199254740991,
-        description: 'The ID of a milestone to associate with board',
+        description: 'The ID of a milestone to associate with board. Premium and Ultimate only.',
       }),
       t.Null(),
     ]),
   ),
   labels: t.Optional(
-    t.Union([t.String({ description: 'Comma-separated list of label names' }), t.Null()]),
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+      }),
+      t.Null(),
+    ]),
   ),
   weight: t.Optional(
     t.Union([
-      t.Integer({ maximum: 9007199254740991, description: 'The weight of the board' }),
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'The weight to scope the board to. Premium and Ultimate only.',
+      }),
       t.Null(),
     ]),
   ),
@@ -34094,11 +35410,17 @@ export const PostApiV4ProjectsIdLabelsRequestSchema = t.Object({
     t.Union([t.String({ description: 'Description of the label.' }), t.Null()]),
   ),
   archived: t.Optional(
-    t.Union([t.Boolean({ description: 'Whether the label is archived' }), t.Null()]),
+    t.Union([
+      t.Boolean({ description: 'Whether the label is archived. Default is `false`.' }),
+      t.Null(),
+    ]),
   ),
   priority: t.Optional(
     t.Union([
-      t.Integer({ maximum: 9007199254740991, description: 'The priority of the label' }),
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'The priority of the label. Must be `0` or greater.',
+      }),
       t.Null(),
     ]),
   ),
@@ -34165,7 +35487,7 @@ export const PutApiV4ProjectsIdLabelsRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+          'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
       }),
       t.Null(),
     ]),
@@ -34214,7 +35536,7 @@ export const PutApiV4ProjectsIdLabelsNameRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+          'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
       }),
       t.Null(),
     ]),
@@ -34238,7 +35560,10 @@ export const PostApiV4GroupsIdLabelsRequestSchema = t.Object({
     t.Union([t.String({ description: 'Description of the label.' }), t.Null()]),
   ),
   archived: t.Optional(
-    t.Union([t.Boolean({ description: 'Whether the label is archived' }), t.Null()]),
+    t.Union([
+      t.Boolean({ description: 'Whether the label is archived. Default is `false`.' }),
+      t.Null(),
+    ]),
   ),
 })
 
@@ -34355,7 +35680,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+          'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       }),
       t.Null(),
     ]),
@@ -34385,7 +35710,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+          'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       }),
       t.Null(),
     ]),
@@ -35030,11 +36355,13 @@ export const PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdRe
   })
 
 export const PostApiV4ProjectsIdBoardsRequestSchema = t.Object({
-  name: t.Union([t.String({ description: 'The board name' }), t.Null()]),
+  name: t.Union([t.String({ description: 'The board name. Maximum 255 characters.' }), t.Null()]),
 })
 
 export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = t.Object({
-  name: t.Optional(t.Union([t.String({ description: 'Name of the board.' }), t.Null()])),
+  name: t.Optional(
+    t.Union([t.String({ description: 'Name of the board. Maximum 255 characters.' }), t.Null()]),
+  ),
   hide_backlog_list: t.Optional(
     t.Union([t.Boolean({ description: 'If `true`, hides the Open list.' }), t.Null()]),
   ),
@@ -35054,17 +36381,26 @@ export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = t.Object({
     t.Union([
       t.Integer({
         maximum: 9007199254740991,
-        description: 'The ID of a milestone to associate with board',
+        description: 'The ID of a milestone to associate with board. Premium and Ultimate only.',
       }),
       t.Null(),
     ]),
   ),
   labels: t.Optional(
-    t.Union([t.String({ description: 'Comma-separated list of label names' }), t.Null()]),
+    t.Union([
+      t.String({
+        description:
+          'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+      }),
+      t.Null(),
+    ]),
   ),
   weight: t.Optional(
     t.Union([
-      t.Integer({ maximum: 9007199254740991, description: 'The weight of the board' }),
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'The weight to scope the board to. Premium and Ultimate only.',
+      }),
       t.Null(),
     ]),
   ),
@@ -35086,7 +36422,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+          'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       }),
       t.Null(),
     ]),
@@ -35116,7 +36452,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+          'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       }),
       t.Null(),
     ]),
@@ -35227,7 +36563,14 @@ export const PutApiV4GroupsIdWikisSlugRequestSchema = t.Object({
 
 export const PostApiV4GroupsIdWikisAttachmentsRequestSchema = t.Object({
   file: t.Union([t.File({ description: 'The attachment file to be uploaded' }), t.Null()]),
-  branch: t.Optional(t.Union([t.String({ description: 'The name of the branch' }), t.Null()])),
+  branch: t.Optional(
+    t.Union([
+      t.String({
+        description: 'The name of the branch. Defaults to the wiki repository default branch.',
+      }),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PostApiV4ProjectsIdWikisRequestSchema = t.Object({
@@ -35309,7 +36652,14 @@ export const PutApiV4ProjectsIdWikisSlugRequestSchema = t.Object({
 
 export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = t.Object({
   file: t.Union([t.File({ description: 'The attachment file to be uploaded' }), t.Null()]),
-  branch: t.Optional(t.Union([t.String({ description: 'The name of the branch' }), t.Null()])),
+  branch: t.Optional(
+    t.Union([
+      t.String({
+        description: 'The name of the branch. Defaults to the wiki repository default branch.',
+      }),
+      t.Null(),
+    ]),
+  ),
 })
 
 export const PostApiV4UserRunnersRequestSchema = t.Object({
@@ -44207,7 +45557,10 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = t.Object({
   device_token: t.Union([t.String({ description: 'The hexadecimal APNs device token' }), t.Null()]),
   platform: t.Optional(
     t.Union([
-      t.UnionEnum(['ios', 'macos'], { description: 'The device platform', default: undefined }),
+      t.UnionEnum(['ios', 'macos'], {
+        description: 'The device platform. New registrations default to `ios`.',
+        default: undefined,
+      }),
       t.Null(),
     ]),
   ),
@@ -44233,7 +45586,8 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = t.Object({
   payload_mode: t.Optional(
     t.Union([
       t.UnionEnum(['full', 'id_only'], {
-        description: 'Whether notifications carry the full content or only identifiers',
+        description:
+          'Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.',
         default: undefined,
       }),
       t.Null(),
@@ -44533,6 +45887,14 @@ export const PutApiV4ProjectsIdMergeRequestsMergeRequestIidRequestSchema = t.Obj
       }),
       t.Null(),
     ]),
+  ),
+  lock_version: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 2147483647,
+      description:
+        'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    }),
   ),
   assignee_id: t.Optional(
     t.Union([
@@ -45003,7 +46365,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
     t.Union([
       t.String({
         description:
-          'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+          'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
       }),
       t.Null(),
     ]),
@@ -45048,7 +46410,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+          'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
       }),
       t.Null(),
     ]),
@@ -45058,7 +46420,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
       t.String({
         maxLength: 255,
         description:
-          'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+          'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
       }),
       t.Null(),
     ]),
@@ -45067,7 +46429,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
     t.Union([
       t.Array(t.String(), {
         description:
-          'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+          'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
       }),
       t.Null(),
     ]),
@@ -45076,7 +46438,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
     t.Union([
       t.Array(t.String(), {
         description:
-          'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+          'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
       }),
       t.Null(),
     ]),
@@ -45102,7 +46464,12 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
-  confidential: t.Optional(t.Boolean({ description: 'If `true`, the issue is confidential.' })),
+  confidential: t.Optional(
+    t.Boolean({
+      description:
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+    }),
+  ),
   discussion_locked: t.Optional(
     t.Union([
       t.Boolean({
@@ -45116,7 +46483,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
     t.Union([
       t.UnionEnum(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket'], {
         description:
-          'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+          'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
         default: undefined,
       }),
       t.Null(),
@@ -45134,7 +46501,10 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = t.Object({
   ),
   weight: t.Optional(
     t.Union([
-      t.Integer({ maximum: 9007199254740991, description: 'The weight of the issue' }),
+      t.Integer({
+        maximum: 9007199254740991,
+        description: 'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
+      }),
       t.Null(),
     ]),
   ),
@@ -45186,6 +46556,14 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
       t.Null(),
     ]),
   ),
+  lock_version: t.Optional(
+    t.Integer({
+      minimum: 0,
+      maximum: 2147483647,
+      description:
+        'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    }),
+  ),
   description: t.Optional(
     t.Union([
       t.String({
@@ -45219,7 +46597,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+          'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       }),
       t.Null(),
     ]),
@@ -45229,7 +46607,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
       t.String({
         maxLength: 255,
         description:
-          'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+          'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       }),
       t.Null(),
     ]),
@@ -45238,7 +46616,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
     t.Union([
       t.Array(t.String(), {
         description:
-          'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+          'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       }),
       t.Null(),
     ]),
@@ -45247,7 +46625,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
     t.Union([
       t.Array(t.String(), {
         description:
-          'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+          'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       }),
       t.Null(),
     ]),
@@ -45282,7 +46660,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
   confidential: t.Optional(
     t.Boolean({
       description:
-        'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   discussion_locked: t.Optional(
@@ -45298,7 +46676,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
     t.Union([
       t.UnionEnum(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket'], {
         description:
-          'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+          'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
         default: undefined,
       }),
       t.Null(),
@@ -45319,7 +46697,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = t.Object({
       t.Integer({
         maximum: 9007199254740991,
         description:
-          'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+          'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       }),
       t.Null(),
     ]),

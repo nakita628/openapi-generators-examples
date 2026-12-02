@@ -130,6 +130,13 @@ import {
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
   ServiceAccountApiKeyBodySchema,
+  HealthAlertResourceSchema,
+  RuleTypeSchema,
+  HealthAlertRuleResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
+  DeletedHealthAlertRuleResourceSchema,
   TooManyRequestsResponse,
 } from '../components'
 
@@ -7067,5 +7074,442 @@ export const organizationHandler = new Hono()
       ),
     ),
     validator('json', toStandardSchemaV1(CreateProjectServiceAccountApiKeyBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    describeRoute({
+      summary: 'Retrieve a health alert',
+      description: 'Retrieve an immutable trigger or recovery snapshot, retained for 30 days.',
+      operationId: 'Retrieveahealthalert',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': { schema: resolver(toStandardSchemaV1(HealthAlertResourceSchema)) },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({
+          alert_id: Type.String({ description: "The notification ID from the webhook's data.id." }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    describeRoute({
+      summary: 'List health alert rules',
+      description:
+        'List organization-owned health alert rules. Follow next even when a page has no data.',
+      operationId: 'Listhealthalertrules',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRulePageResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'query',
+      toStandardSchemaV1(
+        Type.Object({
+          type: Type.Optional(RuleTypeSchema),
+          enabled: Type.Optional(
+            Codec(
+              Type.String({
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
+            )
+              .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+              .Encode((value) => (value ? 'true' : 'false')),
+          ),
+          limit: Type.Optional(
+            Codec(
+              Type.Refine(
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= 1,
+                  () => 'must be >= 1',
+                ),
+                (value) => Number(value) <= 100,
+                () => 'must be <= 100',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+          ),
+          page: Type.Optional(Type.String({ maxLength: 8192 })),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    describeRoute({
+      summary: 'Create a health alert rule',
+      description: 'Create an organization-owned health alert rule.',
+      operationId: 'Createahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator('json', toStandardSchemaV1(CreateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Retrieve a health alert rule',
+      description: 'Retrieve the current configuration of an organization-owned health alert rule.',
+      operationId: 'Retrieveahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({ alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }) }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Update a health alert rule',
+      description:
+        'Update an organization-owned health alert rule using its current version. Omitted fields are preserved.',
+      operationId: 'Updateahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({ alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }) }),
+      ),
+    ),
+    validator('json', toStandardSchemaV1(UpdateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Delete a health alert rule',
+      description: 'Delete an organization-owned health alert rule using its current version.',
+      operationId: 'Deleteahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(DeletedHealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({ alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }) }),
+      ),
+    ),
+    validator(
+      'query',
+      toStandardSchemaV1(
+        Type.Object({
+          expected_version: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+              (value) => Number(value) >= 1,
+              () => 'must be >= 1',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    describeRoute({
+      summary: 'Retrieve a project health alert',
+      description:
+        'Retrieve a retained notification owned by this project using an organization Admin API key.',
+      operationId: 'Retrieveaprojecthealthalert',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': { schema: resolver(toStandardSchemaV1(HealthAlertResourceSchema)) },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({
+          alert_id: Type.String({ description: "The notification ID from the webhook's data.id." }),
+          project_id: Type.String({ minLength: 1, maxLength: 128 }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    describeRoute({
+      summary: 'List project health alert rules',
+      description:
+        'List health alert rules owned by this project. Follow next even when a page has no data.',
+      operationId: 'Listprojecthealthalertrules',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRulePageResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({ project_id: Type.String({ minLength: 1, maxLength: 128 }) }),
+      ),
+    ),
+    validator(
+      'query',
+      toStandardSchemaV1(
+        Type.Object({
+          type: Type.Optional(RuleTypeSchema),
+          enabled: Type.Optional(
+            Codec(
+              Type.String({
+                pattern:
+                  '^(?:[Tt][Rr][Uu][Ee]|1|[Yy][Ee][Ss]|[Oo][Nn]|[Yy]|[Ee][Nn][Aa][Bb][Ll][Ee][Dd]|[Ff][Aa][Ll][Ss][Ee]|0|[Nn][Oo]|[Oo][Ff][Ff]|[Nn]|[Dd][Ii][Ss][Aa][Bb][Ll][Ee][Dd])$',
+              }),
+            )
+              .Decode((value) => /^(?:true|1|yes|on|y|enabled)$/i.test(value))
+              .Encode((value) => (value ? 'true' : 'false')),
+          ),
+          limit: Type.Optional(
+            Codec(
+              Type.Refine(
+                Type.Refine(
+                  Type.Refine(
+                    Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                    (value) => Number.isSafeInteger(Number(value)),
+                    () => 'must be a safe integer',
+                  ),
+                  (value) => Number(value) >= 1,
+                  () => 'must be >= 1',
+                ),
+                (value) => Number(value) <= 100,
+                () => 'must be <= 100',
+              ),
+            )
+              .Decode((value) => Number(value))
+              .Encode((value) => String(value)),
+          ),
+          page: Type.Optional(Type.String({ maxLength: 8192 })),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    describeRoute({
+      summary: 'Create a project health alert rule',
+      description:
+        'Create a project-owned health alert rule. Project filters are bound to the URL project.',
+      operationId: 'Createaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({ project_id: Type.String({ minLength: 1, maxLength: 128 }) }),
+      ),
+    ),
+    validator('json', toStandardSchemaV1(CreateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Retrieve a project health alert rule',
+      description:
+        'Retrieve the current configuration of a health alert rule owned by this project.',
+      operationId: 'Retrieveaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({
+          alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+          project_id: Type.String({ minLength: 1, maxLength: 128 }),
+        }),
+      ),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Update a project health alert rule',
+      description:
+        'Update a project-owned health alert rule using its current version. Omitted fields are preserved.',
+      operationId: 'Updateaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(HealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({
+          alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+          project_id: Type.String({ minLength: 1, maxLength: 128 }),
+        }),
+      ),
+    ),
+    validator('json', toStandardSchemaV1(UpdateHealthAlertRuleBodySchema)),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Delete a project health alert rule',
+      description: 'Delete a project-owned health alert rule using its current version.',
+      operationId: 'Deleteaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': {
+              schema: resolver(toStandardSchemaV1(DeletedHealthAlertRuleResourceSchema)),
+            },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      toStandardSchemaV1(
+        Type.Object({
+          alert_rule_id: Type.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+          project_id: Type.String({ minLength: 1, maxLength: 128 }),
+        }),
+      ),
+    ),
+    validator(
+      'query',
+      toStandardSchemaV1(
+        Type.Object({
+          expected_version: Codec(
+            Type.Refine(
+              Type.Refine(
+                Type.String({ pattern: '^-?(?:0|[1-9]\\d*)$' }),
+                (value) => Number.isSafeInteger(Number(value)),
+                () => 'must be a safe integer',
+              ),
+              (value) => Number(value) >= 1,
+              () => 'must be >= 1',
+            ),
+          )
+            .Decode((value) => Number(value))
+            .Encode((value) => String(value)),
+        }),
+      ),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

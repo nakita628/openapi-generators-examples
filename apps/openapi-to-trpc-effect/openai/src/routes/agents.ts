@@ -1157,8 +1157,7 @@ export const agentsRouter = t.router({
           ),
           compaction: Schema.optionalKey(
             Schema.Union([CompactionParamSchema, Schema.Null]).annotate({
-              description:
-                'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
+              description: 'Context compaction settings.',
             }),
           ),
           metadata: Schema.optionalKey(

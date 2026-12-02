@@ -3,20 +3,25 @@ import * as v from 'valibot'
 import {
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AuditLogEventTypeSchema,
   CertificateSchema,
   CreateExternalStorageBodySchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
   DeleteCertificateResponseSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DiscoveryVerificationParamSchema,
+  ErrorRateConditionParamsSchema,
   ExternalKeyPurposeSchema,
   ExternalKeyResourceSchema,
   ExternalStorageDeletedResourceSchema,
@@ -31,6 +36,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedToolPermissionUpdateSchema,
   InviteDeleteResponseSchema,
   InviteListResponseSchema,
@@ -87,18 +95,23 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
   RoleDeletedResourceSchema,
   RoleListResourceSchema,
   RoleSchema,
+  RuleTypeSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   SpendAlertNotificationChannelSchema,
   SpendLimitEmailNotificationChannelParamsSchema,
   ToggleCertificatesRequestSchema,
   TransformationParamSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UploadCertificateRequestSchema,
@@ -1879,6 +1892,235 @@ export const organizationRouter = t.router({
       }),
     )
     .output(ServiceAccountApiKeyBodySchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertsAlertId: t.procedure
+    .input(
+      v.object({
+        alert_id: v.pipe(
+          v.string(),
+          v.description("The notification ID from the webhook's data.id."),
+        ),
+      }),
+    )
+    .output(HealthAlertResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRules: t.procedure
+    .input(
+      v.partial(
+        v.object({
+          type: RuleTypeSchema,
+          enabled: v.boolean(),
+          limit: v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100)),
+          page: v.pipe(v.string(), v.maxCodePoints(8192)),
+        }),
+      ),
+    )
+    .output(HealthAlertRulePageResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRules: t.procedure
+    .input(CreateHealthAlertRuleBodySchema)
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(v.object({ alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)) }))
+    .output(HealthAlertRuleResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+        name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+        enabled: v.optional(v.boolean()),
+        condition: v.optional(
+          v.pipe(
+            v.union([
+              v.intersect([
+                ErrorRateConditionParamsSchema,
+                v.object({ type: v.literal('ErrorRateConditionParams') }),
+              ]),
+              v.intersect([
+                PromptCacheHitRateConditionParamsSchema,
+                v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+              ]),
+              v.intersect([
+                RateLimitUtilizationConditionParamsSchema,
+                v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+              ]),
+              v.intersect([
+                ServiceTierFallbackConditionParamsSchema,
+                v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+              ]),
+            ]),
+            v.description(
+              'Update settings for the current condition type. To change the type, create a new alert rule.',
+            ),
+          ),
+        ),
+        filters: v.optional(AlertRuleFiltersParamsSchema),
+        notifications: v.optional(
+          v.pipe(
+            UpdateAlertRuleNotificationsParamsSchema,
+            v.description(
+              'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertsAlertId: t.procedure
+    .input(
+      v.object({
+        alert_id: v.pipe(
+          v.string(),
+          v.description("The notification ID from the webhook's data.id."),
+        ),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    )
+    .output(HealthAlertResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        type: v.optional(RuleTypeSchema),
+        enabled: v.optional(v.boolean()),
+        limit: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(100))),
+        page: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      v.object({
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+        condition: v.union([
+          v.intersect([
+            ErrorRateConditionParamsSchema,
+            v.object({ type: v.literal('ErrorRateConditionParams') }),
+          ]),
+          v.intersect([
+            PromptCacheHitRateConditionParamsSchema,
+            v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+          ]),
+          v.intersect([
+            RateLimitUtilizationConditionParamsSchema,
+            v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+          ]),
+          v.intersect([
+            ServiceTierFallbackConditionParamsSchema,
+            v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+          ]),
+        ]),
+        enabled: v.optional(v.union([v.boolean(), v.null()])),
+        filters: v.optional(v.union([AlertRuleFiltersParamsSchema, v.null()])),
+        notifications: v.optional(v.union([AlertRuleNotificationsParamsSchema, v.null()])),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+        name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+        enabled: v.optional(v.boolean()),
+        condition: v.optional(
+          v.pipe(
+            v.union([
+              v.intersect([
+                ErrorRateConditionParamsSchema,
+                v.object({ type: v.literal('ErrorRateConditionParams') }),
+              ]),
+              v.intersect([
+                PromptCacheHitRateConditionParamsSchema,
+                v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+              ]),
+              v.intersect([
+                RateLimitUtilizationConditionParamsSchema,
+                v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+              ]),
+              v.intersect([
+                ServiceTierFallbackConditionParamsSchema,
+                v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+              ]),
+            ]),
+            v.description(
+              'Update settings for the current condition type. To change the type, create a new alert rule.',
+            ),
+          ),
+        ),
+        filters: v.optional(AlertRuleFiltersParamsSchema),
+        notifications: v.optional(
+          v.pipe(
+            UpdateAlertRuleNotificationsParamsSchema,
+            v.description(
+              'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+            ),
+          ),
+        ),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

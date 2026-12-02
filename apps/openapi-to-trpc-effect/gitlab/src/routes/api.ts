@@ -174,12 +174,14 @@ import {
   APIEntitiesImpersonationTokenSchema,
   APIEntitiesImpersonationTokenWithTokenSchema,
   APIEntitiesImportOfflineExportSchema,
+  APIEntitiesImportOfflineImportSchema,
   APIEntitiesIntegrationBasicSchema,
   APIEntitiesIntegrationSchema,
   APIEntitiesInvitationSchema,
   APIEntitiesIssuableMetricImageSchema,
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
+  APIEntitiesIssueDetailsSchema,
   APIEntitiesIssueLinkSchema,
   APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
@@ -1409,7 +1411,14 @@ export const apiRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getApiV4AiDuoWorkflowsWorkflowsIdEvents: t.procedure
-    .input(Schema.toStandardSchemaV1(Schema.Struct({ id: Schema.Number.check(Schema.isInt()) })))
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          id: Schema.Number.check(Schema.isInt()),
+          event_type: Schema.optionalKey(Schema.NullOr(Schema.Literal('mailbox_message'))),
+        }),
+      ),
+    )
     .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesAiDuoWorkflowsEventSchema)))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -9193,7 +9202,9 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           id: Schema.String,
-          name: Schema.NullOr(Schema.String).annotate({ description: 'Name of the board.' }),
+          name: Schema.NullOr(Schema.String).annotate({
+            description: 'Name of the board. Maximum 255 characters.',
+          }),
         }),
       ),
     )
@@ -9218,7 +9229,9 @@ export const apiRouter = t.router({
           id: Schema.String,
           board_id: Schema.Number.check(Schema.isInt()),
           name: Schema.optionalKey(
-            Schema.NullOr(Schema.String).annotate({ description: 'Name of the board.' }),
+            Schema.NullOr(Schema.String).annotate({
+              description: 'Name of the board. Maximum 255 characters.',
+            }),
           ),
           hide_backlog_list: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
@@ -9237,17 +9250,19 @@ export const apiRouter = t.router({
           ),
           milestone_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-              description: 'The ID of a milestone to associate with board',
+              description:
+                'The ID of a milestone to associate with board. Premium and Ultimate only.',
             }),
           ),
           labels: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
-              description: 'Comma-separated list of label names',
+              description:
+                'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
             }),
           ),
           weight: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-              description: 'The weight of the board',
+              description: 'The weight to scope the board to. Premium and Ultimate only.',
             }),
           ),
         }),
@@ -14180,7 +14195,7 @@ export const apiRouter = t.router({
           priority: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+                'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
             }),
           ),
         }),
@@ -14207,12 +14222,12 @@ export const apiRouter = t.router({
           ),
           archived: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Whether the label is archived',
+              description: 'Whether the label is archived. Default is `false`.',
             }),
           ),
           priority: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-              description: 'The priority of the label',
+              description: 'The priority of the label. Must be `0` or greater.',
             }),
           ),
         }),
@@ -14285,7 +14300,7 @@ export const apiRouter = t.router({
           priority: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+                'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
             }),
           ),
         }),
@@ -14433,7 +14448,7 @@ export const apiRouter = t.router({
           ),
           archived: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
-              description: 'Whether the label is archived',
+              description: 'Whether the label is archived. Default is `false`.',
             }),
           ),
         }),
@@ -14552,7 +14567,7 @@ export const apiRouter = t.router({
           milestone_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+                'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
             }),
           ),
           iteration_id: Schema.optionalKey(
@@ -14570,7 +14585,7 @@ export const apiRouter = t.router({
           status_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+                'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
             }),
           ),
         }),
@@ -15672,7 +15687,9 @@ export const apiRouter = t.router({
       Schema.toStandardSchemaV1(
         Schema.Struct({
           id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
-          name: Schema.NullOr(Schema.String).annotate({ description: 'The board name' }),
+          name: Schema.NullOr(Schema.String).annotate({
+            description: 'The board name. Maximum 255 characters.',
+          }),
         }),
       ),
     )
@@ -15700,7 +15717,9 @@ export const apiRouter = t.router({
           id: Schema.Union([Schema.String, Schema.Number.check(Schema.isInt())]),
           board_id: Schema.Number.check(Schema.isInt()),
           name: Schema.optionalKey(
-            Schema.NullOr(Schema.String).annotate({ description: 'Name of the board.' }),
+            Schema.NullOr(Schema.String).annotate({
+              description: 'Name of the board. Maximum 255 characters.',
+            }),
           ),
           hide_backlog_list: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
@@ -15719,17 +15738,19 @@ export const apiRouter = t.router({
           ),
           milestone_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-              description: 'The ID of a milestone to associate with board',
+              description:
+                'The ID of a milestone to associate with board. Premium and Ultimate only.',
             }),
           ),
           labels: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
-              description: 'Comma-separated list of label names',
+              description:
+                'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
             }),
           ),
           weight: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-              description: 'The weight of the board',
+              description: 'The weight to scope the board to. Premium and Ultimate only.',
             }),
           ),
         }),
@@ -15786,7 +15807,7 @@ export const apiRouter = t.router({
           milestone_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+                'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
             }),
           ),
           iteration_id: Schema.optionalKey(
@@ -15804,7 +15825,7 @@ export const apiRouter = t.router({
           status_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+                'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
             }),
           ),
         }),
@@ -23391,6 +23412,31 @@ export const apiRouter = t.router({
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
+  getApiV4OfflineImports: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          page: Schema.NullOr(Schema.Number.check(Schema.isInt())).pipe(
+            Schema.withDecodingDefault(Effect.succeed(1)),
+          ),
+          per_page: Schema.NullOr(Schema.Number.check(Schema.isInt())).pipe(
+            Schema.withDecodingDefault(Effect.succeed(20)),
+          ),
+          sort: Schema.NullOr(Schema.Literals(['asc', 'desc'])).pipe(
+            Schema.withDecodingDefault(Effect.succeed('desc')),
+          ),
+          status: Schema.optionalKey(
+            Schema.NullOr(
+              Schema.Literals(['created', 'started', 'finished', 'timeout', 'failed', 'canceled']),
+            ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesImportOfflineImportSchema)))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postApiV4OfflineImports: t.procedure
     .input(Schema.toStandardSchemaV1(PostApiV4OfflineImportsRequestSchema))
     .output(Schema.toStandardSchemaV1(APIEntitiesBulkImportSchema))
@@ -25264,6 +25310,16 @@ export const apiRouter = t.router({
             Schema.NullOr(Schema.Boolean).annotate({
               description:
                 "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+            }),
+          ),
+          lock_version: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0),
+              Schema.isLessThanOrEqualTo(2147483647),
+            ).annotate({
+              description:
+                'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
             }),
           ),
           assignee_id: Schema.optionalKey(
@@ -27382,7 +27438,7 @@ export const apiRouter = t.router({
           discussion_to_resolve: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
               description:
-                'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+                'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
             }),
           ),
           iid: Schema.optionalKey(
@@ -27411,7 +27467,7 @@ export const apiRouter = t.router({
           milestone_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+                'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
             }),
           ),
           milestone: Schema.optionalKey(
@@ -27423,19 +27479,19 @@ export const apiRouter = t.router({
               ),
             ).annotate({
               description:
-                'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+                'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
             }),
           ),
           labels: Schema.optionalKey(
             Schema.NullOr(Schema.Array(Schema.String)).annotate({
               description:
-                'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+                'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
             }),
           ),
           add_labels: Schema.optionalKey(
             Schema.NullOr(Schema.Array(Schema.String)).annotate({
               description:
-                'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+                'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
             }),
           ),
           remove_labels: Schema.optionalKey(
@@ -27455,7 +27511,10 @@ export const apiRouter = t.router({
             }),
           ),
           confidential: Schema.optionalKey(
-            Schema.Boolean.annotate({ description: 'If `true`, the issue is confidential.' }),
+            Schema.Boolean.annotate({
+              description:
+                'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+            }),
           ),
           discussion_locked: Schema.optionalKey(
             Schema.NullOr(Schema.Boolean).annotate({
@@ -27468,7 +27527,7 @@ export const apiRouter = t.router({
               Schema.Literals(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket']),
             ).annotate({
               description:
-                'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+                'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
             }),
           ),
           severity: Schema.optionalKey(
@@ -27481,7 +27540,8 @@ export const apiRouter = t.router({
           ),
           weight: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-              description: 'The weight of the issue',
+              description:
+                'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
             }),
           ),
           epic_id: Schema.optionalKey(
@@ -27499,7 +27559,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesIssueSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesIssueDetailsSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -27638,7 +27698,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesIssueSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesIssueDetailsSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -27673,6 +27733,16 @@ export const apiRouter = t.router({
                 'Event to change the state of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
+          lock_version: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(0),
+              Schema.isLessThanOrEqualTo(2147483647),
+            ).annotate({
+              description:
+                'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+            }),
+          ),
           description: Schema.optionalKey(
             Schema.NullOr(Schema.String).annotate({
               description:
@@ -27694,7 +27764,7 @@ export const apiRouter = t.router({
           milestone_id: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           milestone: Schema.optionalKey(
@@ -27706,19 +27776,19 @@ export const apiRouter = t.router({
               ),
             ).annotate({
               description:
-                'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           labels: Schema.optionalKey(
             Schema.NullOr(Schema.Array(Schema.String)).annotate({
               description:
-                'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           add_labels: Schema.optionalKey(
             Schema.NullOr(Schema.Array(Schema.String)).annotate({
               description:
-                'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           remove_labels: Schema.optionalKey(
@@ -27742,7 +27812,7 @@ export const apiRouter = t.router({
           confidential: Schema.optionalKey(
             Schema.Boolean.annotate({
               description:
-                'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           discussion_locked: Schema.optionalKey(
@@ -27756,7 +27826,7 @@ export const apiRouter = t.router({
               Schema.Literals(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket']),
             ).annotate({
               description:
-                'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           severity: Schema.optionalKey(
@@ -27770,7 +27840,7 @@ export const apiRouter = t.router({
           weight: Schema.optionalKey(
             Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
               description:
-                'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+                'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
             }),
           ),
           epic_id: Schema.optionalKey(
@@ -27794,7 +27864,7 @@ export const apiRouter = t.router({
         }),
       ),
     )
-    .output(Schema.toStandardSchemaV1(APIEntitiesIssueSchema))
+    .output(Schema.toStandardSchemaV1(APIEntitiesIssueDetailsSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -44121,7 +44191,12 @@ export const apiRouter = t.router({
   getApiV4ProjectsIdPipelinesPipelineIdVariables: t.procedure
     .input(
       Schema.toStandardSchemaV1(
-        Schema.Struct({ id: Schema.String, pipeline_id: Schema.Number.check(Schema.isInt()) }),
+        Schema.Struct({
+          id: Schema.String,
+          pipeline_id: Schema.Number.check(Schema.isInt()),
+          page: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+          per_page: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
+        }),
       ),
     )
     .output(Schema.toStandardSchemaV1(Schema.Array(APIEntitiesCiVariableSchema)))

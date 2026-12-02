@@ -1809,7 +1809,8 @@ export const APIEntitiesMilestoneSchema = Schema.Struct({
       )
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      ),
+      )
+      .annotate({ description: 'ID of the milestone.' }),
   ),
   iid: Schema.optionalKey(
     Schema.Union([
@@ -1828,7 +1829,8 @@ export const APIEntitiesMilestoneSchema = Schema.Struct({
       )
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      ),
+      )
+      .annotate({ description: 'Internal ID of the milestone in the project or group.' }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -1847,18 +1849,74 @@ export const APIEntitiesMilestoneSchema = Schema.Struct({
       )
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      ),
+      )
+      .annotate({
+        description:
+          'ID of the project the milestone belongs to. Returned only for project milestones.',
+      }),
   ),
-  group_id: Schema.optionalKey(Schema.String),
-  title: Schema.optionalKey(Schema.String),
-  description: Schema.optionalKey(Schema.String),
-  state: Schema.optionalKey(Schema.String),
-  created_at: Schema.optionalKey(Schema.String),
-  updated_at: Schema.optionalKey(Schema.String),
-  due_date: Schema.optionalKey(Schema.String),
-  start_date: Schema.optionalKey(Schema.String),
-  expired: Schema.optionalKey(Schema.Boolean),
-  web_url: Schema.optionalKey(Schema.String),
+  group_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'ID of the group the milestone belongs to. Returned only for group milestones.',
+      }),
+  ),
+  title: Schema.optionalKey(Schema.String.annotate({ description: 'Name of the milestone.' })),
+  description: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Description of the milestone. `null` if it has none.' }),
+  ),
+  state: Schema.optionalKey(
+    Schema.String.annotate({ description: 'State of the milestone, `active` or `closed`.' }),
+  ),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ description: 'Date and time when the milestone was created.' }),
+  ),
+  updated_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ description: 'Date and time when the milestone was last updated.' }),
+  ),
+  due_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ description: 'Due date of the milestone. `null` if it has none.' }),
+  ),
+  start_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ description: 'Start date of the milestone. `null` if it has none.' }),
+  ),
+  expired: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'If `true`, the milestone has expired.' }),
+  ),
+  web_url: Schema.optionalKey(Schema.String.annotate({ description: 'Web URL of the milestone.' })),
 })
 
 export type APIEntitiesMilestoneSchema = Schema.Schema.Type<typeof APIEntitiesMilestoneSchema>
@@ -1882,10 +1940,13 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -1905,7 +1966,11 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
@@ -1915,23 +1980,36 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = Schema.Struct({
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
@@ -2174,12 +2252,12 @@ export const APIEntitiesGroupSchema = Schema.Struct({
   ),
   two_factor_grace_period: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   project_creation_level: Schema.optionalKey(Schema.String),
-  auto_devops_enabled: Schema.optionalKey(Schema.String),
+  auto_devops_enabled: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
   subgroup_creation_level: Schema.optionalKey(Schema.String),
   emails_disabled: Schema.optionalKey(Schema.Boolean),
   emails_enabled: Schema.optionalKey(Schema.Boolean),
   show_diff_preview_in_email: Schema.optionalKey(Schema.Boolean),
-  mentions_disabled: Schema.optionalKey(Schema.String),
+  mentions_disabled: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
   lfs_enabled: Schema.optionalKey(Schema.Boolean),
   archived: Schema.optionalKey(Schema.Boolean),
   math_rendering_limits_enabled: Schema.optionalKey(Schema.Boolean),
@@ -2195,7 +2273,27 @@ export const APIEntitiesGroupSchema = Schema.Struct({
   full_name: Schema.optionalKey(Schema.String),
   full_path: Schema.optionalKey(Schema.String),
   created_at: Schema.optionalKey(Schema.String),
-  parent_id: Schema.optionalKey(Schema.String),
+  parent_id: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        ),
+    ),
+  ),
   organization_id: Schema.optionalKey(
     Schema.Union([
       Schema.BigInt,
@@ -2220,15 +2318,15 @@ export const APIEntitiesGroupSchema = Schema.Struct({
   custom_attributes: Schema.optionalKey(Schema.Array(APIEntitiesCustomAttributeSchema)),
   statistics: Schema.optionalKey(
     Schema.Struct({
-      storage_size: Schema.optionalKey(Schema.String),
-      repository_size: Schema.optionalKey(Schema.String),
-      wiki_size: Schema.optionalKey(Schema.String),
-      lfs_objects_size: Schema.optionalKey(Schema.String),
-      job_artifacts_size: Schema.optionalKey(Schema.String),
-      pipeline_artifacts_size: Schema.optionalKey(Schema.String),
-      packages_size: Schema.optionalKey(Schema.String),
-      snippets_size: Schema.optionalKey(Schema.String),
-      uploads_size: Schema.optionalKey(Schema.String),
+      storage_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      repository_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      wiki_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      lfs_objects_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      job_artifacts_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      pipeline_artifacts_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      packages_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      snippets_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      uploads_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
     }),
   ),
   marked_for_deletion_on: Schema.optionalKey(Schema.String),
@@ -2239,10 +2337,28 @@ export const APIEntitiesGroupSchema = Schema.Struct({
     }),
   ),
   ldap_cn: Schema.optionalKey(Schema.String),
-  ldap_access: Schema.optionalKey(Schema.String),
+  ldap_access: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
   ldap_group_links: Schema.optionalKey(Schema.Array(APIEntitiesLdapGroupLinkSchema)),
   saml_group_links: Schema.optionalKey(Schema.Array(APIEntitiesSamlGroupLinkSchema)),
-  file_template_project_id: Schema.optionalKey(Schema.String),
+  file_template_project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   wiki_access_level: Schema.optionalKey(Schema.String),
   repository_storage: Schema.optionalKey(Schema.String),
   duo_core_features_enabled: Schema.optionalKey(
@@ -2275,14 +2391,14 @@ export const APIEntitiesGroupSchema = Schema.Struct({
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: Schema.optionalKey(Schema.String),
+  auto_duo_code_review_enabled: Schema.optionalKey(Schema.Boolean),
   duo_code_review_level_allowed: Schema.optionalKey(Schema.Boolean),
   duo_code_review_default_level: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['lite'] }),
   ),
-  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
-  web_based_commit_signing_enabled: Schema.optionalKey(Schema.String),
-  allow_personal_snippets: Schema.optionalKey(Schema.String),
+  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.Boolean),
+  web_based_commit_signing_enabled: Schema.optionalKey(Schema.Boolean),
+  allow_personal_snippets: Schema.optionalKey(Schema.Boolean),
   duo_namespace_access_rules: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
   built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
   lock_built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
@@ -2528,16 +2644,28 @@ export type APIEntitiesVulnerabilityArchiveExportSchema = Schema.Schema.Type<
 
 export const APIEntitiesIssuableTimeStatsSchema = Schema.Struct({
   time_estimate: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [12600] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Estimated time to complete, in seconds.',
+      jsonSchemaExamples: [12600],
+    }),
   ),
   total_time_spent: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [3600] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Total time spent, in seconds.',
+      jsonSchemaExamples: [3600],
+    }),
   ),
   human_time_estimate: Schema.optionalKey(
-    Schema.String.annotate({ jsonSchemaExamples: ['3h 30m'] }),
+    Schema.String.annotate({
+      description: 'Human-readable `time_estimate`, like `3h 30m`.',
+      jsonSchemaExamples: ['3h 30m'],
+    }),
   ),
   human_total_time_spent: Schema.optionalKey(
-    Schema.String.annotate({ jsonSchemaExamples: ['1h'] }),
+    Schema.String.annotate({
+      description: 'Human-readable `total_time_spent`, like `3h 30m`.',
+      jsonSchemaExamples: ['1h'],
+    }),
   ),
 })
 
@@ -2547,10 +2675,16 @@ export type APIEntitiesIssuableTimeStatsSchema = Schema.Schema.Type<
 
 export const APIEntitiesTaskCompletionStatusSchema = Schema.Struct({
   count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Total number of task list items in the description. `0` if there are none.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   completed_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [3] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of completed task list items in the description. `0` if there are none.',
+      jsonSchemaExamples: [3],
+    }),
   ),
 })
 
@@ -2577,10 +2711,13 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -2600,58 +2737,112 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   closed_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
   ),
-  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
   labels: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
   ),
-  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
-  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
-  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
   type: Schema.optionalKey(
     Schema.Literals(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']).annotate({
       description: 'The type of the issue.',
       jsonSchemaExamples: ['ISSUE'],
     }),
   ),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
@@ -2664,23 +2855,48 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = Schema.Struct({
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
   ),
-  confidential: Schema.optionalKey(Schema.Boolean),
-  discussion_locked: Schema.optionalKey(Schema.Boolean),
-  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Web URL of the issue.',
       jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
     }),
   ),
-  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
-  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   blocking_issues_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
   ),
   vulnerability_link_id: Schema.optionalKey(
     Schema.Union([
@@ -2999,10 +3215,13 @@ export const APIEntitiesIssueBasicSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -3022,58 +3241,112 @@ export const APIEntitiesIssueBasicSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   closed_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
   ),
-  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
   labels: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
   ),
-  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
-  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
-  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
   type: Schema.optionalKey(
     Schema.Literals(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']).annotate({
       description: 'The type of the issue.',
       jsonSchemaExamples: ['ISSUE'],
     }),
   ),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
@@ -3086,23 +3359,48 @@ export const APIEntitiesIssueBasicSchema = Schema.Struct({
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
   ),
-  confidential: Schema.optionalKey(Schema.Boolean),
-  discussion_locked: Schema.optionalKey(Schema.Boolean),
-  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Web URL of the issue.',
       jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
     }),
   ),
-  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
-  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   blocking_issues_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
   ),
 })
 
@@ -3292,9 +3590,45 @@ export const UserEntitySchema = Schema.Struct({
 export type UserEntitySchema = Schema.Schema.Type<typeof UserEntitySchema>
 
 export const VulnerabilitiesFeedbackEntitySchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   created_at: Schema.optionalKey(Schema.String),
-  project_id: Schema.optionalKey(Schema.String),
+  project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   author: Schema.optionalKey(UserEntitySchema),
   comment_details: Schema.optionalKey(
     Schema.Struct({
@@ -3312,7 +3646,7 @@ export const VulnerabilitiesFeedbackEntitySchema = Schema.Struct({
   ),
   issue_iid: Schema.optionalKey(Schema.String),
   issue_url: Schema.optionalKey(Schema.String),
-  merge_request_iid: Schema.optionalKey(Schema.String),
+  merge_request_iid: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   merge_request_path: Schema.optionalKey(Schema.String),
   category: Schema.optionalKey(Schema.String),
   feedback_type: Schema.optionalKey(Schema.String),
@@ -3441,7 +3775,7 @@ export type VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema = Schema.Sch
 >
 
 export const VulnerabilitiesMergeRequestLinkEntitySchema = Schema.Struct({
-  merge_request_iid: Schema.optionalKey(Schema.String),
+  merge_request_iid: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   merge_request_path: Schema.optionalKey(Schema.String),
   state: Schema.optionalKey(Schema.String),
   author: Schema.optionalKey(VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema),
@@ -3516,7 +3850,9 @@ export const VulnerabilitiesFindingEntitySchema = Schema.Struct({
   state: Schema.optionalKey(Schema.String),
   scan: Schema.optionalKey(Schema.String),
   blob_path: Schema.optionalKey(Schema.String),
-  found_by_pipeline: Schema.optionalKey(Schema.Struct({ iid: Schema.optionalKey(Schema.String) })),
+  found_by_pipeline: Schema.optionalKey(
+    Schema.Struct({ iid: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))) }),
+  ),
   ai_resolution_enabled: Schema.optionalKey(Schema.String),
   matches_auto_dismiss_policy: Schema.optionalKey(Schema.String),
   auto_severity_override: Schema.optionalKey(Schema.String),
@@ -4078,9 +4414,27 @@ export type APIEntitiesMergeRequestAuthorSchema = Schema.Schema.Type<
 >
 
 export const APIEntitiesIssuableReferencesSchema = Schema.Struct({
-  short: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['&6'] })),
-  relative: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['&6'] })),
-  full: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['test&6'] })),
+  short: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Shortest possible reference, like `!123` for a merge request. When fetched from its own project or group, identical to `relative`.',
+      jsonSchemaExamples: ['&6'],
+    }),
+  ),
+  relative: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Reference relative to the requested project or group, like `!123` in the same project or `other-project!123` in another project of the same group.',
+      jsonSchemaExamples: ['&6'],
+    }),
+  ),
+  full: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Complete reference, including the full project or group path, like `gitlab-org/gitlab!123`. When requested across groups or projects, identical to `relative`.',
+      jsonSchemaExamples: ['test&6'],
+    }),
+  ),
 })
 
 export type APIEntitiesIssuableReferencesSchema = Schema.Schema.Type<
@@ -4106,10 +4460,13 @@ export const APIEntitiesMergeRequestBasicSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -4129,32 +4486,50 @@ export const APIEntitiesMergeRequestBasicSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   merged_by: Schema.optionalKey(
     APIEntitiesUserBasicSchema.annotate({
@@ -4889,10 +5264,13 @@ export const APIEntitiesMergeRequestSimpleSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -4912,7 +5290,11 @@ export const APIEntitiesMergeRequestSimpleSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
@@ -4922,23 +5304,36 @@ export const APIEntitiesMergeRequestSimpleSchema = Schema.Struct({
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
@@ -7877,11 +8272,47 @@ export const APIEntitiesEpicBoardSchema = Schema.Struct({
 export type APIEntitiesEpicBoardSchema = Schema.Schema.Type<typeof APIEntitiesEpicBoardSchema>
 
 export const EpicBaseEntitySchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
-  iid: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
+  iid: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   title: Schema.optionalKey(Schema.String),
   url: Schema.optionalKey(Schema.String),
-  group_id: Schema.optionalKey(Schema.String),
+  group_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   human_readable_end_date: Schema.optionalKey(Schema.String),
   human_readable_timestamp: Schema.optionalKey(Schema.String),
 })
@@ -7907,10 +8338,13 @@ export const APIEntitiesEpicIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -7930,58 +8364,112 @@ export const APIEntitiesEpicIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   closed_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
   ),
-  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
   labels: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
   ),
-  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
-  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
-  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
   type: Schema.optionalKey(
     Schema.Literals(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']).annotate({
       description: 'The type of the issue.',
       jsonSchemaExamples: ['ISSUE'],
     }),
   ),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
@@ -7994,23 +8482,48 @@ export const APIEntitiesEpicIssueSchema = Schema.Struct({
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
   ),
-  confidential: Schema.optionalKey(Schema.Boolean),
-  discussion_locked: Schema.optionalKey(Schema.Boolean),
-  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Web URL of the issue.',
       jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
     }),
   ),
-  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
-  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   blocking_issues_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
   ),
   has_tasks: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
   task_status: Schema.optionalKey(
@@ -8075,10 +8588,25 @@ export const APIEntitiesEpicIssueSchema = Schema.Struct({
   service_desk_reply_to: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['user@example.com'] }),
   ),
-  epic_iid: Schema.optionalKey(Schema.String),
-  epic: Schema.optionalKey(EpicBaseEntitySchema),
-  iteration: Schema.optionalKey(APIEntitiesIterationSchema),
-  health_status: Schema.optionalKey(Schema.String),
+  epic_iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
+  epic: Schema.optionalKey(
+    EpicBaseEntitySchema.annotate({
+      description: 'Epic the issue belongs to. Premium and Ultimate only.',
+    }),
+  ),
+  iteration: Schema.optionalKey(
+    APIEntitiesIterationSchema.annotate({
+      description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+    }),
+  ),
+  health_status: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
   epic_issue_id: Schema.optionalKey(
     Schema.Number.check(Schema.isInt()).annotate({
       description: 'ID of the epic-issue relation',
@@ -8546,10 +9074,13 @@ export const APIEntitiesMergeRequestSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -8569,32 +9100,50 @@ export const APIEntitiesMergeRequestSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   merged_by: Schema.optionalKey(
     APIEntitiesUserBasicSchema.annotate({
@@ -8983,6 +9532,13 @@ export const APIEntitiesMergeRequestSchema = Schema.Struct({
     Schema.Boolean.annotate({
       description:
         "If `true`, the merge request is the author's first contribution to the project.",
+    }),
+  ),
+  lock_version: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+      jsonSchemaExamples: [3],
     }),
   ),
   user: Schema.optionalKey(
@@ -10428,11 +10984,26 @@ export const APIEntitiesBoardSchema = Schema.Struct({
   project: Schema.optionalKey(APIEntitiesBasicProjectDetailsSchema),
   lists: Schema.optionalKey(Schema.Array(APIEntitiesListSchema)),
   group: Schema.optionalKey(APIEntitiesBasicGroupDetailsSchema),
-  milestone: Schema.optionalKey(Schema.Struct({})),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  labels: Schema.optionalKey(Schema.Array(APIEntitiesLabelBasicSchema)),
+  milestone: Schema.optionalKey(
+    Schema.Struct({}).annotate({
+      description: 'Milestone scope of the board. Premium and Ultimate only.',
+    }),
+  ),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'Assignee scope of the board. Premium and Ultimate only.',
+    }),
+  ),
+  labels: Schema.optionalKey(
+    Schema.Array(APIEntitiesLabelBasicSchema).annotate({
+      description: 'Label scope of the board. Premium and Ultimate only.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [0] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight scope of the board. Premium and Ultimate only.',
+      jsonSchemaExamples: [0],
+    }),
   ),
 })
 
@@ -11121,9 +11692,27 @@ export const APIEntitiesUserWithAdminSchema = Schema.Struct({
       description: 'SCIM identities of the user.',
     }),
   ),
-  is_admin: Schema.optionalKey(Schema.String),
+  is_admin: Schema.optionalKey(Schema.Boolean),
   note: Schema.optionalKey(Schema.String),
-  namespace_id: Schema.optionalKey(Schema.String),
+  namespace_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   provisioned_by_project_id: Schema.optionalKey(
     Schema.Number.check(Schema.isInt()).annotate({
       description:
@@ -11151,7 +11740,27 @@ export const APIEntitiesUserWithAdminSchema = Schema.Struct({
       description: 'ID of the group that provisioned the user. Premium and Ultimate only.',
     }),
   ),
-  enterprise_group_id: Schema.optionalKey(Schema.String),
+  enterprise_group_id: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        ),
+    ),
+  ),
   enterprise_group_associated_at: Schema.optionalKey(Schema.String),
 })
 
@@ -11389,7 +11998,25 @@ export const APIEntitiesEmailSchema = Schema.Struct({
 export type APIEntitiesEmailSchema = Schema.Schema.Type<typeof APIEntitiesEmailSchema>
 
 export const APIEntitiesMembershipSchema = Schema.Struct({
-  source_id: Schema.optionalKey(Schema.String),
+  source_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   source_name: Schema.optionalKey(Schema.String),
   source_type: Schema.optionalKey(Schema.String),
   access_level: Schema.optionalKey(
@@ -12016,10 +12643,13 @@ export const APIEntitiesIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -12039,58 +12669,112 @@ export const APIEntitiesIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   closed_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
   ),
-  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
   labels: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
   ),
-  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
-  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
-  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
   type: Schema.optionalKey(
     Schema.Literals(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']).annotate({
       description: 'The type of the issue.',
       jsonSchemaExamples: ['ISSUE'],
     }),
   ),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
@@ -12103,23 +12787,48 @@ export const APIEntitiesIssueSchema = Schema.Struct({
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
   ),
-  confidential: Schema.optionalKey(Schema.Boolean),
-  discussion_locked: Schema.optionalKey(Schema.Boolean),
-  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Web URL of the issue.',
       jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
     }),
   ),
-  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
-  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   blocking_issues_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
   ),
   has_tasks: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
   task_status: Schema.optionalKey(
@@ -12184,10 +12893,25 @@ export const APIEntitiesIssueSchema = Schema.Struct({
   service_desk_reply_to: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['user@example.com'] }),
   ),
-  epic_iid: Schema.optionalKey(Schema.String),
-  epic: Schema.optionalKey(EpicBaseEntitySchema),
-  iteration: Schema.optionalKey(APIEntitiesIterationSchema),
-  health_status: Schema.optionalKey(Schema.String),
+  epic_iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
+  epic: Schema.optionalKey(
+    EpicBaseEntitySchema.annotate({
+      description: 'Epic the issue belongs to. Premium and Ultimate only.',
+    }),
+  ),
+  iteration: Schema.optionalKey(
+    APIEntitiesIterationSchema.annotate({
+      description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+    }),
+  ),
+  health_status: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
 })
 
 export type APIEntitiesIssueSchema = Schema.Schema.Type<typeof APIEntitiesIssueSchema>
@@ -15475,10 +16199,13 @@ export const APIEntitiesWorkItemSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -15498,47 +16225,81 @@ export const APIEntitiesWorkItemSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   closed_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
   ),
-  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
   labels: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
   ),
-  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
-  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
-  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
   type: Schema.optionalKey(
     Schema.String.annotate({
       description:
@@ -15546,11 +16307,31 @@ export const APIEntitiesWorkItemSchema = Schema.Struct({
       jsonSchemaExamples: ['TASK'],
     }),
   ),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
@@ -15563,23 +16344,48 @@ export const APIEntitiesWorkItemSchema = Schema.Struct({
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
   ),
-  confidential: Schema.optionalKey(Schema.Boolean),
-  discussion_locked: Schema.optionalKey(Schema.Boolean),
-  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Web URL of the issue.',
       jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
     }),
   ),
-  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
-  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   blocking_issues_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
   ),
   has_tasks: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
   task_status: Schema.optionalKey(
@@ -15644,10 +16450,25 @@ export const APIEntitiesWorkItemSchema = Schema.Struct({
   service_desk_reply_to: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['user@example.com'] }),
   ),
-  epic_iid: Schema.optionalKey(Schema.String),
-  epic: Schema.optionalKey(EpicBaseEntitySchema),
-  iteration: Schema.optionalKey(APIEntitiesIterationSchema),
-  health_status: Schema.optionalKey(Schema.String),
+  epic_iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
+  epic: Schema.optionalKey(
+    EpicBaseEntitySchema.annotate({
+      description: 'Epic the issue belongs to. Premium and Ultimate only.',
+    }),
+  ),
+  iteration: Schema.optionalKey(
+    APIEntitiesIterationSchema.annotate({
+      description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+    }),
+  ),
+  health_status: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
 })
 
 export type APIEntitiesWorkItemSchema = Schema.Schema.Type<typeof APIEntitiesWorkItemSchema>
@@ -16350,7 +17171,8 @@ export const APIEntitiesMilestoneWithStatsSchema = Schema.Struct({
       )
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      ),
+      )
+      .annotate({ description: 'ID of the milestone.' }),
   ),
   iid: Schema.optionalKey(
     Schema.Union([
@@ -16369,7 +17191,8 @@ export const APIEntitiesMilestoneWithStatsSchema = Schema.Struct({
       )
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      ),
+      )
+      .annotate({ description: 'Internal ID of the milestone in the project or group.' }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -16388,18 +17211,74 @@ export const APIEntitiesMilestoneWithStatsSchema = Schema.Struct({
       )
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      ),
+      )
+      .annotate({
+        description:
+          'ID of the project the milestone belongs to. Returned only for project milestones.',
+      }),
   ),
-  group_id: Schema.optionalKey(Schema.String),
-  title: Schema.optionalKey(Schema.String),
-  description: Schema.optionalKey(Schema.String),
-  state: Schema.optionalKey(Schema.String),
-  created_at: Schema.optionalKey(Schema.String),
-  updated_at: Schema.optionalKey(Schema.String),
-  due_date: Schema.optionalKey(Schema.String),
-  start_date: Schema.optionalKey(Schema.String),
-  expired: Schema.optionalKey(Schema.Boolean),
-  web_url: Schema.optionalKey(Schema.String),
+  group_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'ID of the group the milestone belongs to. Returned only for group milestones.',
+      }),
+  ),
+  title: Schema.optionalKey(Schema.String.annotate({ description: 'Name of the milestone.' })),
+  description: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Description of the milestone. `null` if it has none.' }),
+  ),
+  state: Schema.optionalKey(
+    Schema.String.annotate({ description: 'State of the milestone, `active` or `closed`.' }),
+  ),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ description: 'Date and time when the milestone was created.' }),
+  ),
+  updated_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ description: 'Date and time when the milestone was last updated.' }),
+  ),
+  due_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ description: 'Due date of the milestone. `null` if it has none.' }),
+  ),
+  start_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ description: 'Start date of the milestone. `null` if it has none.' }),
+  ),
+  expired: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'If `true`, the milestone has expired.' }),
+  ),
+  web_url: Schema.optionalKey(Schema.String.annotate({ description: 'Web URL of the milestone.' })),
   issue_stats: Schema.optionalKey(
     Schema.Struct({
       total: Schema.optionalKey(
@@ -17660,8 +18539,8 @@ export const APIEntitiesProjectWithAccessSchema = Schema.Struct({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: Schema.optionalKey(Schema.String),
-  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
+  auto_duo_code_review_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.Boolean),
   duo_code_review_level_allowed: Schema.optionalKey(Schema.Boolean),
   duo_code_review_default_level: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['lite'] }),
@@ -17695,8 +18574,8 @@ export const APIEntitiesProjectWithAccessSchema = Schema.Struct({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.String),
-  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.String),
+  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.Boolean),
   duo_sast_vr_workflow_enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -18729,8 +19608,8 @@ export const APIEntitiesProjectSchema = Schema.Struct({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: Schema.optionalKey(Schema.String),
-  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
+  auto_duo_code_review_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.Boolean),
   duo_code_review_level_allowed: Schema.optionalKey(Schema.Boolean),
   duo_code_review_default_level: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['lite'] }),
@@ -18764,8 +19643,8 @@ export const APIEntitiesProjectSchema = Schema.Struct({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.String),
-  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.String),
+  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.Boolean),
   duo_sast_vr_workflow_enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -19836,8 +20715,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = Schema.Struc
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: Schema.optionalKey(Schema.String),
-  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
+  auto_duo_code_review_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.Boolean),
   duo_code_review_level_allowed: Schema.optionalKey(Schema.Boolean),
   duo_code_review_default_level: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['lite'] }),
@@ -19871,8 +20750,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = Schema.Struc
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.String),
-  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.String),
+  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.Boolean),
   duo_sast_vr_workflow_enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -20917,8 +21796,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = Schema.Struct({
       description: 'If `true`, merge requests require an associated Jira issue. Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: Schema.optionalKey(Schema.String),
-  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
+  auto_duo_code_review_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.Boolean),
   duo_code_review_level_allowed: Schema.optionalKey(Schema.Boolean),
   duo_code_review_default_level: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['lite'] }),
@@ -20952,8 +21831,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = Schema.Struct({
       description: 'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
     }),
   ),
-  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.String),
-  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.String),
+  duo_secret_detection_fp_enabled: Schema.optionalKey(Schema.Boolean),
+  duo_dependency_bump_breaking_changes_enabled: Schema.optionalKey(Schema.Boolean),
   duo_sast_vr_workflow_enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -22581,7 +23460,25 @@ export type APIEntitiesPlatformKubernetesSchema = Schema.Schema.Type<
 >
 
 export const APIEntitiesProviderGcpSchema = Schema.Struct({
-  cluster_id: Schema.optionalKey(Schema.String),
+  cluster_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   status_name: Schema.optionalKey(Schema.String),
   gcp_project_id: Schema.optionalKey(Schema.String),
   zone: Schema.optionalKey(Schema.String),
@@ -22593,17 +23490,35 @@ export const APIEntitiesProviderGcpSchema = Schema.Struct({
 export type APIEntitiesProviderGcpSchema = Schema.Schema.Type<typeof APIEntitiesProviderGcpSchema>
 
 export const APIEntitiesClusterSchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   name: Schema.optionalKey(Schema.String),
   created_at: Schema.optionalKey(Schema.String),
   domain: Schema.optionalKey(Schema.String),
-  enabled: Schema.optionalKey(Schema.String),
-  managed: Schema.optionalKey(Schema.String),
+  enabled: Schema.optionalKey(Schema.Boolean),
+  managed: Schema.optionalKey(Schema.Boolean),
   provider_type: Schema.optionalKey(Schema.String),
   platform_type: Schema.optionalKey(Schema.String),
   environment_scope: Schema.optionalKey(Schema.String),
   cluster_type: Schema.optionalKey(Schema.String),
-  namespace_per_environment: Schema.optionalKey(Schema.String),
+  namespace_per_environment: Schema.optionalKey(Schema.Boolean),
   user: Schema.optionalKey(APIEntitiesUserBasicSchema),
   platform_kubernetes: Schema.optionalKey(APIEntitiesPlatformKubernetesSchema),
   provider_gcp: Schema.optionalKey(APIEntitiesProviderGcpSchema),
@@ -22613,17 +23528,35 @@ export const APIEntitiesClusterSchema = Schema.Struct({
 export type APIEntitiesClusterSchema = Schema.Schema.Type<typeof APIEntitiesClusterSchema>
 
 export const APIEntitiesClusterProjectSchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   name: Schema.optionalKey(Schema.String),
   created_at: Schema.optionalKey(Schema.String),
   domain: Schema.optionalKey(Schema.String),
-  enabled: Schema.optionalKey(Schema.String),
-  managed: Schema.optionalKey(Schema.String),
+  enabled: Schema.optionalKey(Schema.Boolean),
+  managed: Schema.optionalKey(Schema.Boolean),
   provider_type: Schema.optionalKey(Schema.String),
   platform_type: Schema.optionalKey(Schema.String),
   environment_scope: Schema.optionalKey(Schema.String),
   cluster_type: Schema.optionalKey(Schema.String),
-  namespace_per_environment: Schema.optionalKey(Schema.String),
+  namespace_per_environment: Schema.optionalKey(Schema.Boolean),
   user: Schema.optionalKey(APIEntitiesUserBasicSchema),
   platform_kubernetes: Schema.optionalKey(APIEntitiesPlatformKubernetesSchema),
   provider_gcp: Schema.optionalKey(APIEntitiesProviderGcpSchema),
@@ -23299,6 +24232,57 @@ export const APIEntitiesBulkImportSchema = Schema.Struct({
 })
 
 export type APIEntitiesBulkImportSchema = Schema.Schema.Type<typeof APIEntitiesBulkImportSchema>
+
+export const APIEntitiesImportOfflineImportSchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+  status: Schema.optionalKey(
+    Schema.Literals(['created', 'started', 'finished', 'timeout', 'failed', 'canceled']).annotate({
+      jsonSchemaExamples: ['finished'],
+    }),
+  ),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2012-05-28T04:42:42-07:00'] }),
+  ),
+  updated_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2012-05-28T04:42:42-07:00'] }),
+  ),
+  has_failures: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  bucket: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['gitlab-exports'] })),
+  export_prefix: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['2012-05-28_04-42-42_export_ab12cd34'] }),
+  ),
+})
+
+export type APIEntitiesImportOfflineImportSchema = Schema.Schema.Type<
+  typeof APIEntitiesImportOfflineImportSchema
+>
 
 export const APIEntitiesNugetServiceIndexSchema = Schema.Struct({
   version: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['1.3.0.17'] })),
@@ -24231,10 +25215,13 @@ export const APIEntitiesMergeRequestApprovalsSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -24254,32 +25241,50 @@ export const APIEntitiesMergeRequestApprovalsSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   merge_status: Schema.optionalKey(
     Schema.String.annotate({
@@ -24459,10 +25464,13 @@ export const APIEntitiesApprovalStateSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -24482,32 +25490,50 @@ export const APIEntitiesApprovalStateSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   merge_status: Schema.optionalKey(
     Schema.String.annotate({
@@ -24858,10 +25884,13 @@ export const APIEntitiesMergeRequestChangesSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -24881,32 +25910,50 @@ export const APIEntitiesMergeRequestChangesSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   merged_by: Schema.optionalKey(
     APIEntitiesUserBasicSchema.annotate({
@@ -25297,6 +26344,13 @@ export const APIEntitiesMergeRequestChangesSchema = Schema.Struct({
         "If `true`, the merge request is the author's first contribution to the project.",
     }),
   ),
+  lock_version: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+      jsonSchemaExamples: [3],
+    }),
+  ),
   user: Schema.optionalKey(
     Schema.Struct({
       can_merge: Schema.optionalKey(
@@ -25406,8 +26460,8 @@ export const APIEntitiesMemberSchema = Schema.Struct({
   group_saml_identity: Schema.optionalKey(APIEntitiesIdentitySchema),
   group_scim_identity: Schema.optionalKey(APIEntitiesScimIdentitySchema),
   email: Schema.optionalKey(Schema.String),
-  is_using_seat: Schema.optionalKey(Schema.String),
-  override: Schema.optionalKey(Schema.String),
+  is_using_seat: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+  override: Schema.optionalKey(Schema.Boolean),
   membership_state: Schema.optionalKey(Schema.String),
   member_role: Schema.optionalKey(APIEntitiesMemberRoleSchema),
 })
@@ -25732,7 +26786,7 @@ export type APIEntitiesSSHKeyWithUserSchema = Schema.Schema.Type<
   typeof APIEntitiesSSHKeyWithUserSchema
 >
 
-export const APIEntitiesIssuableMetricImageSchema = Schema.Struct({
+export const APIEntitiesIssueDetailsSchema = Schema.Struct({
   id: Schema.optionalKey(
     Schema.Union([
       Schema.BigInt,
@@ -25751,54 +26805,13 @@ export const APIEntitiesIssuableMetricImageSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [1] }),
-  ),
-  created_at: Schema.optionalKey(
-    Schema.String.check(
-      Schema.isPattern(
-        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-      ),
-    ).annotate({ jsonSchemaExamples: ['2022-01-31T15:10:45.080Z'] }),
-  ),
-  filename: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['image.png'] })),
-  file_path: Schema.optionalKey(
-    Schema.String.annotate({
-      jsonSchemaExamples: ['/uploads/-/system/issuable_metric_image/file/1/image.png'],
-    }),
-  ),
-  url: Schema.optionalKey(
-    Schema.String.annotate({ jsonSchemaExamples: ['https://gitlab.example.com/example'] }),
-  ),
-  url_text: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Example URL'] })),
-})
-
-export type APIEntitiesIssuableMetricImageSchema = Schema.Schema.Type<
-  typeof APIEntitiesIssuableMetricImageSchema
->
-
-export const APIEntitiesRelatedIssueSchema = Schema.Struct({
-  id: Schema.optionalKey(
-    Schema.Union([
-      Schema.BigInt,
-      Schema.Number.check(Schema.isInt()),
-      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
-    ])
-      .pipe(
-        Schema.decodeTo(
-          Schema.BigInt,
-          SchemaTransformation.transform({
-            decode: (input) => BigInt(input),
-            encode: (output) => output,
-          }),
-        ),
-      )
-      .check(
-        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
-      )
-      .annotate({ jsonSchemaExamples: [84] }),
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
   ),
   iid: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [14] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
   ),
   project_id: Schema.optionalKey(
     Schema.Union([
@@ -25818,58 +26831,112 @@ export const APIEntitiesRelatedIssueSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [4] }),
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
   ),
   title: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
       jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
     }),
   ),
   description: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
       jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
     }),
   ),
-  state: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['closed'] })),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
   created_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
   ),
   updated_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
   ),
   closed_at: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'] }),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
   ),
-  closed_by: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
   labels: Schema.optionalKey(
-    Schema.Array(Schema.String).annotate({ jsonSchemaExamples: [['bug']] }),
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
   ),
-  milestone: Schema.optionalKey(APIEntitiesMilestoneSchema),
-  assignees: Schema.optionalKey(Schema.Array(APIEntitiesUserBasicSchema)),
-  author: Schema.optionalKey(APIEntitiesUserBasicSchema),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
   type: Schema.optionalKey(
     Schema.Literals(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']).annotate({
       description: 'The type of the issue.',
       jsonSchemaExamples: ['ISSUE'],
     }),
   ),
-  assignee: Schema.optionalKey(APIEntitiesUserBasicSchema),
-  user_notes_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  merge_requests_count: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  upvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
-  downvotes: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
   start_date: Schema.optionalKey(
     Schema.String.check(
       Schema.isPattern(
@@ -25882,23 +26949,48 @@ export const APIEntitiesRelatedIssueSchema = Schema.Struct({
       Schema.isPattern(
         /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
       ),
-    ).annotate({ jsonSchemaExamples: ['2022-11-20'] }),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
   ),
-  confidential: Schema.optionalKey(Schema.Boolean),
-  discussion_locked: Schema.optionalKey(Schema.Boolean),
-  issue_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['issue'] })),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
   web_url: Schema.optionalKey(
     Schema.String.annotate({
+      description: 'Web URL of the issue.',
       jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
     }),
   ),
-  time_stats: Schema.optionalKey(APIEntitiesIssuableTimeStatsSchema),
-  task_completion_status: Schema.optionalKey(APIEntitiesTaskCompletionStatusSchema),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
   weight: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [5] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
   ),
   blocking_issues_count: Schema.optionalKey(
-    Schema.Number.check(Schema.isInt()).annotate({ jsonSchemaExamples: [2] }),
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
   ),
   has_tasks: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
   task_status: Schema.optionalKey(
@@ -25963,10 +27055,368 @@ export const APIEntitiesRelatedIssueSchema = Schema.Struct({
   service_desk_reply_to: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['user@example.com'] }),
   ),
-  epic_iid: Schema.optionalKey(Schema.String),
-  epic: Schema.optionalKey(EpicBaseEntitySchema),
-  iteration: Schema.optionalKey(APIEntitiesIterationSchema),
-  health_status: Schema.optionalKey(Schema.String),
+  epic_iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
+  epic: Schema.optionalKey(
+    EpicBaseEntitySchema.annotate({
+      description: 'Epic the issue belongs to. Premium and Ultimate only.',
+    }),
+  ),
+  iteration: Schema.optionalKey(
+    APIEntitiesIterationSchema.annotate({
+      description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+    }),
+  ),
+  health_status: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
+  lock_version: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits.',
+      jsonSchemaExamples: [3],
+    }),
+  ),
+})
+
+export type APIEntitiesIssueDetailsSchema = Schema.Schema.Type<typeof APIEntitiesIssueDetailsSchema>
+
+export const APIEntitiesIssuableMetricImageSchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-01-31T15:10:45.080Z'] }),
+  ),
+  filename: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['image.png'] })),
+  file_path: Schema.optionalKey(
+    Schema.String.annotate({
+      jsonSchemaExamples: ['/uploads/-/system/issuable_metric_image/file/1/image.png'],
+    }),
+  ),
+  url: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['https://gitlab.example.com/example'] }),
+  ),
+  url_text: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['Example URL'] })),
+})
+
+export type APIEntitiesIssuableMetricImageSchema = Schema.Schema.Type<
+  typeof APIEntitiesIssuableMetricImageSchema
+>
+
+export const APIEntitiesRelatedIssueSchema = Schema.Struct({
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ description: 'ID of the issue or merge request.', jsonSchemaExamples: [84] }),
+  ),
+  iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Internal ID of the issue or merge request in the project.',
+      jsonSchemaExamples: [14],
+    }),
+  ),
+  project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({
+        description:
+          'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+        jsonSchemaExamples: [4],
+      }),
+  ),
+  title: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Title of the issue or merge request.',
+      jsonSchemaExamples: ['Impedit et ut et dolores vero provident ullam est'],
+    }),
+  ),
+  description: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Description of the issue or merge request.',
+      jsonSchemaExamples: ['Repellendus impedit et vel velit dignissimos.'],
+    }),
+  ),
+  state: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      jsonSchemaExamples: ['closed'],
+    }),
+  ),
+  created_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was created.',
+      jsonSchemaExamples: ['2022-08-17T12:46:35.053Z'],
+    }),
+  ),
+  updated_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'Timestamp of when the issue or merge request was last updated.',
+      jsonSchemaExamples: ['2022-11-14T17:22:01.470Z'],
+    }),
+  ),
+  closed_at: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+      ),
+    ).annotate({
+      description: 'Timestamp of when the issue was closed.',
+      jsonSchemaExamples: ['2022-11-15T08:30:55.232Z'],
+    }),
+  ),
+  closed_by: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who closed the issue.' }),
+  ),
+  labels: Schema.optionalKey(
+    Schema.Array(Schema.String).annotate({
+      description: 'Labels of the issue.',
+      jsonSchemaExamples: [['bug']],
+    }),
+  ),
+  milestone: Schema.optionalKey(
+    APIEntitiesMilestoneSchema.annotate({ description: 'Milestone of the issue.' }),
+  ),
+  assignees: Schema.optionalKey(
+    Schema.Array(APIEntitiesUserBasicSchema).annotate({
+      description: 'Users assigned to the issue.',
+    }),
+  ),
+  author: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({ description: 'User who created the issue.' }),
+  ),
+  type: Schema.optionalKey(
+    Schema.Literals(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']).annotate({
+      description: 'The type of the issue.',
+      jsonSchemaExamples: ['ISSUE'],
+    }),
+  ),
+  assignee: Schema.optionalKey(
+    APIEntitiesUserBasicSchema.annotate({
+      description: 'First assignee of the issue. Deprecated. Use `assignees` instead.',
+    }),
+  ),
+  user_notes_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of user notes on the issue.',
+    }),
+  ),
+  merge_requests_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of merge requests that close the issue on merge.',
+    }),
+  ),
+  upvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of upvotes the issue has received.',
+    }),
+  ),
+  downvotes: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of downvotes the issue has received.',
+    }),
+  ),
+  start_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ jsonSchemaExamples: ['2022-11-18'] }),
+  ),
+  due_date: Schema.optionalKey(
+    Schema.String.check(
+      Schema.isPattern(
+        /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+      ),
+    ).annotate({ description: 'Due date of the issue.', jsonSchemaExamples: ['2022-11-20'] }),
+  ),
+  confidential: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: 'Whether the issue is confidential.' }),
+  ),
+  discussion_locked: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description: 'Whether comments on the issue are locked to members only.',
+    }),
+  ),
+  issue_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      jsonSchemaExamples: ['issue'],
+    }),
+  ),
+  web_url: Schema.optionalKey(
+    Schema.String.annotate({
+      description: 'Web URL of the issue.',
+      jsonSchemaExamples: ['http://example.com/example/example/issues/14'],
+    }),
+  ),
+  time_stats: Schema.optionalKey(
+    APIEntitiesIssuableTimeStatsSchema.annotate({ description: 'Time statistics for the issue.' }),
+  ),
+  task_completion_status: Schema.optionalKey(
+    APIEntitiesTaskCompletionStatusSchema.annotate({
+      description: 'Task completion status of the issue. Includes `count` and `completed_count`.',
+    }),
+  ),
+  weight: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Weight of the issue. Premium and Ultimate only.',
+      jsonSchemaExamples: [5],
+    }),
+  ),
+  blocking_issues_count: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description: 'Number of issues the issue is blocking.',
+      jsonSchemaExamples: [2],
+    }),
+  ),
+  has_tasks: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [true] })),
+  task_status: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['2 of 4 tasks completed'] }),
+  ),
+  _links: Schema.optionalKey(
+    Schema.Struct({
+      self: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/2'],
+        }),
+      ),
+      notes: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/2/notes'],
+        }),
+      ),
+      award_emoji: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/2/award_emoji'],
+        }),
+      ),
+      project: Schema.optionalKey(
+        Schema.String.annotate({ jsonSchemaExamples: ['http://example.com/api/v4/projects/1'] }),
+      ),
+      closed_as_duplicate_of: Schema.optionalKey(
+        Schema.String.annotate({
+          jsonSchemaExamples: ['http://example.com/api/v4/projects/1/issues/75'],
+        }),
+      ),
+    }),
+  ),
+  references: Schema.optionalKey(APIEntitiesIssuableReferencesSchema),
+  severity: Schema.optionalKey(
+    Schema.Literals(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL']).annotate({
+      description: 'The severity of the issue.',
+    }),
+  ),
+  subscribed: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  moved_to_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      )
+      .annotate({ jsonSchemaExamples: [1] }),
+  ),
+  imported: Schema.optionalKey(Schema.Boolean.annotate({ jsonSchemaExamples: [false] })),
+  imported_from: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['github'] })),
+  service_desk_reply_to: Schema.optionalKey(
+    Schema.String.annotate({ jsonSchemaExamples: ['user@example.com'] }),
+  ),
+  epic_iid: Schema.optionalKey(
+    Schema.Number.check(Schema.isInt()).annotate({
+      description:
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+    }),
+  ),
+  epic: Schema.optionalKey(
+    EpicBaseEntitySchema.annotate({
+      description: 'Epic the issue belongs to. Premium and Ultimate only.',
+    }),
+  ),
+  iteration: Schema.optionalKey(
+    APIEntitiesIterationSchema.annotate({
+      description: 'Iteration the issue is assigned to. Premium and Ultimate only.',
+    }),
+  ),
+  health_status: Schema.optionalKey(
+    Schema.String.annotate({ description: 'Health status of the issue. Ultimate only.' }),
+  ),
   issue_link_id: Schema.optionalKey(
     Schema.Union([
       Schema.BigInt,
@@ -26025,11 +27475,25 @@ export const APIEntitiesIssueLinkSchema = Schema.Struct({
       .check(
         Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
       )
-      .annotate({ jsonSchemaExamples: [1] }),
+      .annotate({
+        description:
+          'ID of the issue link. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/585093) in GitLab 18.9.',
+        jsonSchemaExamples: [1],
+      }),
   ),
-  source_issue: Schema.optionalKey(APIEntitiesIssueBasicSchema),
-  target_issue: Schema.optionalKey(APIEntitiesIssueBasicSchema),
-  link_type: Schema.optionalKey(Schema.String.annotate({ jsonSchemaExamples: ['relates_to'] })),
+  source_issue: Schema.optionalKey(
+    APIEntitiesIssueBasicSchema.annotate({ description: 'Source issue of the relationship.' }),
+  ),
+  target_issue: Schema.optionalKey(
+    APIEntitiesIssueBasicSchema.annotate({ description: 'Target issue of the relationship.' }),
+  ),
+  link_type: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        'Type of the relationship. Possible values are `relates_to`, `blocks` and `is_blocked_by`.',
+      jsonSchemaExamples: ['relates_to'],
+    }),
+  ),
 })
 
 export type APIEntitiesIssueLinkSchema = Schema.Schema.Type<typeof APIEntitiesIssueLinkSchema>
@@ -26388,17 +27852,35 @@ export const APIEntitiesCiVariableSchema = Schema.Struct({
 export type APIEntitiesCiVariableSchema = Schema.Schema.Type<typeof APIEntitiesCiVariableSchema>
 
 export const APIEntitiesClusterGroupSchema = Schema.Struct({
-  id: Schema.optionalKey(Schema.String),
+  id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   name: Schema.optionalKey(Schema.String),
   created_at: Schema.optionalKey(Schema.String),
   domain: Schema.optionalKey(Schema.String),
-  enabled: Schema.optionalKey(Schema.String),
-  managed: Schema.optionalKey(Schema.String),
+  enabled: Schema.optionalKey(Schema.Boolean),
+  managed: Schema.optionalKey(Schema.Boolean),
   provider_type: Schema.optionalKey(Schema.String),
   platform_type: Schema.optionalKey(Schema.String),
   environment_scope: Schema.optionalKey(Schema.String),
   cluster_type: Schema.optionalKey(Schema.String),
-  namespace_per_environment: Schema.optionalKey(Schema.String),
+  namespace_per_environment: Schema.optionalKey(Schema.Boolean),
   user: Schema.optionalKey(APIEntitiesUserBasicSchema),
   platform_kubernetes: Schema.optionalKey(APIEntitiesPlatformKubernetesSchema),
   provider_gcp: Schema.optionalKey(APIEntitiesProviderGcpSchema),
@@ -30326,12 +31808,12 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
   ),
   two_factor_grace_period: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
   project_creation_level: Schema.optionalKey(Schema.String),
-  auto_devops_enabled: Schema.optionalKey(Schema.String),
+  auto_devops_enabled: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
   subgroup_creation_level: Schema.optionalKey(Schema.String),
   emails_disabled: Schema.optionalKey(Schema.Boolean),
   emails_enabled: Schema.optionalKey(Schema.Boolean),
   show_diff_preview_in_email: Schema.optionalKey(Schema.Boolean),
-  mentions_disabled: Schema.optionalKey(Schema.String),
+  mentions_disabled: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
   lfs_enabled: Schema.optionalKey(Schema.Boolean),
   archived: Schema.optionalKey(Schema.Boolean),
   math_rendering_limits_enabled: Schema.optionalKey(Schema.Boolean),
@@ -30347,7 +31829,27 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
   full_name: Schema.optionalKey(Schema.String),
   full_path: Schema.optionalKey(Schema.String),
   created_at: Schema.optionalKey(Schema.String),
-  parent_id: Schema.optionalKey(Schema.String),
+  parent_id: Schema.optionalKey(
+    Schema.NullOr(
+      Schema.Union([
+        Schema.BigInt,
+        Schema.Number.check(Schema.isInt()),
+        Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+      ])
+        .pipe(
+          Schema.decodeTo(
+            Schema.BigInt,
+            SchemaTransformation.transform({
+              decode: (input) => BigInt(input),
+              encode: (output) => output,
+            }),
+          ),
+        )
+        .check(
+          Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+        ),
+    ),
+  ),
   organization_id: Schema.optionalKey(
     Schema.Union([
       Schema.BigInt,
@@ -30372,15 +31874,15 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
   custom_attributes: Schema.optionalKey(Schema.Array(APIEntitiesCustomAttributeSchema)),
   statistics: Schema.optionalKey(
     Schema.Struct({
-      storage_size: Schema.optionalKey(Schema.String),
-      repository_size: Schema.optionalKey(Schema.String),
-      wiki_size: Schema.optionalKey(Schema.String),
-      lfs_objects_size: Schema.optionalKey(Schema.String),
-      job_artifacts_size: Schema.optionalKey(Schema.String),
-      pipeline_artifacts_size: Schema.optionalKey(Schema.String),
-      packages_size: Schema.optionalKey(Schema.String),
-      snippets_size: Schema.optionalKey(Schema.String),
-      uploads_size: Schema.optionalKey(Schema.String),
+      storage_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      repository_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      wiki_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      lfs_objects_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      job_artifacts_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      pipeline_artifacts_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      packages_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      snippets_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
+      uploads_size: Schema.optionalKey(Schema.Number.check(Schema.isInt())),
     }),
   ),
   marked_for_deletion_on: Schema.optionalKey(Schema.String),
@@ -30391,10 +31893,28 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
     }),
   ),
   ldap_cn: Schema.optionalKey(Schema.String),
-  ldap_access: Schema.optionalKey(Schema.String),
+  ldap_access: Schema.optionalKey(Schema.NullOr(Schema.Number.check(Schema.isInt()))),
   ldap_group_links: Schema.optionalKey(Schema.Array(APIEntitiesLdapGroupLinkSchema)),
   saml_group_links: Schema.optionalKey(Schema.Array(APIEntitiesSamlGroupLinkSchema)),
-  file_template_project_id: Schema.optionalKey(Schema.String),
+  file_template_project_id: Schema.optionalKey(
+    Schema.Union([
+      Schema.BigInt,
+      Schema.Number.check(Schema.isInt()),
+      Schema.String.check(Schema.isPattern(/^-?\d+$/)),
+    ])
+      .pipe(
+        Schema.decodeTo(
+          Schema.BigInt,
+          SchemaTransformation.transform({
+            decode: (input) => BigInt(input),
+            encode: (output) => output,
+          }),
+        ),
+      )
+      .check(
+        Schema.isBetweenBigInt({ minimum: -9223372036854775808n, maximum: 9223372036854775807n }),
+      ),
+  ),
   wiki_access_level: Schema.optionalKey(Schema.String),
   repository_storage: Schema.optionalKey(Schema.String),
   duo_core_features_enabled: Schema.optionalKey(
@@ -30427,14 +31947,14 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
     }),
   ),
-  auto_duo_code_review_enabled: Schema.optionalKey(Schema.String),
+  auto_duo_code_review_enabled: Schema.optionalKey(Schema.Boolean),
   duo_code_review_level_allowed: Schema.optionalKey(Schema.Boolean),
   duo_code_review_default_level: Schema.optionalKey(
     Schema.String.annotate({ jsonSchemaExamples: ['lite'] }),
   ),
-  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.String),
-  web_based_commit_signing_enabled: Schema.optionalKey(Schema.String),
-  allow_personal_snippets: Schema.optionalKey(Schema.String),
+  duo_code_review_decisions_enabled: Schema.optionalKey(Schema.Boolean),
+  web_based_commit_signing_enabled: Schema.optionalKey(Schema.Boolean),
+  allow_personal_snippets: Schema.optionalKey(Schema.Boolean),
   duo_namespace_access_rules: Schema.optionalKey(Schema.Array(Schema.Struct({}))),
   built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
   lock_built_in_project_templates_enabled: Schema.optionalKey(Schema.Boolean),
@@ -30464,10 +31984,14 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
   ),
   projects: Schema.optionalKey(Schema.Array(APIEntitiesProjectSchema)),
   shared_projects: Schema.optionalKey(Schema.Array(APIEntitiesProjectSchema)),
-  shared_runners_minutes_limit: Schema.optionalKey(Schema.String),
-  extra_shared_runners_minutes_limit: Schema.optionalKey(Schema.String),
-  prevent_forking_outside_group: Schema.optionalKey(Schema.String),
-  service_access_tokens_expiration_enforced: Schema.optionalKey(Schema.String),
+  shared_runners_minutes_limit: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
+  ),
+  extra_shared_runners_minutes_limit: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
+  ),
+  prevent_forking_outside_group: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+  service_access_tokens_expiration_enforced: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
   experiment_features_enabled: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
@@ -30482,19 +32006,25 @@ export const APIEntitiesGroupDetailSchema = Schema.Struct({
   ),
   duo_remote_flows_enabled: Schema.optionalKey(Schema.Boolean),
   lock_duo_remote_flows_enabled: Schema.optionalKey(Schema.Boolean),
-  membership_lock: Schema.optionalKey(Schema.String),
+  membership_lock: Schema.optionalKey(Schema.Boolean),
   ip_restriction_ranges: Schema.optionalKey(Schema.String),
   allowed_email_domains_list: Schema.optionalKey(Schema.String),
-  only_allow_merge_if_pipeline_succeeds: Schema.optionalKey(Schema.String),
-  allow_merge_on_skipped_pipeline: Schema.optionalKey(Schema.String),
-  only_allow_merge_if_all_discussions_are_resolved: Schema.optionalKey(Schema.String),
-  unique_project_download_limit: Schema.optionalKey(Schema.String),
-  unique_project_download_limit_interval_in_seconds: Schema.optionalKey(Schema.String),
+  only_allow_merge_if_pipeline_succeeds: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+  allow_merge_on_skipped_pipeline: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
+  only_allow_merge_if_all_discussions_are_resolved: Schema.optionalKey(
+    Schema.NullOr(Schema.Boolean),
+  ),
+  unique_project_download_limit: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
+  ),
+  unique_project_download_limit_interval_in_seconds: Schema.optionalKey(
+    Schema.NullOr(Schema.Number.check(Schema.isInt())),
+  ),
   unique_project_download_limit_allowlist: Schema.optionalKey(Schema.Array(Schema.String)),
   unique_project_download_limit_alertlist: Schema.optionalKey(
     Schema.Array(Schema.Number.check(Schema.isInt())),
   ),
-  auto_ban_user_on_excessive_projects_download: Schema.optionalKey(Schema.String),
+  auto_ban_user_on_excessive_projects_download: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
 })
 
 export type APIEntitiesGroupDetailSchema = Schema.Schema.Type<typeof APIEntitiesGroupDetailSchema>
@@ -37404,7 +38934,9 @@ export type PostApiV4AdminMemberRolesRequestSchema = Schema.Schema.Type<
 >
 
 export const PostApiV4GroupsIdBoardsRequestSchema = Schema.Struct({
-  name: Schema.NullOr(Schema.String).annotate({ description: 'Name of the board.' }),
+  name: Schema.NullOr(Schema.String).annotate({
+    description: 'Name of the board. Maximum 255 characters.',
+  }),
 })
 
 export type PostApiV4GroupsIdBoardsRequestSchema = Schema.Schema.Type<
@@ -37413,7 +38945,9 @@ export type PostApiV4GroupsIdBoardsRequestSchema = Schema.Schema.Type<
 
 export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = Schema.Struct({
   name: Schema.optionalKey(
-    Schema.NullOr(Schema.String).annotate({ description: 'Name of the board.' }),
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Name of the board. Maximum 255 characters.',
+    }),
   ),
   hide_backlog_list: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({ description: 'If `true`, hides the Open list.' }),
@@ -37428,15 +38962,18 @@ export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = Schema.Struct({
   ),
   milestone_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-      description: 'The ID of a milestone to associate with board',
+      description: 'The ID of a milestone to associate with board. Premium and Ultimate only.',
     }),
   ),
   labels: Schema.optionalKey(
-    Schema.NullOr(Schema.String).annotate({ description: 'Comma-separated list of label names' }),
+    Schema.NullOr(Schema.String).annotate({
+      description:
+        'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+    }),
   ),
   weight: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-      description: 'The weight of the board',
+      description: 'The weight to scope the board to. Premium and Ultimate only.',
     }),
   ),
 })
@@ -43945,11 +45482,13 @@ export const PostApiV4ProjectsIdLabelsRequestSchema = Schema.Struct({
     Schema.NullOr(Schema.String).annotate({ description: 'Description of the label.' }),
   ),
   archived: Schema.optionalKey(
-    Schema.NullOr(Schema.Boolean).annotate({ description: 'Whether the label is archived' }),
+    Schema.NullOr(Schema.Boolean).annotate({
+      description: 'Whether the label is archived. Default is `false`.',
+    }),
   ),
   priority: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-      description: 'The priority of the label',
+      description: 'The priority of the label. Must be `0` or greater.',
     }),
   ),
 })
@@ -43997,7 +45536,7 @@ export const PutApiV4ProjectsIdLabelsRequestSchema = Schema.Struct({
   priority: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+        'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
     }),
   ),
 })
@@ -44034,7 +45573,7 @@ export const PutApiV4ProjectsIdLabelsNameRequestSchema = Schema.Struct({
   priority: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+        'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
     }),
   ),
 })
@@ -44063,7 +45602,9 @@ export const PostApiV4GroupsIdLabelsRequestSchema = Schema.Struct({
     Schema.NullOr(Schema.String).annotate({ description: 'Description of the label.' }),
   ),
   archived: Schema.optionalKey(
-    Schema.NullOr(Schema.Boolean).annotate({ description: 'Whether the label is archived' }),
+    Schema.NullOr(Schema.Boolean).annotate({
+      description: 'Whether the label is archived. Default is `false`.',
+    }),
   ),
 })
 
@@ -44154,7 +45695,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = Schema.Struct({
   milestone_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     }),
   ),
   iteration_id: Schema.optionalKey(
@@ -44172,7 +45713,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = Schema.Struct({
   status_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     }),
   ),
 })
@@ -44708,7 +46249,9 @@ export type PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdReq
   >
 
 export const PostApiV4ProjectsIdBoardsRequestSchema = Schema.Struct({
-  name: Schema.NullOr(Schema.String).annotate({ description: 'The board name' }),
+  name: Schema.NullOr(Schema.String).annotate({
+    description: 'The board name. Maximum 255 characters.',
+  }),
 })
 
 export type PostApiV4ProjectsIdBoardsRequestSchema = Schema.Schema.Type<
@@ -44717,7 +46260,9 @@ export type PostApiV4ProjectsIdBoardsRequestSchema = Schema.Schema.Type<
 
 export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = Schema.Struct({
   name: Schema.optionalKey(
-    Schema.NullOr(Schema.String).annotate({ description: 'Name of the board.' }),
+    Schema.NullOr(Schema.String).annotate({
+      description: 'Name of the board. Maximum 255 characters.',
+    }),
   ),
   hide_backlog_list: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({ description: 'If `true`, hides the Open list.' }),
@@ -44732,15 +46277,18 @@ export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = Schema.Struct({
   ),
   milestone_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-      description: 'The ID of a milestone to associate with board',
+      description: 'The ID of a milestone to associate with board. Premium and Ultimate only.',
     }),
   ),
   labels: Schema.optionalKey(
-    Schema.NullOr(Schema.String).annotate({ description: 'Comma-separated list of label names' }),
+    Schema.NullOr(Schema.String).annotate({
+      description:
+        'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+    }),
   ),
   weight: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-      description: 'The weight of the board',
+      description: 'The weight to scope the board to. Premium and Ultimate only.',
     }),
   ),
 })
@@ -44759,7 +46307,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = Schema.Struct(
   milestone_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     }),
   ),
   iteration_id: Schema.optionalKey(
@@ -44777,7 +46325,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = Schema.Struct(
   status_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
     }),
   ),
 })
@@ -44879,7 +46427,9 @@ export const PostApiV4GroupsIdWikisAttachmentsRequestSchema = Schema.Struct({
     description: 'The attachment file to be uploaded',
   }),
   branch: Schema.optionalKey(
-    Schema.NullOr(Schema.String).annotate({ description: 'The name of the branch' }),
+    Schema.NullOr(Schema.String).annotate({
+      description: 'The name of the branch. Defaults to the wiki repository default branch.',
+    }),
   ),
 })
 
@@ -44951,7 +46501,9 @@ export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = Schema.Struct({
     description: 'The attachment file to be uploaded',
   }),
   branch: Schema.optionalKey(
-    Schema.NullOr(Schema.String).annotate({ description: 'The name of the branch' }),
+    Schema.NullOr(Schema.String).annotate({
+      description: 'The name of the branch. Defaults to the wiki repository default branch.',
+    }),
   ),
 })
 
@@ -51785,7 +53337,7 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = Schema.Struct({
   }),
   platform: Schema.optionalKey(
     Schema.NullOr(Schema.Literals(['ios', 'macos'])).annotate({
-      description: 'The device platform',
+      description: 'The device platform. New registrations default to `ios`.',
     }),
   ),
   apns_environment: Schema.NullOr(Schema.Literals(['production', 'sandbox']))
@@ -51805,7 +53357,8 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = Schema.Struct({
   ),
   payload_mode: Schema.optionalKey(
     Schema.NullOr(Schema.Literals(['full', 'id_only'])).annotate({
-      description: 'Whether notifications carry the full content or only identifiers',
+      description:
+        'Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.',
     }),
   ),
   content_key: Schema.optionalKey(
@@ -52085,6 +53638,16 @@ export const PutApiV4ProjectsIdMergeRequestsMergeRequestIidRequestSchema = Schem
     Schema.NullOr(Schema.Boolean).annotate({
       description:
         "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+    }),
+  ),
+  lock_version: Schema.optionalKey(
+    Schema.Number.check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(2147483647),
+    ).annotate({
+      description:
+        'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
     }),
   ),
   assignee_id: Schema.optionalKey(
@@ -52532,7 +54095,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = Schema.Struct({
   discussion_to_resolve: Schema.optionalKey(
     Schema.NullOr(Schema.String).annotate({
       description:
-        'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+        'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
     }),
   ),
   iid: Schema.optionalKey(
@@ -52560,7 +54123,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = Schema.Struct({
   milestone_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
     }),
   ),
   milestone: Schema.optionalKey(
@@ -52572,19 +54135,19 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = Schema.Struct({
       ),
     ).annotate({
       description:
-        'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+        'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
     }),
   ),
   labels: Schema.optionalKey(
     Schema.NullOr(Schema.Array(Schema.String)).annotate({
       description:
-        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
     }),
   ),
   add_labels: Schema.optionalKey(
     Schema.NullOr(Schema.Array(Schema.String)).annotate({
       description:
-        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
     }),
   ),
   remove_labels: Schema.optionalKey(
@@ -52604,7 +54167,10 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = Schema.Struct({
     }),
   ),
   confidential: Schema.optionalKey(
-    Schema.Boolean.annotate({ description: 'If `true`, the issue is confidential.' }),
+    Schema.Boolean.annotate({
+      description:
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+    }),
   ),
   discussion_locked: Schema.optionalKey(
     Schema.NullOr(Schema.Boolean).annotate({
@@ -52617,7 +54183,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = Schema.Struct({
       Schema.Literals(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket']),
     ).annotate({
       description:
-        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
     }),
   ),
   severity: Schema.optionalKey(
@@ -52628,7 +54194,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = Schema.Struct({
   ),
   weight: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
-      description: 'The weight of the issue',
+      description: 'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
     }),
   ),
   epic_id: Schema.optionalKey(
@@ -52675,6 +54241,16 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = Schema.Struct({
         'Event to change the state of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
+  lock_version: Schema.optionalKey(
+    Schema.Number.check(
+      Schema.isInt(),
+      Schema.isGreaterThanOrEqualTo(0),
+      Schema.isLessThanOrEqualTo(2147483647),
+    ).annotate({
+      description:
+        'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+    }),
+  ),
   description: Schema.optionalKey(
     Schema.NullOr(Schema.String).annotate({
       description:
@@ -52696,7 +54272,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = Schema.Struct({
   milestone_id: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   milestone: Schema.optionalKey(
@@ -52708,19 +54284,19 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = Schema.Struct({
       ),
     ).annotate({
       description:
-        'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   labels: Schema.optionalKey(
     Schema.NullOr(Schema.Array(Schema.String)).annotate({
       description:
-        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   add_labels: Schema.optionalKey(
     Schema.NullOr(Schema.Array(Schema.String)).annotate({
       description:
-        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   remove_labels: Schema.optionalKey(
@@ -52744,7 +54320,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = Schema.Struct({
   confidential: Schema.optionalKey(
     Schema.Boolean.annotate({
       description:
-        'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   discussion_locked: Schema.optionalKey(
@@ -52758,7 +54334,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = Schema.Struct({
       Schema.Literals(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket']),
     ).annotate({
       description:
-        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   severity: Schema.optionalKey(
@@ -52770,7 +54346,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = Schema.Struct({
   weight: Schema.optionalKey(
     Schema.NullOr(Schema.Number.check(Schema.isInt())).annotate({
       description:
-        'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     }),
   ),
   epic_id: Schema.optionalKey(

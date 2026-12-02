@@ -27,6 +27,8 @@ import {
   WebhookFineTuningJobCancelledSchema,
   WebhookFineTuningJobFailedSchema,
   WebhookFineTuningJobSucceededSchema,
+  WebhookHealthAlertResolvedSchema,
+  WebhookHealthAlertTriggeredSchema,
   WebhookLiveCallIncomingSchema,
   WebhookLiveTransportConnectedSchema,
   WebhookLiveTransportIncomingSchema,
@@ -71,6 +73,8 @@ export const webhooks = new Elysia()
     WebhookFineTuningJobCancelled: WebhookFineTuningJobCancelledSchema,
     WebhookFineTuningJobFailed: WebhookFineTuningJobFailedSchema,
     WebhookFineTuningJobSucceeded: WebhookFineTuningJobSucceededSchema,
+    WebhookHealthAlertResolved: WebhookHealthAlertResolvedSchema,
+    WebhookHealthAlertTriggered: WebhookHealthAlertTriggeredSchema,
     WebhookLiveCallIncoming: WebhookLiveCallIncomingSchema,
     WebhookLiveTransportConnected: WebhookLiveTransportConnectedSchema,
     WebhookLiveTransportIncoming: WebhookLiveTransportIncomingSchema,
@@ -257,6 +261,26 @@ export const webhooks = new Elysia()
       tags: [],
       description: 'Sent when a fine-tuning job has succeeded.\n',
       operationId: 'postWebhooksFine_tuning_job_succeeded',
+    },
+  })
+  .post('/webhooks/health_alert_resolved', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'WebhookHealthAlertResolved',
+    response: { 200: t.Void() },
+    detail: {
+      tags: [],
+      description:
+        'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+      operationId: 'postWebhooksHealth_alert_resolved',
+    },
+  })
+  .post('/webhooks/health_alert_triggered', ({ body }) => { throw new Error('Not implemented') }, {
+    body: 'WebhookHealthAlertTriggered',
+    response: { 200: t.Void() },
+    detail: {
+      tags: [],
+      description:
+        'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+      operationId: 'postWebhooksHealth_alert_triggered',
     },
   })
   .post('/webhooks/live_call_incoming', ({ body }) => { throw new Error('Not implemented') }, {

@@ -721,6 +721,78 @@ export const OrganizationModel = {
     project_id: t.String({ description: 'The ID of the project.' }),
     service_account_id: t.String({ description: 'The ID of the service account.' }),
   }),
+  RetrieveahealthalertParams: t.Object({
+    alert_id: t.String({ description: "The notification ID from the webhook's data.id." }),
+  }),
+  ListhealthalertrulesQuery: t.Object({
+    type: t.Optional(
+      t.UnionEnum(
+        [
+          'error_rate',
+          'prompt_cache_hit_rate',
+          'rate_limit_utilization',
+          'service_tier_fallback_rate',
+        ],
+        { default: undefined },
+      ),
+    ),
+    enabled: t.Optional(t.Boolean()),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 100 })),
+    page: t.Optional(t.String({ maxLength: 8192 })),
+  }),
+  RetrieveahealthalertruleParams: t.Object({
+    alert_rule_id: t.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+  }),
+  UpdateahealthalertruleParams: t.Object({
+    alert_rule_id: t.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+  }),
+  DeleteahealthalertruleParams: t.Object({
+    alert_rule_id: t.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+  }),
+  DeleteahealthalertruleQuery: t.Object({
+    expected_version: t.Integer({ minimum: 1, maximum: 9007199254740991 }),
+  }),
+  RetrieveaprojecthealthalertParams: t.Object({
+    alert_id: t.String({ description: "The notification ID from the webhook's data.id." }),
+    project_id: t.String({ minLength: 1, maxLength: 128 }),
+  }),
+  ListprojecthealthalertrulesParams: t.Object({
+    project_id: t.String({ minLength: 1, maxLength: 128 }),
+  }),
+  ListprojecthealthalertrulesQuery: t.Object({
+    type: t.Optional(
+      t.UnionEnum(
+        [
+          'error_rate',
+          'prompt_cache_hit_rate',
+          'rate_limit_utilization',
+          'service_tier_fallback_rate',
+        ],
+        { default: undefined },
+      ),
+    ),
+    enabled: t.Optional(t.Boolean()),
+    limit: t.Optional(t.Integer({ minimum: 1, maximum: 100 })),
+    page: t.Optional(t.String({ maxLength: 8192 })),
+  }),
+  CreateaprojecthealthalertruleParams: t.Object({
+    project_id: t.String({ minLength: 1, maxLength: 128 }),
+  }),
+  RetrieveaprojecthealthalertruleParams: t.Object({
+    alert_rule_id: t.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+    project_id: t.String({ minLength: 1, maxLength: 128 }),
+  }),
+  UpdateaprojecthealthalertruleParams: t.Object({
+    alert_rule_id: t.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+    project_id: t.String({ minLength: 1, maxLength: 128 }),
+  }),
+  DeleteaprojecthealthalertruleParams: t.Object({
+    alert_rule_id: t.String({ pattern: '^alertrule_[0-9a-f]{32}$' }),
+    project_id: t.String({ minLength: 1, maxLength: 128 }),
+  }),
+  DeleteaprojecthealthalertruleQuery: t.Object({
+    expected_version: t.Integer({ minimum: 1, maximum: 9007199254740991 }),
+  }),
 } as const
 
 export type OrganizationModel = {

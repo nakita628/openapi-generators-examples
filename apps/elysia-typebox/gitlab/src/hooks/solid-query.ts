@@ -4101,8 +4101,12 @@ export function createPostApiV4AiDuoWorkflowsWorkflowsIdCheckpointWritesBatch<
 
 export function getApiV4AiDuoWorkflowsWorkflowsIdEventsQueryKey(
   params: Parameters<typeof client.api.v4.ai.duo_workflows.workflows>[0],
+  options?: Parameters<
+    ReturnType<typeof client.api.v4.ai.duo_workflows.workflows>['events']['get']
+  >[0],
 ) {
-  return ['api', '/api/v4/ai/duo_workflows/workflows/{id}/events', params] as const
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/ai/duo_workflows/workflows/{id}/events', params, keyArgs] as const
 }
 
 export function getApiV4AiDuoWorkflowsWorkflowsIdEventsQueryOptions<
@@ -4135,7 +4139,7 @@ export function getApiV4AiDuoWorkflowsWorkflowsIdEventsQueryOptions<
     TData,
     ReturnType<typeof getApiV4AiDuoWorkflowsWorkflowsIdEventsQueryKey>
   >({
-    queryKey: getApiV4AiDuoWorkflowsWorkflowsIdEventsQueryKey(params),
+    queryKey: getApiV4AiDuoWorkflowsWorkflowsIdEventsQueryKey(params, options),
     queryFn: async ({ signal }) => {
       const { data, error } = await client.api.v4.ai.duo_workflows
         .workflows(params)
@@ -100233,6 +100237,70 @@ export function createApiV4OfflineExportsId<
   }, queryClient)
 }
 
+export function getApiV4OfflineImportsQueryKey(
+  options?: Parameters<typeof client.api.v4.offline_imports.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/offline_imports', keyArgs] as const
+}
+
+export function getApiV4OfflineImportsQueryOptions<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>['error'], null>,
+>(options?: Parameters<typeof client.api.v4.offline_imports.get>[0]) {
+  return queryOptions<
+    Extract<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>, { error: null }>['data'],
+    TError,
+    TData,
+    ReturnType<typeof getApiV4OfflineImportsQueryKey>
+  >({
+    queryKey: getApiV4OfflineImportsQueryKey(options),
+    queryFn: async ({ signal }) => {
+      const { data, error } = await client.api.v4.offline_imports.get({
+        ...options,
+        fetch: { ...options?.fetch, signal },
+      })
+      if (error) throw error
+      return data
+    },
+  })
+}
+
+export function createApiV4OfflineImports<
+  TData = Extract<
+    Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>,
+    { error: null }
+  >['data'],
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>['error'], null>,
+>(
+  options?: () => {
+    query?: Omit<
+      ReturnType<
+        UndefinedInitialDataOptions<
+          Extract<
+            Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>,
+            { error: null }
+          >['data'],
+          TError,
+          TData,
+          ReturnType<typeof getApiV4OfflineImportsQueryKey>
+        >
+      >,
+      'queryKey' | 'queryFn'
+    >
+    options?: Parameters<typeof client.api.v4.offline_imports.get>[0]
+  },
+  queryClient?: () => QueryClient,
+) {
+  return createQuery(() => {
+    const { query, options: clientOptions } = options?.() ?? {}
+    return { ...getApiV4OfflineImportsQueryOptions<TData, TError>(clientOptions), ...query }
+  }, queryClient)
+}
+
 export function getPostApiV4OfflineImportsMutationKey() {
   return ['api', '/api/v4/offline_imports', 'POST'] as const
 }
@@ -176104,12 +176172,17 @@ export function createApiV4ProjectsIdPipelinesPipelineIdTriggerJobs<
 export function getApiV4ProjectsIdPipelinesPipelineIdVariablesQueryKey(
   params: Parameters<typeof client.api.v4.projects>[0],
   params2: Parameters<ReturnType<typeof client.api.v4.projects>['pipelines']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['pipelines']>['variables']['get']
+  >[0],
 ) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return [
     'api',
     '/api/v4/projects/{id}/pipelines/{pipeline_id}/variables',
     params,
     params2,
+    keyArgs,
   ] as const
 }
 
@@ -176150,7 +176223,7 @@ export function getApiV4ProjectsIdPipelinesPipelineIdVariablesQueryOptions<
     TData,
     ReturnType<typeof getApiV4ProjectsIdPipelinesPipelineIdVariablesQueryKey>
   >({
-    queryKey: getApiV4ProjectsIdPipelinesPipelineIdVariablesQueryKey(params, params2),
+    queryKey: getApiV4ProjectsIdPipelinesPipelineIdVariablesQueryKey(params, params2, options),
     queryFn: async ({ signal }) => {
       const { data, error } = await client.api.v4
         .projects(params)

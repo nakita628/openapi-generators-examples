@@ -7,6 +7,8 @@ import {
   AgentEnvironmentListResourceSchema,
   AgentListResourceSchema,
   AgentResourceSchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AssistantObjectSchema,
@@ -73,6 +75,7 @@ import {
   CreateExternalStorageBodySchema,
   CreateFineTuningJobRequestSchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreateImageRequestSchema,
   CreateMessageRequestSchema,
   CreateModerationRequestSchema,
@@ -116,6 +119,7 @@ import {
   DeletedAutomationResourceSchema,
   DeletedConversationResourceSchema,
   DeletedEnvironmentTemplateResourceSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DeletedSessionArtifactResourceSchema,
   DeletedSessionResourceSchema,
@@ -135,6 +139,7 @@ import {
   EnvironmentTemplateListResourceSchema,
   EnvironmentTemplateResourceSchema,
   EnvironmentTypeParamSchema,
+  ErrorRateConditionParamsSchema,
   EvalListSchema,
   EvalRunListSchema,
   EvalRunOutputItemListSchema,
@@ -157,6 +162,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedEnvironmentFileParamSchema,
   HostedPluginParamSchema,
   HostedSkillParamSchema,
@@ -201,6 +209,7 @@ import {
   ModelSchema,
   MultiAgentConfigCurrentParamSchema,
   NetworkPolicyParamSchema,
+  NoiseReductionTypeSchema,
   OpenAIFileSchema,
   OrderEnumSchema,
   OrganizationCertificateActivationResponseSchema,
@@ -252,6 +261,7 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PromptCacheOptionsParam2Schema,
   PromptSchema,
   ProvenanceResourceSchema,
@@ -260,10 +270,12 @@ import {
   PublicDecisionsUsageResponseResourceSchema,
   PublicEnvironmentResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RealtimeAudioFormatsSchema,
   RealtimeCreateClientSecretRequestSchema,
   RealtimeCreateClientSecretResponseSchema,
   RealtimeFunctionToolSchema,
+  RealtimeNoiseReductionStrengthSchema,
   RealtimeReasoningSchema,
   RealtimeSessionCreateRequestSchema,
   RealtimeSessionCreateResponseSchema,
@@ -282,6 +294,7 @@ import {
   RoleListResourceSchema,
   RoleSchema,
   RotateVaultCredentialAuthParamSchema,
+  RuleTypeSchema,
   RunGraderRequestSchema,
   RunGraderResponseSchema,
   RunObjectSchema,
@@ -289,6 +302,7 @@ import {
   SafetyAlertResourceSchema,
   SafetyCaseResourceSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   ServiceTierParamSchema,
   SessionArtifactListResourceSchema,
   SessionArtifactResourceSchema,
@@ -323,6 +337,7 @@ import {
   TransformationParamSchema,
   TruncationObjectSchema,
   TurnResourceSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UpdateSessionAgentParamSchema,
@@ -386,6 +401,8 @@ import {
   WebhookFineTuningJobCancelledSchema,
   WebhookFineTuningJobFailedSchema,
   WebhookFineTuningJobSucceededSchema,
+  WebhookHealthAlertResolvedSchema,
+  WebhookHealthAlertTriggeredSchema,
   WebhookLiveCallIncomingSchema,
   WebhookLiveTransportConnectedSchema,
   WebhookLiveTransportIncomingSchema,
@@ -5091,33 +5108,39 @@ export const contract = {
           v.pipe(
             v.partial(
               v.object({
-                input: v.partial(
-                  v.object({
-                    format: v.pipe(
+                input: v.object({
+                  format: v.optional(
+                    v.pipe(
                       RealtimeAudioFormatsSchema,
                       v.description('The format of the input audio.'),
                     ),
-                    transcription: v.pipe(
+                  ),
+                  transcription: v.optional(
+                    v.pipe(
                       AudioTranscriptionSchema,
                       v.description(
                         'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                       ),
                     ),
-                    noise_reduction: v.pipe(
-                      v.custom<unknown>(
-                        (input) =>
-                          !Array.isArray(input) &&
-                          typeof input !== 'string' &&
-                          typeof input !== 'number' &&
-                          typeof input !== 'boolean',
+                  ),
+                  noise_reduction: v.pipe(
+                    v.optional(
+                      v.nullable(
+                        v.partial(
+                          v.object({
+                            type: NoiseReductionTypeSchema,
+                            strength: RealtimeNoiseReductionStrengthSchema,
+                          }),
+                        ),
                       ),
-                      v.description(
-                        'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                      ),
+                      null,
                     ),
-                    turn_detection: RealtimeTurnDetectionSchema,
-                  }),
-                ),
+                    v.description(
+                      'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                    ),
+                  ),
+                  turn_detection: v.optional(RealtimeTurnDetectionSchema),
+                }),
                 output: v.object({
                   format: v.optional(
                     v.pipe(
@@ -7307,6 +7330,324 @@ export const contract = {
       }),
     )
     .output(ServiceAccountApiKeyBodySchema),
+  getOrganizationHealthAlertsAlertId: oc
+    .route({
+      method: 'GET',
+      path: '/organization/health/alerts/{alert_id}',
+      summary: 'Retrieve a health alert',
+      description: 'Retrieve an immutable trigger or recovery snapshot, retained for 30 days.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_id: v.pipe(
+          v.string(),
+          v.description("The notification ID from the webhook's data.id."),
+        ),
+      }),
+    )
+    .output(HealthAlertResourceSchema),
+  getOrganizationHealthAlertRules: oc
+    .route({
+      method: 'GET',
+      path: '/organization/health/alert_rules',
+      summary: 'List health alert rules',
+      description:
+        'List organization-owned health alert rules. Follow next even when a page has no data.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        type: v.optional(RuleTypeSchema),
+        enabled: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(100),
+          ),
+        ),
+        page: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema),
+  postOrganizationHealthAlertRules: oc
+    .route({
+      method: 'POST',
+      path: '/organization/health/alert_rules',
+      summary: 'Create a health alert rule',
+      description: 'Create an organization-owned health alert rule.',
+      successDescription: 'Success',
+    })
+    .input(CreateHealthAlertRuleBodySchema)
+    .output(HealthAlertRuleResourceSchema),
+  getOrganizationHealthAlertRulesAlertRuleId: oc
+    .route({
+      method: 'GET',
+      path: '/organization/health/alert_rules/{alert_rule_id}',
+      summary: 'Retrieve a health alert rule',
+      description: 'Retrieve the current configuration of an organization-owned health alert rule.',
+      successDescription: 'Success',
+    })
+    .input(v.object({ alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)) }))
+    .output(HealthAlertRuleResourceSchema),
+  postOrganizationHealthAlertRulesAlertRuleId: oc
+    .route({
+      method: 'POST',
+      path: '/organization/health/alert_rules/{alert_rule_id}',
+      summary: 'Update a health alert rule',
+      description:
+        'Update an organization-owned health alert rule using its current version. Omitted fields are preserved.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+        name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+        enabled: v.optional(v.boolean()),
+        condition: v.optional(
+          v.pipe(
+            v.union([
+              v.intersect([
+                ErrorRateConditionParamsSchema,
+                v.object({ type: v.literal('ErrorRateConditionParams') }),
+              ]),
+              v.intersect([
+                PromptCacheHitRateConditionParamsSchema,
+                v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+              ]),
+              v.intersect([
+                RateLimitUtilizationConditionParamsSchema,
+                v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+              ]),
+              v.intersect([
+                ServiceTierFallbackConditionParamsSchema,
+                v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+              ]),
+            ]),
+            v.description(
+              'Update settings for the current condition type. To change the type, create a new alert rule.',
+            ),
+          ),
+        ),
+        filters: v.optional(AlertRuleFiltersParamsSchema),
+        notifications: v.optional(UpdateAlertRuleNotificationsParamsSchema),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema),
+  deleteOrganizationHealthAlertRulesAlertRuleId: oc
+    .route({
+      method: 'DELETE',
+      path: '/organization/health/alert_rules/{alert_rule_id}',
+      summary: 'Delete a health alert rule',
+      description: 'Delete an organization-owned health alert rule using its current version.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        expected_version: v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+        ),
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema),
+  getOrganizationProjectsProjectIdHealthAlertsAlertId: oc
+    .route({
+      method: 'GET',
+      path: '/organization/projects/{project_id}/health/alerts/{alert_id}',
+      summary: 'Retrieve a project health alert',
+      description:
+        'Retrieve a retained notification owned by this project using an organization Admin API key.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_id: v.pipe(
+          v.string(),
+          v.description("The notification ID from the webhook's data.id."),
+        ),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    )
+    .output(HealthAlertResourceSchema),
+  getOrganizationProjectsProjectIdHealthAlertRules: oc
+    .route({
+      method: 'GET',
+      path: '/organization/projects/{project_id}/health/alert_rules',
+      summary: 'List project health alert rules',
+      description:
+        'List health alert rules owned by this project. Follow next even when a page has no data.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        type: v.optional(RuleTypeSchema),
+        enabled: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i),
+            v.transform((input) => /^(?:true|1|yes|on|y|enabled)$/i.test(input)),
+          ),
+        ),
+        limit: v.optional(
+          v.pipe(
+            v.string(),
+            v.regex(/^-?(?:0|[1-9]\d*)$/),
+            v.metadata({ type: 'integer', minimum: 1, maximum: 100 }),
+            v.transform((input) => Number(input)),
+            v.number(),
+            v.safeInteger(),
+            v.minValue(1),
+            v.maxValue(100),
+          ),
+        ),
+        page: v.optional(v.pipe(v.string(), v.maxCodePoints(8192))),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema),
+  postOrganizationProjectsProjectIdHealthAlertRules: oc
+    .route({
+      method: 'POST',
+      path: '/organization/projects/{project_id}/health/alert_rules',
+      summary: 'Create a project health alert rule',
+      description:
+        'Create a project-owned health alert rule. Project filters are bound to the URL project.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+        condition: v.union([
+          v.intersect([
+            ErrorRateConditionParamsSchema,
+            v.object({ type: v.literal('ErrorRateConditionParams') }),
+          ]),
+          v.intersect([
+            PromptCacheHitRateConditionParamsSchema,
+            v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+          ]),
+          v.intersect([
+            RateLimitUtilizationConditionParamsSchema,
+            v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+          ]),
+          v.intersect([
+            ServiceTierFallbackConditionParamsSchema,
+            v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+          ]),
+        ]),
+        enabled: v.optional(v.union([v.boolean(), v.null()])),
+        filters: v.optional(v.union([AlertRuleFiltersParamsSchema, v.null()])),
+        notifications: v.optional(v.union([AlertRuleNotificationsParamsSchema, v.null()])),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema),
+  getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: oc
+    .route({
+      method: 'GET',
+      path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+      summary: 'Retrieve a project health alert rule',
+      description:
+        'Retrieve the current configuration of a health alert rule owned by this project.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema),
+  postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: oc
+    .route({
+      method: 'POST',
+      path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+      summary: 'Update a project health alert rule',
+      description:
+        'Update a project-owned health alert rule using its current version. Omitted fields are preserved.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+        name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+        enabled: v.optional(v.boolean()),
+        condition: v.optional(
+          v.pipe(
+            v.union([
+              v.intersect([
+                ErrorRateConditionParamsSchema,
+                v.object({ type: v.literal('ErrorRateConditionParams') }),
+              ]),
+              v.intersect([
+                PromptCacheHitRateConditionParamsSchema,
+                v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+              ]),
+              v.intersect([
+                RateLimitUtilizationConditionParamsSchema,
+                v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+              ]),
+              v.intersect([
+                ServiceTierFallbackConditionParamsSchema,
+                v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+              ]),
+            ]),
+            v.description(
+              'Update settings for the current condition type. To change the type, create a new alert rule.',
+            ),
+          ),
+        ),
+        filters: v.optional(AlertRuleFiltersParamsSchema),
+        notifications: v.optional(UpdateAlertRuleNotificationsParamsSchema),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema),
+  deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: oc
+    .route({
+      method: 'DELETE',
+      path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+      summary: 'Delete a project health alert rule',
+      description: 'Delete a project-owned health alert rule using its current version.',
+      successDescription: 'Success',
+    })
+    .input(
+      v.object({
+        alert_rule_id: v.pipe(v.string(), v.regex(/^alertrule_[0-9a-f]{32}$/)),
+        project_id: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128)),
+        expected_version: v.pipe(
+          v.string(),
+          v.regex(/^-?(?:0|[1-9]\d*)$/),
+          v.metadata({ type: 'integer', minimum: 1 }),
+          v.transform((input) => Number(input)),
+          v.number(),
+          v.safeInteger(),
+          v.minValue(1),
+        ),
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema),
   postContentProvenanceChecks: oc
     .route({
       method: 'POST',
@@ -8216,9 +8557,9 @@ export const contract = {
       tags: ['Agents'],
       summary: 'Write an agent environment file',
       description:
-        'Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path. Upload between turns and wait for success before starting the next turn. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).',
+        'Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If installation fails after a successful upload, the session fails and its error identifies the file. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).',
       successStatus: 201,
-      successDescription: 'The written live environment file.',
+      successDescription: 'The file accepted for this environment.',
     })
     .input(
       v.object({
@@ -8536,9 +8877,7 @@ export const contract = {
         compaction: v.optional(
           v.pipe(
             v.union([CompactionParamSchema, v.null()]),
-            v.description(
-              'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-            ),
+            v.description('Context compaction settings.'),
           ),
         ),
         metadata: v.optional(
@@ -9935,6 +10274,26 @@ export const contract = {
         'Return a 200 status code to acknowledge receipt of the event. Non-200 \nstatus codes will be retried. \n',
     })
     .input(WebhookFineTuningJobSucceededSchema),
+  postHealthAlertResolved: oc
+    .route({
+      method: 'POST',
+      path: '/health_alert_resolved',
+      description:
+        'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+      successDescription:
+        'Return a 200 status code to acknowledge receipt of the event. Non-200\nstatus codes will be retried.\n',
+    })
+    .input(WebhookHealthAlertResolvedSchema),
+  postHealthAlertTriggered: oc
+    .route({
+      method: 'POST',
+      path: '/health_alert_triggered',
+      description:
+        'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+      successDescription:
+        'Return a 200 status code to acknowledge receipt of the event. Non-200\nstatus codes will be retried.\n',
+    })
+    .input(WebhookHealthAlertTriggeredSchema),
   postLiveCallIncoming: oc
     .route({
       method: 'POST',

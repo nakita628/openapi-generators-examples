@@ -3,20 +3,25 @@ import { type } from 'arktype'
 import {
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AuditLogEventTypeSchema,
   CertificateSchema,
   CreateExternalStorageBodySchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
   DeleteCertificateResponseSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DiscoveryVerificationParamSchema,
+  ErrorRateConditionParamsSchema,
   ExternalKeyPurposeSchema,
   ExternalKeyResourceSchema,
   ExternalStorageDeletedResourceSchema,
@@ -31,6 +36,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedToolPermissionUpdateSchema,
   InviteDeleteResponseSchema,
   InviteListResponseSchema,
@@ -87,18 +95,23 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
   RoleDeletedResourceSchema,
   RoleListResourceSchema,
   RoleSchema,
+  RuleTypeSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   SpendAlertNotificationChannelSchema,
   SpendLimitEmailNotificationChannelParamsSchema,
   ToggleCertificatesRequestSchema,
   TransformationParamSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UploadCertificateRequestSchema,
@@ -3094,4 +3107,324 @@ export const postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApi
     }),
   )
   .output(ServiceAccountApiKeyBodySchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationHealthAlertsAlertId = os
+  .route({
+    method: 'GET',
+    path: '/organization/health/alerts/{alert_id}',
+    summary: 'Retrieve a health alert',
+    description: 'Retrieve an immutable trigger or recovery snapshot, retained for 30 days.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({ alert_id: type('string').describe("The notification ID from the webhook's data.id.") }),
+  )
+  .output(HealthAlertResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationHealthAlertRules = os
+  .route({
+    method: 'GET',
+    path: '/organization/health/alert_rules',
+    summary: 'List health alert rules',
+    description:
+      'List organization-owned health alert rules. Follow next even when a page has no data.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      'type?': RuleTypeSchema,
+      'enabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 100'),
+      'page?': type('string').narrow(
+        (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+      ),
+    }),
+  )
+  .output(HealthAlertRulePageResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationHealthAlertRules = os
+  .route({
+    method: 'POST',
+    path: '/organization/health/alert_rules',
+    summary: 'Create a health alert rule',
+    description: 'Create an organization-owned health alert rule.',
+    successDescription: 'Success',
+  })
+  .input(CreateHealthAlertRuleBodySchema)
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'GET',
+    path: '/organization/health/alert_rules/{alert_rule_id}',
+    summary: 'Retrieve a health alert rule',
+    description: 'Retrieve the current configuration of an organization-owned health alert rule.',
+    successDescription: 'Success',
+  })
+  .input(type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) }))
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'POST',
+    path: '/organization/health/alert_rules/{alert_rule_id}',
+    summary: 'Update a health alert rule',
+    description:
+      'Update an organization-owned health alert rule using its current version. Omitted fields are preserved.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+      expected_version: type('number.integer >= 1'),
+      'name?': type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+      'enabled?': type('boolean'),
+      'condition?': type(
+        type(
+          type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
+            type(PromptCacheHitRateConditionParamsSchema).and({
+              type: "'PromptCacheHitRateConditionParams'",
+            }),
+          ),
+        ).or(
+          type(RateLimitUtilizationConditionParamsSchema).and({
+            type: "'RateLimitUtilizationConditionParams'",
+          }),
+        ),
+      )
+        .or(
+          type(ServiceTierFallbackConditionParamsSchema).and({
+            type: "'ServiceTierFallbackConditionParams'",
+          }),
+        )
+        .describe(
+          'Update settings for the current condition type. To change the type, create a new alert rule.',
+        ),
+      'filters?': AlertRuleFiltersParamsSchema,
+      'notifications?': UpdateAlertRuleNotificationsParamsSchema,
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteOrganizationHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'DELETE',
+    path: '/organization/health/alert_rules/{alert_rule_id}',
+    summary: 'Delete a health alert rule',
+    description: 'Delete an organization-owned health alert rule using its current version.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+      expected_version: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1'),
+    }),
+  )
+  .output(DeletedHealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationProjectsProjectIdHealthAlertsAlertId = os
+  .route({
+    method: 'GET',
+    path: '/organization/projects/{project_id}/health/alerts/{alert_id}',
+    summary: 'Retrieve a project health alert',
+    description:
+      'Retrieve a retained notification owned by this project using an organization Admin API key.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+      project_id: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+    }),
+  )
+  .output(HealthAlertResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationProjectsProjectIdHealthAlertRules = os
+  .route({
+    method: 'GET',
+    path: '/organization/projects/{project_id}/health/alert_rules',
+    summary: 'List project health alert rules',
+    description:
+      'List health alert rules owned by this project. Follow next even when a page has no data.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      project_id: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      'type?': RuleTypeSchema,
+      'enabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+        /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+      ),
+      'limit?': type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1 & number.integer <= 100'),
+      'page?': type('string').narrow(
+        (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+      ),
+    }),
+  )
+  .output(HealthAlertRulePageResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationProjectsProjectIdHealthAlertRules = os
+  .route({
+    method: 'POST',
+    path: '/organization/projects/{project_id}/health/alert_rules',
+    summary: 'Create a project health alert rule',
+    description:
+      'Create a project-owned health alert rule. Project filters are bound to the URL project.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      project_id: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      name: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+      condition: type(
+        type(
+          type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
+            type(PromptCacheHitRateConditionParamsSchema).and({
+              type: "'PromptCacheHitRateConditionParams'",
+            }),
+          ),
+        ).or(
+          type(RateLimitUtilizationConditionParamsSchema).and({
+            type: "'RateLimitUtilizationConditionParams'",
+          }),
+        ),
+      ).or(
+        type(ServiceTierFallbackConditionParamsSchema).and({
+          type: "'ServiceTierFallbackConditionParams'",
+        }),
+      ),
+      'enabled?': type('boolean | null'),
+      'filters?': type(AlertRuleFiltersParamsSchema).or('null'),
+      'notifications?': type(AlertRuleNotificationsParamsSchema).or('null'),
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'GET',
+    path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    summary: 'Retrieve a project health alert rule',
+    description: 'Retrieve the current configuration of a health alert rule owned by this project.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+      project_id: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'POST',
+    path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    summary: 'Update a project health alert rule',
+    description:
+      'Update a project-owned health alert rule using its current version. Omitted fields are preserved.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+      project_id: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      expected_version: type('number.integer >= 1'),
+      'name?': type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+      'enabled?': type('boolean'),
+      'condition?': type(
+        type(
+          type(type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" })).or(
+            type(PromptCacheHitRateConditionParamsSchema).and({
+              type: "'PromptCacheHitRateConditionParams'",
+            }),
+          ),
+        ).or(
+          type(RateLimitUtilizationConditionParamsSchema).and({
+            type: "'RateLimitUtilizationConditionParams'",
+          }),
+        ),
+      )
+        .or(
+          type(ServiceTierFallbackConditionParamsSchema).and({
+            type: "'ServiceTierFallbackConditionParams'",
+          }),
+        )
+        .describe(
+          'Update settings for the current condition type. To change the type, create a new alert rule.',
+        ),
+      'filters?': AlertRuleFiltersParamsSchema,
+      'notifications?': UpdateAlertRuleNotificationsParamsSchema,
+    }),
+  )
+  .output(HealthAlertRuleResourceSchema)
+  .handler(async ({ input }) => { throw new Error('Not implemented') })
+
+export const deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId = os
+  .route({
+    method: 'DELETE',
+    path: '/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}',
+    summary: 'Delete a project health alert rule',
+    description: 'Delete a project-owned health alert rule using its current version.',
+    successDescription: 'Success',
+  })
+  .input(
+    type({
+      alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+      project_id: type('string')
+        .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+        .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      expected_version: type('string')
+        .pipe((data, ctx) => {
+          const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+          return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+        })
+        .to('number.integer >= 1'),
+    }),
+  )
+  .output(DeletedHealthAlertRuleResourceSchema)
   .handler(async ({ input }) => { throw new Error('Not implemented') })

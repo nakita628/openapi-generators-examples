@@ -716,9 +716,7 @@ export const agentsRouter = t.router({
           .describe('Configuration for creating and coordinating subagents.'),
         'compaction?': type(CompactionParamSchema)
           .or('null')
-          .describe(
-            'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-          ),
+          .describe('Context compaction settings.'),
         'metadata?': type(
           type({
             '[string]': type('string')

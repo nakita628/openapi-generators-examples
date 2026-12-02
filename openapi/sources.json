@@ -13,18 +13,56 @@
     "etag": "W/\"3dd217b4a22029740ca7519f51d5d69383f227765b9ed2debed3695a0b4229ee\"",
     "canonical": "945d12e0506a05897465ff1710742a188d7e446bdc53eda6631a7c1b4b744f11"
   },
+  "freee-accounting": {
+    "url": "https://raw.githubusercontent.com/freee/freee-api-schema/master/v2020_06_15/open-api-3/api-schema.json",
+    "pinned": "https://github.com/freee/freee-api-schema/blob/0f61528c2dceb5c14e4fb84f0fa377550da0156d/v2020_06_15/open-api-3/api-schema.json",
+    "file": "freee-accounting.json",
+    "title": "freee会計 API",
+    "version": "v1.0",
+    "openapi": "3.0.1",
+    "operations": 168,
+    "added": "2026-12-02",
+    "etag": "W/\"75fd71db62c44701f306f571c9a31875d8bd2717abe0d4be0e9cbcbedd65fc6f\"",
+    "sha256": "6036a66087817a5c65f6988742137bdbf8295c60626b31cdb1df46bef30c5fa3",
+    "canonical": "875418ade7be562c0c57e82a87872e880ddc846088a994abc8d7585b5e9a5294"
+  },
+  "freee-hr": {
+    "url": "https://raw.githubusercontent.com/freee/freee-api-schema/master/hr/open-api-3/api-schema.json",
+    "pinned": "https://github.com/freee/freee-api-schema/blob/0f61528c2dceb5c14e4fb84f0fa377550da0156d/hr/open-api-3/api-schema.json",
+    "file": "freee-hr.json",
+    "title": "freee人事労務 API",
+    "version": "2022-02-01",
+    "openapi": "3.0.1",
+    "operations": 109,
+    "added": "2026-12-02",
+    "etag": "W/\"773069f814e36d6418e8b0fad9f7e93fd00a4e43913dfedcb9f4312dea95ec0c\"",
+    "sha256": "05da288b7cd1a5bb09a7ec411da59352d9ff95df40f6858bbb684c32f6c6d505",
+    "canonical": "705e23903088cc0eb1590e417250722891967332bcd03ae5d721b965d75c91d0"
+  },
+  "freee-iv": {
+    "url": "https://raw.githubusercontent.com/freee/freee-api-schema/master/iv/open-api-3/api-schema.yml",
+    "pinned": "https://github.com/freee/freee-api-schema/blob/0f61528c2dceb5c14e4fb84f0fa377550da0156d/iv/open-api-3/api-schema.yml",
+    "file": "freee-iv.yaml",
+    "title": "freee請求書 API",
+    "version": "v1",
+    "openapi": "3.0.0",
+    "operations": 42,
+    "added": "2026-12-02",
+    "etag": "W/\"dbb451710020d1256eda2def5a10322515a8d1f9dd313e0e2a0b2041a4a094fd\"",
+    "sha256": "ffb3c6abf6f3af8165bddac6cd62197c28b4fade58525787c3def3755723a7e2"
+  },
   "gitlab": {
     "url": "https://gitlab.com/gitlab-org/gitlab/-/raw/master/doc/api/openapi/openapi_v3.yaml",
-    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/6cc0ab480131ae31e34f16352f1a9aab14fc58ae/doc/api/openapi/openapi_v3.yaml",
+    "pinned": "https://gitlab.com/gitlab-org/gitlab/-/blob/8d5a8b2b0e446a15789dfbe06544b93c63e83a64/doc/api/openapi/openapi_v3.yaml",
     "file": "gitlab.yaml",
     "title": "GitLab REST API",
     "version": "19.7",
     "openapi": "3.0.0",
-    "operations": 1872,
+    "operations": 1873,
     "added": "2026-11-26",
-    "sha256": "bced3f8a19ac2d80b23207b68daadf29770b338bf7eb0f21a3963face41c7c4d",
-    "updated": "2026-12-01",
-    "etag": "\"c97ed14c557f307b3a9cb659deb3e46e\""
+    "sha256": "18d3d69d792e3fc72251e7cfb830890469f3e7f1a8d6a1af49ecab04db9faeaf",
+    "updated": "2026-12-02",
+    "etag": "\"c10feb9b49e9cde4ec70534223763ffb\""
   },
   "line-channel-access-token": {
     "url": "https://raw.githubusercontent.com/line/line-openapi/main/channel-access-token.yml",
@@ -140,12 +178,12 @@
     "title": "OpenAI API",
     "version": "2.3.0",
     "openapi": "3.1.0",
-    "operations": 388,
+    "operations": 400,
     "added": "2026-11-21",
-    "sha256": "dafa58d27d20c67c4c479a463599929a386cbf11bb2a04ec91f073a10abab944",
-    "updated": "2026-12-01",
-    "pinned": "https://github.com/openai/openai-openapi/blob/0cc09a0ab769c7ba9fdf81b75240df3f39976913/openapi.yaml",
-    "etag": "W/\"fbf71fea3bd558eb86f045c889563f209370895a0559c2e2c0b1c1d1473b9c50\""
+    "sha256": "2a4d08dec61e30f9fa31a16c3a8d5e30a9953e92f41a137005684bc56f6fd9c7",
+    "updated": "2026-12-02",
+    "pinned": "https://github.com/openai/openai-openapi/blob/b5670078671a665ea4dbfea3d61c9053efd7f339/openapi.yaml",
+    "etag": "W/\"a09df06a9028130a38dd050356a571adf8de2d7ef524420f27d0e7ca24f81916\""
   },
   "petstore": {
     "url": "https://petstore3.swagger.io/api/v3/openapi.json",

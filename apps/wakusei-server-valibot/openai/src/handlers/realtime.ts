@@ -3,11 +3,13 @@ import * as v from 'valibot'
 import {
   AudioTranscriptionSchema,
   MCPToolSchema,
+  NoiseReductionTypeSchema,
   PromptSchema,
   RealtimeAudioFormatsSchema,
   RealtimeCreateClientSecretRequestSchema,
   RealtimeCreateClientSecretResponseSchema,
   RealtimeFunctionToolSchema,
+  RealtimeNoiseReductionStrengthSchema,
   RealtimeReasoningSchema,
   RealtimeSessionCreateRequestSchema,
   RealtimeSessionCreateResponseSchema,
@@ -103,33 +105,39 @@ export const postRealtimeCallsCallIdAccept = os
         v.pipe(
           v.partial(
             v.object({
-              input: v.partial(
-                v.object({
-                  format: v.pipe(
+              input: v.object({
+                format: v.optional(
+                  v.pipe(
                     RealtimeAudioFormatsSchema,
                     v.description('The format of the input audio.'),
                   ),
-                  transcription: v.pipe(
+                ),
+                transcription: v.optional(
+                  v.pipe(
                     AudioTranscriptionSchema,
                     v.description(
                       'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                     ),
                   ),
-                  noise_reduction: v.pipe(
-                    v.custom<unknown>(
-                      (input) =>
-                        !Array.isArray(input) &&
-                        typeof input !== 'string' &&
-                        typeof input !== 'number' &&
-                        typeof input !== 'boolean',
+                ),
+                noise_reduction: v.pipe(
+                  v.optional(
+                    v.nullable(
+                      v.partial(
+                        v.object({
+                          type: NoiseReductionTypeSchema,
+                          strength: RealtimeNoiseReductionStrengthSchema,
+                        }),
+                      ),
                     ),
-                    v.description(
-                      'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                    ),
+                    null,
                   ),
-                  turn_detection: RealtimeTurnDetectionSchema,
-                }),
-              ),
+                  v.description(
+                    'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                  ),
+                ),
+                turn_detection: v.optional(RealtimeTurnDetectionSchema),
+              }),
               output: v.object({
                 format: v.optional(
                   v.pipe(

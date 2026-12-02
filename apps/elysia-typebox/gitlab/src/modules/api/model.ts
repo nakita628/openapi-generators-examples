@@ -104,6 +104,7 @@ import {
   APIEntitiesIdentityDetailSchema,
   APIEntitiesImpersonationTokenSchema,
   APIEntitiesImportOfflineExportSchema,
+  APIEntitiesImportOfflineImportSchema,
   APIEntitiesIntegrationBasicSchema,
   APIEntitiesInvitationSchema,
   APIEntitiesIssuableMetricImageSchema,
@@ -446,6 +447,9 @@ export const ApiModel = {
   }),
   getApiV4AiDuoWorkflowsWorkflowsIdEventsParams: t.Object({
     workflow_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4AiDuoWorkflowsWorkflowsIdEventsQuery: t.Object({
+    event_type: t.Optional(t.Union([t.Literal('mailbox_message'), t.Null()])),
   }),
   getApiV4AiDuoWorkflowsWorkflowsIdEventsResponse200: t.Array(APIEntitiesAiDuoWorkflowsEventSchema),
   postApiV4AiDuoWorkflowsWorkflowsIdEventsParams: t.Object({
@@ -6965,7 +6969,14 @@ export const ApiModel = {
   }),
   postApiV4GroupsIdWikisAttachmentsBody: t.Form({
     file: t.Union([t.File({ description: 'The attachment file to be uploaded' }), t.Null()]),
-    branch: t.Optional(t.Union([t.String({ description: 'The name of the branch' }), t.Null()])),
+    branch: t.Optional(
+      t.Union([
+        t.String({
+          description: 'The name of the branch. Defaults to the wiki repository default branch.',
+        }),
+        t.Null(),
+      ]),
+    ),
   }),
   getApiV4ProjectsIdWikisParams: t.Object({
     project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
@@ -7008,7 +7019,14 @@ export const ApiModel = {
   }),
   postApiV4ProjectsIdWikisAttachmentsBody: t.Form({
     file: t.Union([t.File({ description: 'The attachment file to be uploaded' }), t.Null()]),
-    branch: t.Optional(t.Union([t.String({ description: 'The name of the branch' }), t.Null()])),
+    branch: t.Optional(
+      t.Union([
+        t.String({
+          description: 'The name of the branch. Defaults to the wiki repository default branch.',
+        }),
+        t.Null(),
+      ]),
+    ),
   }),
   getApiV4UsageDataMetricDefinitionsQuery: t.Object({
     include_paths: t.Optional(
@@ -18229,6 +18247,40 @@ export const ApiModel = {
   }),
   getApiV4OfflineExportsResponse200: t.Array(APIEntitiesImportOfflineExportSchema),
   getApiV4OfflineExportsIdParams: t.Object({ id: t.Integer({ maximum: 9007199254740991 }) }),
+  getApiV4OfflineImportsQuery: t.Object({
+    page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991, default: 1 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991, default: 20 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    sort: t.Optional(t.Union([t.UnionEnum(['asc', 'desc'], { default: 'desc' }), t.Null()])),
+    status: t.Optional(
+      t.Union([
+        t.UnionEnum(['created', 'started', 'finished', 'timeout', 'failed', 'canceled'], {
+          default: undefined,
+        }),
+        t.Null(),
+      ]),
+    ),
+  }),
+  getApiV4OfflineImportsResponse200: t.Array(APIEntitiesImportOfflineImportSchema),
   getApiV4ProjectsIdPackagesNugetIndexParams: t.Object({
     project_id: t.Union([t.String(), t.Integer({ maximum: 9007199254740991 })]),
   }),
@@ -25741,6 +25793,30 @@ export const ApiModel = {
   getApiV4ProjectsIdPipelinesPipelineIdVariablesParams: t.Object({
     project_id: t.String(),
     pipeline_id: t.Integer({ maximum: 9007199254740991 }),
+  }),
+  getApiV4ProjectsIdPipelinesPipelineIdVariablesQuery: t.Object({
+    page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
+    per_page: t.Optional(
+      t
+        .Transform(
+          t.Union([
+            t.Literal('null'),
+            t.Union([t.Integer({ maximum: 9007199254740991 }), t.Null()]),
+          ]),
+        )
+        .Decode((v) => (v === 'null' ? null : v))
+        .Encode((v) => v),
+    ),
   }),
   getApiV4ProjectsIdPipelinesPipelineIdVariablesResponse200: t.Array(APIEntitiesCiVariableSchema),
   getApiV4ProjectsIdPipelinesPipelineIdTestReportParams: t.Object({

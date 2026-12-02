@@ -4,9 +4,9 @@ One `tsc -p` per app × document (`bun scripts/typecheck.ts`), over the generate
 tsconfig. There is no CI: `scripts/generate.ts` and `scripts/typecheck.ts` record each result in
 [results.json](./results.json), and `bun scripts/results.ts write` writes this file from it.
 
-411 outputs of 17 documents: 360 with no errors, 49 with errors, 2 not checked; 14 attempts failed.
+486 outputs of 20 documents: 397 with no errors, 87 with errors, 2 not checked; 14 attempts failed.
 
-Generators (outputs): asphodelos@0.3.1 (3), asphodelos@0.5.1 (3), asphodelos@0.5.6 (3), asphodelos@0.8.2 (8), openapi-to-trpc@0.3.0 (9), openapi-to-trpc@0.3.1 (15), openapi-to-trpc@0.4.0 (44), takibi-hono@0.10.2 (84), takibi-hono@0.11.1 (140), wakusei@0.1.0 (36), wakusei@0.1.1 (66).
+Generators (outputs): asphodelos@0.3.1 (3), asphodelos@0.5.1 (3), asphodelos@0.5.6 (3), asphodelos@0.8.2 (11), openapi-to-trpc@0.3.0 (9), openapi-to-trpc@0.3.1 (15), openapi-to-trpc@0.4.0 (56), takibi-hono@0.10.2 (84), takibi-hono@0.11.1 (182), wakusei@0.1.0 (36), wakusei@0.1.1 (84).
 
 ## Errors
 
@@ -15,6 +15,44 @@ Generators (outputs): asphodelos@0.3.1 (3), asphodelos@0.5.1 (3), asphodelos@0.5
 | [discord](../openapi/discord.json) | hono-define-handler-effect | 8 | `src/routes.ts` | TS2304 ×6, TS7006 ×2 | nakita628/takibi-hono#96 |
 | [discord](../openapi/discord.json) | hono-effect | 8 | `src/components/index.ts` | TS2304 ×6, TS7006 ×2 | nakita628/takibi-hono#96 |
 | [discord](../openapi/discord.json) | hono-openapi-effect | 8 | `src/components/index.ts` | TS2304 ×6, TS7006 ×2 | nakita628/takibi-hono#96 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-arktype | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-define-handler-arktype | 5 | `src/routes.ts` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-define-handler-effect | 5 | `src/routes.ts` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-define-handler-valibot | 5 | `src/routes.ts` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-define-handler-zod | 5 | `src/routes.ts` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-effect | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-openapi-arktype | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-openapi-effect | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-openapi-typebox | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-openapi-valibot | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-openapi-zod | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-typebox | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-valibot | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-accounting](../openapi/freee-accounting.json) | hono-zod | 5 | `src/handlers/*` | TS2304 ×5 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-arktype | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-define-handler-arktype | 4 | `src/routes.ts` | TS2304 ×4 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-define-handler-effect | 49 | `src/routes.ts` | TS2304 ×34, TS7006 ×10, TS2345 ×5 | nakita628/truth#203; nakita628/takibi-hono#96 |
+| [freee-hr](../openapi/freee-hr.json) | hono-define-handler-valibot | 4 | `src/routes.ts` | TS2304 ×4 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-define-handler-zod | 4 | `src/routes.ts` | TS2304 ×4 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-effect | 42 | `src/components/index.ts`, `src/handlers/*` | TS2304 ×31, TS7006 ×10, TS2345 ×1 | nakita628/truth#203; nakita628/takibi-hono#96 |
+| [freee-hr](../openapi/freee-hr.json) | hono-openapi-arktype | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-openapi-effect | 46 | `src/components/index.ts`, `src/handlers/*` | TS2304 ×31, TS7006 ×10, TS2345 ×5 | nakita628/truth#203; nakita628/takibi-hono#96 |
+| [freee-hr](../openapi/freee-hr.json) | hono-openapi-typebox | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-openapi-valibot | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-openapi-zod | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-typebox | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-valibot | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | hono-zod | 1 | `src/handlers/*` | TS2304 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | openapi-to-trpc-arktype | 4 | `src/routes/*` | TS2304 ×4 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | openapi-to-trpc-effect | 5 | `src/routes/*` | TS2304 ×4, TS2345 ×1 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | openapi-to-trpc-valibot | 4 | `src/routes/*` | TS2304 ×4 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | openapi-to-trpc-zod | 4 | `src/routes/*` | TS2304 ×4 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | wakusei-contract-arktype | 3 | `src/contract.ts` | TS2304 ×3 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | wakusei-contract-valibot | 3 | `src/contract.ts` | TS2304 ×3 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | wakusei-contract-zod | 3 | `src/contract.ts` | TS2304 ×3 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | wakusei-server-arktype | 3 | `src/handlers/*` | TS2304 ×3 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | wakusei-server-valibot | 3 | `src/handlers/*` | TS2304 ×3 | nakita628/truth#203 |
+| [freee-hr](../openapi/freee-hr.json) | wakusei-server-zod | 3 | `src/handlers/*` | TS2304 ×3 | nakita628/truth#203 |
 | [gitlab](../openapi/gitlab.yaml) | elysia-typebox | 556 | `src/hooks/*` | TS2339 ×256, TS2323 ×138, TS2393 ×138, TS2769 ×24 | nakita628/asphodelos#94, nakita628/asphodelos#96 |
 | [gitlab](../openapi/gitlab.yaml) | openapi-to-trpc-arktype | 5 | `src/routes/*`, `src/components/index.ts` | TS1117 ×3, TS2488 ×2 | nakita628/openapi-to-trpc#65; nakita628/truth#200 |
 | [gitlab](../openapi/gitlab.yaml) | openapi-to-trpc-effect | 3 | `src/routes/*` | TS1117 ×3 | nakita628/openapi-to-trpc#65 |
@@ -32,9 +70,9 @@ Generators (outputs): asphodelos@0.3.1 (3), asphodelos@0.5.1 (3), asphodelos@0.5
 | [line-webhook](../openapi/line-webhook.yaml) | hono-define-handler-effect | 148 | `src/routes.ts` | TS2304 ×111, TS7006 ×37 | nakita628/takibi-hono#96 |
 | [line-webhook](../openapi/line-webhook.yaml) | hono-effect | 148 | `src/components/index.ts` | TS2304 ×111, TS7006 ×37 | nakita628/takibi-hono#96 |
 | [line-webhook](../openapi/line-webhook.yaml) | hono-openapi-effect | 148 | `src/components/index.ts` | TS2304 ×111, TS7006 ×37 | nakita628/takibi-hono#96 |
-| [openai](../openapi/openai.yaml) | hono-define-handler-effect | 5097 | `src/routes.ts` | TS2304 ×3738, TS7006 ×1246, TS2345 ×111, TS2322 ×2 | nakita628/takibi-hono#96 |
-| [openai](../openapi/openai.yaml) | hono-effect | 5017 | `src/components/index.ts`, `src/handlers/*` | TS2304 ×3738, TS7006 ×1246, TS2345 ×31, TS2322 ×2 | nakita628/takibi-hono#96 |
-| [openai](../openapi/openai.yaml) | hono-openapi-effect | 5104 | `src/components/index.ts`, `src/handlers/*` | TS2304 ×3738, TS7006 ×1246, TS2345 ×118, TS2322 ×2 | nakita628/takibi-hono#96 |
+| [openai](../openapi/openai.yaml) | hono-define-handler-effect | 5175 | `src/routes.ts` | TS2304 ×3786, TS7006 ×1262, TS2345 ×125, TS2322 ×2 | nakita628/takibi-hono#96 |
+| [openai](../openapi/openai.yaml) | hono-effect | 5085 | `src/components/index.ts`, `src/handlers/*` | TS2304 ×3786, TS7006 ×1262, TS2345 ×35, TS2322 ×2 | nakita628/takibi-hono#96 |
+| [openai](../openapi/openai.yaml) | hono-openapi-effect | 5182 | `src/components/index.ts`, `src/handlers/*` | TS2304 ×3786, TS7006 ×1262, TS2345 ×132, TS2322 ×2 | nakita628/takibi-hono#96 |
 | [spotify](../openapi/spotify.yaml) | hono-define-handler-effect | 164 | `src/routes.ts` | TS2304 ×120, TS7006 ×40, TS2345 ×4 | nakita628/takibi-hono#96 |
 | [spotify](../openapi/spotify.yaml) | hono-effect | 156 | `src/components/index.ts` | TS2304 ×117, TS7006 ×39 | nakita628/takibi-hono#96 |
 | [spotify](../openapi/spotify.yaml) | hono-openapi-effect | 160 | `src/components/index.ts` | TS2304 ×117, TS7006 ×39, TS2345 ×4 | nakita628/takibi-hono#96 |
@@ -93,6 +131,9 @@ The last attempt failed; an older output, if there is one, is kept.
 ## No errors
 
 - [discord](../openapi/discord.json): elysia-typebox, hono-arktype, hono-define-handler-arktype, hono-define-handler-valibot, hono-define-handler-zod, hono-openapi-arktype, hono-openapi-typebox, hono-openapi-valibot, hono-openapi-zod, hono-typebox, hono-valibot, hono-zod, openapi-to-trpc-arktype, openapi-to-trpc-effect, openapi-to-trpc-valibot, openapi-to-trpc-zod, wakusei-contract-arktype, wakusei-contract-valibot, wakusei-contract-zod, wakusei-server-arktype, wakusei-server-valibot, wakusei-server-zod
+- [freee-accounting](../openapi/freee-accounting.json): elysia-typebox, openapi-to-trpc-arktype, openapi-to-trpc-effect, openapi-to-trpc-valibot, openapi-to-trpc-zod, wakusei-contract-arktype, wakusei-contract-valibot, wakusei-contract-zod, wakusei-server-arktype, wakusei-server-valibot, wakusei-server-zod
+- [freee-hr](../openapi/freee-hr.json): elysia-typebox
+- [freee-iv](../openapi/freee-iv.yaml): elysia-typebox, hono-arktype, hono-define-handler-arktype, hono-define-handler-effect, hono-define-handler-valibot, hono-define-handler-zod, hono-effect, hono-openapi-arktype, hono-openapi-effect, hono-openapi-typebox, hono-openapi-valibot, hono-openapi-zod, hono-typebox, hono-valibot, hono-zod, openapi-to-trpc-arktype, openapi-to-trpc-effect, openapi-to-trpc-valibot, openapi-to-trpc-zod, wakusei-contract-arktype, wakusei-contract-valibot, wakusei-contract-zod, wakusei-server-arktype, wakusei-server-valibot, wakusei-server-zod
 - [line-channel-access-token](../openapi/line-channel-access-token.yaml): elysia-typebox, hono-arktype, hono-define-handler-arktype, hono-define-handler-effect, hono-define-handler-valibot, hono-define-handler-zod, hono-effect, hono-openapi-arktype, hono-openapi-effect, hono-openapi-typebox, hono-openapi-valibot, hono-openapi-zod, hono-typebox, hono-valibot, hono-zod, openapi-to-trpc-arktype, openapi-to-trpc-effect, openapi-to-trpc-valibot, openapi-to-trpc-zod, wakusei-contract-arktype, wakusei-contract-valibot, wakusei-contract-zod, wakusei-server-arktype, wakusei-server-valibot, wakusei-server-zod
 - [line-insight](../openapi/line-insight.yaml): elysia-typebox, hono-arktype, hono-define-handler-arktype, hono-define-handler-effect, hono-define-handler-valibot, hono-define-handler-zod, hono-effect, hono-openapi-arktype, hono-openapi-effect, hono-openapi-typebox, hono-openapi-valibot, hono-openapi-zod, hono-typebox, hono-valibot, hono-zod, openapi-to-trpc-arktype, openapi-to-trpc-effect, openapi-to-trpc-valibot, openapi-to-trpc-zod, wakusei-contract-arktype, wakusei-contract-valibot, wakusei-contract-zod, wakusei-server-arktype, wakusei-server-valibot, wakusei-server-zod
 - [line-liff](../openapi/line-liff.yaml): elysia-typebox, hono-arktype, hono-define-handler-arktype, hono-define-handler-effect, hono-define-handler-valibot, hono-define-handler-zod, hono-effect, hono-openapi-arktype, hono-openapi-effect, hono-openapi-typebox, hono-openapi-valibot, hono-openapi-zod, hono-typebox, hono-valibot, hono-zod, openapi-to-trpc-arktype, openapi-to-trpc-effect, openapi-to-trpc-valibot, openapi-to-trpc-zod, wakusei-contract-arktype, wakusei-contract-valibot, wakusei-contract-zod, wakusei-server-arktype, wakusei-server-valibot, wakusei-server-zod

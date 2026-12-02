@@ -1,22 +1,27 @@
 import { initTRPC, TRPCError } from '@trpc/server'
-import { Effect, Schema } from 'effect'
+import { Effect, Schema, SchemaGetter, SchemaIssue } from 'effect'
 import {
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AuditLogEventTypeSchema,
   CertificateSchema,
   CreateExternalStorageBodySchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
   DeleteCertificateResponseSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DiscoveryVerificationParamSchema,
+  ErrorRateConditionParamsSchema,
   ExternalKeyPurposeSchema,
   ExternalKeyResourceSchema,
   ExternalStorageDeletedResourceSchema,
@@ -31,6 +36,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedToolPermissionUpdateSchema,
   InviteDeleteResponseSchema,
   InviteListResponseSchema,
@@ -87,18 +95,23 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
   RoleDeletedResourceSchema,
   RoleListResourceSchema,
   RoleSchema,
+  RuleTypeSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   SpendAlertNotificationChannelSchema,
   SpendLimitEmailNotificationChannelParamsSchema,
   ToggleCertificatesRequestSchema,
   TransformationParamSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UploadCertificateRequestSchema,
@@ -2330,6 +2343,672 @@ export const organizationRouter = t.router({
       ),
     )
     .output(Schema.toStandardSchemaV1(ServiceAccountApiKeyBodySchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertsAlertId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_id: Schema.String.annotate({
+            description: "The notification ID from the webhook's data.id.",
+          }),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRules: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          type: Schema.optionalKey(RuleTypeSchema),
+          enabled: Schema.optionalKey(Schema.Boolean),
+          limit: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length <= 8192, {
+                expected: 'a string of at most 8192 characters',
+              }),
+            ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRulePageResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRules: t.procedure
+    .input(Schema.toStandardSchemaV1(CreateHealthAlertRuleBodySchema))
+    .output(Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          expected_version: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+          name: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 256, {
+                expected: 'a string of at most 256 characters',
+              }),
+            ),
+          ),
+          enabled: Schema.optionalKey(Schema.Boolean),
+          condition: Schema.optionalKey(
+            Schema.Union([
+              (() => {
+                const M0 = ErrorRateConditionParamsSchema
+                const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = PromptCacheHitRateConditionParamsSchema
+                const M1 = Schema.Struct({
+                  type: Schema.Literal('PromptCacheHitRateConditionParams'),
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = RateLimitUtilizationConditionParamsSchema
+                const M1 = Schema.Struct({
+                  type: Schema.Literal('RateLimitUtilizationConditionParams'),
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = ServiceTierFallbackConditionParamsSchema
+                const M1 = Schema.Struct({
+                  type: Schema.Literal('ServiceTierFallbackConditionParams'),
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ]).annotate({
+              description:
+                'Update settings for the current condition type. To change the type, create a new alert rule.',
+            }),
+          ),
+          filters: Schema.optionalKey(AlertRuleFiltersParamsSchema),
+          notifications: Schema.optionalKey(
+            UpdateAlertRuleNotificationsParamsSchema.annotate({
+              description:
+                'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          expected_version: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DeletedHealthAlertRuleResourceSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertsAlertId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_id: Schema.String.annotate({
+            description: "The notification ID from the webhook's data.id.",
+          }),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+          type: Schema.optionalKey(RuleTypeSchema),
+          enabled: Schema.optionalKey(Schema.Boolean),
+          limit: Schema.optionalKey(
+            Schema.Number.check(
+              Schema.isInt(),
+              Schema.isGreaterThanOrEqualTo(1),
+              Schema.isLessThanOrEqualTo(100),
+            ),
+          ),
+          page: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length <= 8192, {
+                expected: 'a string of at most 8192 characters',
+              }),
+            ),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRulePageResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+          name: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 256, {
+              expected: 'a string of at most 256 characters',
+            }),
+          ),
+          condition: Schema.Union([
+            (() => {
+              const M0 = ErrorRateConditionParamsSchema
+              const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+              const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                Schema.is(M0)(input) && Schema.is(M1)(input)
+              return Schema.Unknown.pipe(
+                Schema.decodeTo(Schema.declare(isAll), {
+                  decode: SchemaGetter.transformEffect((input) =>
+                    Effect.all([
+                      Schema.decodeUnknownEffect(M0)(input),
+                      Schema.decodeUnknownEffect(M1)(input),
+                    ]).pipe(
+                      Effect.mapError((error) => error.issue),
+                      Effect.flatMap((values) => {
+                        const merged = values.every(
+                          (value) =>
+                            typeof value === 'object' && value !== null && !Array.isArray(value),
+                        )
+                          ? Object.assign({}, ...values)
+                          : values[0]
+                        return isAll(merged)
+                          ? Effect.succeed(merged)
+                          : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                      }),
+                    ),
+                  ),
+                  encode: SchemaGetter.passthrough({ strict: false }),
+                }),
+              )
+            })(),
+            (() => {
+              const M0 = PromptCacheHitRateConditionParamsSchema
+              const M1 = Schema.Struct({
+                type: Schema.Literal('PromptCacheHitRateConditionParams'),
+              })
+              const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                Schema.is(M0)(input) && Schema.is(M1)(input)
+              return Schema.Unknown.pipe(
+                Schema.decodeTo(Schema.declare(isAll), {
+                  decode: SchemaGetter.transformEffect((input) =>
+                    Effect.all([
+                      Schema.decodeUnknownEffect(M0)(input),
+                      Schema.decodeUnknownEffect(M1)(input),
+                    ]).pipe(
+                      Effect.mapError((error) => error.issue),
+                      Effect.flatMap((values) => {
+                        const merged = values.every(
+                          (value) =>
+                            typeof value === 'object' && value !== null && !Array.isArray(value),
+                        )
+                          ? Object.assign({}, ...values)
+                          : values[0]
+                        return isAll(merged)
+                          ? Effect.succeed(merged)
+                          : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                      }),
+                    ),
+                  ),
+                  encode: SchemaGetter.passthrough({ strict: false }),
+                }),
+              )
+            })(),
+            (() => {
+              const M0 = RateLimitUtilizationConditionParamsSchema
+              const M1 = Schema.Struct({
+                type: Schema.Literal('RateLimitUtilizationConditionParams'),
+              })
+              const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                Schema.is(M0)(input) && Schema.is(M1)(input)
+              return Schema.Unknown.pipe(
+                Schema.decodeTo(Schema.declare(isAll), {
+                  decode: SchemaGetter.transformEffect((input) =>
+                    Effect.all([
+                      Schema.decodeUnknownEffect(M0)(input),
+                      Schema.decodeUnknownEffect(M1)(input),
+                    ]).pipe(
+                      Effect.mapError((error) => error.issue),
+                      Effect.flatMap((values) => {
+                        const merged = values.every(
+                          (value) =>
+                            typeof value === 'object' && value !== null && !Array.isArray(value),
+                        )
+                          ? Object.assign({}, ...values)
+                          : values[0]
+                        return isAll(merged)
+                          ? Effect.succeed(merged)
+                          : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                      }),
+                    ),
+                  ),
+                  encode: SchemaGetter.passthrough({ strict: false }),
+                }),
+              )
+            })(),
+            (() => {
+              const M0 = ServiceTierFallbackConditionParamsSchema
+              const M1 = Schema.Struct({
+                type: Schema.Literal('ServiceTierFallbackConditionParams'),
+              })
+              const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                Schema.is(M0)(input) && Schema.is(M1)(input)
+              return Schema.Unknown.pipe(
+                Schema.decodeTo(Schema.declare(isAll), {
+                  decode: SchemaGetter.transformEffect((input) =>
+                    Effect.all([
+                      Schema.decodeUnknownEffect(M0)(input),
+                      Schema.decodeUnknownEffect(M1)(input),
+                    ]).pipe(
+                      Effect.mapError((error) => error.issue),
+                      Effect.flatMap((values) => {
+                        const merged = values.every(
+                          (value) =>
+                            typeof value === 'object' && value !== null && !Array.isArray(value),
+                        )
+                          ? Object.assign({}, ...values)
+                          : values[0]
+                        return isAll(merged)
+                          ? Effect.succeed(merged)
+                          : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                      }),
+                    ),
+                  ),
+                  encode: SchemaGetter.passthrough({ strict: false }),
+                }),
+              )
+            })(),
+          ]),
+          enabled: Schema.optionalKey(Schema.Union([Schema.Boolean, Schema.Null])),
+          filters: Schema.optionalKey(Schema.Union([AlertRuleFiltersParamsSchema, Schema.Null])),
+          notifications: Schema.optionalKey(
+            Schema.Union([AlertRuleNotificationsParamsSchema, Schema.Null]),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+          expected_version: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+          name: Schema.optionalKey(
+            Schema.String.check(
+              Schema.makeFilter((input) => [...input].length >= 1, {
+                expected: 'a string of at least 1 character',
+              }),
+              Schema.makeFilter((input) => [...input].length <= 256, {
+                expected: 'a string of at most 256 characters',
+              }),
+            ),
+          ),
+          enabled: Schema.optionalKey(Schema.Boolean),
+          condition: Schema.optionalKey(
+            Schema.Union([
+              (() => {
+                const M0 = ErrorRateConditionParamsSchema
+                const M1 = Schema.Struct({ type: Schema.Literal('ErrorRateConditionParams') })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = PromptCacheHitRateConditionParamsSchema
+                const M1 = Schema.Struct({
+                  type: Schema.Literal('PromptCacheHitRateConditionParams'),
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = RateLimitUtilizationConditionParamsSchema
+                const M1 = Schema.Struct({
+                  type: Schema.Literal('RateLimitUtilizationConditionParams'),
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+              (() => {
+                const M0 = ServiceTierFallbackConditionParamsSchema
+                const M1 = Schema.Struct({
+                  type: Schema.Literal('ServiceTierFallbackConditionParams'),
+                })
+                const isAll = (input: unknown): input is typeof M0.Type & typeof M1.Type =>
+                  Schema.is(M0)(input) && Schema.is(M1)(input)
+                return Schema.Unknown.pipe(
+                  Schema.decodeTo(Schema.declare(isAll), {
+                    decode: SchemaGetter.transformEffect((input) =>
+                      Effect.all([
+                        Schema.decodeUnknownEffect(M0)(input),
+                        Schema.decodeUnknownEffect(M1)(input),
+                      ]).pipe(
+                        Effect.mapError((error) => error.issue),
+                        Effect.flatMap((values) => {
+                          const merged = values.every(
+                            (value) =>
+                              typeof value === 'object' && value !== null && !Array.isArray(value),
+                          )
+                            ? Object.assign({}, ...values)
+                            : values[0]
+                          return isAll(merged)
+                            ? Effect.succeed(merged)
+                            : Effect.fail(new SchemaIssue.InvalidValue(undefined, merged))
+                        }),
+                      ),
+                    ),
+                    encode: SchemaGetter.passthrough({ strict: false }),
+                  }),
+                )
+              })(),
+            ]).annotate({
+              description:
+                'Update settings for the current condition type. To change the type, create a new alert rule.',
+            }),
+          ),
+          filters: Schema.optionalKey(AlertRuleFiltersParamsSchema),
+          notifications: Schema.optionalKey(
+            UpdateAlertRuleNotificationsParamsSchema.annotate({
+              description:
+                'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+            }),
+          ),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(HealthAlertRuleResourceSchema))
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      Schema.toStandardSchemaV1(
+        Schema.Struct({
+          alert_rule_id: Schema.String.check(Schema.isPattern(/^alertrule_[0-9a-f]{32}$/)),
+          project_id: Schema.String.check(
+            Schema.makeFilter((input) => [...input].length >= 1, {
+              expected: 'a string of at least 1 character',
+            }),
+            Schema.makeFilter((input) => [...input].length <= 128, {
+              expected: 'a string of at most 128 characters',
+            }),
+          ),
+          expected_version: Schema.Number.check(Schema.isInt(), Schema.isGreaterThanOrEqualTo(1)),
+        }),
+      ),
+    )
+    .output(Schema.toStandardSchemaV1(DeletedHealthAlertRuleResourceSchema))
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

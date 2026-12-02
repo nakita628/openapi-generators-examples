@@ -27599,7 +27599,6 @@ export const RealtimeReasoningSchema = Type.Object(
 
 export type RealtimeReasoning = Static<typeof RealtimeReasoningSchema>
 
-// FIXME: JSON Schema `not` is not enforced by this generator; TypeBox v1 has no runtime `Type.Not` and `Value.Check` ignores the keyword (the schema is generated without it)
 export const RealtimeSessionCreateRequestGASchema = Type.Object(
   {
     type: Type.Literal('realtime', {
@@ -27658,10 +27657,20 @@ export const RealtimeSessionCreateRequestGASchema = Type.Object(
               format: Type.Optional(RealtimeAudioFormatsSchema),
               transcription: Type.Optional(AudioTranscriptionSchema),
               noise_reduction: Type.Optional(
-                Type.Any({
-                  description:
-                    'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                }),
+                Type.Union([
+                  Type.Object(
+                    {
+                      type: Type.Optional(NoiseReductionTypeSchema),
+                      strength: Type.Optional(RealtimeNoiseReductionStrengthSchema),
+                    },
+                    {
+                      description:
+                        'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                      default: null,
+                    },
+                  ),
+                  Type.Null(),
+                ]),
               ),
               turn_detection: Type.Optional(RealtimeTurnDetectionSchema),
             }),
@@ -28416,7 +28425,6 @@ export type RealtimeClientEventResponseCreate = Static<
   typeof RealtimeClientEventResponseCreateSchema
 >
 
-// FIXME: JSON Schema `not` is not enforced by this generator; TypeBox v1 has no runtime `Type.Not` and `Value.Check` ignores the keyword (the schema is generated without it)
 export const RealtimeTranscriptionSessionCreateRequestGASchema = Type.Object(
   {
     type: Type.Literal('transcription', {
@@ -28431,10 +28439,20 @@ export const RealtimeTranscriptionSessionCreateRequestGASchema = Type.Object(
               format: Type.Optional(RealtimeAudioFormatsSchema),
               transcription: Type.Optional(AudioTranscriptionSchema),
               noise_reduction: Type.Optional(
-                Type.Any({
-                  description:
-                    'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                }),
+                Type.Union([
+                  Type.Object(
+                    {
+                      type: Type.Optional(NoiseReductionTypeSchema),
+                      strength: Type.Optional(RealtimeNoiseReductionStrengthSchema),
+                    },
+                    {
+                      description:
+                        'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                      default: null,
+                    },
+                  ),
+                  Type.Null(),
+                ]),
               ),
               turn_detection: Type.Optional(RealtimeTurnDetectionSchema),
             }),
@@ -36197,6 +36215,52 @@ export const WebhookFineTuningJobSucceededSchema = Type.Object(
 
 export type WebhookFineTuningJobSucceeded = Static<typeof WebhookFineTuningJobSucceededSchema>
 
+export const WebhookHealthAlertResolvedSchema = Type.Object(
+  {
+    created_at: Type.Integer({
+      description: 'The Unix timestamp (in seconds) of when the event was created.\n',
+    }),
+    id: Type.String({ description: 'The unique ID of the event.\n' }),
+    data: Type.Object(
+      { id: Type.String({ description: 'The ID of the immutable health alert notification.\n' }) },
+      { description: 'Event data payload.\n' },
+    ),
+    object: Type.Literal('event', { description: 'The object of the event. Always `event`.\n' }),
+    type: Type.Literal('health.alert.resolved', {
+      description: 'The type of the event. Always `health.alert.resolved`.\n',
+    }),
+  },
+  {
+    description:
+      'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  },
+)
+
+export type WebhookHealthAlertResolved = Static<typeof WebhookHealthAlertResolvedSchema>
+
+export const WebhookHealthAlertTriggeredSchema = Type.Object(
+  {
+    created_at: Type.Integer({
+      description: 'The Unix timestamp (in seconds) of when the event was created.\n',
+    }),
+    id: Type.String({ description: 'The unique ID of the event.\n' }),
+    data: Type.Object(
+      { id: Type.String({ description: 'The ID of the immutable health alert notification.\n' }) },
+      { description: 'Event data payload.\n' },
+    ),
+    object: Type.Literal('event', { description: 'The object of the event. Always `event`.\n' }),
+    type: Type.Literal('health.alert.triggered', {
+      description: 'The type of the event. Always `health.alert.triggered`.\n',
+    }),
+  },
+  {
+    description:
+      'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  },
+)
+
+export type WebhookHealthAlertTriggered = Static<typeof WebhookHealthAlertTriggeredSchema>
+
 export const WebhookLiveCallIncomingSchema = Type.Object(
   {
     created_at: Type.Integer({
@@ -37850,6 +37914,493 @@ export const ServiceAccountApiKeyBodySchema = Type.Object({
 })
 
 export type ServiceAccountApiKeyBody = Static<typeof ServiceAccountApiKeyBodySchema>
+
+export const HealthAlertObjectSchema = Type.Union([
+  Type.Literal('health.alert'),
+  Type.Literal('service_health.alert'),
+])
+
+export type HealthAlertObject = Static<typeof HealthAlertObjectSchema>
+
+export const TransitionTypeSchema = Type.Union([
+  Type.Literal('triggered'),
+  Type.Literal('resolved'),
+])
+
+export type TransitionType = Static<typeof TransitionTypeSchema>
+
+export const AlertDimensionsSchema = Type.Object({
+  project_id: Type.Union([Type.String(), Type.Null()]),
+  model: Type.Union([Type.String(), Type.Null()]),
+  service_tier: Type.Union([Type.String(), Type.Null()]),
+  observability_tag: Type.Optional(Type.String()),
+  http_status: Type.Optional(
+    Type.Integer({
+      description:
+        'Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.',
+    }),
+  ),
+})
+
+export type AlertDimensions = Static<typeof AlertDimensionsSchema>
+
+export const AlertWindowSchema = Type.Object({
+  started_at: Type.Integer({ description: 'Inclusive window start, in Unix seconds.' }),
+  ended_at: Type.Integer({ description: 'Exclusive window end, in Unix seconds.' }),
+})
+
+export type AlertWindow = Static<typeof AlertWindowSchema>
+
+export const ErrorRateMeasurementSchema = Type.Object({
+  type: Type.Optional(Type.Literal('error_rate', { default: 'error_rate' })),
+  value: Type.Number(),
+  threshold: Type.Number(),
+  request_count: Type.Integer({
+    description: 'All matching requests, including successes and other HTTP statuses.',
+  }),
+  error_count: Type.Integer({
+    description:
+      'Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.',
+  }),
+})
+
+export type ErrorRateMeasurement = Static<typeof ErrorRateMeasurementSchema>
+
+export const PromptCacheHitRateMeasurementSchema = Type.Object({
+  type: Type.Optional(Type.Literal('prompt_cache_hit_rate', { default: 'prompt_cache_hit_rate' })),
+  value: Type.Number(),
+  threshold: Type.Number(),
+  input_token_count: Type.Integer(),
+  cached_input_token_count: Type.Integer(),
+})
+
+export type PromptCacheHitRateMeasurement = Static<typeof PromptCacheHitRateMeasurementSchema>
+
+export const RateLimitMetricSchema = Type.Union([Type.Literal('rpm'), Type.Literal('tpm')])
+
+export type RateLimitMetric = Static<typeof RateLimitMetricSchema>
+
+export const RateLimitUtilizationMeasurementSchema = Type.Object({
+  type: Type.Optional(
+    Type.Literal('rate_limit_utilization', { default: 'rate_limit_utilization' }),
+  ),
+  value: Type.Number({
+    description: 'Peak utilization of the enforced bucket in the evaluated minute.',
+  }),
+  threshold: Type.Number(),
+  metric: RateLimitMetricSchema,
+  rate_limit_scope: Type.String({
+    description: 'Enforced quota scope, which can be shared by multiple models.',
+  }),
+  consecutive_minutes: Type.Integer({
+    description: 'Configured consecutive breaching minutes required to trigger.',
+  }),
+})
+
+export type RateLimitUtilizationMeasurement = Static<typeof RateLimitUtilizationMeasurementSchema>
+
+export const FallbackSourceTierSchema = Type.Literal('fast')
+
+export type FallbackSourceTier = Static<typeof FallbackSourceTierSchema>
+
+export const ServiceTierFallbackRateMeasurementSchema = Type.Object({
+  type: Type.Optional(
+    Type.Literal('service_tier_fallback_rate', { default: 'service_tier_fallback_rate' }),
+  ),
+  value: Type.Number({ description: 'Fallback count divided by eligible attempt count.' }),
+  threshold: Type.Number(),
+  source_tier: FallbackSourceTierSchema,
+  eligible_attempt_count: Type.Integer({
+    description: 'Eligible routing attempts in the evaluated window.',
+  }),
+  fallback_count: Type.Integer({
+    description: 'Eligible attempts downgraded to standard due to capacity.',
+  }),
+})
+
+export type ServiceTierFallbackRateMeasurement = Static<
+  typeof ServiceTierFallbackRateMeasurementSchema
+>
+
+export const HealthAlertResourceSchema = Type.Object({
+  id: Type.String(),
+  object: HealthAlertObjectSchema,
+  created_at: Type.Integer({ description: 'Initial notification persistence, in Unix seconds.' }),
+  type: TransitionTypeSchema,
+  alert_rule_id: Type.String(),
+  occurred_at: Type.Integer({ description: 'Evaluated transition time, in Unix seconds.' }),
+  group_by: Type.Optional(
+    Type.Array(Type.String(), { description: 'Present only on legacy notifications.' }),
+  ),
+  dimensions: AlertDimensionsSchema,
+  window: AlertWindowSchema,
+  measurement: Type.Union([
+    Type.Intersect([
+      ErrorRateMeasurementSchema,
+      Type.Object({ type: Type.Literal('ErrorRateMeasurement') }),
+    ]),
+    Type.Intersect([
+      PromptCacheHitRateMeasurementSchema,
+      Type.Object({ type: Type.Literal('PromptCacheHitRateMeasurement') }),
+    ]),
+    Type.Intersect([
+      RateLimitUtilizationMeasurementSchema,
+      Type.Object({ type: Type.Literal('RateLimitUtilizationMeasurement') }),
+    ]),
+    Type.Intersect([
+      ServiceTierFallbackRateMeasurementSchema,
+      Type.Object({ type: Type.Literal('ServiceTierFallbackRateMeasurement') }),
+    ]),
+  ]),
+})
+
+export type HealthAlertResource = Static<typeof HealthAlertResourceSchema>
+
+export const RuleTypeSchema = Type.Union([
+  Type.Literal('error_rate'),
+  Type.Literal('prompt_cache_hit_rate'),
+  Type.Literal('rate_limit_utilization'),
+  Type.Literal('service_tier_fallback_rate'),
+])
+
+export type RuleType = Static<typeof RuleTypeSchema>
+
+export const ErrorStatusClassSchema = Type.Union([
+  Type.Literal('all'),
+  Type.Literal('4xx'),
+  Type.Literal('5xx'),
+])
+
+export type ErrorStatusClass = Static<typeof ErrorStatusClassSchema>
+
+export const ErrorRateConditionSchema = Type.Object({
+  type: Type.Optional(Type.Literal('error_rate', { default: 'error_rate' })),
+  threshold: Type.Number(),
+  window_seconds: Type.Integer(),
+  status_class: ErrorStatusClassSchema,
+  status_codes: Type.Union([Type.Array(Type.Integer()), Type.Null()]),
+})
+
+export type ErrorRateCondition = Static<typeof ErrorRateConditionSchema>
+
+export const PromptCacheHitRateConditionSchema = Type.Object({
+  type: Type.Optional(Type.Literal('prompt_cache_hit_rate', { default: 'prompt_cache_hit_rate' })),
+  threshold: Type.Number(),
+})
+
+export type PromptCacheHitRateCondition = Static<typeof PromptCacheHitRateConditionSchema>
+
+export const RateLimitMetric1Schema = Type.Union([Type.Literal('rpm'), Type.Literal('tpm')])
+
+export type RateLimitMetric1 = Static<typeof RateLimitMetric1Schema>
+
+export const RateLimitUtilizationConditionSchema = Type.Object({
+  type: Type.Optional(
+    Type.Literal('rate_limit_utilization', { default: 'rate_limit_utilization' }),
+  ),
+  threshold: Type.Number(),
+  metric: RateLimitMetric1Schema,
+  consecutive_minutes: Type.Integer(),
+})
+
+export type RateLimitUtilizationCondition = Static<typeof RateLimitUtilizationConditionSchema>
+
+export const SourceTierSchema = Type.Literal('fast')
+
+export type SourceTier = Static<typeof SourceTierSchema>
+
+export const ServiceTierFallbackConditionSchema = Type.Object({
+  type: Type.Optional(
+    Type.Literal('service_tier_fallback_rate', { default: 'service_tier_fallback_rate' }),
+  ),
+  threshold: Type.Number(),
+  source_tier: SourceTierSchema,
+})
+
+export type ServiceTierFallbackCondition = Static<typeof ServiceTierFallbackConditionSchema>
+
+export const ServiceTier2Schema = Type.Union([
+  Type.Literal('default'),
+  Type.Literal('priority'),
+  Type.Literal('flex'),
+  Type.Literal('scale'),
+])
+
+export type ServiceTier2 = Static<typeof ServiceTier2Schema>
+
+export const AlertRuleFiltersSchema = Type.Object({
+  project_ids: Type.Array(Type.String()),
+  models: Type.Array(Type.String()),
+  service_tiers: Type.Array(ServiceTier2Schema),
+  observability_tags: Type.Array(Type.String()),
+})
+
+export type AlertRuleFilters = Static<typeof AlertRuleFiltersSchema>
+
+export const WebhookSchema = Type.Object({ enabled: Type.Boolean() })
+
+export type Webhook = Static<typeof WebhookSchema>
+
+export const EmailSchema = Type.Object({
+  enabled: Type.Boolean(),
+  org_owners: Type.Boolean(),
+  project_owners: Type.Boolean(),
+  addresses: Type.Array(Type.String()),
+})
+
+export type Email = Static<typeof EmailSchema>
+
+export const AlertRuleNotificationsSchema = Type.Object({
+  webhook: WebhookSchema,
+  email: EmailSchema,
+})
+
+export type AlertRuleNotifications = Static<typeof AlertRuleNotificationsSchema>
+
+export const HealthAlertRuleResourceSchema = Type.Object({
+  id: Type.String(),
+  object: Type.Optional(Type.Literal('health.alert_rule', { default: 'health.alert_rule' })),
+  organization_id: Type.String(),
+  name: Type.String(),
+  enabled: Type.Boolean(),
+  condition: Type.Union([
+    Type.Intersect([
+      ErrorRateConditionSchema,
+      Type.Object({ type: Type.Literal('ErrorRateCondition') }),
+    ]),
+    Type.Intersect([
+      PromptCacheHitRateConditionSchema,
+      Type.Object({ type: Type.Literal('PromptCacheHitRateCondition') }),
+    ]),
+    Type.Intersect([
+      RateLimitUtilizationConditionSchema,
+      Type.Object({ type: Type.Literal('RateLimitUtilizationCondition') }),
+    ]),
+    Type.Intersect([
+      ServiceTierFallbackConditionSchema,
+      Type.Object({ type: Type.Literal('ServiceTierFallbackCondition') }),
+    ]),
+  ]),
+  filters: AlertRuleFiltersSchema,
+  notifications: AlertRuleNotificationsSchema,
+  version: Type.Integer(),
+  created_at: Type.Integer(),
+  updated_at: Type.Integer(),
+})
+
+export type HealthAlertRuleResource = Static<typeof HealthAlertRuleResourceSchema>
+
+export const HealthAlertRulePageResourceSchema = Type.Object({
+  object: Type.Optional(Type.Literal('page', { default: 'page' })),
+  data: Type.Array(HealthAlertRuleResourceSchema),
+  has_more: Type.Boolean(),
+  next: Type.Union([Type.String(), Type.Null()]),
+})
+
+export type HealthAlertRulePageResource = Static<typeof HealthAlertRulePageResourceSchema>
+
+export const ErrorRateConditionParamsSchema = Type.Object({
+  type: Type.Optional(Type.Literal('error_rate', { default: 'error_rate' })),
+  threshold: Type.Number({ minimum: 0, maximum: 1 }),
+  window_seconds: Type.Integer({
+    minimum: 300,
+    maximum: 1800,
+    description: 'Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).',
+  }),
+  status_class: Type.Optional(ErrorStatusClassSchema),
+  status_codes: Type.Optional(
+    Type.Union([
+      Type.Array(Type.Integer({ minimum: 400, maximum: 599 }), { minItems: 1, maxItems: 100 }),
+      Type.Null(),
+    ]),
+  ),
+})
+
+export type ErrorRateConditionParams = Static<typeof ErrorRateConditionParamsSchema>
+
+export const PromptCacheHitRateConditionParamsSchema = Type.Object({
+  type: Type.Optional(Type.Literal('prompt_cache_hit_rate', { default: 'prompt_cache_hit_rate' })),
+  threshold: Type.Number({ minimum: 0, maximum: 1 }),
+})
+
+export type PromptCacheHitRateConditionParams = Static<
+  typeof PromptCacheHitRateConditionParamsSchema
+>
+
+export const RateLimitUtilizationConditionParamsSchema = Type.Object({
+  type: Type.Optional(
+    Type.Literal('rate_limit_utilization', { default: 'rate_limit_utilization' }),
+  ),
+  metric: RateLimitMetric1Schema,
+  threshold: Type.Optional(Type.Union([Type.Number({ minimum: 0, maximum: 1 }), Type.Null()])),
+  consecutive_minutes: Type.Optional(
+    Type.Union([Type.Integer({ minimum: 1, maximum: 60 }), Type.Null()]),
+  ),
+})
+
+export type RateLimitUtilizationConditionParams = Static<
+  typeof RateLimitUtilizationConditionParamsSchema
+>
+
+export const ServiceTierFallbackConditionParamsSchema = Type.Object({
+  type: Type.Optional(
+    Type.Literal('service_tier_fallback_rate', { default: 'service_tier_fallback_rate' }),
+  ),
+  threshold: Type.Number({ minimum: 0, maximum: 1 }),
+  source_tier: Type.Optional(Type.Union([SourceTierSchema, Type.Null()])),
+})
+
+export type ServiceTierFallbackConditionParams = Static<
+  typeof ServiceTierFallbackConditionParamsSchema
+>
+
+export const AlertRuleFiltersParamsSchema = Type.Object({
+  project_ids: Type.Optional(
+    Type.Union([
+      Type.Array(Type.String({ minLength: 1, maxLength: 128 }), { maxItems: 200 }),
+      Type.Null(),
+    ]),
+  ),
+  models: Type.Optional(
+    Type.Union([
+      Type.Array(Type.String({ minLength: 1, maxLength: 256 }), { maxItems: 64 }),
+      Type.Null(),
+    ]),
+  ),
+  service_tiers: Type.Optional(
+    Type.Union([Type.Array(ServiceTier2Schema, { maxItems: 16 }), Type.Null()]),
+  ),
+  observability_tags: Type.Optional(
+    Type.Array(Type.String({ pattern: '^[a-z0-9][a-z0-9._-]{0,63}$' }), { maxItems: 64 }),
+  ),
+})
+
+export type AlertRuleFiltersParams = Static<typeof AlertRuleFiltersParamsSchema>
+
+export const WebhookParamsSchema = Type.Object({ enabled: Type.Optional(Type.Boolean()) })
+
+export type WebhookParams = Static<typeof WebhookParamsSchema>
+
+export const EmailParamsSchema = Type.Object({
+  enabled: Type.Optional(Type.Boolean()),
+  org_owners: Type.Optional(Type.Boolean()),
+  project_owners: Type.Optional(Type.Boolean()),
+  addresses: Type.Optional(
+    Type.Array(Type.String({ minLength: 3, maxLength: 320 }), { maxItems: 20 }),
+  ),
+})
+
+export type EmailParams = Static<typeof EmailParamsSchema>
+
+export const AlertRuleNotificationsParamsSchema = Type.Object({
+  webhook: Type.Optional(WebhookParamsSchema),
+  email: Type.Optional(EmailParamsSchema),
+})
+
+export type AlertRuleNotificationsParams = Static<typeof AlertRuleNotificationsParamsSchema>
+
+export const CreateHealthAlertRuleBodySchema = Type.Object({
+  name: Type.String({ minLength: 1, maxLength: 256 }),
+  condition: Type.Union([
+    Type.Intersect([
+      ErrorRateConditionParamsSchema,
+      Type.Object({ type: Type.Literal('ErrorRateConditionParams') }),
+    ]),
+    Type.Intersect([
+      PromptCacheHitRateConditionParamsSchema,
+      Type.Object({ type: Type.Literal('PromptCacheHitRateConditionParams') }),
+    ]),
+    Type.Intersect([
+      RateLimitUtilizationConditionParamsSchema,
+      Type.Object({ type: Type.Literal('RateLimitUtilizationConditionParams') }),
+    ]),
+    Type.Intersect([
+      ServiceTierFallbackConditionParamsSchema,
+      Type.Object({ type: Type.Literal('ServiceTierFallbackConditionParams') }),
+    ]),
+  ]),
+  enabled: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])),
+  filters: Type.Optional(Type.Union([AlertRuleFiltersParamsSchema, Type.Null()])),
+  notifications: Type.Optional(Type.Union([AlertRuleNotificationsParamsSchema, Type.Null()])),
+})
+
+export type CreateHealthAlertRuleBody = Static<typeof CreateHealthAlertRuleBodySchema>
+
+export const UpdateWebhookParamsSchema = Type.Object({ enabled: Type.Optional(Type.Boolean()) })
+
+export type UpdateWebhookParams = Static<typeof UpdateWebhookParamsSchema>
+
+export const UpdateEmailParamsSchema = Type.Object({
+  enabled: Type.Optional(Type.Boolean()),
+  org_owners: Type.Optional(Type.Boolean()),
+  project_owners: Type.Optional(Type.Boolean()),
+  addresses: Type.Optional(
+    Type.Array(Type.String({ minLength: 3, maxLength: 320 }), { maxItems: 20 }),
+  ),
+})
+
+export type UpdateEmailParams = Static<typeof UpdateEmailParamsSchema>
+
+export const UpdateAlertRuleNotificationsParamsSchema = Type.Object(
+  {
+    webhook: Type.Optional(UpdateWebhookParamsSchema),
+    email: Type.Optional(UpdateEmailParamsSchema),
+  },
+  {
+    description:
+      'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+  },
+)
+
+export type UpdateAlertRuleNotificationsParams = Static<
+  typeof UpdateAlertRuleNotificationsParamsSchema
+>
+
+export const UpdateHealthAlertRuleBodySchema = Type.Object({
+  expected_version: Type.Integer({ minimum: 1 }),
+  name: Type.Optional(Type.String({ minLength: 1, maxLength: 256 })),
+  enabled: Type.Optional(Type.Boolean()),
+  condition: Type.Optional(
+    Type.Union(
+      [
+        Type.Intersect([
+          ErrorRateConditionParamsSchema,
+          Type.Object({ type: Type.Literal('ErrorRateConditionParams') }),
+        ]),
+        Type.Intersect([
+          PromptCacheHitRateConditionParamsSchema,
+          Type.Object({ type: Type.Literal('PromptCacheHitRateConditionParams') }),
+        ]),
+        Type.Intersect([
+          RateLimitUtilizationConditionParamsSchema,
+          Type.Object({ type: Type.Literal('RateLimitUtilizationConditionParams') }),
+        ]),
+        Type.Intersect([
+          ServiceTierFallbackConditionParamsSchema,
+          Type.Object({ type: Type.Literal('ServiceTierFallbackConditionParams') }),
+        ]),
+      ],
+      {
+        description:
+          'Update settings for the current condition type. To change the type, create a new alert rule.',
+      },
+    ),
+  ),
+  filters: Type.Optional(AlertRuleFiltersParamsSchema),
+  notifications: Type.Optional(UpdateAlertRuleNotificationsParamsSchema),
+})
+
+export type UpdateHealthAlertRuleBody = Static<typeof UpdateHealthAlertRuleBodySchema>
+
+export const DeletedHealthAlertRuleResourceSchema = Type.Object({
+  id: Type.String(),
+  object: Type.Optional(
+    Type.Literal('health.alert_rule.deleted', { default: 'health.alert_rule.deleted' }),
+  ),
+  deleted: Type.Boolean(),
+})
+
+export type DeletedHealthAlertRuleResource = Static<typeof DeletedHealthAlertRuleResourceSchema>
 
 export const CreateContentProvenanceBodySchema = Type.Object({
   file: Type.String({
@@ -40769,11 +41320,7 @@ export const MultiAgentConfigResourceSchema = Type.Object(
 export type MultiAgentConfigResource = Static<typeof MultiAgentConfigResourceSchema>
 
 export const CompactionResourceSchema = Type.Object(
-  {
-    async: Type.Boolean({
-      description: 'Whether context is compacted in the background. Defaults to false.',
-    }),
-  },
+  { async: Type.Boolean({ description: 'Always false. Context compaction is blocking.' }) },
   {
     additionalProperties: false,
     description: "The effective settings for compacting the agent's context.",
@@ -41722,7 +42269,7 @@ export const CompactionParamSchema = Type.Object(
       Type.Union([
         Type.Boolean({
           description:
-            'Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.',
+            'Accepted for compatibility and ignored. Context compaction is always blocking.',
         }),
         Type.Null(),
       ]),
@@ -42208,8 +42755,7 @@ export const SessionAgentConfigParamSchema = Type.Object(
     ),
     compaction: Type.Optional(
       Type.Union([CompactionParamSchema, Type.Null()], {
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
+        description: 'Context compaction settings.',
       }),
     ),
     tools: Type.Optional(
@@ -43578,7 +44124,10 @@ export const EnvironmentFileResourceSchema = Type.Object(
     }),
     size_bytes: Type.Integer({ minimum: 0, description: 'The file size in bytes.' }),
   },
-  { additionalProperties: false, description: 'A live file in an execution environment.' },
+  {
+    additionalProperties: false,
+    description: 'A file accepted for or present in an execution environment.',
+  },
 )
 
 export type EnvironmentFileResource = Static<typeof EnvironmentFileResourceSchema>
@@ -45806,7 +46355,7 @@ export const CreateAgentParamsSchema = Type.Object(
     ),
     compaction: Type.Optional(
       Type.Union([CompactionParamSchema, Type.Null()], {
-        description: 'Context compaction settings. Omission or null uses blocking compaction.',
+        description: 'Context compaction settings.',
       }),
     ),
   },
@@ -45861,8 +46410,7 @@ export const UpdateAgentParamsSchema = Type.Object(
     ),
     compaction: Type.Optional(
       Type.Union([CompactionParamSchema, Type.Null()], {
-        description:
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
+        description: 'Context compaction settings.',
       }),
     ),
     metadata: Type.Optional(
@@ -50311,6 +50859,8 @@ export const WebhookEndpointListResourceSchema = Type.Object({
 export type WebhookEndpointListResource = Static<typeof WebhookEndpointListResourceSchema>
 
 export const ProjectEventTypeEnumSchema = Type.Union([
+  Type.Literal('health.alert.triggered'),
+  Type.Literal('health.alert.resolved'),
   Type.Literal('batch.completed'),
   Type.Literal('batch.failed'),
   Type.Literal('batch.expired'),

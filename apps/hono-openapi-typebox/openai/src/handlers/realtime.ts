@@ -5,6 +5,7 @@ import { Compile } from 'typebox/compile'
 import {
   AudioTranscriptionSchema,
   ErrorResponseSchema,
+  NoiseReductionTypeSchema,
   PromptSchema,
   RealtimeAudioFormatsSchema,
   RealtimeCallReferRequestSchema,
@@ -153,10 +154,42 @@ export const realtimeHandler = new Hono()
                             format: Type.Optional(RealtimeAudioFormatsSchema),
                             transcription: Type.Optional(AudioTranscriptionSchema),
                             noise_reduction: Type.Optional(
-                              Type.Any({
-                                description:
-                                  'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                              }),
+                              Type.Union([
+                                Type.Object(
+                                  {
+                                    type: Type.Optional(NoiseReductionTypeSchema),
+                                    strength: Type.Optional(
+                                      Codec(
+                                        Type.Refine(
+                                          Type.Refine(
+                                            Type.Refine(
+                                              Type.String({
+                                                pattern:
+                                                  '^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$',
+                                                default: '1',
+                                              }),
+                                              (value) => Number.isFinite(Number(value)),
+                                              () => 'must be a finite number',
+                                            ),
+                                            (value) => Number(value) >= 0,
+                                            () => 'must be >= 0',
+                                          ),
+                                          (value) => Number(value) <= 1,
+                                          () => 'must be <= 1',
+                                        ),
+                                      )
+                                        .Decode((value) => Number(value))
+                                        .Encode((value) => String(value)),
+                                    ),
+                                  },
+                                  {
+                                    description:
+                                      'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                                    default: null,
+                                  },
+                                ),
+                                Type.Null(),
+                              ]),
                             ),
                             turn_detection: Type.Optional(
                               Type.Union([

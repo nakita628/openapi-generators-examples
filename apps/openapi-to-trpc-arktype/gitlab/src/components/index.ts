@@ -858,31 +858,49 @@ export const APIEntitiesMilestoneSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
+    )
+    .describe('ID of the milestone.'),
   'iid?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
+    )
+    .describe('Internal ID of the milestone in the project or group.'),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'group_id?': 'string',
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
-  'created_at?': 'string',
-  'updated_at?': 'string',
-  'due_date?': 'string',
-  'start_date?': 'string',
-  'expired?': 'boolean',
-  'web_url?': 'string',
+    )
+    .describe('ID of the project the milestone belongs to. Returned only for project milestones.'),
+  'group_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the group the milestone belongs to. Returned only for group milestones.'),
+  'title?': type('string').describe('Name of the milestone.'),
+  'description?': type('string').describe('Description of the milestone. `null` if it has none.'),
+  'state?': type('string').describe('State of the milestone, `active` or `closed`.'),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the milestone was created.'),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the milestone was last updated.'),
+  'due_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the milestone. `null` if it has none.'),
+  'start_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Start date of the milestone. `null` if it has none.'),
+  'expired?': type('boolean').describe('If `true`, the milestone has expired.'),
+  'web_url?': type('string').describe('Web URL of the milestone.'),
 })
 
 export type APIEntitiesMilestoneSchema = typeof APIEntitiesMilestoneSchema.infer
@@ -894,24 +912,32 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
   'title?': type('string').describe('Title of the merge request.'),
-  'description?': 'string',
-  'state?': 'string',
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'web_url?': type('string').describe('Web URL of the merge request.'),
   'milestone?': APIEntitiesMilestoneSchema,
   'author?': APIEntitiesUserBasicSchema,
@@ -1038,12 +1064,12 @@ export const APIEntitiesGroupSchema = type({
   ),
   'two_factor_grace_period?': 'number.integer',
   'project_creation_level?': 'string',
-  'auto_devops_enabled?': 'string',
+  'auto_devops_enabled?': 'boolean | null',
   'subgroup_creation_level?': 'string',
   'emails_disabled?': 'boolean',
   'emails_enabled?': 'boolean',
   'show_diff_preview_in_email?': 'boolean',
-  'mentions_disabled?': 'string',
+  'mentions_disabled?': 'boolean | null',
   'lfs_enabled?': 'boolean',
   'archived?': 'boolean',
   'math_rendering_limits_enabled?': 'boolean',
@@ -1059,7 +1085,15 @@ export const APIEntitiesGroupSchema = type({
   'full_name?': 'string',
   'full_path?': 'string',
   'created_at?': 'string',
-  'parent_id?': 'string',
+  'parent_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
   'organization_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -1071,25 +1105,31 @@ export const APIEntitiesGroupSchema = type({
   'max_artifacts_size?': 'number.integer',
   'custom_attributes?': type(APIEntitiesCustomAttributeSchema).array(),
   'statistics?': type({
-    'storage_size?': 'string',
-    'repository_size?': 'string',
-    'wiki_size?': 'string',
-    'lfs_objects_size?': 'string',
-    'job_artifacts_size?': 'string',
-    'pipeline_artifacts_size?': 'string',
-    'packages_size?': 'string',
-    'snippets_size?': 'string',
-    'uploads_size?': 'string',
+    'storage_size?': 'number.integer',
+    'repository_size?': 'number.integer',
+    'wiki_size?': 'number.integer',
+    'lfs_objects_size?': 'number.integer',
+    'job_artifacts_size?': 'number.integer',
+    'pipeline_artifacts_size?': 'number.integer',
+    'packages_size?': 'number.integer',
+    'snippets_size?': 'number.integer',
+    'uploads_size?': 'number.integer',
   }),
   'marked_for_deletion_on?': 'string',
   'root_storage_statistics?': APIEntitiesNamespaceRootStorageStatisticsSchema.describe(
     'Storage statistics for a top-level group. Returned only when `statistics` is `true` and the user is an administrator. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/469254) in GitLab 17.4.',
   ),
   'ldap_cn?': 'string',
-  'ldap_access?': 'string',
+  'ldap_access?': 'number.integer | null',
   'ldap_group_links?': type(APIEntitiesLdapGroupLinkSchema).array(),
   'saml_group_links?': type(APIEntitiesSamlGroupLinkSchema).array(),
-  'file_template_project_id?': 'string',
+  'file_template_project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'wiki_access_level?': 'string',
   'repository_storage?': 'string',
   'duo_core_features_enabled?': type('boolean').describe(
@@ -1107,12 +1147,12 @@ export const APIEntitiesGroupSchema = type({
   'lock_duo_code_suggestions_enabled?': type('boolean').describe(
     'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
   ),
-  'auto_duo_code_review_enabled?': 'string',
+  'auto_duo_code_review_enabled?': 'boolean',
   'duo_code_review_level_allowed?': 'boolean',
   'duo_code_review_default_level?': 'string',
-  'duo_code_review_decisions_enabled?': 'string',
-  'web_based_commit_signing_enabled?': 'string',
-  'allow_personal_snippets?': 'string',
+  'duo_code_review_decisions_enabled?': 'boolean',
+  'web_based_commit_signing_enabled?': 'boolean',
+  'allow_personal_snippets?': 'boolean',
   'duo_namespace_access_rules?': type(type({})).array(),
   'built_in_project_templates_enabled?': 'boolean',
   'lock_built_in_project_templates_enabled?': 'boolean',
@@ -1229,17 +1269,23 @@ export type APIEntitiesVulnerabilityArchiveExportSchema =
   typeof APIEntitiesVulnerabilityArchiveExportSchema.infer
 
 export const APIEntitiesIssuableTimeStatsSchema = type({
-  'time_estimate?': 'number.integer',
-  'total_time_spent?': 'number.integer',
-  'human_time_estimate?': 'string',
-  'human_total_time_spent?': 'string',
+  'time_estimate?': type('number.integer').describe('Estimated time to complete, in seconds.'),
+  'total_time_spent?': type('number.integer').describe('Total time spent, in seconds.'),
+  'human_time_estimate?': type('string').describe('Human-readable `time_estimate`, like `3h 30m`.'),
+  'human_total_time_spent?': type('string').describe(
+    'Human-readable `total_time_spent`, like `3h 30m`.',
+  ),
 })
 
 export type APIEntitiesIssuableTimeStatsSchema = typeof APIEntitiesIssuableTimeStatsSchema.infer
 
 export const APIEntitiesTaskCompletionStatusSchema = type({
-  'count?': 'number.integer',
-  'completed_count?': 'number.integer',
+  'count?': type('number.integer').describe(
+    'Total number of task list items in the description. `0` if there are none.',
+  ),
+  'completed_count?': type('number.integer').describe(
+    'Number of completed task list items in the description. `0` if there are none.',
+  ),
 })
 
 export type APIEntitiesTaskCompletionStatusSchema =
@@ -1252,54 +1298,74 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'closed_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'closed_by?': APIEntitiesUserBasicSchema,
-  'labels?': 'string[]',
-  'milestone?': APIEntitiesMilestoneSchema,
-  'assignees?': type(APIEntitiesUserBasicSchema).array(),
-  'author?': APIEntitiesUserBasicSchema,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
   'type?': type("'ISSUE' | 'INCIDENT' | 'TEST_CASE' | 'REQUIREMENT' | 'TASK' | 'TICKET'").describe(
     'The type of the issue.',
   ),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'user_notes_count?': 'number.integer',
-  'merge_requests_count?': 'number.integer',
-  'upvotes?': 'number.integer',
-  'downvotes?': 'number.integer',
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
   'start_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
   ),
   'due_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
   ),
-  'confidential?': 'boolean',
-  'discussion_locked?': 'boolean',
-  'issue_type?': 'string',
-  'web_url?': 'string',
-  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
-  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
-  'weight?': 'number.integer',
-  'blocking_issues_count?': 'number.integer',
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
   'vulnerability_link_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -1428,54 +1494,74 @@ export const APIEntitiesIssueBasicSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'closed_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'closed_by?': APIEntitiesUserBasicSchema,
-  'labels?': 'string[]',
-  'milestone?': APIEntitiesMilestoneSchema,
-  'assignees?': type(APIEntitiesUserBasicSchema).array(),
-  'author?': APIEntitiesUserBasicSchema,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
   'type?': type("'ISSUE' | 'INCIDENT' | 'TEST_CASE' | 'REQUIREMENT' | 'TASK' | 'TICKET'").describe(
     'The type of the issue.',
   ),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'user_notes_count?': 'number.integer',
-  'merge_requests_count?': 'number.integer',
-  'upvotes?': 'number.integer',
-  'downvotes?': 'number.integer',
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
   'start_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
   ),
   'due_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
   ),
-  'confidential?': 'boolean',
-  'discussion_locked?': 'boolean',
-  'issue_type?': 'string',
-  'web_url?': 'string',
-  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
-  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
-  'weight?': 'number.integer',
-  'blocking_issues_count?': 'number.integer',
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
 })
 
 export type APIEntitiesIssueBasicSchema = typeof APIEntitiesIssueBasicSchema.infer
@@ -1577,9 +1663,21 @@ export const UserEntitySchema = type({
 export type UserEntitySchema = typeof UserEntitySchema.infer
 
 export const VulnerabilitiesFeedbackEntitySchema = type({
-  'id?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'created_at?': 'string',
-  'project_id?': 'string',
+  'project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'author?': UserEntitySchema,
   'comment_details?': type({
     'comment?': 'string',
@@ -1590,7 +1688,7 @@ export const VulnerabilitiesFeedbackEntitySchema = type({
   'pipeline?': type({ 'id?': 'string', 'path?': 'string' }),
   'issue_iid?': 'string',
   'issue_url?': 'string',
-  'merge_request_iid?': 'string',
+  'merge_request_iid?': 'number.integer',
   'merge_request_path?': 'string',
   'category?': 'string',
   'feedback_type?': 'string',
@@ -1668,7 +1766,7 @@ export type VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema =
   typeof VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema.infer
 
 export const VulnerabilitiesMergeRequestLinkEntitySchema = type({
-  'merge_request_iid?': 'string',
+  'merge_request_iid?': 'number.integer',
   'merge_request_path?': 'string',
   'state?': 'string',
   'author?': VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema,
@@ -1734,7 +1832,7 @@ export const VulnerabilitiesFindingEntitySchema = type({
   'state?': 'string',
   'scan?': 'string',
   'blob_path?': 'string',
-  'found_by_pipeline?': type({ 'iid?': 'string' }),
+  'found_by_pipeline?': type({ 'iid?': 'number.integer | null' }),
   'ai_resolution_enabled?': 'string',
   'matches_auto_dismiss_policy?': 'string',
   'auto_severity_override?': 'string',
@@ -1993,9 +2091,15 @@ export const APIEntitiesMergeRequestAuthorSchema = type({
 export type APIEntitiesMergeRequestAuthorSchema = typeof APIEntitiesMergeRequestAuthorSchema.infer
 
 export const APIEntitiesIssuableReferencesSchema = type({
-  'short?': 'string',
-  'relative?': 'string',
-  'full?': 'string',
+  'short?': type('string').describe(
+    'Shortest possible reference, like `!123` for a merge request. When fetched from its own project or group, identical to `relative`.',
+  ),
+  'relative?': type('string').describe(
+    'Reference relative to the requested project or group, like `!123` in the same project or `other-project!123` in another project of the same group.',
+  ),
+  'full?': type('string').describe(
+    'Complete reference, including the full project or group path, like `gitlab-org/gitlab!123`. When requested across groups or projects, identical to `relative`.',
+  ),
 })
 
 export type APIEntitiesIssuableReferencesSchema = typeof APIEntitiesIssuableReferencesSchema.infer
@@ -2007,24 +2111,32 @@ export const APIEntitiesMergeRequestBasicSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'merged_by?': APIEntitiesUserBasicSchema.describe(
     'User who merged the merge request or set it to auto-merge. Deprecated. Use `merge_user` instead.',
   ),
@@ -2377,24 +2489,32 @@ export const APIEntitiesMergeRequestSimpleSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
   'title?': type('string').describe('Title of the merge request.'),
-  'description?': 'string',
-  'state?': 'string',
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'web_url?': type('string').describe('Web URL of the merge request.'),
 })
 
@@ -4331,11 +4451,23 @@ export const APIEntitiesEpicBoardSchema = type({
 export type APIEntitiesEpicBoardSchema = typeof APIEntitiesEpicBoardSchema.infer
 
 export const EpicBaseEntitySchema = type({
-  'id?': 'string',
-  'iid?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'iid?': 'number.integer',
   'title?': 'string',
   'url?': 'string',
-  'group_id?': 'string',
+  'group_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'human_readable_end_date?': 'string',
   'human_readable_timestamp?': 'string',
 })
@@ -4349,54 +4481,74 @@ export const APIEntitiesEpicIssueSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'closed_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'closed_by?': APIEntitiesUserBasicSchema,
-  'labels?': 'string[]',
-  'milestone?': APIEntitiesMilestoneSchema,
-  'assignees?': type(APIEntitiesUserBasicSchema).array(),
-  'author?': APIEntitiesUserBasicSchema,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
   'type?': type("'ISSUE' | 'INCIDENT' | 'TEST_CASE' | 'REQUIREMENT' | 'TASK' | 'TICKET'").describe(
     'The type of the issue.',
   ),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'user_notes_count?': 'number.integer',
-  'merge_requests_count?': 'number.integer',
-  'upvotes?': 'number.integer',
-  'downvotes?': 'number.integer',
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
   'start_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
   ),
   'due_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
   ),
-  'confidential?': 'boolean',
-  'discussion_locked?': 'boolean',
-  'issue_type?': 'string',
-  'web_url?': 'string',
-  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
-  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
-  'weight?': 'number.integer',
-  'blocking_issues_count?': 'number.integer',
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
   'has_tasks?': 'boolean',
   'task_status?': 'string',
   '_links?': type({
@@ -4421,10 +4573,14 @@ export const APIEntitiesEpicIssueSchema = type({
   'imported?': 'boolean',
   'imported_from?': 'string',
   'service_desk_reply_to?': 'string',
-  'epic_iid?': 'string',
-  'epic?': EpicBaseEntitySchema,
-  'iteration?': APIEntitiesIterationSchema,
-  'health_status?': 'string',
+  'epic_iid?': type('number.integer').describe(
+    'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+  ),
+  'epic?': EpicBaseEntitySchema.describe('Epic the issue belongs to. Premium and Ultimate only.'),
+  'iteration?': APIEntitiesIterationSchema.describe(
+    'Iteration the issue is assigned to. Premium and Ultimate only.',
+  ),
+  'health_status?': type('string').describe('Health status of the issue. Ultimate only.'),
   'epic_issue_id?': type('number.integer').describe('ID of the epic-issue relation'),
   'relative_position?': type('number.integer').describe(
     'Relative position of the issue in the epic tree',
@@ -4639,24 +4795,32 @@ export const APIEntitiesMergeRequestSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'merged_by?': APIEntitiesUserBasicSchema.describe(
     'User who merged the merge request or set it to auto-merge. Deprecated. Use `merge_user` instead.',
   ),
@@ -4825,6 +4989,9 @@ export const APIEntitiesMergeRequestSchema = type({
   ),
   'first_contribution?': type('boolean').describe(
     "If `true`, the merge request is the author's first contribution to the project.",
+  ),
+  'lock_version?': type('number.integer').describe(
+    'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
   ),
   'user?': type({
     'can_merge?': type('boolean').describe(
@@ -5458,10 +5625,16 @@ export const APIEntitiesBoardSchema = type({
   'project?': APIEntitiesBasicProjectDetailsSchema,
   'lists?': type(APIEntitiesListSchema).array(),
   'group?': APIEntitiesBasicGroupDetailsSchema,
-  'milestone?': type({}),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'labels?': type(APIEntitiesLabelBasicSchema).array(),
-  'weight?': 'number.integer',
+  'milestone?': type({}).describe('Milestone scope of the board. Premium and Ultimate only.'),
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'Assignee scope of the board. Premium and Ultimate only.',
+  ),
+  'labels?': type(APIEntitiesLabelBasicSchema)
+    .array()
+    .describe('Label scope of the board. Premium and Ultimate only.'),
+  'weight?': type('number.integer').describe(
+    'Weight scope of the board. Premium and Ultimate only.',
+  ),
 })
 
 export type APIEntitiesBoardSchema = typeof APIEntitiesBoardSchema.infer
@@ -5843,9 +6016,15 @@ export const APIEntitiesUserWithAdminSchema = type({
   'scim_identities?': type(APIEntitiesScimIdentitySchema)
     .array()
     .describe('SCIM identities of the user.'),
-  'is_admin?': 'string',
+  'is_admin?': 'boolean',
   'note?': 'string',
-  'namespace_id?': 'string',
+  'namespace_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'provisioned_by_project_id?': type('number.integer').describe(
     'ID of the project that provisioned the user. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/248245) in GitLab 19.3.',
   ),
@@ -5861,7 +6040,15 @@ export const APIEntitiesUserWithAdminSchema = type({
   'provisioned_by_group_id?': type('number.integer').describe(
     'ID of the group that provisioned the user. Premium and Ultimate only.',
   ),
-  'enterprise_group_id?': 'string',
+  'enterprise_group_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
   'enterprise_group_associated_at?': 'string',
 })
 
@@ -5958,7 +6145,13 @@ export const APIEntitiesEmailSchema = type({
 export type APIEntitiesEmailSchema = typeof APIEntitiesEmailSchema.infer
 
 export const APIEntitiesMembershipSchema = type({
-  'source_id?': 'string',
+  'source_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'source_name?': 'string',
   'source_type?': 'string',
   'access_level?': type('string').describe(
@@ -6242,54 +6435,74 @@ export const APIEntitiesIssueSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'closed_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'closed_by?': APIEntitiesUserBasicSchema,
-  'labels?': 'string[]',
-  'milestone?': APIEntitiesMilestoneSchema,
-  'assignees?': type(APIEntitiesUserBasicSchema).array(),
-  'author?': APIEntitiesUserBasicSchema,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
   'type?': type("'ISSUE' | 'INCIDENT' | 'TEST_CASE' | 'REQUIREMENT' | 'TASK' | 'TICKET'").describe(
     'The type of the issue.',
   ),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'user_notes_count?': 'number.integer',
-  'merge_requests_count?': 'number.integer',
-  'upvotes?': 'number.integer',
-  'downvotes?': 'number.integer',
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
   'start_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
   ),
   'due_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
   ),
-  'confidential?': 'boolean',
-  'discussion_locked?': 'boolean',
-  'issue_type?': 'string',
-  'web_url?': 'string',
-  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
-  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
-  'weight?': 'number.integer',
-  'blocking_issues_count?': 'number.integer',
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
   'has_tasks?': 'boolean',
   'task_status?': 'string',
   '_links?': type({
@@ -6314,10 +6527,14 @@ export const APIEntitiesIssueSchema = type({
   'imported?': 'boolean',
   'imported_from?': 'string',
   'service_desk_reply_to?': 'string',
-  'epic_iid?': 'string',
-  'epic?': EpicBaseEntitySchema,
-  'iteration?': APIEntitiesIterationSchema,
-  'health_status?': 'string',
+  'epic_iid?': type('number.integer').describe(
+    'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+  ),
+  'epic?': EpicBaseEntitySchema.describe('Epic the issue belongs to. Premium and Ultimate only.'),
+  'iteration?': APIEntitiesIterationSchema.describe(
+    'Iteration the issue is assigned to. Premium and Ultimate only.',
+  ),
+  'health_status?': type('string').describe('Health status of the issue. Ultimate only.'),
 })
 
 export type APIEntitiesIssueSchema = typeof APIEntitiesIssueSchema.infer
@@ -8097,54 +8314,74 @@ export const APIEntitiesWorkItemSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'closed_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'closed_by?': APIEntitiesUserBasicSchema,
-  'labels?': 'string[]',
-  'milestone?': APIEntitiesMilestoneSchema,
-  'assignees?': type(APIEntitiesUserBasicSchema).array(),
-  'author?': APIEntitiesUserBasicSchema,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
   'type?': type('string').describe(
     'One of ["ISSUE", "INCIDENT", "TEST_CASE", "REQUIREMENT", "TASK", "OBJECTIVE", "KEY_RESULT", "EPIC", "TICKET"]',
   ),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'user_notes_count?': 'number.integer',
-  'merge_requests_count?': 'number.integer',
-  'upvotes?': 'number.integer',
-  'downvotes?': 'number.integer',
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
   'start_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
   ),
   'due_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
   ),
-  'confidential?': 'boolean',
-  'discussion_locked?': 'boolean',
-  'issue_type?': 'string',
-  'web_url?': 'string',
-  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
-  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
-  'weight?': 'number.integer',
-  'blocking_issues_count?': 'number.integer',
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
   'has_tasks?': 'boolean',
   'task_status?': 'string',
   '_links?': type({
@@ -8169,10 +8406,14 @@ export const APIEntitiesWorkItemSchema = type({
   'imported?': 'boolean',
   'imported_from?': 'string',
   'service_desk_reply_to?': 'string',
-  'epic_iid?': 'string',
-  'epic?': EpicBaseEntitySchema,
-  'iteration?': APIEntitiesIterationSchema,
-  'health_status?': 'string',
+  'epic_iid?': type('number.integer').describe(
+    'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+  ),
+  'epic?': EpicBaseEntitySchema.describe('Epic the issue belongs to. Premium and Ultimate only.'),
+  'iteration?': APIEntitiesIterationSchema.describe(
+    'Iteration the issue is assigned to. Premium and Ultimate only.',
+  ),
+  'health_status?': type('string').describe('Health status of the issue. Ultimate only.'),
 })
 
 export type APIEntitiesWorkItemSchema = typeof APIEntitiesWorkItemSchema.infer
@@ -8515,31 +8756,49 @@ export const APIEntitiesMilestoneWithStatsSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
+    )
+    .describe('ID of the milestone.'),
   'iid?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
+    )
+    .describe('Internal ID of the milestone in the project or group.'),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'group_id?': 'string',
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
-  'created_at?': 'string',
-  'updated_at?': 'string',
-  'due_date?': 'string',
-  'start_date?': 'string',
-  'expired?': 'boolean',
-  'web_url?': 'string',
+    )
+    .describe('ID of the project the milestone belongs to. Returned only for project milestones.'),
+  'group_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the group the milestone belongs to. Returned only for group milestones.'),
+  'title?': type('string').describe('Name of the milestone.'),
+  'description?': type('string').describe('Description of the milestone. `null` if it has none.'),
+  'state?': type('string').describe('State of the milestone, `active` or `closed`.'),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the milestone was created.'),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Date and time when the milestone was last updated.'),
+  'due_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the milestone. `null` if it has none.'),
+  'start_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Start date of the milestone. `null` if it has none.'),
+  'expired?': type('boolean').describe('If `true`, the milestone has expired.'),
+  'web_url?': type('string').describe('Web URL of the milestone.'),
   'issue_stats?': type({ 'total?': 'number.integer', 'closed?': 'number.integer' }),
 })
 
@@ -9078,8 +9337,8 @@ export const APIEntitiesProjectWithAccessSchema = type({
   'prevent_merge_without_jira_issue?': type('boolean').describe(
     'If `true`, merge requests require an associated Jira issue. Ultimate only.',
   ),
-  'auto_duo_code_review_enabled?': 'string',
-  'duo_code_review_decisions_enabled?': 'string',
+  'auto_duo_code_review_enabled?': 'boolean',
+  'duo_code_review_decisions_enabled?': 'boolean',
   'duo_code_review_level_allowed?': 'boolean',
   'duo_code_review_default_level?': 'string',
   'reviewer_assignment_strategy?': type('string').describe(
@@ -9097,8 +9356,8 @@ export const APIEntitiesProjectWithAccessSchema = type({
   'duo_sast_fp_detection_enabled?': type('boolean').describe(
     'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
   ),
-  'duo_secret_detection_fp_enabled?': 'string',
-  'duo_dependency_bump_breaking_changes_enabled?': 'string',
+  'duo_secret_detection_fp_enabled?': 'boolean',
+  'duo_dependency_bump_breaking_changes_enabled?': 'boolean',
   'duo_sast_vr_workflow_enabled?': type('boolean').describe(
     'If `true`, the GitLab Duo SAST vulnerability resolution workflow is enabled. Ultimate only.',
   ),
@@ -9547,8 +9806,8 @@ export const APIEntitiesProjectSchema = type({
   'prevent_merge_without_jira_issue?': type('boolean').describe(
     'If `true`, merge requests require an associated Jira issue. Ultimate only.',
   ),
-  'auto_duo_code_review_enabled?': 'string',
-  'duo_code_review_decisions_enabled?': 'string',
+  'auto_duo_code_review_enabled?': 'boolean',
+  'duo_code_review_decisions_enabled?': 'boolean',
   'duo_code_review_level_allowed?': 'boolean',
   'duo_code_review_default_level?': 'string',
   'reviewer_assignment_strategy?': type('string').describe(
@@ -9566,8 +9825,8 @@ export const APIEntitiesProjectSchema = type({
   'duo_sast_fp_detection_enabled?': type('boolean').describe(
     'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
   ),
-  'duo_secret_detection_fp_enabled?': 'string',
-  'duo_dependency_bump_breaking_changes_enabled?': 'string',
+  'duo_secret_detection_fp_enabled?': 'boolean',
+  'duo_dependency_bump_breaking_changes_enabled?': 'boolean',
   'duo_sast_vr_workflow_enabled?': type('boolean').describe(
     'If `true`, the GitLab Duo SAST vulnerability resolution workflow is enabled. Ultimate only.',
   ),
@@ -10026,8 +10285,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = type({
   'prevent_merge_without_jira_issue?': type('boolean').describe(
     'If `true`, merge requests require an associated Jira issue. Ultimate only.',
   ),
-  'auto_duo_code_review_enabled?': 'string',
-  'duo_code_review_decisions_enabled?': 'string',
+  'auto_duo_code_review_enabled?': 'boolean',
+  'duo_code_review_decisions_enabled?': 'boolean',
   'duo_code_review_level_allowed?': 'boolean',
   'duo_code_review_default_level?': 'string',
   'reviewer_assignment_strategy?': type('string').describe(
@@ -10045,8 +10304,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = type({
   'duo_sast_fp_detection_enabled?': type('boolean').describe(
     'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
   ),
-  'duo_secret_detection_fp_enabled?': 'string',
-  'duo_dependency_bump_breaking_changes_enabled?': 'string',
+  'duo_secret_detection_fp_enabled?': 'boolean',
+  'duo_dependency_bump_breaking_changes_enabled?': 'boolean',
   'duo_sast_vr_workflow_enabled?': type('boolean').describe(
     'If `true`, the GitLab Duo SAST vulnerability resolution workflow is enabled. Ultimate only.',
   ),
@@ -10502,8 +10761,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = type({
   'prevent_merge_without_jira_issue?': type('boolean').describe(
     'If `true`, merge requests require an associated Jira issue. Ultimate only.',
   ),
-  'auto_duo_code_review_enabled?': 'string',
-  'duo_code_review_decisions_enabled?': 'string',
+  'auto_duo_code_review_enabled?': 'boolean',
+  'duo_code_review_decisions_enabled?': 'boolean',
   'duo_code_review_level_allowed?': 'boolean',
   'duo_code_review_default_level?': 'string',
   'reviewer_assignment_strategy?': type('string').describe(
@@ -10521,8 +10780,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = type({
   'duo_sast_fp_detection_enabled?': type('boolean').describe(
     'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
   ),
-  'duo_secret_detection_fp_enabled?': 'string',
-  'duo_dependency_bump_breaking_changes_enabled?': 'string',
+  'duo_secret_detection_fp_enabled?': 'boolean',
+  'duo_dependency_bump_breaking_changes_enabled?': 'boolean',
   'duo_sast_vr_workflow_enabled?': type('boolean').describe(
     'If `true`, the GitLab Duo SAST vulnerability resolution workflow is enabled. Ultimate only.',
   ),
@@ -11218,7 +11477,13 @@ export const APIEntitiesPlatformKubernetesSchema = type({
 export type APIEntitiesPlatformKubernetesSchema = typeof APIEntitiesPlatformKubernetesSchema.infer
 
 export const APIEntitiesProviderGcpSchema = type({
-  'cluster_id?': 'string',
+  'cluster_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'status_name?': 'string',
   'gcp_project_id?': 'string',
   'zone?': 'string',
@@ -11230,17 +11495,23 @@ export const APIEntitiesProviderGcpSchema = type({
 export type APIEntitiesProviderGcpSchema = typeof APIEntitiesProviderGcpSchema.infer
 
 export const APIEntitiesClusterSchema = type({
-  'id?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'name?': 'string',
   'created_at?': 'string',
   'domain?': 'string',
-  'enabled?': 'string',
-  'managed?': 'string',
+  'enabled?': 'boolean',
+  'managed?': 'boolean',
   'provider_type?': 'string',
   'platform_type?': 'string',
   'environment_scope?': 'string',
   'cluster_type?': 'string',
-  'namespace_per_environment?': 'string',
+  'namespace_per_environment?': 'boolean',
   'user?': APIEntitiesUserBasicSchema,
   'platform_kubernetes?': APIEntitiesPlatformKubernetesSchema,
   'provider_gcp?': APIEntitiesProviderGcpSchema,
@@ -11250,17 +11521,23 @@ export const APIEntitiesClusterSchema = type({
 export type APIEntitiesClusterSchema = typeof APIEntitiesClusterSchema.infer
 
 export const APIEntitiesClusterProjectSchema = type({
-  'id?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'name?': 'string',
   'created_at?': 'string',
   'domain?': 'string',
-  'enabled?': 'string',
-  'managed?': 'string',
+  'enabled?': 'boolean',
+  'managed?': 'boolean',
   'provider_type?': 'string',
   'platform_type?': 'string',
   'environment_scope?': 'string',
   'cluster_type?': 'string',
-  'namespace_per_environment?': 'string',
+  'namespace_per_environment?': 'boolean',
   'user?': APIEntitiesUserBasicSchema,
   'platform_kubernetes?': APIEntitiesPlatformKubernetesSchema,
   'provider_gcp?': APIEntitiesProviderGcpSchema,
@@ -11547,6 +11824,28 @@ export const APIEntitiesBulkImportSchema = type({
 })
 
 export type APIEntitiesBulkImportSchema = typeof APIEntitiesBulkImportSchema.infer
+
+export const APIEntitiesImportOfflineImportSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'status?': "'created' | 'started' | 'finished' | 'timeout' | 'failed' | 'canceled'",
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ),
+  'has_failures?': 'boolean',
+  'bucket?': 'string',
+  'export_prefix?': 'string',
+})
+
+export type APIEntitiesImportOfflineImportSchema = typeof APIEntitiesImportOfflineImportSchema.infer
 
 export const APIEntitiesNugetServiceIndexSchema = type({
   'version?': 'string',
@@ -11968,24 +12267,32 @@ export const APIEntitiesMergeRequestApprovalsSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'merge_status?': type('string').describe(
     'Status of the merge request, such as `can_be_merged`. For every possible status, use `detailed_merge_status` from the merge requests endpoints instead.',
   ),
@@ -12090,24 +12397,32 @@ export const APIEntitiesApprovalStateSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'merge_status?': type('string').describe(
     'Status of the merge request, such as `can_be_merged`. For every possible status, use `detailed_merge_status` from the merge requests endpoints instead.',
   ),
@@ -12256,24 +12571,32 @@ export const APIEntitiesMergeRequestChangesSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'merged_by?': APIEntitiesUserBasicSchema.describe(
     'User who merged the merge request or set it to auto-merge. Deprecated. Use `merge_user` instead.',
   ),
@@ -12443,6 +12766,9 @@ export const APIEntitiesMergeRequestChangesSchema = type({
   'first_contribution?': type('boolean').describe(
     "If `true`, the merge request is the author's first contribution to the project.",
   ),
+  'lock_version?': type('number.integer').describe(
+    'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+  ),
   'user?': type({
     'can_merge?': type('boolean').describe(
       'If `true`, the current user can merge the merge request.',
@@ -12492,8 +12818,8 @@ export const APIEntitiesMemberSchema = type({
   'group_saml_identity?': APIEntitiesIdentitySchema,
   'group_scim_identity?': APIEntitiesScimIdentitySchema,
   'email?': 'string',
-  'is_using_seat?': 'string',
-  'override?': 'string',
+  'is_using_seat?': 'boolean | null',
+  'override?': 'boolean',
   'membership_state?': 'string',
   'member_role?': APIEntitiesMemberRoleSchema,
 })
@@ -12642,6 +12968,120 @@ export const APIEntitiesSSHKeyWithUserSchema = type({
 
 export type APIEntitiesSSHKeyWithUserSchema = typeof APIEntitiesSSHKeyWithUserSchema.infer
 
+export const APIEntitiesIssueDetailsSchema = type({
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
+  'project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+    ),
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
+  'created_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Timestamp of when the issue or merge request was created.'),
+  'updated_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
+  'closed_at?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
+  'type?': type("'ISSUE' | 'INCIDENT' | 'TEST_CASE' | 'REQUIREMENT' | 'TASK' | 'TICKET'").describe(
+    'The type of the issue.',
+  ),
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
+  'start_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ),
+  'due_date?': type(
+    /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
+  ),
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
+  'has_tasks?': 'boolean',
+  'task_status?': 'string',
+  '_links?': type({
+    'self?': 'string',
+    'notes?': 'string',
+    'award_emoji?': 'string',
+    'project?': 'string',
+    'closed_as_duplicate_of?': 'string',
+  }),
+  'references?': APIEntitiesIssuableReferencesSchema,
+  'severity?': type("'UNKNOWN' | 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL'").describe(
+    'The severity of the issue.',
+  ),
+  'subscribed?': 'boolean',
+  'moved_to_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
+  'imported?': 'boolean',
+  'imported_from?': 'string',
+  'service_desk_reply_to?': 'string',
+  'epic_iid?': type('number.integer').describe(
+    'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+  ),
+  'epic?': EpicBaseEntitySchema.describe('Epic the issue belongs to. Premium and Ultimate only.'),
+  'iteration?': APIEntitiesIterationSchema.describe(
+    'Iteration the issue is assigned to. Premium and Ultimate only.',
+  ),
+  'health_status?': type('string').describe('Health status of the issue. Ultimate only.'),
+  'lock_version?': type('number.integer').describe(
+    'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits.',
+  ),
+})
+
+export type APIEntitiesIssueDetailsSchema = typeof APIEntitiesIssueDetailsSchema.infer
+
 export const APIEntitiesIssuableMetricImageSchema = type({
   'id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
@@ -12668,54 +13108,74 @@ export const APIEntitiesRelatedIssueSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
-    ),
-  'iid?': 'number.integer',
+    )
+    .describe('ID of the issue or merge request.'),
+  'iid?': type('number.integer').describe(
+    'Internal ID of the issue or merge request in the project.',
+  ),
   'project_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the project that contains the issue or merge request. For a merge request, the target project.',
     ),
-  'title?': 'string',
-  'description?': 'string',
-  'state?': 'string',
+  'title?': type('string').describe('Title of the issue or merge request.'),
+  'description?': type('string').describe('Description of the issue or merge request.'),
+  'state?': type('string').describe(
+    'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+  ),
   'created_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was created.'),
   'updated_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
+  ).describe('Timestamp of when the issue or merge request was last updated.'),
   'closed_at?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
-  ),
-  'closed_by?': APIEntitiesUserBasicSchema,
-  'labels?': 'string[]',
-  'milestone?': APIEntitiesMilestoneSchema,
-  'assignees?': type(APIEntitiesUserBasicSchema).array(),
-  'author?': APIEntitiesUserBasicSchema,
+  ).describe('Timestamp of when the issue was closed.'),
+  'closed_by?': APIEntitiesUserBasicSchema.describe('User who closed the issue.'),
+  'labels?': type('string[]').describe('Labels of the issue.'),
+  'milestone?': APIEntitiesMilestoneSchema.describe('Milestone of the issue.'),
+  'assignees?': type(APIEntitiesUserBasicSchema).array().describe('Users assigned to the issue.'),
+  'author?': APIEntitiesUserBasicSchema.describe('User who created the issue.'),
   'type?': type("'ISSUE' | 'INCIDENT' | 'TEST_CASE' | 'REQUIREMENT' | 'TASK' | 'TICKET'").describe(
     'The type of the issue.',
   ),
-  'assignee?': APIEntitiesUserBasicSchema,
-  'user_notes_count?': 'number.integer',
-  'merge_requests_count?': 'number.integer',
-  'upvotes?': 'number.integer',
-  'downvotes?': 'number.integer',
+  'assignee?': APIEntitiesUserBasicSchema.describe(
+    'First assignee of the issue. Deprecated. Use `assignees` instead.',
+  ),
+  'user_notes_count?': type('number.integer').describe('Number of user notes on the issue.'),
+  'merge_requests_count?': type('number.integer').describe(
+    'Number of merge requests that close the issue on merge.',
+  ),
+  'upvotes?': type('number.integer').describe('Number of upvotes the issue has received.'),
+  'downvotes?': type('number.integer').describe('Number of downvotes the issue has received.'),
   'start_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
   ),
   'due_date?': type(
     /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+  ).describe('Due date of the issue.'),
+  'confidential?': type('boolean').describe('Whether the issue is confidential.'),
+  'discussion_locked?': type('boolean').describe(
+    'Whether comments on the issue are locked to members only.',
   ),
-  'confidential?': 'boolean',
-  'discussion_locked?': 'boolean',
-  'issue_type?': 'string',
-  'web_url?': 'string',
-  'time_stats?': APIEntitiesIssuableTimeStatsSchema,
-  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema,
-  'weight?': 'number.integer',
-  'blocking_issues_count?': 'number.integer',
+  'issue_type?': type('string').describe(
+    'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+  ),
+  'web_url?': type('string').describe('Web URL of the issue.'),
+  'time_stats?': APIEntitiesIssuableTimeStatsSchema.describe('Time statistics for the issue.'),
+  'task_completion_status?': APIEntitiesTaskCompletionStatusSchema.describe(
+    'Task completion status of the issue. Includes `count` and `completed_count`.',
+  ),
+  'weight?': type('number.integer').describe('Weight of the issue. Premium and Ultimate only.'),
+  'blocking_issues_count?': type('number.integer').describe(
+    'Number of issues the issue is blocking.',
+  ),
   'has_tasks?': 'boolean',
   'task_status?': 'string',
   '_links?': type({
@@ -12740,10 +13200,14 @@ export const APIEntitiesRelatedIssueSchema = type({
   'imported?': 'boolean',
   'imported_from?': 'string',
   'service_desk_reply_to?': 'string',
-  'epic_iid?': 'string',
-  'epic?': EpicBaseEntitySchema,
-  'iteration?': APIEntitiesIterationSchema,
-  'health_status?': 'string',
+  'epic_iid?': type('number.integer').describe(
+    'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+  ),
+  'epic?': EpicBaseEntitySchema.describe('Epic the issue belongs to. Premium and Ultimate only.'),
+  'iteration?': APIEntitiesIterationSchema.describe(
+    'Iteration the issue is assigned to. Premium and Ultimate only.',
+  ),
+  'health_status?': type('string').describe('Health status of the issue. Ultimate only.'),
   'issue_link_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -12769,10 +13233,15 @@ export const APIEntitiesIssueLinkSchema = type({
     .narrow(
       (data, ctx) =>
         (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    )
+    .describe(
+      'ID of the issue link. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/585093) in GitLab 18.9.',
     ),
-  'source_issue?': APIEntitiesIssueBasicSchema,
-  'target_issue?': APIEntitiesIssueBasicSchema,
-  'link_type?': 'string',
+  'source_issue?': APIEntitiesIssueBasicSchema.describe('Source issue of the relationship.'),
+  'target_issue?': APIEntitiesIssueBasicSchema.describe('Target issue of the relationship.'),
+  'link_type?': type('string').describe(
+    'Type of the relationship. Possible values are `relates_to`, `blocks` and `is_blocked_by`.',
+  ),
 })
 
 export type APIEntitiesIssueLinkSchema = typeof APIEntitiesIssueLinkSchema.infer
@@ -12977,17 +13446,23 @@ export const APIEntitiesCiVariableSchema = type({
 export type APIEntitiesCiVariableSchema = typeof APIEntitiesCiVariableSchema.infer
 
 export const APIEntitiesClusterGroupSchema = type({
-  'id?': 'string',
+  'id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'name?': 'string',
   'created_at?': 'string',
   'domain?': 'string',
-  'enabled?': 'string',
-  'managed?': 'string',
+  'enabled?': 'boolean',
+  'managed?': 'boolean',
   'provider_type?': 'string',
   'platform_type?': 'string',
   'environment_scope?': 'string',
   'cluster_type?': 'string',
-  'namespace_per_environment?': 'string',
+  'namespace_per_environment?': 'boolean',
   'user?': APIEntitiesUserBasicSchema,
   'platform_kubernetes?': APIEntitiesPlatformKubernetesSchema,
   'provider_gcp?': APIEntitiesProviderGcpSchema,
@@ -14846,12 +15321,12 @@ export const APIEntitiesGroupDetailSchema = type({
   ),
   'two_factor_grace_period?': 'number.integer',
   'project_creation_level?': 'string',
-  'auto_devops_enabled?': 'string',
+  'auto_devops_enabled?': 'boolean | null',
   'subgroup_creation_level?': 'string',
   'emails_disabled?': 'boolean',
   'emails_enabled?': 'boolean',
   'show_diff_preview_in_email?': 'boolean',
-  'mentions_disabled?': 'string',
+  'mentions_disabled?': 'boolean | null',
   'lfs_enabled?': 'boolean',
   'archived?': 'boolean',
   'math_rendering_limits_enabled?': 'boolean',
@@ -14867,7 +15342,15 @@ export const APIEntitiesGroupDetailSchema = type({
   'full_name?': 'string',
   'full_path?': 'string',
   'created_at?': 'string',
-  'parent_id?': 'string',
+  'parent_id?': type(
+    type('bigint | number.integer')
+      .or(/^-?\d+$/)
+      .pipe((data) => BigInt(data))
+      .narrow(
+        (data, ctx) =>
+          (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+      ),
+  ).or('null'),
   'organization_id?': type('bigint | number.integer')
     .or(/^-?\d+$/)
     .pipe((data) => BigInt(data))
@@ -14879,25 +15362,31 @@ export const APIEntitiesGroupDetailSchema = type({
   'max_artifacts_size?': 'number.integer',
   'custom_attributes?': type(APIEntitiesCustomAttributeSchema).array(),
   'statistics?': type({
-    'storage_size?': 'string',
-    'repository_size?': 'string',
-    'wiki_size?': 'string',
-    'lfs_objects_size?': 'string',
-    'job_artifacts_size?': 'string',
-    'pipeline_artifacts_size?': 'string',
-    'packages_size?': 'string',
-    'snippets_size?': 'string',
-    'uploads_size?': 'string',
+    'storage_size?': 'number.integer',
+    'repository_size?': 'number.integer',
+    'wiki_size?': 'number.integer',
+    'lfs_objects_size?': 'number.integer',
+    'job_artifacts_size?': 'number.integer',
+    'pipeline_artifacts_size?': 'number.integer',
+    'packages_size?': 'number.integer',
+    'snippets_size?': 'number.integer',
+    'uploads_size?': 'number.integer',
   }),
   'marked_for_deletion_on?': 'string',
   'root_storage_statistics?': APIEntitiesNamespaceRootStorageStatisticsSchema.describe(
     'Storage statistics for a top-level group. Returned only when `statistics` is `true` and the user is an administrator. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/469254) in GitLab 17.4.',
   ),
   'ldap_cn?': 'string',
-  'ldap_access?': 'string',
+  'ldap_access?': 'number.integer | null',
   'ldap_group_links?': type(APIEntitiesLdapGroupLinkSchema).array(),
   'saml_group_links?': type(APIEntitiesSamlGroupLinkSchema).array(),
-  'file_template_project_id?': 'string',
+  'file_template_project_id?': type('bigint | number.integer')
+    .or(/^-?\d+$/)
+    .pipe((data) => BigInt(data))
+    .narrow(
+      (data, ctx) =>
+        (data >= -9223372036854775808n && data <= 9223372036854775807n) || ctx.mustBe('an int64'),
+    ),
   'wiki_access_level?': 'string',
   'repository_storage?': 'string',
   'duo_core_features_enabled?': type('boolean').describe(
@@ -14915,12 +15404,12 @@ export const APIEntitiesGroupDetailSchema = type({
   'lock_duo_code_suggestions_enabled?': type('boolean').describe(
     'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
   ),
-  'auto_duo_code_review_enabled?': 'string',
+  'auto_duo_code_review_enabled?': 'boolean',
   'duo_code_review_level_allowed?': 'boolean',
   'duo_code_review_default_level?': 'string',
-  'duo_code_review_decisions_enabled?': 'string',
-  'web_based_commit_signing_enabled?': 'string',
-  'allow_personal_snippets?': 'string',
+  'duo_code_review_decisions_enabled?': 'boolean',
+  'web_based_commit_signing_enabled?': 'boolean',
+  'allow_personal_snippets?': 'boolean',
   'duo_namespace_access_rules?': type(type({})).array(),
   'built_in_project_templates_enabled?': 'boolean',
   'lock_built_in_project_templates_enabled?': 'boolean',
@@ -14940,10 +15429,10 @@ export const APIEntitiesGroupDetailSchema = type({
   ),
   'projects?': type(APIEntitiesProjectSchema).array(),
   'shared_projects?': type(APIEntitiesProjectSchema).array(),
-  'shared_runners_minutes_limit?': 'string',
-  'extra_shared_runners_minutes_limit?': 'string',
-  'prevent_forking_outside_group?': 'string',
-  'service_access_tokens_expiration_enforced?': 'string',
+  'shared_runners_minutes_limit?': 'number.integer | null',
+  'extra_shared_runners_minutes_limit?': 'number.integer | null',
+  'prevent_forking_outside_group?': 'boolean | null',
+  'service_access_tokens_expiration_enforced?': 'boolean | null',
   'experiment_features_enabled?': type('boolean').describe(
     'If `true`, experimental and beta AI features are enabled for the group. Premium and Ultimate only.',
   ),
@@ -14952,17 +15441,17 @@ export const APIEntitiesGroupDetailSchema = type({
   ),
   'duo_remote_flows_enabled?': 'boolean',
   'lock_duo_remote_flows_enabled?': 'boolean',
-  'membership_lock?': 'string',
+  'membership_lock?': 'boolean',
   'ip_restriction_ranges?': 'string',
   'allowed_email_domains_list?': 'string',
-  'only_allow_merge_if_pipeline_succeeds?': 'string',
-  'allow_merge_on_skipped_pipeline?': 'string',
-  'only_allow_merge_if_all_discussions_are_resolved?': 'string',
-  'unique_project_download_limit?': 'string',
-  'unique_project_download_limit_interval_in_seconds?': 'string',
+  'only_allow_merge_if_pipeline_succeeds?': 'boolean | null',
+  'allow_merge_on_skipped_pipeline?': 'boolean | null',
+  'only_allow_merge_if_all_discussions_are_resolved?': 'boolean | null',
+  'unique_project_download_limit?': 'number.integer | null',
+  'unique_project_download_limit_interval_in_seconds?': 'number.integer | null',
   'unique_project_download_limit_allowlist?': 'string[]',
   'unique_project_download_limit_alertlist?': 'number.integer[]',
-  'auto_ban_user_on_excessive_projects_download?': 'string',
+  'auto_ban_user_on_excessive_projects_download?': 'boolean | null',
 })
 
 export type APIEntitiesGroupDetailSchema = typeof APIEntitiesGroupDetailSchema.infer
@@ -18852,23 +19341,27 @@ export type PostApiV4AdminMemberRolesRequestSchema =
   typeof PostApiV4AdminMemberRolesRequestSchema.infer
 
 export const PostApiV4GroupsIdBoardsRequestSchema = type({
-  name: type('string | null').describe('Name of the board.'),
+  name: type('string | null').describe('Name of the board. Maximum 255 characters.'),
 })
 
 export type PostApiV4GroupsIdBoardsRequestSchema = typeof PostApiV4GroupsIdBoardsRequestSchema.infer
 
 export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = type({
-  'name?': type('string | null').describe('Name of the board.'),
+  'name?': type('string | null').describe('Name of the board. Maximum 255 characters.'),
   'hide_backlog_list?': type('boolean | null').describe('If `true`, hides the Open list.'),
   'hide_closed_list?': type('boolean | null').describe('If `true`, hides the Closed list.'),
   'assignee_id?': type('number.integer | null').describe(
     'ID of the assignee to scope the board to. Premium and Ultimate only.',
   ),
   'milestone_id?': type('number.integer | null').describe(
-    'The ID of a milestone to associate with board',
+    'The ID of a milestone to associate with board. Premium and Ultimate only.',
   ),
-  'labels?': type('string | null').describe('Comma-separated list of label names'),
-  'weight?': type('number.integer | null').describe('The weight of the board'),
+  'labels?': type('string | null').describe(
+    'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+  ),
+  'weight?': type('number.integer | null').describe(
+    'The weight to scope the board to. Premium and Ultimate only.',
+  ),
 })
 
 export type PutApiV4GroupsIdBoardsBoardIdRequestSchema =
@@ -22614,8 +23107,12 @@ export const PostApiV4ProjectsIdLabelsRequestSchema = type({
     'Color of the label in 6-digit hex notation with a leading `#` sign, for example `#FFAABB`, or one of the [CSS color names](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#Color_keywords).',
   ),
   'description?': type('string | null').describe('Description of the label.'),
-  'archived?': type('boolean | null').describe('Whether the label is archived'),
-  'priority?': type('number.integer | null').describe('The priority of the label'),
+  'archived?': type('boolean | null').describe(
+    'Whether the label is archived. Default is `false`.',
+  ),
+  'priority?': type('number.integer | null').describe(
+    'The priority of the label. Must be `0` or greater.',
+  ),
 })
 
 export type PostApiV4ProjectsIdLabelsRequestSchema =
@@ -22641,7 +23138,7 @@ export const PutApiV4ProjectsIdLabelsRequestSchema = type({
     'Whether the label is archived. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
   ),
   'priority?': type('number.integer | null').describe(
-    'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+    'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
   ),
 })
 
@@ -22662,7 +23159,7 @@ export const PutApiV4ProjectsIdLabelsNameRequestSchema = type({
     'Whether the label is archived. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
   ),
   'priority?': type('number.integer | null').describe(
-    'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+    'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
   ),
 })
 
@@ -22682,7 +23179,9 @@ export const PostApiV4GroupsIdLabelsRequestSchema = type({
     'Color of the label in 6-digit hex notation with a leading `#` sign, for example `#FFAABB`, or one of the [CSS color names](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value#Color_keywords).',
   ),
   'description?': type('string | null').describe('Description of the label.'),
-  'archived?': type('boolean | null').describe('Whether the label is archived'),
+  'archived?': type('boolean | null').describe(
+    'Whether the label is archived. Default is `false`.',
+  ),
 })
 
 export type PostApiV4GroupsIdLabelsRequestSchema = typeof PostApiV4GroupsIdLabelsRequestSchema.infer
@@ -22733,7 +23232,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = type({
     'ID of the label. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
   'milestone_id?': type('number.integer | null').describe(
-    'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+    'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
   'iteration_id?': type('number.integer | null').describe(
     'ID of the iteration. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
@@ -22742,7 +23241,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = type({
     'ID of the user. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
   'status_id?': type('number.integer | null').describe(
-    'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+    'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
 })
 
@@ -23070,24 +23569,28 @@ export type PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdReq
   typeof PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdRequestSchema.infer
 
 export const PostApiV4ProjectsIdBoardsRequestSchema = type({
-  name: type('string | null').describe('The board name'),
+  name: type('string | null').describe('The board name. Maximum 255 characters.'),
 })
 
 export type PostApiV4ProjectsIdBoardsRequestSchema =
   typeof PostApiV4ProjectsIdBoardsRequestSchema.infer
 
 export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = type({
-  'name?': type('string | null').describe('Name of the board.'),
+  'name?': type('string | null').describe('Name of the board. Maximum 255 characters.'),
   'hide_backlog_list?': type('boolean | null').describe('If `true`, hides the Open list.'),
   'hide_closed_list?': type('boolean | null').describe('If `true`, hides the Closed list.'),
   'assignee_id?': type('number.integer | null').describe(
     'ID of the assignee to scope the board to. Premium and Ultimate only.',
   ),
   'milestone_id?': type('number.integer | null').describe(
-    'The ID of a milestone to associate with board',
+    'The ID of a milestone to associate with board. Premium and Ultimate only.',
   ),
-  'labels?': type('string | null').describe('Comma-separated list of label names'),
-  'weight?': type('number.integer | null').describe('The weight of the board'),
+  'labels?': type('string | null').describe(
+    'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+  ),
+  'weight?': type('number.integer | null').describe(
+    'The weight to scope the board to. Premium and Ultimate only.',
+  ),
 })
 
 export type PutApiV4ProjectsIdBoardsBoardIdRequestSchema =
@@ -23098,7 +23601,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = type({
     'ID of the label. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
   'milestone_id?': type('number.integer | null').describe(
-    'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+    'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
   'iteration_id?': type('number.integer | null').describe(
     'ID of the iteration. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
@@ -23107,7 +23610,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = type({
     'ID of the user. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
   'status_id?': type('number.integer | null').describe(
-    'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+    'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
   ),
 })
 
@@ -23172,7 +23675,9 @@ export type PutApiV4GroupsIdWikisSlugRequestSchema =
 
 export const PostApiV4GroupsIdWikisAttachmentsRequestSchema = type({
   file: type('File | null').describe('The attachment file to be uploaded'),
-  'branch?': type('string | null').describe('The name of the branch'),
+  'branch?': type('string | null').describe(
+    'The name of the branch. Defaults to the wiki repository default branch.',
+  ),
 })
 
 export type PostApiV4GroupsIdWikisAttachmentsRequestSchema =
@@ -23220,7 +23725,9 @@ export type PutApiV4ProjectsIdWikisSlugRequestSchema =
 
 export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = type({
   file: type('File | null').describe('The attachment file to be uploaded'),
-  'branch?': type('string | null').describe('The name of the branch'),
+  'branch?': type('string | null').describe(
+    'The name of the branch. Defaults to the wiki repository default branch.',
+  ),
 })
 
 export type PostApiV4ProjectsIdWikisAttachmentsRequestSchema =
@@ -27336,7 +27843,9 @@ export type PostApiV4NamespacesIdStorageLimitExclusionRequestSchema =
 
 export const PostApiV4UserPushSubscriptionsRequestSchema = type({
   device_token: type('string | null').describe('The hexadecimal APNs device token'),
-  'platform?': type("'ios' | 'macos' | null").describe('The device platform'),
+  'platform?': type("'ios' | 'macos' | null").describe(
+    'The device platform. New registrations default to `ios`.',
+  ),
   'apns_environment?': type("'production' | 'sandbox' | null").describe(
     'The APNs environment the token was issued for',
   ),
@@ -27345,7 +27854,7 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = type({
   'app_version?': type('string | null').describe('The installed application version'),
   'locale?': type('string | null').describe('The device locale'),
   'payload_mode?': type("'full' | 'id_only' | null").describe(
-    'Whether notifications carry the full content or only identifiers',
+    'Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.',
   ),
   'content_key?': type('string | null').describe(
     "A base64-encoded 32-byte key the device minted; with it, notification content is sent AES-256-GCM encrypted for the app's notification extension and the alert is generic",
@@ -27512,6 +28021,9 @@ export const PutApiV4ProjectsIdMergeRequestsMergeRequestIidRequestSchema = type(
   ),
   'discussion_locked?': type('boolean | null').describe(
     "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+  ),
+  'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+    'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
   ),
   'assignee_id?': type('number.integer | null').describe(
     'ID of the user to assign to the merge request. Set to `0` or leave empty to unassign all assignees. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.',
@@ -27805,7 +28317,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = type({
     'Internal ID of a merge request for which to resolve discussions. This fills the issue with a default description and marks all discussions as resolved, unless a title or description is provided.',
   ),
   'discussion_to_resolve?': type('string | null').describe(
-    'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+    'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
   ),
   'iid?': type('number.integer | null').describe(
     'Internal ID to assign to the new issue. Administrators or project owners only.',
@@ -27820,7 +28332,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = type({
     'ID of the user to assign the issue to. Available only on GitLab Free. Deprecated. Use `assignee_ids` instead.',
   ),
   'milestone_id?': type('number.integer | null').describe(
-    'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+    'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
   ),
   'milestone?': type(
     type('string').narrow(
@@ -27829,13 +28341,13 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = type({
   )
     .or('null')
     .describe(
-      'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+      'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
     ),
   'labels?': type('string[] | null').describe(
-    'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+    'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
   ),
   'add_labels?': type('string[] | null').describe(
-    'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+    'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
   ),
   'remove_labels?': type('string[] | null').describe(
     'Comma-separated label names to remove from the issue.',
@@ -27846,19 +28358,23 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = type({
   'start_date?': type('string | null').describe(
     'Start date, in the format `YYYY-MM-DD`, for example `2016-03-11`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/238041) in GitLab 19.1.',
   ),
-  'confidential?': type('boolean').describe('If `true`, the issue is confidential.'),
+  'confidential?': type('boolean').describe(
+    'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+  ),
   'discussion_locked?': type('boolean | null').describe(
     "If `true`, locks the issue's discussion so only project members can add or edit comments.",
   ),
   'issue_type?': type(
     "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'ticket' | null",
   ).describe(
-    'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+    'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
   ),
   'severity?': type("'unknown' | 'low' | 'medium' | 'high' | 'critical' | null").describe(
     'The severity of the issue. Only applies to incidents. Accepts: unknown, low, medium, high, critical',
   ),
-  'weight?': type('number.integer | null').describe('The weight of the issue'),
+  'weight?': type('number.integer | null').describe(
+    'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
+  ),
   'epic_id?': type('number.integer | null').describe(
     'ID of an epic to associate the issue with. Must be `0` or greater. Premium and Ultimate only. Mutually exclusive with `epic_iid`.',
   ),
@@ -27884,6 +28400,9 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = type({
   'state_event?': type("'reopen' | 'close' | null").describe(
     'Event to change the state of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
+  'lock_version?': type('number.integer >= 0 & number.integer <= 2147483647').describe(
+    'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+  ),
   'description?': type('string | null').describe(
     'Description of the issue. Limited to 1,048,576 characters. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
@@ -27894,7 +28413,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = type({
     'ID of the user to assign the issue to. Available only on GitLab Free. Deprecated. Use `assignee_ids` instead. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'milestone_id?': type('number.integer | null').describe(
-    'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+    'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'milestone?': type(
     type('string').narrow(
@@ -27903,13 +28422,13 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = type({
   )
     .or('null')
     .describe(
-      'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+      'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
     ),
   'labels?': type('string[] | null').describe(
-    'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+    'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'add_labels?': type('string[] | null').describe(
-    'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+    'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'remove_labels?': type('string[] | null').describe(
     'Comma-separated label names to remove from the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
@@ -27921,7 +28440,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = type({
     'Start date, in the format `YYYY-MM-DD`, for example `2016-03-11`. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/merge_requests/238041) in GitLab 19.1. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'confidential?': type('boolean').describe(
-    'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+    'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'discussion_locked?': type('boolean | null').describe(
     "If `true`, locks the issue's discussion so only project members can add or edit comments. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.",
@@ -27929,13 +28448,13 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = type({
   'issue_type?': type(
     "'issue' | 'incident' | 'test_case' | 'requirement' | 'task' | 'ticket' | null",
   ).describe(
-    'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+    'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'severity?': type("'unknown' | 'low' | 'medium' | 'high' | 'critical' | null").describe(
     'The severity of the issue. Only applies to incidents. Accepts: unknown, low, medium, high, critical. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'weight?': type('number.integer | null').describe(
-    'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+    'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
   ),
   'epic_id?': type('number.integer | null').describe(
     'ID of an epic to associate the issue with. Must be `0` or greater. Premium and Ultimate only. Mutually exclusive with `epic_iid`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',

@@ -3,6 +3,7 @@ import { describeRoute, resolver, validator } from 'hono-openapi'
 import * as z from 'zod'
 import {
   ErrorResponseSchema,
+  NoiseReductionTypeSchema,
   RealtimeCallReferRequestSchema,
   RealtimeCallRejectRequestSchema,
   RealtimeCreateClientSecretRequestSchema,
@@ -239,18 +240,34 @@ export const realtimeHandler = new Hono()
                         })
                         .exactOptional(),
                       noise_reduction: z
-                        .any()
-                        .refine(
-                          (val) =>
-                            !Array.isArray(val) &&
-                            typeof val !== 'string' &&
-                            typeof val !== 'number' &&
-                            typeof val !== 'boolean',
+                        .preprocess(
+                          (val) => (val === 'null' ? null : val),
+                          z
+                            .object({
+                              type: NoiseReductionTypeSchema.exactOptional(),
+                              strength: z
+                                .preprocess(
+                                  (val) =>
+                                    typeof val === 'string' &&
+                                    /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(val)
+                                      ? Number(val)
+                                      : val,
+                                  z.number().min(0).max(1),
+                                )
+                                .default(1)
+                                .meta({
+                                  description:
+                                    'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                                })
+                                .exactOptional(),
+                            })
+                            .nullable()
+                            .default(null)
+                            .meta({
+                              description:
+                                'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                            }),
                         )
-                        .meta({
-                          description:
-                            'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                        })
                         .exactOptional(),
                       turn_detection: z
                         .preprocess(

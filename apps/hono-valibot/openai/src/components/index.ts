@@ -29127,33 +29127,36 @@ export const RealtimeSessionCreateRequestGASchema = v.pipe(
       v.pipe(
         v.partial(
           v.object({
-            input: v.partial(
-              v.object({
-                format: v.pipe(
-                  RealtimeAudioFormatsSchema,
-                  v.description('The format of the input audio.'),
-                ),
-                transcription: v.pipe(
+            input: v.object({
+              format: v.optional(
+                v.pipe(RealtimeAudioFormatsSchema, v.description('The format of the input audio.')),
+              ),
+              transcription: v.optional(
+                v.pipe(
                   AudioTranscriptionSchema,
                   v.description(
                     'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                   ),
                 ),
-                noise_reduction: v.pipe(
-                  v.custom<unknown>(
-                    (input) =>
-                      !Array.isArray(input) &&
-                      typeof input !== 'string' &&
-                      typeof input !== 'number' &&
-                      typeof input !== 'boolean',
+              ),
+              noise_reduction: v.pipe(
+                v.optional(
+                  v.nullable(
+                    v.partial(
+                      v.object({
+                        type: NoiseReductionTypeSchema,
+                        strength: RealtimeNoiseReductionStrengthSchema,
+                      }),
+                    ),
                   ),
-                  v.description(
-                    'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                  ),
+                  null,
                 ),
-                turn_detection: RealtimeTurnDetectionSchema,
-              }),
-            ),
+                v.description(
+                  'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                ),
+              ),
+              turn_detection: v.optional(RealtimeTurnDetectionSchema),
+            }),
             output: v.object({
               format: v.optional(
                 v.pipe(
@@ -29936,30 +29939,34 @@ export const RealtimeTranscriptionSessionCreateRequestGASchema = v.pipe(
       v.pipe(
         v.partial(
           v.object({
-            input: v.partial(
-              v.object({
-                format: RealtimeAudioFormatsSchema,
-                transcription: v.pipe(
+            input: v.object({
+              format: v.optional(RealtimeAudioFormatsSchema),
+              transcription: v.optional(
+                v.pipe(
                   AudioTranscriptionSchema,
                   v.description(
                     'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                   ),
                 ),
-                noise_reduction: v.pipe(
-                  v.custom<unknown>(
-                    (input) =>
-                      !Array.isArray(input) &&
-                      typeof input !== 'string' &&
-                      typeof input !== 'number' &&
-                      typeof input !== 'boolean',
+              ),
+              noise_reduction: v.pipe(
+                v.optional(
+                  v.nullable(
+                    v.partial(
+                      v.object({
+                        type: NoiseReductionTypeSchema,
+                        strength: RealtimeNoiseReductionStrengthSchema,
+                      }),
+                    ),
                   ),
-                  v.description(
-                    'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                  ),
+                  null,
                 ),
-                turn_detection: RealtimeTurnDetectionSchema,
-              }),
-            ),
+                v.description(
+                  'Configuration for input audio noise reduction. This can be set to `null` to turn off.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                ),
+              ),
+              turn_detection: v.optional(RealtimeTurnDetectionSchema),
+            }),
           }),
         ),
         v.description('Configuration for input and output audio.\n'),
@@ -38761,6 +38768,64 @@ export type WebhookFineTuningJobSucceeded = v.InferOutput<
   typeof WebhookFineTuningJobSucceededSchema
 >
 
+export const WebhookHealthAlertResolvedSchema = v.pipe(
+  v.object({
+    created_at: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('The Unix timestamp (in seconds) of when the event was created.\n'),
+    ),
+    id: v.pipe(v.string(), v.description('The unique ID of the event.\n')),
+    data: v.pipe(
+      v.object({
+        id: v.pipe(
+          v.string(),
+          v.description('The ID of the immutable health alert notification.\n'),
+        ),
+      }),
+      v.description('Event data payload.\n'),
+    ),
+    object: v.pipe(v.literal('event'), v.description('The object of the event. Always `event`.\n')),
+    type: v.pipe(
+      v.literal('health.alert.resolved'),
+      v.description('The type of the event. Always `health.alert.resolved`.\n'),
+    ),
+  }),
+  v.description(
+    'Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  ),
+)
+
+export type WebhookHealthAlertResolved = v.InferOutput<typeof WebhookHealthAlertResolvedSchema>
+
+export const WebhookHealthAlertTriggeredSchema = v.pipe(
+  v.object({
+    created_at: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('The Unix timestamp (in seconds) of when the event was created.\n'),
+    ),
+    id: v.pipe(v.string(), v.description('The unique ID of the event.\n')),
+    data: v.pipe(
+      v.object({
+        id: v.pipe(
+          v.string(),
+          v.description('The ID of the immutable health alert notification.\n'),
+        ),
+      }),
+      v.description('Event data payload.\n'),
+    ),
+    object: v.pipe(v.literal('event'), v.description('The object of the event. Always `event`.\n')),
+    type: v.pipe(
+      v.literal('health.alert.triggered'),
+      v.description('The type of the event. Always `health.alert.triggered`.\n'),
+    ),
+  }),
+  v.description(
+    'Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.\n',
+  ),
+)
+
+export type WebhookHealthAlertTriggered = v.InferOutput<typeof WebhookHealthAlertTriggeredSchema>
+
 export const WebhookLiveCallIncomingSchema = v.pipe(
   v.object({
     created_at: v.pipe(
@@ -40598,6 +40663,503 @@ export const ServiceAccountApiKeyBodySchema = v.object({
 })
 
 export type ServiceAccountApiKeyBody = v.InferOutput<typeof ServiceAccountApiKeyBodySchema>
+
+export const HealthAlertObjectSchema = v.picklist(['health.alert', 'service_health.alert'])
+
+export type HealthAlertObject = v.InferOutput<typeof HealthAlertObjectSchema>
+
+export const TransitionTypeSchema = v.picklist(['triggered', 'resolved'])
+
+export type TransitionType = v.InferOutput<typeof TransitionTypeSchema>
+
+export const AlertDimensionsSchema = v.object({
+  project_id: v.union([v.string(), v.null()]),
+  model: v.union([v.string(), v.null()]),
+  service_tier: v.union([v.string(), v.null()]),
+  observability_tag: v.optional(v.string()),
+  http_status: v.optional(
+    v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Independently evaluated 4xx or 5xx code. Omitted for legacy aggregate snapshots and other alert types.',
+      ),
+    ),
+  ),
+})
+
+export type AlertDimensions = v.InferOutput<typeof AlertDimensionsSchema>
+
+export const AlertWindowSchema = v.object({
+  started_at: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Inclusive window start, in Unix seconds.'),
+  ),
+  ended_at: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Exclusive window end, in Unix seconds.'),
+  ),
+})
+
+export type AlertWindow = v.InferOutput<typeof AlertWindowSchema>
+
+export const ErrorRateMeasurementSchema = v.object({
+  type: v.optional(v.literal('error_rate'), 'error_rate'),
+  value: v.number(),
+  threshold: v.number(),
+  request_count: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('All matching requests, including successes and other HTTP statuses.'),
+  ),
+  error_count: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description(
+      'Requests with dimensions.http_status for per-status rules; all 5xx errors for legacy aggregate snapshots.',
+    ),
+  ),
+})
+
+export type ErrorRateMeasurement = v.InferOutput<typeof ErrorRateMeasurementSchema>
+
+export const PromptCacheHitRateMeasurementSchema = v.object({
+  type: v.optional(v.literal('prompt_cache_hit_rate'), 'prompt_cache_hit_rate'),
+  value: v.number(),
+  threshold: v.number(),
+  input_token_count: v.pipe(v.number(), v.integer()),
+  cached_input_token_count: v.pipe(v.number(), v.integer()),
+})
+
+export type PromptCacheHitRateMeasurement = v.InferOutput<
+  typeof PromptCacheHitRateMeasurementSchema
+>
+
+export const RateLimitMetricSchema = v.picklist(['rpm', 'tpm'])
+
+export type RateLimitMetric = v.InferOutput<typeof RateLimitMetricSchema>
+
+export const RateLimitUtilizationMeasurementSchema = v.object({
+  type: v.optional(v.literal('rate_limit_utilization'), 'rate_limit_utilization'),
+  value: v.pipe(
+    v.number(),
+    v.description('Peak utilization of the enforced bucket in the evaluated minute.'),
+  ),
+  threshold: v.number(),
+  metric: RateLimitMetricSchema,
+  rate_limit_scope: v.pipe(
+    v.string(),
+    v.description('Enforced quota scope, which can be shared by multiple models.'),
+  ),
+  consecutive_minutes: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Configured consecutive breaching minutes required to trigger.'),
+  ),
+})
+
+export type RateLimitUtilizationMeasurement = v.InferOutput<
+  typeof RateLimitUtilizationMeasurementSchema
+>
+
+export const FallbackSourceTierSchema = v.literal('fast')
+
+export type FallbackSourceTier = v.InferOutput<typeof FallbackSourceTierSchema>
+
+export const ServiceTierFallbackRateMeasurementSchema = v.object({
+  type: v.optional(v.literal('service_tier_fallback_rate'), 'service_tier_fallback_rate'),
+  value: v.pipe(v.number(), v.description('Fallback count divided by eligible attempt count.')),
+  threshold: v.number(),
+  source_tier: v.pipe(FallbackSourceTierSchema, v.description('Effective requested service tier.')),
+  eligible_attempt_count: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Eligible routing attempts in the evaluated window.'),
+  ),
+  fallback_count: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Eligible attempts downgraded to standard due to capacity.'),
+  ),
+})
+
+export type ServiceTierFallbackRateMeasurement = v.InferOutput<
+  typeof ServiceTierFallbackRateMeasurementSchema
+>
+
+export const HealthAlertResourceSchema = v.object({
+  id: v.string(),
+  object: HealthAlertObjectSchema,
+  created_at: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Initial notification persistence, in Unix seconds.'),
+  ),
+  type: TransitionTypeSchema,
+  alert_rule_id: v.string(),
+  occurred_at: v.pipe(
+    v.pipe(v.number(), v.integer()),
+    v.description('Evaluated transition time, in Unix seconds.'),
+  ),
+  group_by: v.optional(
+    v.pipe(v.array(v.string()), v.description('Present only on legacy notifications.')),
+  ),
+  dimensions: AlertDimensionsSchema,
+  window: AlertWindowSchema,
+  measurement: v.union([
+    v.intersect([
+      ErrorRateMeasurementSchema,
+      v.object({ type: v.literal('ErrorRateMeasurement') }),
+    ]),
+    v.intersect([
+      PromptCacheHitRateMeasurementSchema,
+      v.object({ type: v.literal('PromptCacheHitRateMeasurement') }),
+    ]),
+    v.intersect([
+      RateLimitUtilizationMeasurementSchema,
+      v.object({ type: v.literal('RateLimitUtilizationMeasurement') }),
+    ]),
+    v.intersect([
+      ServiceTierFallbackRateMeasurementSchema,
+      v.object({ type: v.literal('ServiceTierFallbackRateMeasurement') }),
+    ]),
+  ]),
+})
+
+export type HealthAlertResource = v.InferOutput<typeof HealthAlertResourceSchema>
+
+export const RuleTypeSchema = v.picklist([
+  'error_rate',
+  'prompt_cache_hit_rate',
+  'rate_limit_utilization',
+  'service_tier_fallback_rate',
+])
+
+export type RuleType = v.InferOutput<typeof RuleTypeSchema>
+
+export const ErrorStatusClassSchema = v.picklist(['all', '4xx', '5xx'])
+
+export type ErrorStatusClass = v.InferOutput<typeof ErrorStatusClassSchema>
+
+export const ErrorRateConditionSchema = v.object({
+  type: v.optional(v.literal('error_rate'), 'error_rate'),
+  threshold: v.number(),
+  window_seconds: v.pipe(v.number(), v.integer()),
+  status_class: ErrorStatusClassSchema,
+  status_codes: v.union([v.array(v.pipe(v.number(), v.integer())), v.null()]),
+})
+
+export type ErrorRateCondition = v.InferOutput<typeof ErrorRateConditionSchema>
+
+export const PromptCacheHitRateConditionSchema = v.object({
+  type: v.optional(v.literal('prompt_cache_hit_rate'), 'prompt_cache_hit_rate'),
+  threshold: v.number(),
+})
+
+export type PromptCacheHitRateCondition = v.InferOutput<typeof PromptCacheHitRateConditionSchema>
+
+export const RateLimitMetric1Schema = v.picklist(['rpm', 'tpm'])
+
+export type RateLimitMetric1 = v.InferOutput<typeof RateLimitMetric1Schema>
+
+export const RateLimitUtilizationConditionSchema = v.object({
+  type: v.optional(v.literal('rate_limit_utilization'), 'rate_limit_utilization'),
+  threshold: v.number(),
+  metric: RateLimitMetric1Schema,
+  consecutive_minutes: v.pipe(v.number(), v.integer()),
+})
+
+export type RateLimitUtilizationCondition = v.InferOutput<
+  typeof RateLimitUtilizationConditionSchema
+>
+
+export const SourceTierSchema = v.literal('fast')
+
+export type SourceTier = v.InferOutput<typeof SourceTierSchema>
+
+export const ServiceTierFallbackConditionSchema = v.object({
+  type: v.optional(v.literal('service_tier_fallback_rate'), 'service_tier_fallback_rate'),
+  threshold: v.number(),
+  source_tier: SourceTierSchema,
+})
+
+export type ServiceTierFallbackCondition = v.InferOutput<typeof ServiceTierFallbackConditionSchema>
+
+export const ServiceTier2Schema = v.picklist(['default', 'priority', 'flex', 'scale'])
+
+export type ServiceTier2 = v.InferOutput<typeof ServiceTier2Schema>
+
+export const AlertRuleFiltersSchema = v.object({
+  project_ids: v.array(v.string()),
+  models: v.array(v.string()),
+  service_tiers: v.array(ServiceTier2Schema),
+  observability_tags: v.array(v.string()),
+})
+
+export type AlertRuleFilters = v.InferOutput<typeof AlertRuleFiltersSchema>
+
+export const WebhookSchema = v.object({ enabled: v.boolean() })
+
+export type Webhook = v.InferOutput<typeof WebhookSchema>
+
+export const EmailSchema = v.object({
+  enabled: v.boolean(),
+  org_owners: v.boolean(),
+  project_owners: v.boolean(),
+  addresses: v.array(v.string()),
+})
+
+export type Email = v.InferOutput<typeof EmailSchema>
+
+export const AlertRuleNotificationsSchema = v.object({ webhook: WebhookSchema, email: EmailSchema })
+
+export type AlertRuleNotifications = v.InferOutput<typeof AlertRuleNotificationsSchema>
+
+export const HealthAlertRuleResourceSchema = v.object({
+  id: v.string(),
+  object: v.optional(v.literal('health.alert_rule'), 'health.alert_rule'),
+  organization_id: v.string(),
+  name: v.string(),
+  enabled: v.boolean(),
+  condition: v.union([
+    v.intersect([ErrorRateConditionSchema, v.object({ type: v.literal('ErrorRateCondition') })]),
+    v.intersect([
+      PromptCacheHitRateConditionSchema,
+      v.object({ type: v.literal('PromptCacheHitRateCondition') }),
+    ]),
+    v.intersect([
+      RateLimitUtilizationConditionSchema,
+      v.object({ type: v.literal('RateLimitUtilizationCondition') }),
+    ]),
+    v.intersect([
+      ServiceTierFallbackConditionSchema,
+      v.object({ type: v.literal('ServiceTierFallbackCondition') }),
+    ]),
+  ]),
+  filters: AlertRuleFiltersSchema,
+  notifications: AlertRuleNotificationsSchema,
+  version: v.pipe(v.number(), v.integer()),
+  created_at: v.pipe(v.number(), v.integer()),
+  updated_at: v.pipe(v.number(), v.integer()),
+})
+
+export type HealthAlertRuleResource = v.InferOutput<typeof HealthAlertRuleResourceSchema>
+
+export const HealthAlertRulePageResourceSchema = v.object({
+  object: v.optional(v.literal('page'), 'page'),
+  data: v.array(HealthAlertRuleResourceSchema),
+  has_more: v.boolean(),
+  next: v.union([v.string(), v.null()]),
+})
+
+export type HealthAlertRulePageResource = v.InferOutput<typeof HealthAlertRulePageResourceSchema>
+
+export const ErrorRateConditionParamsSchema = v.object({
+  type: v.optional(v.literal('error_rate'), 'error_rate'),
+  threshold: v.pipe(v.number(), v.minValue(0), v.maxValue(1)),
+  window_seconds: v.pipe(
+    v.pipe(v.number(), v.integer(), v.minValue(300), v.maxValue(1800)),
+    v.description(
+      'Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).',
+    ),
+  ),
+  status_class: v.optional(ErrorStatusClassSchema),
+  status_codes: v.optional(
+    v.union([
+      v.pipe(
+        v.array(v.pipe(v.number(), v.integer(), v.minValue(400), v.maxValue(599))),
+        v.minLength(1),
+        v.maxLength(100),
+      ),
+      v.null(),
+    ]),
+  ),
+})
+
+export type ErrorRateConditionParams = v.InferOutput<typeof ErrorRateConditionParamsSchema>
+
+export const PromptCacheHitRateConditionParamsSchema = v.object({
+  type: v.optional(v.literal('prompt_cache_hit_rate'), 'prompt_cache_hit_rate'),
+  threshold: v.pipe(v.number(), v.minValue(0), v.maxValue(1)),
+})
+
+export type PromptCacheHitRateConditionParams = v.InferOutput<
+  typeof PromptCacheHitRateConditionParamsSchema
+>
+
+export const RateLimitUtilizationConditionParamsSchema = v.object({
+  type: v.optional(v.literal('rate_limit_utilization'), 'rate_limit_utilization'),
+  metric: RateLimitMetric1Schema,
+  threshold: v.optional(v.union([v.pipe(v.number(), v.minValue(0), v.maxValue(1)), v.null()])),
+  consecutive_minutes: v.optional(
+    v.union([v.pipe(v.number(), v.integer(), v.minValue(1), v.maxValue(60)), v.null()]),
+  ),
+})
+
+export type RateLimitUtilizationConditionParams = v.InferOutput<
+  typeof RateLimitUtilizationConditionParamsSchema
+>
+
+export const ServiceTierFallbackConditionParamsSchema = v.object({
+  type: v.optional(v.literal('service_tier_fallback_rate'), 'service_tier_fallback_rate'),
+  threshold: v.pipe(v.number(), v.minValue(0), v.maxValue(1)),
+  source_tier: v.optional(v.union([SourceTierSchema, v.null()])),
+})
+
+export type ServiceTierFallbackConditionParams = v.InferOutput<
+  typeof ServiceTierFallbackConditionParamsSchema
+>
+
+export const AlertRuleFiltersParamsSchema = v.partial(
+  v.object({
+    project_ids: v.union([
+      v.pipe(
+        v.array(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(128))),
+        v.maxLength(200),
+      ),
+      v.null(),
+    ]),
+    models: v.union([
+      v.pipe(
+        v.array(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+        v.maxLength(64),
+      ),
+      v.null(),
+    ]),
+    service_tiers: v.union([v.pipe(v.array(ServiceTier2Schema), v.maxLength(16)), v.null()]),
+    observability_tags: v.pipe(
+      v.array(v.pipe(v.string(), v.regex(/^[a-z0-9][a-z0-9._-]{0,63}$/))),
+      v.maxLength(64),
+    ),
+  }),
+)
+
+export type AlertRuleFiltersParams = v.InferOutput<typeof AlertRuleFiltersParamsSchema>
+
+export const WebhookParamsSchema = v.partial(v.object({ enabled: v.boolean() }))
+
+export type WebhookParams = v.InferOutput<typeof WebhookParamsSchema>
+
+export const EmailParamsSchema = v.partial(
+  v.object({
+    enabled: v.boolean(),
+    org_owners: v.boolean(),
+    project_owners: v.boolean(),
+    addresses: v.pipe(
+      v.array(v.pipe(v.string(), v.minCodePoints(3), v.maxCodePoints(320))),
+      v.maxLength(20),
+    ),
+  }),
+)
+
+export type EmailParams = v.InferOutput<typeof EmailParamsSchema>
+
+export const AlertRuleNotificationsParamsSchema = v.partial(
+  v.object({ webhook: WebhookParamsSchema, email: EmailParamsSchema }),
+)
+
+export type AlertRuleNotificationsParams = v.InferOutput<typeof AlertRuleNotificationsParamsSchema>
+
+export const CreateHealthAlertRuleBodySchema = v.object({
+  name: v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256)),
+  condition: v.union([
+    v.intersect([
+      ErrorRateConditionParamsSchema,
+      v.object({ type: v.literal('ErrorRateConditionParams') }),
+    ]),
+    v.intersect([
+      PromptCacheHitRateConditionParamsSchema,
+      v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+    ]),
+    v.intersect([
+      RateLimitUtilizationConditionParamsSchema,
+      v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+    ]),
+    v.intersect([
+      ServiceTierFallbackConditionParamsSchema,
+      v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+    ]),
+  ]),
+  enabled: v.optional(v.union([v.boolean(), v.null()])),
+  filters: v.optional(v.union([AlertRuleFiltersParamsSchema, v.null()])),
+  notifications: v.optional(v.union([AlertRuleNotificationsParamsSchema, v.null()])),
+})
+
+export type CreateHealthAlertRuleBody = v.InferOutput<typeof CreateHealthAlertRuleBodySchema>
+
+export const UpdateWebhookParamsSchema = v.partial(v.object({ enabled: v.boolean() }))
+
+export type UpdateWebhookParams = v.InferOutput<typeof UpdateWebhookParamsSchema>
+
+export const UpdateEmailParamsSchema = v.partial(
+  v.object({
+    enabled: v.boolean(),
+    org_owners: v.boolean(),
+    project_owners: v.boolean(),
+    addresses: v.pipe(
+      v.array(v.pipe(v.string(), v.minCodePoints(3), v.maxCodePoints(320))),
+      v.maxLength(20),
+    ),
+  }),
+)
+
+export type UpdateEmailParams = v.InferOutput<typeof UpdateEmailParamsSchema>
+
+export const UpdateAlertRuleNotificationsParamsSchema = v.pipe(
+  v.partial(v.object({ webhook: UpdateWebhookParamsSchema, email: UpdateEmailParamsSchema })),
+  v.description(
+    'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+  ),
+)
+
+export type UpdateAlertRuleNotificationsParams = v.InferOutput<
+  typeof UpdateAlertRuleNotificationsParamsSchema
+>
+
+export const UpdateHealthAlertRuleBodySchema = v.object({
+  expected_version: v.pipe(v.number(), v.integer(), v.minValue(1)),
+  name: v.optional(v.pipe(v.string(), v.minCodePoints(1), v.maxCodePoints(256))),
+  enabled: v.optional(v.boolean()),
+  condition: v.optional(
+    v.pipe(
+      v.union([
+        v.intersect([
+          ErrorRateConditionParamsSchema,
+          v.object({ type: v.literal('ErrorRateConditionParams') }),
+        ]),
+        v.intersect([
+          PromptCacheHitRateConditionParamsSchema,
+          v.object({ type: v.literal('PromptCacheHitRateConditionParams') }),
+        ]),
+        v.intersect([
+          RateLimitUtilizationConditionParamsSchema,
+          v.object({ type: v.literal('RateLimitUtilizationConditionParams') }),
+        ]),
+        v.intersect([
+          ServiceTierFallbackConditionParamsSchema,
+          v.object({ type: v.literal('ServiceTierFallbackConditionParams') }),
+        ]),
+      ]),
+      v.description(
+        'Update settings for the current condition type. To change the type, create a new alert rule.',
+      ),
+    ),
+  ),
+  filters: v.optional(AlertRuleFiltersParamsSchema),
+  notifications: v.optional(
+    v.pipe(
+      UpdateAlertRuleNotificationsParamsSchema,
+      v.description(
+        'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+      ),
+    ),
+  ),
+})
+
+export type UpdateHealthAlertRuleBody = v.InferOutput<typeof UpdateHealthAlertRuleBodySchema>
+
+export const DeletedHealthAlertRuleResourceSchema = v.object({
+  id: v.string(),
+  object: v.optional(v.literal('health.alert_rule.deleted'), 'health.alert_rule.deleted'),
+  deleted: v.boolean(),
+})
+
+export type DeletedHealthAlertRuleResource = v.InferOutput<
+  typeof DeletedHealthAlertRuleResourceSchema
+>
 
 export const CreateContentProvenanceBodySchema = v.object({
   file: v.pipe(
@@ -43612,10 +44174,7 @@ export type MultiAgentConfigResource = v.InferOutput<typeof MultiAgentConfigReso
 
 export const CompactionResourceSchema = v.pipe(
   v.strictObject({
-    async: v.pipe(
-      v.boolean(),
-      v.description('Whether context is compacted in the background. Defaults to false.'),
-    ),
+    async: v.pipe(v.boolean(), v.description('Always false. Context compaction is blocking.')),
   }),
   v.description("The effective settings for compacting the agent's context."),
 )
@@ -44537,7 +45096,7 @@ export const CompactionParamSchema = v.pipe(
       async: v.pipe(
         v.nullable(v.boolean()),
         v.description(
-          'Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.',
+          'Accepted for compatibility and ignored. Context compaction is always blocking.',
         ),
       ),
     }),
@@ -44974,9 +45533,7 @@ export const SessionAgentConfigParamSchema = v.pipe(
     compaction: v.optional(
       v.pipe(
         v.union([CompactionParamSchema, v.null()]),
-        v.description(
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-        ),
+        v.description('Context compaction settings.'),
       ),
     ),
     tools: v.optional(
@@ -46290,7 +46847,7 @@ export const EnvironmentFileResourceSchema = v.pipe(
       v.description('The file size in bytes.'),
     ),
   }),
-  v.description('A live file in an execution environment.'),
+  v.description('A file accepted for or present in an execution environment.'),
 )
 
 export type EnvironmentFileResource = v.InferOutput<typeof EnvironmentFileResourceSchema>
@@ -48602,7 +49159,7 @@ export const CreateAgentParamsSchema = v.pipe(
     compaction: v.optional(
       v.pipe(
         v.union([CompactionParamSchema, v.null()]),
-        v.description('Context compaction settings. Omission or null uses blocking compaction.'),
+        v.description('Context compaction settings.'),
       ),
     ),
   }),
@@ -48662,9 +49219,7 @@ export const UpdateAgentParamsSchema = v.pipe(
     compaction: v.optional(
       v.pipe(
         v.union([CompactionParamSchema, v.null()]),
-        v.description(
-          'Context compaction settings. Omit to keep the current settings. A supplied object replaces the settings; null or an empty object uses blocking compaction.',
-        ),
+        v.description('Context compaction settings.'),
       ),
     ),
     metadata: v.optional(
@@ -53238,6 +53793,8 @@ export const WebhookEndpointListResourceSchema = v.object({
 export type WebhookEndpointListResource = v.InferOutput<typeof WebhookEndpointListResourceSchema>
 
 export const ProjectEventTypeEnumSchema = v.picklist([
+  'health.alert.triggered',
+  'health.alert.resolved',
   'batch.completed',
   'batch.failed',
   'batch.expired',

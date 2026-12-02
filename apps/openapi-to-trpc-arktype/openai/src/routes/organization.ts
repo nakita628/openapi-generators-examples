@@ -3,20 +3,25 @@ import { type } from 'arktype'
 import {
   AdminApiKeyCreateResponseSchema,
   AdminApiKeySchema,
+  AlertRuleFiltersParamsSchema,
+  AlertRuleNotificationsParamsSchema,
   ApiKeyListSchema,
   AssignedRoleDetailsSchema,
   AuditLogEventTypeSchema,
   CertificateSchema,
   CreateExternalStorageBodySchema,
   CreateGroupBodySchema,
+  CreateHealthAlertRuleBodySchema,
   CreatePlatformWorkloadIdentityProviderBodySchema,
   CreateSpendAlertBodySchema,
   DecisionsUsageBucketWidthSchema,
   DecisionsUsageGroupBySchema,
   DefaultPermissionsParamSchema,
   DeleteCertificateResponseSchema,
+  DeletedHealthAlertRuleResourceSchema,
   DeletedRoleAssignmentResourceSchema,
   DiscoveryVerificationParamSchema,
+  ErrorRateConditionParamsSchema,
   ExternalKeyPurposeSchema,
   ExternalKeyResourceSchema,
   ExternalStorageDeletedResourceSchema,
@@ -31,6 +36,9 @@ import {
   GroupRoleAssignmentSchema,
   GroupUserAssignmentSchema,
   GroupUserDeletedResourceSchema,
+  HealthAlertResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  HealthAlertRuleResourceSchema,
   HostedToolPermissionUpdateSchema,
   InviteDeleteResponseSchema,
   InviteListResponseSchema,
@@ -87,18 +95,23 @@ import {
   ProjectUserDeleteResponseSchema,
   ProjectUserListResponseSchema,
   ProjectUserSchema,
+  PromptCacheHitRateConditionParamsSchema,
   PublicCreateOrganizationRoleBodySchema,
   PublicDecisionsUsageResponseResourceSchema,
   PublicRoleListResourceSchema,
+  RateLimitUtilizationConditionParamsSchema,
   RestrictedPermissionsParamSchema,
   RoleDeletedResourceSchema,
   RoleListResourceSchema,
   RoleSchema,
+  RuleTypeSchema,
   ServiceAccountApiKeyBodySchema,
+  ServiceTierFallbackConditionParamsSchema,
   SpendAlertNotificationChannelSchema,
   SpendLimitEmailNotificationChannelParamsSchema,
   ToggleCertificatesRequestSchema,
   TransformationParamSchema,
+  UpdateAlertRuleNotificationsParamsSchema,
   UpdateOrganizationDataRetentionBodySchema,
   UpdateOrganizationSpendLimitBodySchema,
   UploadCertificateRequestSchema,
@@ -1574,6 +1587,236 @@ export const organizationRouter = t.router({
       }),
     )
     .output(ServiceAccountApiKeyBodySchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertsAlertId: t.procedure
+    .input(
+      type({
+        alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+      }),
+    )
+    .output(HealthAlertResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRules: t.procedure
+    .input(
+      type({
+        'type?': RuleTypeSchema,
+        'enabled?': 'boolean',
+        'limit?': 'number.integer >= 1 & number.integer <= 100',
+        'page?': type('string').narrow(
+          (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+        ),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRules: t.procedure
+    .input(CreateHealthAlertRuleBodySchema)
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) }))
+    .output(HealthAlertRuleResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        expected_version: 'number.integer >= 1',
+        'name?': type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+        'enabled?': 'boolean',
+        'condition?': type(
+          type(
+            type(
+              type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" }),
+            ).or(
+              type(PromptCacheHitRateConditionParamsSchema).and({
+                type: "'PromptCacheHitRateConditionParams'",
+              }),
+            ),
+          ).or(
+            type(RateLimitUtilizationConditionParamsSchema).and({
+              type: "'RateLimitUtilizationConditionParams'",
+            }),
+          ),
+        )
+          .or(
+            type(ServiceTierFallbackConditionParamsSchema).and({
+              type: "'ServiceTierFallbackConditionParams'",
+            }),
+          )
+          .describe(
+            'Update settings for the current condition type. To change the type, create a new alert rule.',
+          ),
+        'filters?': AlertRuleFiltersParamsSchema,
+        'notifications?': UpdateAlertRuleNotificationsParamsSchema.describe(
+          'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+        ),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        expected_version: 'number.integer >= 1',
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertsAlertId: t.procedure
+    .input(
+      type({
+        alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    )
+    .output(HealthAlertResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      type({
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+        'type?': RuleTypeSchema,
+        'enabled?': 'boolean',
+        'limit?': 'number.integer >= 1 & number.integer <= 100',
+        'page?': type('string').narrow(
+          (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+        ),
+      }),
+    )
+    .output(HealthAlertRulePageResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRules: t.procedure
+    .input(
+      type({
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+        name: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+        condition: type(
+          type(
+            type(
+              type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" }),
+            ).or(
+              type(PromptCacheHitRateConditionParamsSchema).and({
+                type: "'PromptCacheHitRateConditionParams'",
+              }),
+            ),
+          ).or(
+            type(RateLimitUtilizationConditionParamsSchema).and({
+              type: "'RateLimitUtilizationConditionParams'",
+            }),
+          ),
+        ).or(
+          type(ServiceTierFallbackConditionParamsSchema).and({
+            type: "'ServiceTierFallbackConditionParams'",
+          }),
+        ),
+        'enabled?': 'boolean | null',
+        'filters?': type(AlertRuleFiltersParamsSchema).or('null'),
+        'notifications?': type(AlertRuleNotificationsParamsSchema).or('null'),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+        expected_version: 'number.integer >= 1',
+        'name?': type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 256 || ctx.mustBe('at most 256 characters')),
+        'enabled?': 'boolean',
+        'condition?': type(
+          type(
+            type(
+              type(ErrorRateConditionParamsSchema).and({ type: "'ErrorRateConditionParams'" }),
+            ).or(
+              type(PromptCacheHitRateConditionParamsSchema).and({
+                type: "'PromptCacheHitRateConditionParams'",
+              }),
+            ),
+          ).or(
+            type(RateLimitUtilizationConditionParamsSchema).and({
+              type: "'RateLimitUtilizationConditionParams'",
+            }),
+          ),
+        )
+          .or(
+            type(ServiceTierFallbackConditionParamsSchema).and({
+              type: "'ServiceTierFallbackConditionParams'",
+            }),
+          )
+          .describe(
+            'Update settings for the current condition type. To change the type, create a new alert rule.',
+          ),
+        'filters?': AlertRuleFiltersParamsSchema,
+        'notifications?': UpdateAlertRuleNotificationsParamsSchema.describe(
+          'Partially update notification settings. Omitted channels and fields retain their current values. An empty object resets both channels to disabled.',
+        ),
+      }),
+    )
+    .output(HealthAlertRuleResourceSchema)
+    .mutation(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
+  deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleId: t.procedure
+    .input(
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+        expected_version: 'number.integer >= 1',
+      }),
+    )
+    .output(DeletedHealthAlertRuleResourceSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),

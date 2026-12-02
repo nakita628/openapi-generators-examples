@@ -174,12 +174,14 @@ import {
   APIEntitiesImpersonationTokenSchema,
   APIEntitiesImpersonationTokenWithTokenSchema,
   APIEntitiesImportOfflineExportSchema,
+  APIEntitiesImportOfflineImportSchema,
   APIEntitiesIntegrationBasicSchema,
   APIEntitiesIntegrationSchema,
   APIEntitiesInvitationSchema,
   APIEntitiesIssuableMetricImageSchema,
   APIEntitiesIssuableTimeStatsSchema,
   APIEntitiesIssueBasicSchema,
+  APIEntitiesIssueDetailsSchema,
   APIEntitiesIssueLinkSchema,
   APIEntitiesIssueNoteWithCommandSummarySchema,
   APIEntitiesIssueSchema,
@@ -1189,7 +1191,12 @@ export const apiRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getApiV4AiDuoWorkflowsWorkflowsIdEvents: t.procedure
-    .input(z.object({ id: z.int() }))
+    .input(
+      z.object({
+        id: z.int(),
+        event_type: z.literal('mailbox_message').nullable().exactOptional(),
+      }),
+    )
     .output(z.array(APIEntitiesAiDuoWorkflowsEventSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
@@ -8250,7 +8257,10 @@ export const apiRouter = t.router({
     .input(
       z.object({
         id: z.string(),
-        name: z.string().nullable().meta({ description: 'Name of the board.' }),
+        name: z
+          .string()
+          .nullable()
+          .meta({ description: 'Name of the board. Maximum 255 characters.' }),
       }),
     )
     .output(APIEntitiesBoardSchema)
@@ -8268,7 +8278,11 @@ export const apiRouter = t.router({
       z.object({
         id: z.string(),
         board_id: z.int(),
-        name: z.string().nullable().meta({ description: 'Name of the board.' }).exactOptional(),
+        name: z
+          .string()
+          .nullable()
+          .meta({ description: 'Name of the board. Maximum 255 characters.' })
+          .exactOptional(),
         hide_backlog_list: z
           .boolean()
           .nullable()
@@ -8289,14 +8303,24 @@ export const apiRouter = t.router({
         milestone_id: z
           .int()
           .nullable()
-          .meta({ description: 'The ID of a milestone to associate with board' })
+          .meta({
+            description:
+              'The ID of a milestone to associate with board. Premium and Ultimate only.',
+          })
           .exactOptional(),
         labels: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of label names' })
+          .meta({
+            description:
+              'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+          })
           .exactOptional(),
-        weight: z.int().nullable().meta({ description: 'The weight of the board' }).exactOptional(),
+        weight: z
+          .int()
+          .nullable()
+          .meta({ description: 'The weight to scope the board to. Premium and Ultimate only.' })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesBoardSchema)
@@ -12211,7 +12235,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+              'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
           })
           .exactOptional(),
       }),
@@ -12240,12 +12264,12 @@ export const apiRouter = t.router({
         archived: z
           .boolean()
           .nullable()
-          .meta({ description: 'Whether the label is archived' })
+          .meta({ description: 'Whether the label is archived. Default is `false`.' })
           .exactOptional(),
         priority: z
           .int()
           .nullable()
-          .meta({ description: 'The priority of the label' })
+          .meta({ description: 'The priority of the label. Must be `0` or greater.' })
           .exactOptional(),
       }),
     )
@@ -12319,7 +12343,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+              'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
           })
           .exactOptional(),
       }),
@@ -12447,7 +12471,7 @@ export const apiRouter = t.router({
         archived: z
           .boolean()
           .nullable()
-          .meta({ description: 'Whether the label is archived' })
+          .meta({ description: 'Whether the label is archived. Default is `false`.' })
           .exactOptional(),
       }),
     )
@@ -12555,7 +12579,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+              'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           })
           .exactOptional(),
         iteration_id: z
@@ -12579,7 +12603,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+              'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           })
           .exactOptional(),
       }),
@@ -13532,7 +13556,10 @@ export const apiRouter = t.router({
     .input(
       z.object({
         id: z.xor([z.string(), z.int()]),
-        name: z.string().nullable().meta({ description: 'The board name' }),
+        name: z
+          .string()
+          .nullable()
+          .meta({ description: 'The board name. Maximum 255 characters.' }),
       }),
     )
     .output(APIEntitiesBoardSchema)
@@ -13550,7 +13577,11 @@ export const apiRouter = t.router({
       z.object({
         id: z.xor([z.string(), z.int()]),
         board_id: z.int(),
-        name: z.string().nullable().meta({ description: 'Name of the board.' }).exactOptional(),
+        name: z
+          .string()
+          .nullable()
+          .meta({ description: 'Name of the board. Maximum 255 characters.' })
+          .exactOptional(),
         hide_backlog_list: z
           .boolean()
           .nullable()
@@ -13571,14 +13602,24 @@ export const apiRouter = t.router({
         milestone_id: z
           .int()
           .nullable()
-          .meta({ description: 'The ID of a milestone to associate with board' })
+          .meta({
+            description:
+              'The ID of a milestone to associate with board. Premium and Ultimate only.',
+          })
           .exactOptional(),
         labels: z
           .string()
           .nullable()
-          .meta({ description: 'Comma-separated list of label names' })
+          .meta({
+            description:
+              'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+          })
           .exactOptional(),
-        weight: z.int().nullable().meta({ description: 'The weight of the board' }).exactOptional(),
+        weight: z
+          .int()
+          .nullable()
+          .meta({ description: 'The weight to scope the board to. Premium and Ultimate only.' })
+          .exactOptional(),
       }),
     )
     .output(APIEntitiesBoardSchema)
@@ -13622,7 +13663,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+              'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           })
           .exactOptional(),
         iteration_id: z
@@ -13646,7 +13687,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+              'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
           })
           .exactOptional(),
       }),
@@ -19529,6 +19570,22 @@ export const apiRouter = t.router({
   getApiV4OfflineExportsId: t.procedure.input(z.object({ id: z.int() })).query(() => {
     throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
   }),
+  getApiV4OfflineImports: t.procedure
+    .input(
+      z.object({
+        page: z.int().nullable().default(1).exactOptional(),
+        per_page: z.int().nullable().default(20).exactOptional(),
+        sort: z.enum(['asc', 'desc']).nullable().default('desc').exactOptional(),
+        status: z
+          .enum(['created', 'started', 'finished', 'timeout', 'failed', 'canceled'])
+          .nullable()
+          .exactOptional(),
+      }),
+    )
+    .output(z.array(APIEntitiesImportOfflineImportSchema))
+    .query(() => {
+      throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
+    }),
   postApiV4OfflineImports: t.procedure
     .input(PostApiV4OfflineImportsRequestSchema)
     .output(APIEntitiesBulkImportSchema)
@@ -20761,6 +20818,15 @@ export const apiRouter = t.router({
           .meta({
             description:
               "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+          })
+          .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
           })
           .exactOptional(),
         assignee_id: z
@@ -22158,7 +22224,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+              'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
           })
           .exactOptional(),
         iid: z
@@ -22195,7 +22261,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+              'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
           })
           .exactOptional(),
         milestone: z
@@ -22204,7 +22270,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+              'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
           })
           .exactOptional(),
         labels: z
@@ -22212,7 +22278,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+              'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
           })
           .exactOptional(),
         add_labels: z
@@ -22220,7 +22286,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+              'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
           })
           .exactOptional(),
         remove_labels: z
@@ -22243,7 +22309,10 @@ export const apiRouter = t.router({
           .exactOptional(),
         confidential: z
           .boolean()
-          .meta({ description: 'If `true`, the issue is confidential.' })
+          .meta({
+            description:
+              'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+          })
           .exactOptional(),
         discussion_locked: z
           .boolean()
@@ -22258,7 +22327,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+              'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
           })
           .exactOptional(),
         severity: z
@@ -22269,7 +22338,14 @@ export const apiRouter = t.router({
               'The severity of the issue. Only applies to incidents. Accepts: unknown, low, medium, high, critical',
           })
           .exactOptional(),
-        weight: z.int().nullable().meta({ description: 'The weight of the issue' }).exactOptional(),
+        weight: z
+          .int()
+          .nullable()
+          .meta({
+            description:
+              'The weight of the issue. Must be `0` or greater. Premium and Ultimate only.',
+          })
+          .exactOptional(),
         epic_id: z
           .int()
           .nullable()
@@ -22288,7 +22364,7 @@ export const apiRouter = t.router({
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesIssueSchema)
+    .output(APIEntitiesIssueDetailsSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -22346,7 +22422,7 @@ export const apiRouter = t.router({
     }),
   getApiV4ProjectsIdIssuesIssueIid: t.procedure
     .input(z.object({ id: z.xor([z.string(), z.int()]), issue_iid: z.int() }))
-    .output(APIEntitiesIssueSchema)
+    .output(APIEntitiesIssueDetailsSchema)
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -22379,6 +22455,15 @@ export const apiRouter = t.router({
               'Event to change the state of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
+        lock_version: z
+          .int()
+          .min(0)
+          .max(2147483647)
+          .meta({
+            description:
+              'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+          })
+          .exactOptional(),
         description: z
           .string()
           .nullable()
@@ -22408,7 +22493,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         milestone: z
@@ -22417,7 +22502,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         labels: z
@@ -22425,7 +22510,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         add_labels: z
@@ -22433,7 +22518,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         remove_labels: z
@@ -22464,7 +22549,7 @@ export const apiRouter = t.router({
           .boolean()
           .meta({
             description:
-              'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         discussion_locked: z
@@ -22480,7 +22565,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         severity: z
@@ -22496,7 +22581,7 @@ export const apiRouter = t.router({
           .nullable()
           .meta({
             description:
-              'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+              'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
           })
           .exactOptional(),
         epic_id: z
@@ -22525,7 +22610,7 @@ export const apiRouter = t.router({
           .exactOptional(),
       }),
     )
-    .output(APIEntitiesIssueSchema)
+    .output(APIEntitiesIssueDetailsSchema)
     .mutation(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
@@ -38298,7 +38383,14 @@ export const apiRouter = t.router({
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })
     }),
   getApiV4ProjectsIdPipelinesPipelineIdVariables: t.procedure
-    .input(z.object({ id: z.string(), pipeline_id: z.int() }))
+    .input(
+      z.object({
+        id: z.string(),
+        pipeline_id: z.int(),
+        page: z.int().nullable().exactOptional(),
+        per_page: z.int().nullable().exactOptional(),
+      }),
+    )
     .output(z.array(APIEntitiesCiVariableSchema))
     .query(() => {
       throw new TRPCError({ code: 'NOT_IMPLEMENTED' })

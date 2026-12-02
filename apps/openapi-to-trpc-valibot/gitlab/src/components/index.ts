@@ -1544,45 +1544,105 @@ export type APIEntitiesAnalyticsGroupActivityNewMembersCountSchema = v.InferOutp
 export const APIEntitiesMilestoneSchema = v.partial(
   v.object({
     id: v.pipe(
-      v.union([
-        v.bigint(),
-        v.pipe(v.number(), v.integer()),
-        v.pipe(v.string(), v.regex(/^-?\d+$/)),
-      ]),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the milestone.'),
     ),
     iid: v.pipe(
-      v.union([
-        v.bigint(),
-        v.pipe(v.number(), v.integer()),
-        v.pipe(v.string(), v.regex(/^-?\d+$/)),
-      ]),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('Internal ID of the milestone in the project or group.'),
     ),
     project_id: v.pipe(
-      v.union([
-        v.bigint(),
-        v.pipe(v.number(), v.integer()),
-        v.pipe(v.string(), v.regex(/^-?\d+$/)),
-      ]),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description(
+        'ID of the project the milestone belongs to. Returned only for project milestones.',
+      ),
     ),
-    group_id: v.string(),
-    title: v.string(),
-    description: v.string(),
-    state: v.string(),
-    created_at: v.string(),
-    updated_at: v.string(),
-    due_date: v.string(),
-    start_date: v.string(),
-    expired: v.boolean(),
-    web_url: v.string(),
+    group_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description(
+        'ID of the group the milestone belongs to. Returned only for group milestones.',
+      ),
+    ),
+    title: v.pipe(v.string(), v.description('Name of the milestone.')),
+    description: v.pipe(
+      v.string(),
+      v.description('Description of the milestone. `null` if it has none.'),
+    ),
+    state: v.pipe(v.string(), v.description('State of the milestone, `active` or `closed`.')),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time when the milestone was created.'),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time when the milestone was last updated.'),
+    ),
+    due_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('Due date of the milestone. `null` if it has none.'),
+    ),
+    start_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('Start date of the milestone. `null` if it has none.'),
+    ),
+    expired: v.pipe(v.boolean(), v.description('If `true`, the milestone has expired.')),
+    web_url: v.pipe(v.string(), v.description('Web URL of the milestone.')),
   }),
 )
 
@@ -1601,9 +1661,14 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -1615,6 +1680,9 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
@@ -1624,9 +1692,16 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = v.partial(
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -1634,6 +1709,7 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -1643,6 +1719,7 @@ export const APIEntitiesAnalyticsCodeReviewMergeRequestSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     web_url: v.pipe(
@@ -1859,12 +1936,12 @@ export const APIEntitiesGroupSchema = v.partial(
     ),
     two_factor_grace_period: v.pipe(v.number(), v.integer()),
     project_creation_level: v.string(),
-    auto_devops_enabled: v.string(),
+    auto_devops_enabled: v.nullable(v.boolean()),
     subgroup_creation_level: v.string(),
     emails_disabled: v.boolean(),
     emails_enabled: v.boolean(),
     show_diff_preview_in_email: v.boolean(),
-    mentions_disabled: v.string(),
+    mentions_disabled: v.nullable(v.boolean()),
     lfs_enabled: v.boolean(),
     archived: v.boolean(),
     math_rendering_limits_enabled: v.boolean(),
@@ -1880,7 +1957,18 @@ export const APIEntitiesGroupSchema = v.partial(
     full_name: v.string(),
     full_path: v.string(),
     created_at: v.string(),
-    parent_id: v.string(),
+    parent_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
     organization_id: v.pipe(
       v.union([
         v.bigint(),
@@ -1896,15 +1984,15 @@ export const APIEntitiesGroupSchema = v.partial(
     custom_attributes: v.array(APIEntitiesCustomAttributeSchema),
     statistics: v.partial(
       v.object({
-        storage_size: v.string(),
-        repository_size: v.string(),
-        wiki_size: v.string(),
-        lfs_objects_size: v.string(),
-        job_artifacts_size: v.string(),
-        pipeline_artifacts_size: v.string(),
-        packages_size: v.string(),
-        snippets_size: v.string(),
-        uploads_size: v.string(),
+        storage_size: v.pipe(v.number(), v.integer()),
+        repository_size: v.pipe(v.number(), v.integer()),
+        wiki_size: v.pipe(v.number(), v.integer()),
+        lfs_objects_size: v.pipe(v.number(), v.integer()),
+        job_artifacts_size: v.pipe(v.number(), v.integer()),
+        pipeline_artifacts_size: v.pipe(v.number(), v.integer()),
+        packages_size: v.pipe(v.number(), v.integer()),
+        snippets_size: v.pipe(v.number(), v.integer()),
+        uploads_size: v.pipe(v.number(), v.integer()),
       }),
     ),
     marked_for_deletion_on: v.string(),
@@ -1915,10 +2003,19 @@ export const APIEntitiesGroupSchema = v.partial(
       ),
     ),
     ldap_cn: v.string(),
-    ldap_access: v.string(),
+    ldap_access: v.nullable(v.pipe(v.number(), v.integer())),
     ldap_group_links: v.array(APIEntitiesLdapGroupLinkSchema),
     saml_group_links: v.array(APIEntitiesSamlGroupLinkSchema),
-    file_template_project_id: v.string(),
+    file_template_project_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     wiki_access_level: v.string(),
     repository_storage: v.string(),
     duo_core_features_enabled: v.pipe(
@@ -1951,12 +2048,12 @@ export const APIEntitiesGroupSchema = v.partial(
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
       ),
     ),
-    auto_duo_code_review_enabled: v.string(),
+    auto_duo_code_review_enabled: v.boolean(),
     duo_code_review_level_allowed: v.boolean(),
     duo_code_review_default_level: v.pipe(v.string(), v.metadata({ examples: ['lite'] })),
-    duo_code_review_decisions_enabled: v.string(),
-    web_based_commit_signing_enabled: v.string(),
-    allow_personal_snippets: v.string(),
+    duo_code_review_decisions_enabled: v.boolean(),
+    web_based_commit_signing_enabled: v.boolean(),
+    allow_personal_snippets: v.boolean(),
     duo_namespace_access_rules: v.array(v.object({})),
     built_in_project_templates_enabled: v.boolean(),
     lock_built_in_project_templates_enabled: v.boolean(),
@@ -2138,10 +2235,26 @@ export type APIEntitiesVulnerabilityArchiveExportSchema = v.InferOutput<
 
 export const APIEntitiesIssuableTimeStatsSchema = v.partial(
   v.object({
-    time_estimate: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [12600] })),
-    total_time_spent: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [3600] })),
-    human_time_estimate: v.pipe(v.string(), v.metadata({ examples: ['3h 30m'] })),
-    human_total_time_spent: v.pipe(v.string(), v.metadata({ examples: ['1h'] })),
+    time_estimate: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Estimated time to complete, in seconds.'),
+      v.metadata({ examples: [12600] }),
+    ),
+    total_time_spent: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Total time spent, in seconds.'),
+      v.metadata({ examples: [3600] }),
+    ),
+    human_time_estimate: v.pipe(
+      v.string(),
+      v.description('Human-readable `time_estimate`, like `3h 30m`.'),
+      v.metadata({ examples: ['3h 30m'] }),
+    ),
+    human_total_time_spent: v.pipe(
+      v.string(),
+      v.description('Human-readable `total_time_spent`, like `3h 30m`.'),
+      v.metadata({ examples: ['1h'] }),
+    ),
   }),
 )
 
@@ -2151,8 +2264,18 @@ export type APIEntitiesIssuableTimeStatsSchema = v.InferOutput<
 
 export const APIEntitiesTaskCompletionStatusSchema = v.partial(
   v.object({
-    count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    completed_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [3] })),
+    count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Total number of task list items in the description. `0` if there are none.'),
+      v.metadata({ examples: [5] }),
+    ),
+    completed_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Number of completed task list items in the description. `0` if there are none.',
+      ),
+      v.metadata({ examples: [3] }),
+    ),
   }),
 )
 
@@ -2173,9 +2296,14 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -2187,17 +2315,28 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -2205,6 +2344,7 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -2214,6 +2354,7 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     closed_at: v.pipe(
@@ -2223,23 +2364,46 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue was closed.'),
       v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
     ),
-    closed_by: APIEntitiesUserBasicSchema,
-    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
-    milestone: APIEntitiesMilestoneSchema,
-    assignees: v.array(APIEntitiesUserBasicSchema),
-    author: APIEntitiesUserBasicSchema,
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
     type: v.pipe(
       v.picklist(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']),
       v.description('The type of the issue.'),
       v.metadata({ examples: ['ISSUE'] }),
     ),
-    assignee: APIEntitiesUserBasicSchema,
-    user_notes_count: v.pipe(v.number(), v.integer()),
-    merge_requests_count: v.pipe(v.number(), v.integer()),
-    upvotes: v.pipe(v.number(), v.integer()),
-    downvotes: v.pipe(v.number(), v.integer()),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
     start_date: v.pipe(
       v.pipe(
         v.string(),
@@ -2256,19 +2420,44 @@ export const APIEntitiesVulnerabilityRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
         ),
       ),
+      v.description('Due date of the issue.'),
       v.metadata({ examples: ['2022-11-20'] }),
     ),
-    confidential: v.boolean(),
-    discussion_locked: v.boolean(),
-    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
     web_url: v.pipe(
       v.string(),
+      v.description('Web URL of the issue.'),
       v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
     ),
-    time_stats: APIEntitiesIssuableTimeStatsSchema,
-    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
     vulnerability_link_id: v.pipe(
       v.union([
         v.bigint(),
@@ -2492,9 +2681,14 @@ export const APIEntitiesIssueBasicSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -2506,17 +2700,28 @@ export const APIEntitiesIssueBasicSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -2524,6 +2729,7 @@ export const APIEntitiesIssueBasicSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -2533,6 +2739,7 @@ export const APIEntitiesIssueBasicSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     closed_at: v.pipe(
@@ -2542,23 +2749,46 @@ export const APIEntitiesIssueBasicSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue was closed.'),
       v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
     ),
-    closed_by: APIEntitiesUserBasicSchema,
-    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
-    milestone: APIEntitiesMilestoneSchema,
-    assignees: v.array(APIEntitiesUserBasicSchema),
-    author: APIEntitiesUserBasicSchema,
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
     type: v.pipe(
       v.picklist(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']),
       v.description('The type of the issue.'),
       v.metadata({ examples: ['ISSUE'] }),
     ),
-    assignee: APIEntitiesUserBasicSchema,
-    user_notes_count: v.pipe(v.number(), v.integer()),
-    merge_requests_count: v.pipe(v.number(), v.integer()),
-    upvotes: v.pipe(v.number(), v.integer()),
-    downvotes: v.pipe(v.number(), v.integer()),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
     start_date: v.pipe(
       v.pipe(
         v.string(),
@@ -2575,19 +2805,44 @@ export const APIEntitiesIssueBasicSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
         ),
       ),
+      v.description('Due date of the issue.'),
       v.metadata({ examples: ['2022-11-20'] }),
     ),
-    confidential: v.boolean(),
-    discussion_locked: v.boolean(),
-    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
     web_url: v.pipe(
       v.string(),
+      v.description('Web URL of the issue.'),
       v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
     ),
-    time_stats: APIEntitiesIssuableTimeStatsSchema,
-    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
   }),
 )
 
@@ -2762,9 +3017,27 @@ export type UserEntitySchema = v.InferOutput<typeof UserEntitySchema>
 
 export const VulnerabilitiesFeedbackEntitySchema = v.partial(
   v.object({
-    id: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     created_at: v.string(),
-    project_id: v.string(),
+    project_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     author: UserEntitySchema,
     comment_details: v.partial(
       v.object({
@@ -2777,7 +3050,7 @@ export const VulnerabilitiesFeedbackEntitySchema = v.partial(
     pipeline: v.partial(v.object({ id: v.string(), path: v.string() })),
     issue_iid: v.string(),
     issue_url: v.string(),
-    merge_request_iid: v.string(),
+    merge_request_iid: v.pipe(v.number(), v.integer()),
     merge_request_path: v.string(),
     category: v.string(),
     feedback_type: v.string(),
@@ -2908,7 +3181,7 @@ export type VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema = v.InferOut
 
 export const VulnerabilitiesMergeRequestLinkEntitySchema = v.partial(
   v.object({
-    merge_request_iid: v.string(),
+    merge_request_iid: v.pipe(v.number(), v.integer()),
     merge_request_path: v.string(),
     state: v.string(),
     author: VulnerabilitiesMergeRequestLinkEntityAuthorEntitySchema,
@@ -2985,7 +3258,7 @@ export const VulnerabilitiesFindingEntitySchema = v.partial(
     state: v.string(),
     scan: v.string(),
     blob_path: v.string(),
-    found_by_pipeline: v.partial(v.object({ iid: v.string() })),
+    found_by_pipeline: v.partial(v.object({ iid: v.nullable(v.pipe(v.number(), v.integer())) })),
     ai_resolution_enabled: v.string(),
     matches_auto_dismiss_policy: v.string(),
     auto_severity_override: v.string(),
@@ -3459,9 +3732,27 @@ export type APIEntitiesMergeRequestAuthorSchema = v.InferOutput<
 
 export const APIEntitiesIssuableReferencesSchema = v.partial(
   v.object({
-    short: v.pipe(v.string(), v.metadata({ examples: ['&6'] })),
-    relative: v.pipe(v.string(), v.metadata({ examples: ['&6'] })),
-    full: v.pipe(v.string(), v.metadata({ examples: ['test&6'] })),
+    short: v.pipe(
+      v.string(),
+      v.description(
+        'Shortest possible reference, like `!123` for a merge request. When fetched from its own project or group, identical to `relative`.',
+      ),
+      v.metadata({ examples: ['&6'] }),
+    ),
+    relative: v.pipe(
+      v.string(),
+      v.description(
+        'Reference relative to the requested project or group, like `!123` in the same project or `other-project!123` in another project of the same group.',
+      ),
+      v.metadata({ examples: ['&6'] }),
+    ),
+    full: v.pipe(
+      v.string(),
+      v.description(
+        'Complete reference, including the full project or group path, like `gitlab-org/gitlab!123`. When requested across groups or projects, identical to `relative`.',
+      ),
+      v.metadata({ examples: ['test&6'] }),
+    ),
   }),
 )
 
@@ -3482,9 +3773,14 @@ export const APIEntitiesMergeRequestBasicSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -3496,17 +3792,28 @@ export const APIEntitiesMergeRequestBasicSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -3514,6 +3821,7 @@ export const APIEntitiesMergeRequestBasicSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -3523,6 +3831,7 @@ export const APIEntitiesMergeRequestBasicSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     merged_by: v.pipe(
@@ -4151,9 +4460,14 @@ export const APIEntitiesMergeRequestSimpleSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -4165,6 +4479,9 @@ export const APIEntitiesMergeRequestSimpleSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
@@ -4174,9 +4491,16 @@ export const APIEntitiesMergeRequestSimpleSchema = v.partial(
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -4184,6 +4508,7 @@ export const APIEntitiesMergeRequestSimpleSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -4193,6 +4518,7 @@ export const APIEntitiesMergeRequestSimpleSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     web_url: v.pipe(
@@ -6845,11 +7171,29 @@ export type APIEntitiesEpicBoardSchema = v.InferOutput<typeof APIEntitiesEpicBoa
 
 export const EpicBaseEntitySchema = v.partial(
   v.object({
-    id: v.string(),
-    iid: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
+    iid: v.pipe(v.number(), v.integer()),
     title: v.string(),
     url: v.string(),
-    group_id: v.string(),
+    group_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     human_readable_end_date: v.string(),
     human_readable_timestamp: v.string(),
   }),
@@ -6870,9 +7214,14 @@ export const APIEntitiesEpicIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -6884,17 +7233,28 @@ export const APIEntitiesEpicIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -6902,6 +7262,7 @@ export const APIEntitiesEpicIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -6911,6 +7272,7 @@ export const APIEntitiesEpicIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     closed_at: v.pipe(
@@ -6920,23 +7282,46 @@ export const APIEntitiesEpicIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue was closed.'),
       v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
     ),
-    closed_by: APIEntitiesUserBasicSchema,
-    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
-    milestone: APIEntitiesMilestoneSchema,
-    assignees: v.array(APIEntitiesUserBasicSchema),
-    author: APIEntitiesUserBasicSchema,
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
     type: v.pipe(
       v.picklist(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']),
       v.description('The type of the issue.'),
       v.metadata({ examples: ['ISSUE'] }),
     ),
-    assignee: APIEntitiesUserBasicSchema,
-    user_notes_count: v.pipe(v.number(), v.integer()),
-    merge_requests_count: v.pipe(v.number(), v.integer()),
-    upvotes: v.pipe(v.number(), v.integer()),
-    downvotes: v.pipe(v.number(), v.integer()),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
     start_date: v.pipe(
       v.pipe(
         v.string(),
@@ -6953,19 +7338,44 @@ export const APIEntitiesEpicIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
         ),
       ),
+      v.description('Due date of the issue.'),
       v.metadata({ examples: ['2022-11-20'] }),
     ),
-    confidential: v.boolean(),
-    discussion_locked: v.boolean(),
-    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
     web_url: v.pipe(
       v.string(),
+      v.description('Web URL of the issue.'),
       v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
     ),
-    time_stats: APIEntitiesIssuableTimeStatsSchema,
-    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
     has_tasks: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
     task_status: v.pipe(v.string(), v.metadata({ examples: ['2 of 4 tasks completed'] })),
     _links: v.partial(
@@ -7014,10 +7424,21 @@ export const APIEntitiesEpicIssueSchema = v.partial(
     imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
     imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
     service_desk_reply_to: v.pipe(v.string(), v.metadata({ examples: ['user@example.com'] })),
-    epic_iid: v.string(),
-    epic: EpicBaseEntitySchema,
-    iteration: APIEntitiesIterationSchema,
-    health_status: v.string(),
+    epic_iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+      ),
+    ),
+    epic: v.pipe(
+      EpicBaseEntitySchema,
+      v.description('Epic the issue belongs to. Premium and Ultimate only.'),
+    ),
+    iteration: v.pipe(
+      APIEntitiesIterationSchema,
+      v.description('Iteration the issue is assigned to. Premium and Ultimate only.'),
+    ),
+    health_status: v.pipe(v.string(), v.description('Health status of the issue. Ultimate only.')),
     epic_issue_id: v.pipe(
       v.pipe(v.number(), v.integer()),
       v.description('ID of the epic-issue relation'),
@@ -7446,9 +7867,14 @@ export const APIEntitiesMergeRequestSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -7460,17 +7886,28 @@ export const APIEntitiesMergeRequestSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -7478,6 +7915,7 @@ export const APIEntitiesMergeRequestSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -7487,6 +7925,7 @@ export const APIEntitiesMergeRequestSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     merged_by: v.pipe(
@@ -7844,6 +8283,13 @@ export const APIEntitiesMergeRequestSchema = v.partial(
       v.description(
         "If `true`, the merge request is the author's first contribution to the project.",
       ),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+      ),
+      v.metadata({ examples: [3] }),
     ),
     user: v.pipe(
       v.partial(
@@ -9095,10 +9541,23 @@ export const APIEntitiesBoardSchema = v.partial(
     project: APIEntitiesBasicProjectDetailsSchema,
     lists: v.array(APIEntitiesListSchema),
     group: APIEntitiesBasicGroupDetailsSchema,
-    milestone: v.object({}),
-    assignee: APIEntitiesUserBasicSchema,
-    labels: v.array(APIEntitiesLabelBasicSchema),
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [0] })),
+    milestone: v.pipe(
+      v.object({}),
+      v.description('Milestone scope of the board. Premium and Ultimate only.'),
+    ),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('Assignee scope of the board. Premium and Ultimate only.'),
+    ),
+    labels: v.pipe(
+      v.array(APIEntitiesLabelBasicSchema),
+      v.description('Label scope of the board. Premium and Ultimate only.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight scope of the board. Premium and Ultimate only.'),
+      v.metadata({ examples: [0] }),
+    ),
   }),
 )
 
@@ -9746,9 +10205,18 @@ export const APIEntitiesUserWithAdminSchema = v.partial(
       v.array(APIEntitiesScimIdentitySchema),
       v.description('SCIM identities of the user.'),
     ),
-    is_admin: v.string(),
+    is_admin: v.boolean(),
     note: v.string(),
-    namespace_id: v.string(),
+    namespace_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     provisioned_by_project_id: v.pipe(
       v.pipe(v.number(), v.integer()),
       v.description(
@@ -9773,7 +10241,18 @@ export const APIEntitiesUserWithAdminSchema = v.partial(
       v.pipe(v.number(), v.integer()),
       v.description('ID of the group that provisioned the user. Premium and Ultimate only.'),
     ),
-    enterprise_group_id: v.string(),
+    enterprise_group_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
     enterprise_group_associated_at: v.string(),
   }),
 )
@@ -9995,7 +10474,16 @@ export type APIEntitiesEmailSchema = v.InferOutput<typeof APIEntitiesEmailSchema
 
 export const APIEntitiesMembershipSchema = v.partial(
   v.object({
-    source_id: v.string(),
+    source_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     source_name: v.string(),
     source_type: v.string(),
     access_level: v.pipe(
@@ -10548,9 +11036,14 @@ export const APIEntitiesIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -10562,17 +11055,28 @@ export const APIEntitiesIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -10580,6 +11084,7 @@ export const APIEntitiesIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -10589,6 +11094,7 @@ export const APIEntitiesIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     closed_at: v.pipe(
@@ -10598,23 +11104,46 @@ export const APIEntitiesIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue was closed.'),
       v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
     ),
-    closed_by: APIEntitiesUserBasicSchema,
-    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
-    milestone: APIEntitiesMilestoneSchema,
-    assignees: v.array(APIEntitiesUserBasicSchema),
-    author: APIEntitiesUserBasicSchema,
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
     type: v.pipe(
       v.picklist(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']),
       v.description('The type of the issue.'),
       v.metadata({ examples: ['ISSUE'] }),
     ),
-    assignee: APIEntitiesUserBasicSchema,
-    user_notes_count: v.pipe(v.number(), v.integer()),
-    merge_requests_count: v.pipe(v.number(), v.integer()),
-    upvotes: v.pipe(v.number(), v.integer()),
-    downvotes: v.pipe(v.number(), v.integer()),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
     start_date: v.pipe(
       v.pipe(
         v.string(),
@@ -10631,19 +11160,44 @@ export const APIEntitiesIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
         ),
       ),
+      v.description('Due date of the issue.'),
       v.metadata({ examples: ['2022-11-20'] }),
     ),
-    confidential: v.boolean(),
-    discussion_locked: v.boolean(),
-    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
     web_url: v.pipe(
       v.string(),
+      v.description('Web URL of the issue.'),
       v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
     ),
-    time_stats: APIEntitiesIssuableTimeStatsSchema,
-    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
     has_tasks: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
     task_status: v.pipe(v.string(), v.metadata({ examples: ['2 of 4 tasks completed'] })),
     _links: v.partial(
@@ -10692,10 +11246,21 @@ export const APIEntitiesIssueSchema = v.partial(
     imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
     imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
     service_desk_reply_to: v.pipe(v.string(), v.metadata({ examples: ['user@example.com'] })),
-    epic_iid: v.string(),
-    epic: EpicBaseEntitySchema,
-    iteration: APIEntitiesIterationSchema,
-    health_status: v.string(),
+    epic_iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+      ),
+    ),
+    epic: v.pipe(
+      EpicBaseEntitySchema,
+      v.description('Epic the issue belongs to. Premium and Ultimate only.'),
+    ),
+    iteration: v.pipe(
+      APIEntitiesIterationSchema,
+      v.description('Iteration the issue is assigned to. Premium and Ultimate only.'),
+    ),
+    health_status: v.pipe(v.string(), v.description('Health status of the issue. Ultimate only.')),
   }),
 )
 
@@ -13631,9 +14196,14 @@ export const APIEntitiesWorkItemSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -13645,17 +14215,28 @@ export const APIEntitiesWorkItemSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -13663,6 +14244,7 @@ export const APIEntitiesWorkItemSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -13672,6 +14254,7 @@ export const APIEntitiesWorkItemSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     closed_at: v.pipe(
@@ -13681,13 +14264,21 @@ export const APIEntitiesWorkItemSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue was closed.'),
       v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
     ),
-    closed_by: APIEntitiesUserBasicSchema,
-    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
-    milestone: APIEntitiesMilestoneSchema,
-    assignees: v.array(APIEntitiesUserBasicSchema),
-    author: APIEntitiesUserBasicSchema,
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
     type: v.pipe(
       v.string(),
       v.description(
@@ -13695,11 +14286,26 @@ export const APIEntitiesWorkItemSchema = v.partial(
       ),
       v.metadata({ examples: ['TASK'] }),
     ),
-    assignee: APIEntitiesUserBasicSchema,
-    user_notes_count: v.pipe(v.number(), v.integer()),
-    merge_requests_count: v.pipe(v.number(), v.integer()),
-    upvotes: v.pipe(v.number(), v.integer()),
-    downvotes: v.pipe(v.number(), v.integer()),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
     start_date: v.pipe(
       v.pipe(
         v.string(),
@@ -13716,19 +14322,44 @@ export const APIEntitiesWorkItemSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
         ),
       ),
+      v.description('Due date of the issue.'),
       v.metadata({ examples: ['2022-11-20'] }),
     ),
-    confidential: v.boolean(),
-    discussion_locked: v.boolean(),
-    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
     web_url: v.pipe(
       v.string(),
+      v.description('Web URL of the issue.'),
       v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
     ),
-    time_stats: APIEntitiesIssuableTimeStatsSchema,
-    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
     has_tasks: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
     task_status: v.pipe(v.string(), v.metadata({ examples: ['2 of 4 tasks completed'] })),
     _links: v.partial(
@@ -13777,10 +14408,21 @@ export const APIEntitiesWorkItemSchema = v.partial(
     imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
     imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
     service_desk_reply_to: v.pipe(v.string(), v.metadata({ examples: ['user@example.com'] })),
-    epic_iid: v.string(),
-    epic: EpicBaseEntitySchema,
-    iteration: APIEntitiesIterationSchema,
-    health_status: v.string(),
+    epic_iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+      ),
+    ),
+    epic: v.pipe(
+      EpicBaseEntitySchema,
+      v.description('Epic the issue belongs to. Premium and Ultimate only.'),
+    ),
+    iteration: v.pipe(
+      APIEntitiesIterationSchema,
+      v.description('Iteration the issue is assigned to. Premium and Ultimate only.'),
+    ),
+    health_status: v.pipe(v.string(), v.description('Health status of the issue. Ultimate only.')),
   }),
 )
 
@@ -14422,45 +15064,105 @@ export type APIEntitiesReleasesLinkSchema = v.InferOutput<typeof APIEntitiesRele
 export const APIEntitiesMilestoneWithStatsSchema = v.partial(
   v.object({
     id: v.pipe(
-      v.union([
-        v.bigint(),
-        v.pipe(v.number(), v.integer()),
-        v.pipe(v.string(), v.regex(/^-?\d+$/)),
-      ]),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the milestone.'),
     ),
     iid: v.pipe(
-      v.union([
-        v.bigint(),
-        v.pipe(v.number(), v.integer()),
-        v.pipe(v.string(), v.regex(/^-?\d+$/)),
-      ]),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('Internal ID of the milestone in the project or group.'),
     ),
     project_id: v.pipe(
-      v.union([
-        v.bigint(),
-        v.pipe(v.number(), v.integer()),
-        v.pipe(v.string(), v.regex(/^-?\d+$/)),
-      ]),
-      v.transform((input) => BigInt(input)),
-      v.minValue(-9223372036854775808n),
-      v.maxValue(9223372036854775807n),
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description(
+        'ID of the project the milestone belongs to. Returned only for project milestones.',
+      ),
     ),
-    group_id: v.string(),
-    title: v.string(),
-    description: v.string(),
-    state: v.string(),
-    created_at: v.string(),
-    updated_at: v.string(),
-    due_date: v.string(),
-    start_date: v.string(),
-    expired: v.boolean(),
-    web_url: v.string(),
+    group_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description(
+        'ID of the group the milestone belongs to. Returned only for group milestones.',
+      ),
+    ),
+    title: v.pipe(v.string(), v.description('Name of the milestone.')),
+    description: v.pipe(
+      v.string(),
+      v.description('Description of the milestone. `null` if it has none.'),
+    ),
+    state: v.pipe(v.string(), v.description('State of the milestone, `active` or `closed`.')),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time when the milestone was created.'),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Date and time when the milestone was last updated.'),
+    ),
+    due_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('Due date of the milestone. `null` if it has none.'),
+    ),
+    start_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('Start date of the milestone. `null` if it has none.'),
+    ),
+    expired: v.pipe(v.boolean(), v.description('If `true`, the milestone has expired.')),
+    web_url: v.pipe(v.string(), v.description('Web URL of the milestone.')),
     issue_stats: v.partial(
       v.object({
         total: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [10] })),
@@ -15664,8 +16366,8 @@ export const APIEntitiesProjectWithAccessSchema = v.partial(
       v.boolean(),
       v.description('If `true`, merge requests require an associated Jira issue. Ultimate only.'),
     ),
-    auto_duo_code_review_enabled: v.string(),
-    duo_code_review_decisions_enabled: v.string(),
+    auto_duo_code_review_enabled: v.boolean(),
+    duo_code_review_decisions_enabled: v.boolean(),
     duo_code_review_level_allowed: v.boolean(),
     duo_code_review_default_level: v.pipe(v.string(), v.metadata({ examples: ['lite'] })),
     reviewer_assignment_strategy: v.pipe(
@@ -15697,8 +16399,8 @@ export const APIEntitiesProjectWithAccessSchema = v.partial(
         'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
       ),
     ),
-    duo_secret_detection_fp_enabled: v.string(),
-    duo_dependency_bump_breaking_changes_enabled: v.string(),
+    duo_secret_detection_fp_enabled: v.boolean(),
+    duo_dependency_bump_breaking_changes_enabled: v.boolean(),
     duo_sast_vr_workflow_enabled: v.pipe(
       v.boolean(),
       v.description(
@@ -16684,8 +17386,8 @@ export const APIEntitiesProjectSchema = v.partial(
       v.boolean(),
       v.description('If `true`, merge requests require an associated Jira issue. Ultimate only.'),
     ),
-    auto_duo_code_review_enabled: v.string(),
-    duo_code_review_decisions_enabled: v.string(),
+    auto_duo_code_review_enabled: v.boolean(),
+    duo_code_review_decisions_enabled: v.boolean(),
     duo_code_review_level_allowed: v.boolean(),
     duo_code_review_default_level: v.pipe(v.string(), v.metadata({ examples: ['lite'] })),
     reviewer_assignment_strategy: v.pipe(
@@ -16717,8 +17419,8 @@ export const APIEntitiesProjectSchema = v.partial(
         'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
       ),
     ),
-    duo_secret_detection_fp_enabled: v.string(),
-    duo_dependency_bump_breaking_changes_enabled: v.string(),
+    duo_secret_detection_fp_enabled: v.boolean(),
+    duo_dependency_bump_breaking_changes_enabled: v.boolean(),
     duo_sast_vr_workflow_enabled: v.pipe(
       v.boolean(),
       v.description(
@@ -17734,8 +18436,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = v.partial(
       v.boolean(),
       v.description('If `true`, merge requests require an associated Jira issue. Ultimate only.'),
     ),
-    auto_duo_code_review_enabled: v.string(),
-    duo_code_review_decisions_enabled: v.string(),
+    auto_duo_code_review_enabled: v.boolean(),
+    duo_code_review_decisions_enabled: v.boolean(),
     duo_code_review_level_allowed: v.boolean(),
     duo_code_review_default_level: v.pipe(v.string(), v.metadata({ examples: ['lite'] })),
     reviewer_assignment_strategy: v.pipe(
@@ -17767,8 +18469,8 @@ export const APIEntitiesProjectsWithAccessAndCatalogSettingSchema = v.partial(
         'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
       ),
     ),
-    duo_secret_detection_fp_enabled: v.string(),
-    duo_dependency_bump_breaking_changes_enabled: v.string(),
+    duo_secret_detection_fp_enabled: v.boolean(),
+    duo_dependency_bump_breaking_changes_enabled: v.boolean(),
     duo_sast_vr_workflow_enabled: v.pipe(
       v.boolean(),
       v.description(
@@ -18766,8 +19468,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = v.partial(
       v.boolean(),
       v.description('If `true`, merge requests require an associated Jira issue. Ultimate only.'),
     ),
-    auto_duo_code_review_enabled: v.string(),
-    duo_code_review_decisions_enabled: v.string(),
+    auto_duo_code_review_enabled: v.boolean(),
+    duo_code_review_decisions_enabled: v.boolean(),
     duo_code_review_level_allowed: v.boolean(),
     duo_code_review_default_level: v.pipe(v.string(), v.metadata({ examples: ['lite'] })),
     reviewer_assignment_strategy: v.pipe(
@@ -18799,8 +19501,8 @@ export const APIEntitiesProjectsWithCatalogSettingSchema = v.partial(
         'If `true`, GitLab Duo SAST false positive detection is enabled. Ultimate only.',
       ),
     ),
-    duo_secret_detection_fp_enabled: v.string(),
-    duo_dependency_bump_breaking_changes_enabled: v.string(),
+    duo_secret_detection_fp_enabled: v.boolean(),
+    duo_dependency_bump_breaking_changes_enabled: v.boolean(),
     duo_sast_vr_workflow_enabled: v.pipe(
       v.boolean(),
       v.description(
@@ -20168,7 +20870,16 @@ export type APIEntitiesPlatformKubernetesSchema = v.InferOutput<
 
 export const APIEntitiesProviderGcpSchema = v.partial(
   v.object({
-    cluster_id: v.string(),
+    cluster_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     status_name: v.string(),
     gcp_project_id: v.string(),
     zone: v.string(),
@@ -20182,17 +20893,26 @@ export type APIEntitiesProviderGcpSchema = v.InferOutput<typeof APIEntitiesProvi
 
 export const APIEntitiesClusterSchema = v.partial(
   v.object({
-    id: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     name: v.string(),
     created_at: v.string(),
     domain: v.string(),
-    enabled: v.string(),
-    managed: v.string(),
+    enabled: v.boolean(),
+    managed: v.boolean(),
     provider_type: v.string(),
     platform_type: v.string(),
     environment_scope: v.string(),
     cluster_type: v.string(),
-    namespace_per_environment: v.string(),
+    namespace_per_environment: v.boolean(),
     user: APIEntitiesUserBasicSchema,
     platform_kubernetes: APIEntitiesPlatformKubernetesSchema,
     provider_gcp: APIEntitiesProviderGcpSchema,
@@ -20204,17 +20924,26 @@ export type APIEntitiesClusterSchema = v.InferOutput<typeof APIEntitiesClusterSc
 
 export const APIEntitiesClusterProjectSchema = v.partial(
   v.object({
-    id: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     name: v.string(),
     created_at: v.string(),
     domain: v.string(),
-    enabled: v.string(),
-    managed: v.string(),
+    enabled: v.boolean(),
+    managed: v.boolean(),
     provider_type: v.string(),
     platform_type: v.string(),
     environment_scope: v.string(),
     cluster_type: v.string(),
-    namespace_per_environment: v.string(),
+    namespace_per_environment: v.boolean(),
     user: APIEntitiesUserBasicSchema,
     platform_kubernetes: APIEntitiesPlatformKubernetesSchema,
     provider_gcp: APIEntitiesProviderGcpSchema,
@@ -20815,6 +21544,56 @@ export const APIEntitiesBulkImportSchema = v.partial(
 )
 
 export type APIEntitiesBulkImportSchema = v.InferOutput<typeof APIEntitiesBulkImportSchema>
+
+export const APIEntitiesImportOfflineImportSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    status: v.pipe(
+      v.picklist(['created', 'started', 'finished', 'timeout', 'failed', 'canceled']),
+      v.metadata({ examples: ['finished'] }),
+    ),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2012-05-28T04:42:42-07:00'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2012-05-28T04:42:42-07:00'] }),
+    ),
+    has_failures: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    bucket: v.pipe(v.string(), v.metadata({ examples: ['gitlab-exports'] })),
+    export_prefix: v.pipe(
+      v.string(),
+      v.metadata({ examples: ['2012-05-28_04-42-42_export_ab12cd34'] }),
+    ),
+  }),
+)
+
+export type APIEntitiesImportOfflineImportSchema = v.InferOutput<
+  typeof APIEntitiesImportOfflineImportSchema
+>
 
 export const APIEntitiesNugetServiceIndexSchema = v.partial(
   v.object({
@@ -21672,9 +22451,14 @@ export const APIEntitiesMergeRequestApprovalsSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -21686,17 +22470,28 @@ export const APIEntitiesMergeRequestApprovalsSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -21704,6 +22499,7 @@ export const APIEntitiesMergeRequestApprovalsSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -21713,6 +22509,7 @@ export const APIEntitiesMergeRequestApprovalsSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     merge_status: v.pipe(
@@ -21874,9 +22671,14 @@ export const APIEntitiesApprovalStateSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -21888,17 +22690,28 @@ export const APIEntitiesApprovalStateSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -21906,6 +22719,7 @@ export const APIEntitiesApprovalStateSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -21915,6 +22729,7 @@ export const APIEntitiesApprovalStateSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     merge_status: v.pipe(
@@ -22235,9 +23050,14 @@ export const APIEntitiesMergeRequestChangesSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -22249,17 +23069,28 @@ export const APIEntitiesMergeRequestChangesSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -22267,6 +23098,7 @@ export const APIEntitiesMergeRequestChangesSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -22276,6 +23108,7 @@ export const APIEntitiesMergeRequestChangesSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     merged_by: v.pipe(
@@ -22634,6 +23467,13 @@ export const APIEntitiesMergeRequestChangesSchema = v.partial(
         "If `true`, the merge request is the author's first contribution to the project.",
       ),
     ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the merge request to detect concurrent title or description edits.',
+      ),
+      v.metadata({ examples: [3] }),
+    ),
     user: v.pipe(
       v.partial(
         v.object({
@@ -22737,8 +23577,8 @@ export const APIEntitiesMemberSchema = v.partial(
     group_saml_identity: APIEntitiesIdentitySchema,
     group_scim_identity: APIEntitiesScimIdentitySchema,
     email: v.string(),
-    is_using_seat: v.string(),
-    override: v.string(),
+    is_using_seat: v.nullable(v.boolean()),
+    override: v.boolean(),
     membership_state: v.string(),
     member_role: APIEntitiesMemberRoleSchema,
   }),
@@ -23036,6 +23876,256 @@ export const APIEntitiesSSHKeyWithUserSchema = v.partial(
 
 export type APIEntitiesSSHKeyWithUserSchema = v.InferOutput<typeof APIEntitiesSSHKeyWithUserSchema>
 
+export const APIEntitiesIssueDetailsSchema = v.partial(
+  v.object({
+    id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description('ID of the issue or merge request.'),
+      v.metadata({ examples: [84] }),
+    ),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
+    project_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
+      v.metadata({ examples: [4] }),
+    ),
+    title: v.pipe(
+      v.string(),
+      v.description('Title of the issue or merge request.'),
+      v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
+    ),
+    description: v.pipe(
+      v.string(),
+      v.description('Description of the issue or merge request.'),
+      v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
+    ),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
+    created_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Timestamp of when the issue or merge request was created.'),
+      v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
+    ),
+    updated_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
+      v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
+    ),
+    closed_at: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
+        ),
+      ),
+      v.description('Timestamp of when the issue was closed.'),
+      v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
+    ),
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
+    type: v.pipe(
+      v.picklist(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']),
+      v.description('The type of the issue.'),
+      v.metadata({ examples: ['ISSUE'] }),
+    ),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
+    start_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.metadata({ examples: ['2022-11-18'] }),
+    ),
+    due_date: v.pipe(
+      v.pipe(
+        v.string(),
+        v.regex(
+          /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
+        ),
+      ),
+      v.description('Due date of the issue.'),
+      v.metadata({ examples: ['2022-11-20'] }),
+    ),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
+    web_url: v.pipe(
+      v.string(),
+      v.description('Web URL of the issue.'),
+      v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
+    ),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
+    has_tasks: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
+    task_status: v.pipe(v.string(), v.metadata({ examples: ['2 of 4 tasks completed'] })),
+    _links: v.partial(
+      v.object({
+        self: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/2'] }),
+        ),
+        notes: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/2/notes'] }),
+        ),
+        award_emoji: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/2/award_emoji'] }),
+        ),
+        project: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1'] }),
+        ),
+        closed_as_duplicate_of: v.pipe(
+          v.string(),
+          v.metadata({ examples: ['http://example.com/api/v4/projects/1/issues/75'] }),
+        ),
+      }),
+    ),
+    references: APIEntitiesIssuableReferencesSchema,
+    severity: v.pipe(
+      v.picklist(['UNKNOWN', 'LOW', 'MEDIUM', 'HIGH', 'CRITICAL']),
+      v.description('The severity of the issue.'),
+    ),
+    subscribed: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    moved_to_id: v.pipe(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+      v.metadata({ examples: [1] }),
+    ),
+    imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
+    imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
+    service_desk_reply_to: v.pipe(v.string(), v.metadata({ examples: ['user@example.com'] })),
+    epic_iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+      ),
+    ),
+    epic: v.pipe(
+      EpicBaseEntitySchema,
+      v.description('Epic the issue belongs to. Premium and Ultimate only.'),
+    ),
+    iteration: v.pipe(
+      APIEntitiesIterationSchema,
+      v.description('Iteration the issue is assigned to. Premium and Ultimate only.'),
+    ),
+    health_status: v.pipe(v.string(), v.description('Health status of the issue. Ultimate only.')),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'Version of the title and description, incremented when either changes. Pass it as `lock_version` when updating the issue to detect concurrent title or description edits.',
+      ),
+      v.metadata({ examples: [3] }),
+    ),
+  }),
+)
+
+export type APIEntitiesIssueDetailsSchema = v.InferOutput<typeof APIEntitiesIssueDetailsSchema>
+
 export const APIEntitiesIssuableMetricImageSchema = v.partial(
   v.object({
     id: v.pipe(
@@ -23087,9 +24177,14 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description('ID of the issue or merge request.'),
       v.metadata({ examples: [84] }),
     ),
-    iid: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [14] })),
+    iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Internal ID of the issue or merge request in the project.'),
+      v.metadata({ examples: [14] }),
+    ),
     project_id: v.pipe(
       v.pipe(
         v.union([
@@ -23101,17 +24196,28 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the project that contains the issue or merge request. For a merge request, the target project.',
+      ),
       v.metadata({ examples: [4] }),
     ),
     title: v.pipe(
       v.string(),
+      v.description('Title of the issue or merge request.'),
       v.metadata({ examples: ['Impedit et ut et dolores vero provident ullam est'] }),
     ),
     description: v.pipe(
       v.string(),
+      v.description('Description of the issue or merge request.'),
       v.metadata({ examples: ['Repellendus impedit et vel velit dignissimos.'] }),
     ),
-    state: v.pipe(v.string(), v.metadata({ examples: ['closed'] })),
+    state: v.pipe(
+      v.string(),
+      v.description(
+        'State of the issue or merge request. Issues can be `opened` or `closed`. Merge requests can be `opened`, `closed`, `merged` or `locked`.',
+      ),
+      v.metadata({ examples: ['closed'] }),
+    ),
     created_at: v.pipe(
       v.pipe(
         v.string(),
@@ -23119,6 +24225,7 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was created.'),
       v.metadata({ examples: ['2022-08-17T12:46:35.053Z'] }),
     ),
     updated_at: v.pipe(
@@ -23128,6 +24235,7 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue or merge request was last updated.'),
       v.metadata({ examples: ['2022-11-14T17:22:01.470Z'] }),
     ),
     closed_at: v.pipe(
@@ -23137,23 +24245,46 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$/,
         ),
       ),
+      v.description('Timestamp of when the issue was closed.'),
       v.metadata({ examples: ['2022-11-15T08:30:55.232Z'] }),
     ),
-    closed_by: APIEntitiesUserBasicSchema,
-    labels: v.pipe(v.array(v.string()), v.metadata({ examples: [['bug']] })),
-    milestone: APIEntitiesMilestoneSchema,
-    assignees: v.array(APIEntitiesUserBasicSchema),
-    author: APIEntitiesUserBasicSchema,
+    closed_by: v.pipe(APIEntitiesUserBasicSchema, v.description('User who closed the issue.')),
+    labels: v.pipe(
+      v.array(v.string()),
+      v.description('Labels of the issue.'),
+      v.metadata({ examples: [['bug']] }),
+    ),
+    milestone: v.pipe(APIEntitiesMilestoneSchema, v.description('Milestone of the issue.')),
+    assignees: v.pipe(
+      v.array(APIEntitiesUserBasicSchema),
+      v.description('Users assigned to the issue.'),
+    ),
+    author: v.pipe(APIEntitiesUserBasicSchema, v.description('User who created the issue.')),
     type: v.pipe(
       v.picklist(['ISSUE', 'INCIDENT', 'TEST_CASE', 'REQUIREMENT', 'TASK', 'TICKET']),
       v.description('The type of the issue.'),
       v.metadata({ examples: ['ISSUE'] }),
     ),
-    assignee: APIEntitiesUserBasicSchema,
-    user_notes_count: v.pipe(v.number(), v.integer()),
-    merge_requests_count: v.pipe(v.number(), v.integer()),
-    upvotes: v.pipe(v.number(), v.integer()),
-    downvotes: v.pipe(v.number(), v.integer()),
+    assignee: v.pipe(
+      APIEntitiesUserBasicSchema,
+      v.description('First assignee of the issue. Deprecated. Use `assignees` instead.'),
+    ),
+    user_notes_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of user notes on the issue.'),
+    ),
+    merge_requests_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of merge requests that close the issue on merge.'),
+    ),
+    upvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of upvotes the issue has received.'),
+    ),
+    downvotes: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of downvotes the issue has received.'),
+    ),
     start_date: v.pipe(
       v.pipe(
         v.string(),
@@ -23170,19 +24301,44 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
           /^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$/,
         ),
       ),
+      v.description('Due date of the issue.'),
       v.metadata({ examples: ['2022-11-20'] }),
     ),
-    confidential: v.boolean(),
-    discussion_locked: v.boolean(),
-    issue_type: v.pipe(v.string(), v.metadata({ examples: ['issue'] })),
+    confidential: v.pipe(v.boolean(), v.description('Whether the issue is confidential.')),
+    discussion_locked: v.pipe(
+      v.boolean(),
+      v.description('Whether comments on the issue are locked to members only.'),
+    ),
+    issue_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the issue. Can be `issue`, `incident`, `test_case`, `requirement`, `task`, or `ticket`.',
+      ),
+      v.metadata({ examples: ['issue'] }),
+    ),
     web_url: v.pipe(
       v.string(),
+      v.description('Web URL of the issue.'),
       v.metadata({ examples: ['http://example.com/example/example/issues/14'] }),
     ),
-    time_stats: APIEntitiesIssuableTimeStatsSchema,
-    task_completion_status: APIEntitiesTaskCompletionStatusSchema,
-    weight: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [5] })),
-    blocking_issues_count: v.pipe(v.pipe(v.number(), v.integer()), v.metadata({ examples: [2] })),
+    time_stats: v.pipe(
+      APIEntitiesIssuableTimeStatsSchema,
+      v.description('Time statistics for the issue.'),
+    ),
+    task_completion_status: v.pipe(
+      APIEntitiesTaskCompletionStatusSchema,
+      v.description('Task completion status of the issue. Includes `count` and `completed_count`.'),
+    ),
+    weight: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Weight of the issue. Premium and Ultimate only.'),
+      v.metadata({ examples: [5] }),
+    ),
+    blocking_issues_count: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description('Number of issues the issue is blocking.'),
+      v.metadata({ examples: [2] }),
+    ),
     has_tasks: v.pipe(v.boolean(), v.metadata({ examples: [true] })),
     task_status: v.pipe(v.string(), v.metadata({ examples: ['2 of 4 tasks completed'] })),
     _links: v.partial(
@@ -23231,10 +24387,21 @@ export const APIEntitiesRelatedIssueSchema = v.partial(
     imported: v.pipe(v.boolean(), v.metadata({ examples: [false] })),
     imported_from: v.pipe(v.string(), v.metadata({ examples: ['github'] })),
     service_desk_reply_to: v.pipe(v.string(), v.metadata({ examples: ['user@example.com'] })),
-    epic_iid: v.string(),
-    epic: EpicBaseEntitySchema,
-    iteration: APIEntitiesIterationSchema,
-    health_status: v.string(),
+    epic_iid: v.pipe(
+      v.pipe(v.number(), v.integer()),
+      v.description(
+        'IID of the epic the issue belongs to. Deprecated. Use `iid` of the `epic` attribute instead. Premium and Ultimate only.',
+      ),
+    ),
+    epic: v.pipe(
+      EpicBaseEntitySchema,
+      v.description('Epic the issue belongs to. Premium and Ultimate only.'),
+    ),
+    iteration: v.pipe(
+      APIEntitiesIterationSchema,
+      v.description('Iteration the issue is assigned to. Premium and Ultimate only.'),
+    ),
+    health_status: v.pipe(v.string(), v.description('Health status of the issue. Ultimate only.')),
     issue_link_id: v.pipe(
       v.pipe(
         v.union([
@@ -23285,11 +24452,26 @@ export const APIEntitiesIssueLinkSchema = v.partial(
         v.minValue(-9223372036854775808n),
         v.maxValue(9223372036854775807n),
       ),
+      v.description(
+        'ID of the issue link. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/work_items/585093) in GitLab 18.9.',
+      ),
       v.metadata({ examples: [1] }),
     ),
-    source_issue: APIEntitiesIssueBasicSchema,
-    target_issue: APIEntitiesIssueBasicSchema,
-    link_type: v.pipe(v.string(), v.metadata({ examples: ['relates_to'] })),
+    source_issue: v.pipe(
+      APIEntitiesIssueBasicSchema,
+      v.description('Source issue of the relationship.'),
+    ),
+    target_issue: v.pipe(
+      APIEntitiesIssueBasicSchema,
+      v.description('Target issue of the relationship.'),
+    ),
+    link_type: v.pipe(
+      v.string(),
+      v.description(
+        'Type of the relationship. Possible values are `relates_to`, `blocks` and `is_blocked_by`.',
+      ),
+      v.metadata({ examples: ['relates_to'] }),
+    ),
   }),
 )
 
@@ -23639,17 +24821,26 @@ export type APIEntitiesCiVariableSchema = v.InferOutput<typeof APIEntitiesCiVari
 
 export const APIEntitiesClusterGroupSchema = v.partial(
   v.object({
-    id: v.string(),
+    id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     name: v.string(),
     created_at: v.string(),
     domain: v.string(),
-    enabled: v.string(),
-    managed: v.string(),
+    enabled: v.boolean(),
+    managed: v.boolean(),
     provider_type: v.string(),
     platform_type: v.string(),
     environment_scope: v.string(),
     cluster_type: v.string(),
-    namespace_per_environment: v.string(),
+    namespace_per_environment: v.boolean(),
     user: APIEntitiesUserBasicSchema,
     platform_kubernetes: APIEntitiesPlatformKubernetesSchema,
     provider_gcp: APIEntitiesProviderGcpSchema,
@@ -27156,12 +28347,12 @@ export const APIEntitiesGroupDetailSchema = v.partial(
     ),
     two_factor_grace_period: v.pipe(v.number(), v.integer()),
     project_creation_level: v.string(),
-    auto_devops_enabled: v.string(),
+    auto_devops_enabled: v.nullable(v.boolean()),
     subgroup_creation_level: v.string(),
     emails_disabled: v.boolean(),
     emails_enabled: v.boolean(),
     show_diff_preview_in_email: v.boolean(),
-    mentions_disabled: v.string(),
+    mentions_disabled: v.nullable(v.boolean()),
     lfs_enabled: v.boolean(),
     archived: v.boolean(),
     math_rendering_limits_enabled: v.boolean(),
@@ -27177,7 +28368,18 @@ export const APIEntitiesGroupDetailSchema = v.partial(
     full_name: v.string(),
     full_path: v.string(),
     created_at: v.string(),
-    parent_id: v.string(),
+    parent_id: v.nullable(
+      v.pipe(
+        v.union([
+          v.bigint(),
+          v.pipe(v.number(), v.integer()),
+          v.pipe(v.string(), v.regex(/^-?\d+$/)),
+        ]),
+        v.transform((input) => BigInt(input)),
+        v.minValue(-9223372036854775808n),
+        v.maxValue(9223372036854775807n),
+      ),
+    ),
     organization_id: v.pipe(
       v.union([
         v.bigint(),
@@ -27193,15 +28395,15 @@ export const APIEntitiesGroupDetailSchema = v.partial(
     custom_attributes: v.array(APIEntitiesCustomAttributeSchema),
     statistics: v.partial(
       v.object({
-        storage_size: v.string(),
-        repository_size: v.string(),
-        wiki_size: v.string(),
-        lfs_objects_size: v.string(),
-        job_artifacts_size: v.string(),
-        pipeline_artifacts_size: v.string(),
-        packages_size: v.string(),
-        snippets_size: v.string(),
-        uploads_size: v.string(),
+        storage_size: v.pipe(v.number(), v.integer()),
+        repository_size: v.pipe(v.number(), v.integer()),
+        wiki_size: v.pipe(v.number(), v.integer()),
+        lfs_objects_size: v.pipe(v.number(), v.integer()),
+        job_artifacts_size: v.pipe(v.number(), v.integer()),
+        pipeline_artifacts_size: v.pipe(v.number(), v.integer()),
+        packages_size: v.pipe(v.number(), v.integer()),
+        snippets_size: v.pipe(v.number(), v.integer()),
+        uploads_size: v.pipe(v.number(), v.integer()),
       }),
     ),
     marked_for_deletion_on: v.string(),
@@ -27212,10 +28414,19 @@ export const APIEntitiesGroupDetailSchema = v.partial(
       ),
     ),
     ldap_cn: v.string(),
-    ldap_access: v.string(),
+    ldap_access: v.nullable(v.pipe(v.number(), v.integer())),
     ldap_group_links: v.array(APIEntitiesLdapGroupLinkSchema),
     saml_group_links: v.array(APIEntitiesSamlGroupLinkSchema),
-    file_template_project_id: v.string(),
+    file_template_project_id: v.pipe(
+      v.union([
+        v.bigint(),
+        v.pipe(v.number(), v.integer()),
+        v.pipe(v.string(), v.regex(/^-?\d+$/)),
+      ]),
+      v.transform((input) => BigInt(input)),
+      v.minValue(-9223372036854775808n),
+      v.maxValue(9223372036854775807n),
+    ),
     wiki_access_level: v.string(),
     repository_storage: v.string(),
     duo_core_features_enabled: v.pipe(
@@ -27248,12 +28459,12 @@ export const APIEntitiesGroupDetailSchema = v.partial(
         'If `true`, the Code Suggestions enabled setting is enforced for all subgroups. Premium and Ultimate only.',
       ),
     ),
-    auto_duo_code_review_enabled: v.string(),
+    auto_duo_code_review_enabled: v.boolean(),
     duo_code_review_level_allowed: v.boolean(),
     duo_code_review_default_level: v.pipe(v.string(), v.metadata({ examples: ['lite'] })),
-    duo_code_review_decisions_enabled: v.string(),
-    web_based_commit_signing_enabled: v.string(),
-    allow_personal_snippets: v.string(),
+    duo_code_review_decisions_enabled: v.boolean(),
+    web_based_commit_signing_enabled: v.boolean(),
+    allow_personal_snippets: v.boolean(),
     duo_namespace_access_rules: v.array(v.object({})),
     built_in_project_templates_enabled: v.boolean(),
     lock_built_in_project_templates_enabled: v.boolean(),
@@ -27280,10 +28491,10 @@ export const APIEntitiesGroupDetailSchema = v.partial(
     ),
     projects: v.array(APIEntitiesProjectSchema),
     shared_projects: v.array(APIEntitiesProjectSchema),
-    shared_runners_minutes_limit: v.string(),
-    extra_shared_runners_minutes_limit: v.string(),
-    prevent_forking_outside_group: v.string(),
-    service_access_tokens_expiration_enforced: v.string(),
+    shared_runners_minutes_limit: v.nullable(v.pipe(v.number(), v.integer())),
+    extra_shared_runners_minutes_limit: v.nullable(v.pipe(v.number(), v.integer())),
+    prevent_forking_outside_group: v.nullable(v.boolean()),
+    service_access_tokens_expiration_enforced: v.nullable(v.boolean()),
     experiment_features_enabled: v.pipe(
       v.boolean(),
       v.description(
@@ -27298,17 +28509,17 @@ export const APIEntitiesGroupDetailSchema = v.partial(
     ),
     duo_remote_flows_enabled: v.boolean(),
     lock_duo_remote_flows_enabled: v.boolean(),
-    membership_lock: v.string(),
+    membership_lock: v.boolean(),
     ip_restriction_ranges: v.string(),
     allowed_email_domains_list: v.string(),
-    only_allow_merge_if_pipeline_succeeds: v.string(),
-    allow_merge_on_skipped_pipeline: v.string(),
-    only_allow_merge_if_all_discussions_are_resolved: v.string(),
-    unique_project_download_limit: v.string(),
-    unique_project_download_limit_interval_in_seconds: v.string(),
+    only_allow_merge_if_pipeline_succeeds: v.nullable(v.boolean()),
+    allow_merge_on_skipped_pipeline: v.nullable(v.boolean()),
+    only_allow_merge_if_all_discussions_are_resolved: v.nullable(v.boolean()),
+    unique_project_download_limit: v.nullable(v.pipe(v.number(), v.integer())),
+    unique_project_download_limit_interval_in_seconds: v.nullable(v.pipe(v.number(), v.integer())),
     unique_project_download_limit_allowlist: v.array(v.string()),
     unique_project_download_limit_alertlist: v.array(v.pipe(v.number(), v.integer())),
-    auto_ban_user_on_excessive_projects_download: v.string(),
+    auto_ban_user_on_excessive_projects_download: v.nullable(v.boolean()),
   }),
 )
 
@@ -34298,7 +35509,7 @@ export type PostApiV4AdminMemberRolesRequestSchema = v.InferOutput<
 >
 
 export const PostApiV4GroupsIdBoardsRequestSchema = v.object({
-  name: v.pipe(v.nullable(v.string()), v.description('Name of the board.')),
+  name: v.pipe(v.nullable(v.string()), v.description('Name of the board. Maximum 255 characters.')),
 })
 
 export type PostApiV4GroupsIdBoardsRequestSchema = v.InferOutput<
@@ -34307,7 +35518,10 @@ export type PostApiV4GroupsIdBoardsRequestSchema = v.InferOutput<
 
 export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = v.partial(
   v.object({
-    name: v.pipe(v.nullable(v.string()), v.description('Name of the board.')),
+    name: v.pipe(
+      v.nullable(v.string()),
+      v.description('Name of the board. Maximum 255 characters.'),
+    ),
     hide_backlog_list: v.pipe(
       v.nullable(v.boolean()),
       v.description('If `true`, hides the Open list.'),
@@ -34322,12 +35536,17 @@ export const PutApiV4GroupsIdBoardsBoardIdRequestSchema = v.partial(
     ),
     milestone_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
-      v.description('The ID of a milestone to associate with board'),
+      v.description('The ID of a milestone to associate with board. Premium and Ultimate only.'),
     ),
-    labels: v.pipe(v.nullable(v.string()), v.description('Comma-separated list of label names')),
+    labels: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+      ),
+    ),
     weight: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
-      v.description('The weight of the board'),
+      v.description('The weight to scope the board to. Premium and Ultimate only.'),
     ),
   }),
 )
@@ -40797,10 +42016,16 @@ export const PostApiV4ProjectsIdLabelsRequestSchema = v.object({
     v.pipe(v.nullable(v.string()), v.description('Description of the label.')),
   ),
   archived: v.optional(
-    v.pipe(v.nullable(v.boolean()), v.description('Whether the label is archived')),
+    v.pipe(
+      v.nullable(v.boolean()),
+      v.description('Whether the label is archived. Default is `false`.'),
+    ),
   ),
   priority: v.optional(
-    v.pipe(v.nullable(v.pipe(v.number(), v.integer())), v.description('The priority of the label')),
+    v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description('The priority of the label. Must be `0` or greater.'),
+    ),
   ),
 })
 
@@ -40849,7 +42074,7 @@ export const PutApiV4ProjectsIdLabelsRequestSchema = v.partial(
     priority: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+        'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
       ),
     ),
   }),
@@ -40888,7 +42113,7 @@ export const PutApiV4ProjectsIdLabelsNameRequestSchema = v.partial(
     priority: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'The priority of the label. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
+        'The priority of the label. Must be `0` or greater, or `null` to remove the priority. At least one of `new_name`, `color`, `description`, `priority`, `archived` must be provided.',
       ),
     ),
   }),
@@ -40918,7 +42143,10 @@ export const PostApiV4GroupsIdLabelsRequestSchema = v.object({
     v.pipe(v.nullable(v.string()), v.description('Description of the label.')),
   ),
   archived: v.optional(
-    v.pipe(v.nullable(v.boolean()), v.description('Whether the label is archived')),
+    v.pipe(
+      v.nullable(v.boolean()),
+      v.description('Whether the label is archived. Default is `false`.'),
+    ),
   ),
 })
 
@@ -41015,7 +42243,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = v.partial(
     milestone_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       ),
     ),
     iteration_id: v.pipe(
@@ -41033,7 +42261,7 @@ export const PostApiV4GroupsIdBoardsBoardIdListsRequestSchema = v.partial(
     status_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       ),
     ),
   }),
@@ -41628,7 +42856,7 @@ export type PutApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteIdReq
   >
 
 export const PostApiV4ProjectsIdBoardsRequestSchema = v.object({
-  name: v.pipe(v.nullable(v.string()), v.description('The board name')),
+  name: v.pipe(v.nullable(v.string()), v.description('The board name. Maximum 255 characters.')),
 })
 
 export type PostApiV4ProjectsIdBoardsRequestSchema = v.InferOutput<
@@ -41637,7 +42865,10 @@ export type PostApiV4ProjectsIdBoardsRequestSchema = v.InferOutput<
 
 export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = v.partial(
   v.object({
-    name: v.pipe(v.nullable(v.string()), v.description('Name of the board.')),
+    name: v.pipe(
+      v.nullable(v.string()),
+      v.description('Name of the board. Maximum 255 characters.'),
+    ),
     hide_backlog_list: v.pipe(
       v.nullable(v.boolean()),
       v.description('If `true`, hides the Open list.'),
@@ -41652,12 +42883,17 @@ export const PutApiV4ProjectsIdBoardsBoardIdRequestSchema = v.partial(
     ),
     milestone_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
-      v.description('The ID of a milestone to associate with board'),
+      v.description('The ID of a milestone to associate with board. Premium and Ultimate only.'),
     ),
-    labels: v.pipe(v.nullable(v.string()), v.description('Comma-separated list of label names')),
+    labels: v.pipe(
+      v.nullable(v.string()),
+      v.description(
+        'Comma-separated list of label names to scope the board to. Premium and Ultimate only.',
+      ),
+    ),
     weight: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
-      v.description('The weight of the board'),
+      v.description('The weight to scope the board to. Premium and Ultimate only.'),
     ),
   }),
 )
@@ -41677,7 +42913,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = v.partial(
     milestone_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'The ID of an existing milestone. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'The ID of an existing milestone. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       ),
     ),
     iteration_id: v.pipe(
@@ -41695,7 +42931,7 @@ export const PostApiV4ProjectsIdBoardsBoardIdListsRequestSchema = v.partial(
     status_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'ID of the status. Premium and Ultimate only. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
+        'ID of the status. If the top-level group uses custom statuses, use the ID of a custom status. Premium and Ultimate only. [Introduced](https://gitlab.com/gitlab-org/gitlab/-/issues/557140) in GitLab 19.6. Exactly one of `label_id`, `milestone_id`, `iteration_id`, `assignee_id`, `status_id` must be provided.',
       ),
     ),
   }),
@@ -41805,7 +43041,12 @@ export type PutApiV4GroupsIdWikisSlugRequestSchema = v.InferOutput<
 
 export const PostApiV4GroupsIdWikisAttachmentsRequestSchema = v.object({
   file: v.pipe(v.nullable(v.file()), v.description('The attachment file to be uploaded')),
-  branch: v.optional(v.pipe(v.nullable(v.string()), v.description('The name of the branch'))),
+  branch: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The name of the branch. Defaults to the wiki repository default branch.'),
+    ),
+  ),
 })
 
 export type PostApiV4GroupsIdWikisAttachmentsRequestSchema = v.InferOutput<
@@ -41886,7 +43127,12 @@ export type PutApiV4ProjectsIdWikisSlugRequestSchema = v.InferOutput<
 
 export const PostApiV4ProjectsIdWikisAttachmentsRequestSchema = v.object({
   file: v.pipe(v.nullable(v.file()), v.description('The attachment file to be uploaded')),
-  branch: v.optional(v.pipe(v.nullable(v.string()), v.description('The name of the branch'))),
+  branch: v.optional(
+    v.pipe(
+      v.nullable(v.string()),
+      v.description('The name of the branch. Defaults to the wiki repository default branch.'),
+    ),
+  ),
 })
 
 export type PostApiV4ProjectsIdWikisAttachmentsRequestSchema = v.InferOutput<
@@ -48928,7 +50174,10 @@ export type PostApiV4NamespacesIdStorageLimitExclusionRequestSchema = v.InferOut
 export const PostApiV4UserPushSubscriptionsRequestSchema = v.object({
   device_token: v.pipe(v.nullable(v.string()), v.description('The hexadecimal APNs device token')),
   platform: v.optional(
-    v.pipe(v.nullable(v.picklist(['ios', 'macos'])), v.description('The device platform')),
+    v.pipe(
+      v.nullable(v.picklist(['ios', 'macos'])),
+      v.description('The device platform. New registrations default to `ios`.'),
+    ),
   ),
   apns_environment: v.pipe(
     v.optional(v.nullable(v.picklist(['production', 'sandbox'])), 'production'),
@@ -48947,7 +50196,9 @@ export const PostApiV4UserPushSubscriptionsRequestSchema = v.object({
   payload_mode: v.optional(
     v.pipe(
       v.nullable(v.picklist(['full', 'id_only'])),
-      v.description('Whether notifications carry the full content or only identifiers'),
+      v.description(
+        'Whether notifications carry the full content or only identifiers. `full` sends notification content in the push payload. `id_only` sends only record identifiers. New registrations default to `full`.',
+      ),
     ),
   ),
   content_key: v.optional(
@@ -49241,6 +50492,12 @@ export const PutApiV4ProjectsIdMergeRequestsMergeRequestIidRequestSchema = v.par
       v.nullable(v.boolean()),
       v.description(
         "If `true`, locks the merge request's discussion so only project members can add, edit, or resolve comments. At least one of `assignee_id`, `assignee_ids`, `reviewer_ids`, `description`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `remove_source_branch`, `allow_collaboration`, `allow_maintainer_to_push`, `squash`, `target_branch`, `title`, `state_event`, `discussion_locked`, `merge_after` must be provided.",
+      ),
+    ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+      v.description(
+        'The `lock_version` of the merge request when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
       ),
     ),
     assignee_id: v.pipe(
@@ -49724,7 +50981,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     v.pipe(
       v.nullable(v.string()),
       v.description(
-        'ID of a discussion to resolve. Use in combination with `merge_request_to_resolve_discussions_of`.',
+        'ID of a discussion to resolve. This fills the issue with a default description and marks the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.',
       ),
     ),
   ),
@@ -49762,7 +51019,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`.',
+        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`.',
       ),
     ),
   ),
@@ -49770,7 +51027,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     v.pipe(
       v.nullable(v.pipe(v.string(), v.maxCodePoints(255))),
       v.description(
-        'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`.',
+        'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`.',
       ),
     ),
   ),
@@ -49778,7 +51035,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     v.pipe(
       v.nullable(v.array(v.string())),
       v.description(
-        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive.',
+        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels.',
       ),
     ),
   ),
@@ -49786,7 +51043,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     v.pipe(
       v.nullable(v.array(v.string())),
       v.description(
-        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue.',
+        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels.',
       ),
     ),
   ),
@@ -49811,7 +51068,12 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     ),
   ),
   confidential: v.optional(
-    v.pipe(v.boolean(), v.description('If `true`, the issue is confidential.')),
+    v.pipe(
+      v.boolean(),
+      v.description(
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential.',
+      ),
+    ),
   ),
   discussion_locked: v.optional(
     v.pipe(
@@ -49825,7 +51087,7 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     v.pipe(
       v.nullable(v.picklist(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket'])),
       v.description(
-        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket',
+        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues.',
       ),
     ),
   ),
@@ -49838,7 +51100,10 @@ export const PostApiV4ProjectsIdIssuesRequestSchema = v.object({
     ),
   ),
   weight: v.optional(
-    v.pipe(v.nullable(v.pipe(v.number(), v.integer())), v.description('The weight of the issue')),
+    v.pipe(
+      v.nullable(v.pipe(v.number(), v.integer())),
+      v.description('The weight of the issue. Must be `0` or greater. Premium and Ultimate only.'),
+    ),
   ),
   epic_id: v.optional(
     v.pipe(
@@ -49888,6 +51153,12 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = v.partial(
         'Event to change the state of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
+    lock_version: v.pipe(
+      v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(2147483647)),
+      v.description(
+        'The `lock_version` of the issue when it was last read. If the title or description changed after that, updates that change the title or description return `409 Conflict`. If omitted, no check is performed.',
+      ),
+    ),
     description: v.pipe(
       v.nullable(v.string()),
       v.description(
@@ -49909,25 +51180,25 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = v.partial(
     milestone_id: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Global ID of a milestone to assign to the issue. Set to `0` or leave empty to unassign the milestone. To find the ID, retrieve an issue that has the milestone assigned and use its `milestone.id` value. Mutually exclusive with `milestone`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     milestone: v.pipe(
       v.nullable(v.pipe(v.string(), v.maxCodePoints(255))),
       v.description(
-        'The title of a project or ancestor-group milestone to assign the issue to. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The title of a project or ancestor-group milestone to assign the issue to. The title is matched exactly and is case-sensitive. Mutually exclusive with `milestone_id`. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     labels: v.pipe(
       v.nullable(v.array(v.string())),
       v.description(
-        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Comma-separated list of label names. `None` means no labels are assigned. `Any` means at least one label is assigned. `No+Label` (deprecated) means no labels are assigned. Set to an empty string to unassign all labels. If a label does not already exist, this creates a new project label and assigns it to the issue. Predefined names are case-insensitive. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     add_labels: v.pipe(
       v.nullable(v.array(v.string())),
       v.description(
-        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'Comma-separated label names to add to the issue. If a label does not already exist, this creates a new project label and assigns it to the issue. An issue cannot have more than 100 labels. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     remove_labels: v.pipe(
@@ -49951,7 +51222,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = v.partial(
     confidential: v.pipe(
       v.boolean(),
       v.description(
-        'If `true`, the issue is confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'If `true`, the issue is confidential. If not set, a new issue is not confidential. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     discussion_locked: v.pipe(
@@ -49963,7 +51234,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = v.partial(
     issue_type: v.pipe(
       v.nullable(v.picklist(['issue', 'incident', 'test_case', 'requirement', 'task', 'ticket'])),
       v.description(
-        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The type of the issue. Accepts: issue, incident, test_case, requirement, task, ticket. Default is `issue` for new issues. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     severity: v.pipe(
@@ -49975,7 +51246,7 @@ export const PutApiV4ProjectsIdIssuesIssueIidRequestSchema = v.partial(
     weight: v.pipe(
       v.nullable(v.pipe(v.number(), v.integer())),
       v.description(
-        'The weight of the issue. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
+        'The weight of the issue. Must be `0` or greater. Premium and Ultimate only. At least one of `assignee_id`, `assignee_ids`, `confidential`, `created_at`, `description`, `discussion_locked`, `due_date`, `start_date`, `labels`, `add_labels`, `remove_labels`, `milestone_id`, `milestone`, `severity`, `state_event`, `title`, `issue_type`, `weight`, `epic_id`, `epic_iid` must be provided.',
       ),
     ),
     epic_id: v.pipe(

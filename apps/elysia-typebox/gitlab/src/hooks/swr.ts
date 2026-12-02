@@ -4064,8 +4064,12 @@ export function usePostApiV4AiDuoWorkflowsWorkflowsIdCheckpointWritesBatch<
 
 export function getGetApiV4AiDuoWorkflowsWorkflowsIdEventsKey(
   params: Parameters<typeof client.api.v4.ai.duo_workflows.workflows>[0],
+  options?: Parameters<
+    ReturnType<typeof client.api.v4.ai.duo_workflows.workflows>['events']['get']
+  >[0],
 ) {
-  return ['api', '/api/v4/ai/duo_workflows/workflows/{id}/events', params] as const
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/ai/duo_workflows/workflows/{id}/events', params, keyArgs] as const
 }
 
 export function useGetApiV4AiDuoWorkflowsWorkflowsIdEvents<
@@ -4097,7 +4101,7 @@ export function useGetApiV4AiDuoWorkflowsWorkflowsIdEvents<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetApiV4AiDuoWorkflowsWorkflowsIdEventsKey(params)
+        ? getGetApiV4AiDuoWorkflowsWorkflowsIdEventsKey(params, clientOptions)
         : customKey
       : null
   return {
@@ -4153,7 +4157,7 @@ export function useImmutableGetApiV4AiDuoWorkflowsWorkflowsIdEvents<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetApiV4AiDuoWorkflowsWorkflowsIdEventsKey(params)
+        ? getGetApiV4AiDuoWorkflowsWorkflowsIdEventsKey(params, clientOptions)
         : customKey
       : null
   return {
@@ -103967,6 +103971,87 @@ export function useImmutableGetApiV4OfflineExportsId<
   }
 }
 
+export function getGetApiV4OfflineImportsKey(
+  options?: Parameters<typeof client.api.v4.offline_imports.get>[0],
+) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
+  return ['api', '/api/v4/offline_imports', keyArgs] as const
+}
+
+export function useGetApiV4OfflineImports<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>['error'], null>,
+>(options?: {
+  swr?: SWRConfiguration<
+    Extract<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>, { error: null }>['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: Parameters<typeof client.api.v4.offline_imports.get>[0]
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4OfflineImportsKey(clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWR<
+      Extract<
+        Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4.offline_imports.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
+export function useImmutableGetApiV4OfflineImports<
+  TError = Exclude<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>['error'], null>,
+>(options?: {
+  swr?: SWRConfiguration<
+    Extract<Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>, { error: null }>['data'],
+    TError
+  > & { swrKey?: Key; enabled?: boolean }
+  options?: Parameters<typeof client.api.v4.offline_imports.get>[0]
+}) {
+  const { swr: swrOptions, options: clientOptions } = options ?? {}
+  const { swrKey: customKey, enabled, ...restSwrOptions } = swrOptions ?? {}
+  const swrKey =
+    enabled !== false
+      ? customKey === undefined
+        ? getGetApiV4OfflineImportsKey(clientOptions)
+        : customKey
+      : null
+  return {
+    swrKey,
+    ...useSWRImmutable<
+      Extract<
+        Awaited<ReturnType<typeof client.api.v4.offline_imports.get>>,
+        { error: null }
+      >['data'],
+      TError
+    >(
+      swrKey,
+      async () => {
+        const { data, error } = await client.api.v4.offline_imports.get(clientOptions)
+        if (error) throw error
+        return data
+      },
+      restSwrOptions,
+    ),
+  }
+}
+
 export function getPostApiV4OfflineImportsKey() {
   return ['api', '/api/v4/offline_imports', 'POST'] as const
 }
@@ -180563,12 +180648,17 @@ export function useImmutableGetApiV4ProjectsIdPipelinesPipelineIdTriggerJobs<
 export function getGetApiV4ProjectsIdPipelinesPipelineIdVariablesKey(
   params: Parameters<typeof client.api.v4.projects>[0],
   params2: Parameters<ReturnType<typeof client.api.v4.projects>['pipelines']>[0],
+  options?: Parameters<
+    ReturnType<ReturnType<typeof client.api.v4.projects>['pipelines']>['variables']['get']
+  >[0],
 ) {
+  const { headers: _a, fetch: _b, throwHttpError: _c, ...keyArgs } = options ?? {}
   return [
     'api',
     '/api/v4/projects/{id}/pipelines/{pipeline_id}/variables',
     params,
     params2,
+    keyArgs,
   ] as const
 }
 
@@ -180606,7 +180696,7 @@ export function useGetApiV4ProjectsIdPipelinesPipelineIdVariables<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetApiV4ProjectsIdPipelinesPipelineIdVariablesKey(params, params2)
+        ? getGetApiV4ProjectsIdPipelinesPipelineIdVariablesKey(params, params2, clientOptions)
         : customKey
       : null
   return {
@@ -180670,7 +180760,7 @@ export function useImmutableGetApiV4ProjectsIdPipelinesPipelineIdVariables<
   const swrKey =
     enabled !== false
       ? customKey === undefined
-        ? getGetApiV4ProjectsIdPipelinesPipelineIdVariablesKey(params, params2)
+        ? getGetApiV4ProjectsIdPipelinesPipelineIdVariablesKey(params, params2, clientOptions)
         : customKey
       : null
   return {

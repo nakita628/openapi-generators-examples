@@ -3,6 +3,7 @@ import { describeRoute, resolver, validator } from 'hono-openapi'
 import * as v from 'valibot'
 import {
   ErrorResponseSchema,
+  NoiseReductionTypeSchema,
   RealtimeCallReferRequestSchema,
   RealtimeCallRejectRequestSchema,
   RealtimeCreateClientSecretRequestSchema,
@@ -134,9 +135,9 @@ export const realtimeHandler = new Hono()
                     v.pipe(
                       v.partial(
                         v.object({
-                          input: v.partial(
-                            v.object({
-                              format: v.pipe(
+                          input: v.object({
+                            format: v.optional(
+                              v.pipe(
                                 v.union([
                                   v.pipe(
                                     v.partial(
@@ -188,7 +189,9 @@ export const realtimeHandler = new Hono()
                                 ]),
                                 v.description('The format of the input audio.'),
                               ),
-                              transcription: v.pipe(
+                            ),
+                            transcription: v.optional(
+                              v.pipe(
                                 v.partial(
                                   v.object({
                                     model: v.pipe(
@@ -262,19 +265,47 @@ export const realtimeHandler = new Hono()
                                   'Configuration for input audio transcription, defaults to off and can be set to `null` to turn off once on. Input audio transcription is not native to the model, since the model consumes audio directly. Transcription runs asynchronously through [the /audio/transcriptions endpoint](https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create) and should be treated as guidance of input audio content rather than precisely what the model heard. The client can optionally set the language and prompt for transcription, these offer additional guidance to the transcription service.\n',
                                 ),
                               ),
-                              noise_reduction: v.pipe(
-                                v.custom<unknown>(
-                                  (input) =>
-                                    !Array.isArray(input) &&
-                                    typeof input !== 'string' &&
-                                    typeof input !== 'number' &&
-                                    typeof input !== 'boolean',
+                            ),
+                            noise_reduction: v.pipe(
+                              v.optional(
+                                v.pipe(
+                                  v.unknown(),
+                                  v.transform((input) => (input === 'null' ? null : input)),
+                                  v.nullable(
+                                    v.object({
+                                      type: v.optional(NoiseReductionTypeSchema),
+                                      strength: v.pipe(
+                                        v.optional(
+                                          v.pipe(
+                                            v.string(),
+                                            v.regex(
+                                              /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$/,
+                                            ),
+                                            v.metadata({ type: 'number', minimum: 0, maximum: 1 }),
+                                            v.transform((input) => Number(input)),
+                                            v.number(),
+                                            v.finite(),
+                                            v.minValue(0),
+                                            v.maxValue(1),
+                                          ),
+                                          '1',
+                                        ),
+                                        v.description(
+                                          'Input noise suppression strength. Higher values apply more suppression.\nDefaults to 1 when noise reduction is first enabled. Omitting strength\nfrom a session update preserves the current strength.\n',
+                                        ),
+                                        v.metadata({ default: 1 }),
+                                      ),
+                                    }),
+                                  ),
                                 ),
-                                v.description(
-                                  'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
-                                ),
+                                null,
                               ),
-                              turn_detection: v.pipe(
+                              v.description(
+                                'When you supply a `noise_reduction` object, you must set `type` to `near_field` or `far_field`.\nSet `noise_reduction` to `null` to turn off input audio noise reduction.\nNoise reduction filters audio added to the input audio buffer before it is sent to VAD and the model.\nFiltering the audio can improve VAD and turn detection accuracy (reducing false positives) and model performance by improving perception of the input audio.\n',
+                              ),
+                            ),
+                            turn_detection: v.optional(
+                              v.pipe(
                                 v.unknown(),
                                 v.transform((input) => (input === 'null' ? null : input)),
                                 v.nullable(
@@ -482,8 +513,8 @@ export const realtimeHandler = new Hono()
                                   ]),
                                 ),
                               ),
-                            }),
-                          ),
+                            ),
+                          }),
                           output: v.object({
                             format: v.optional(
                               v.pipe(

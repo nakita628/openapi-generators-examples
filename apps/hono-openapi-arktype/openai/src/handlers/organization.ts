@@ -129,6 +129,13 @@ import {
   UpdateProjectServiceTierSettingsBodySchema,
   CreateProjectServiceAccountApiKeyBodySchema,
   ServiceAccountApiKeyBodySchema,
+  HealthAlertResourceSchema,
+  RuleTypeSchema,
+  HealthAlertRuleResourceSchema,
+  HealthAlertRulePageResourceSchema,
+  CreateHealthAlertRuleBodySchema,
+  UpdateHealthAlertRuleBodySchema,
+  DeletedHealthAlertRuleResourceSchema,
   TooManyRequestsResponse,
 } from '../components'
 
@@ -5239,5 +5246,331 @@ export const organizationHandler = new Hono()
       }),
     ),
     validator('json', CreateProjectServiceAccountApiKeyBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    describeRoute({
+      summary: 'Retrieve a health alert',
+      description: 'Retrieve an immutable trigger or recovery snapshot, retained for 30 days.',
+      operationId: 'Retrieveahealthalert',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules',
+    describeRoute({
+      summary: 'List health alert rules',
+      description:
+        'List organization-owned health alert rules. Follow next even when a page has no data.',
+      operationId: 'Listhealthalertrules',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRulePageResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'query',
+      type({
+        'type?': RuleTypeSchema,
+        'enabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1 & number.integer <= 100'),
+        'page?': type('string').narrow(
+          (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules',
+    describeRoute({
+      summary: 'Create a health alert rule',
+      description: 'Create an organization-owned health alert rule.',
+      operationId: 'Createahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRuleResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Retrieve a health alert rule',
+      description: 'Retrieve the current configuration of an organization-owned health alert rule.',
+      operationId: 'Retrieveahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRuleResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator('param', type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) })),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Update a health alert rule',
+      description:
+        'Update an organization-owned health alert rule using its current version. Omitted fields are preserved.',
+      operationId: 'Updateahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRuleResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator('param', type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) })),
+    validator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Delete a health alert rule',
+      description: 'Delete an organization-owned health alert rule using its current version.',
+      operationId: 'Deleteahealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': { schema: resolver(DeletedHealthAlertRuleResourceSchema) },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator('param', type({ alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/) })),
+    validator(
+      'query',
+      type({
+        expected_version: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1'),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    describeRoute({
+      summary: 'Retrieve a project health alert',
+      description:
+        'Retrieve a retained notification owned by this project using an organization Admin API key.',
+      operationId: 'Retrieveaprojecthealthalert',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        alert_id: type('string').describe("The notification ID from the webhook's data.id."),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    describeRoute({
+      summary: 'List project health alert rules',
+      description:
+        'List health alert rules owned by this project. Follow next even when a page has no data.',
+      operationId: 'Listprojecthealthalertrules',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRulePageResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    validator(
+      'query',
+      type({
+        'type?': RuleTypeSchema,
+        'enabled?': type(/^(?:true|1|yes|on|y|enabled|false|0|no|off|n|disabled)$/i).pipe((data) =>
+          /^(?:true|1|yes|on|y|enabled)$/i.test(data),
+        ),
+        'limit?': type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1 & number.integer <= 100'),
+        'page?': type('string').narrow(
+          (data, ctx) => [...data].length <= 8192 || ctx.mustBe('at most 8192 characters'),
+        ),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    describeRoute({
+      summary: 'Create a project health alert rule',
+      description:
+        'Create a project-owned health alert rule. Project filters are bound to the URL project.',
+      operationId: 'Createaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRuleResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    validator('json', CreateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Retrieve a project health alert rule',
+      description:
+        'Retrieve the current configuration of a health alert rule owned by this project.',
+      operationId: 'Retrieveaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRuleResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Update a project health alert rule',
+      description:
+        'Update a project-owned health alert rule using its current version. Omitted fields are preserved.',
+      operationId: 'Updateaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: { 'application/json': { schema: resolver(HealthAlertRuleResourceSchema) } },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    validator('json', UpdateHealthAlertRuleBodySchema),
+    (c) => { throw new Error('Not implemented') },
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    describeRoute({
+      summary: 'Delete a project health alert rule',
+      description: 'Delete a project-owned health alert rule using its current version.',
+      operationId: 'Deleteaprojecthealthalertrule',
+      responses: {
+        '200': {
+          description: 'Success',
+          content: {
+            'application/json': { schema: resolver(DeletedHealthAlertRuleResourceSchema) },
+          },
+        },
+      },
+      security: [{ AdminApiKeyAuth: [] }],
+    }),
+    validator(
+      'param',
+      type({
+        alert_rule_id: type('string').and(/^alertrule_[0-9a-f]{32}$/),
+        project_id: type('string')
+          .narrow((data, ctx) => [...data].length >= 1 || ctx.mustBe('at least 1 character'))
+          .narrow((data, ctx) => [...data].length <= 128 || ctx.mustBe('at most 128 characters')),
+      }),
+    ),
+    validator(
+      'query',
+      type({
+        expected_version: type('string')
+          .pipe((data, ctx) => {
+            const value = /^-?(?:0|[1-9]\d*)$/.test(data) ? Number(data) : Number.NaN
+            return Number.isSafeInteger(value) ? value : ctx.error('an integer')
+          })
+          .to('number.integer >= 1'),
+      }),
+    ),
     (c) => { throw new Error('Not implemented') },
   )

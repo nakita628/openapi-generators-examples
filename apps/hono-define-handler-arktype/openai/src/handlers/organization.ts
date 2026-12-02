@@ -130,6 +130,18 @@ import {
   getOrganizationProjectsProjectIdServiceTierSettingsHandler,
   postOrganizationProjectsProjectIdServiceTierSettingsHandler,
   postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApiKeysHandler,
+  getOrganizationHealthAlertsAlertIdHandler,
+  getOrganizationHealthAlertRulesHandler,
+  postOrganizationHealthAlertRulesHandler,
+  getOrganizationHealthAlertRulesAlertRuleIdHandler,
+  postOrganizationHealthAlertRulesAlertRuleIdHandler,
+  deleteOrganizationHealthAlertRulesAlertRuleIdHandler,
+  getOrganizationProjectsProjectIdHealthAlertsAlertIdHandler,
+  getOrganizationProjectsProjectIdHealthAlertRulesHandler,
+  postOrganizationProjectsProjectIdHealthAlertRulesHandler,
+  getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler,
+  postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler,
+  deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler,
 } from '../routes'
 
 export const organizationHandler = new Hono()
@@ -677,5 +689,57 @@ export const organizationHandler = new Hono()
     '/organization/projects/:project_id/service_accounts/:service_account_id/api_keys',
     postOrganizationProjectsProjectIdServiceAccountsServiceAccountIdApiKeysHandler(
       async (c, { param, json }) => { throw new Error('Not implemented') },
+    ),
+  )
+  .get(
+    '/organization/health/alerts/:alert_id',
+    getOrganizationHealthAlertsAlertIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/organization/health/alert_rules',
+    getOrganizationHealthAlertRulesHandler(async (c, { query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/organization/health/alert_rules',
+    postOrganizationHealthAlertRulesHandler(async (c, { json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/organization/health/alert_rules/:alert_rule_id',
+    getOrganizationHealthAlertRulesAlertRuleIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/organization/health/alert_rules/:alert_rule_id',
+    postOrganizationHealthAlertRulesAlertRuleIdHandler(async (c, { param, json }) => { throw new Error('Not implemented') }),
+  )
+  .delete(
+    '/organization/health/alert_rules/:alert_rule_id',
+    deleteOrganizationHealthAlertRulesAlertRuleIdHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/organization/projects/:project_id/health/alerts/:alert_id',
+    getOrganizationProjectsProjectIdHealthAlertsAlertIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules',
+    getOrganizationProjectsProjectIdHealthAlertRulesHandler(async (c, { param, query }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules',
+    postOrganizationProjectsProjectIdHealthAlertRulesHandler(async (c, { param, json }) => { throw new Error('Not implemented') }),
+  )
+  .get(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    getOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler(async (c, { param }) => { throw new Error('Not implemented') }),
+  )
+  .post(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    postOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler(
+      async (c, { param, json }) => { throw new Error('Not implemented') },
+    ),
+  )
+  .delete(
+    '/organization/projects/:project_id/health/alert_rules/:alert_rule_id',
+    deleteOrganizationProjectsProjectIdHealthAlertRulesAlertRuleIdHandler(
+      async (c, { param, query }) => { throw new Error('Not implemented') },
     ),
   )
