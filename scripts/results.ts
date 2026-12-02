@@ -44,17 +44,32 @@ export type Results = Record<string, Record<string, Entry>>
 
 const resultsPath = join(root, 'docs', 'results.json')
 
+let cache: Results | undefined
+let flushTimer: ReturnType<typeof setTimeout> | undefined
+
 export function loadResults(): Results {
-  return existsSync(resultsPath) ? JSON.parse(readFileSync(resultsPath, 'utf8')) : {}
+  if (!cache) cache = existsSync(resultsPath) ? JSON.parse(readFileSync(resultsPath, 'utf8')) : {}
+  return cache
+}
+
+/** Write the in-memory results. Saves are coalesced; call this before the process exits. */
+export function flushResults(): void {
+  if (flushTimer) {
+    clearTimeout(flushTimer)
+    flushTimer = undefined
+  }
+  if (!cache) return
+  const sorted = Object.fromEntries(Object.keys(cache).sort().map((s) => [s, sortKeys(cache![s])] as const))
+  mkdirSync(dirname(resultsPath), { recursive: true })
+  writeFileSync(resultsPath, `${JSON.stringify(sorted, null, 2)}\n`)
 }
 
 const sortKeys = <T>(o: Record<string, T>): Record<string, T> =>
   Object.fromEntries(Object.keys(o).sort().map((k) => [k, o[k]] as const))
 
 export function saveResults(results: Results): void {
-  const sorted = Object.fromEntries(Object.keys(results).sort().map((s) => [s, sortKeys(results[s])] as const))
-  mkdirSync(dirname(resultsPath), { recursive: true })
-  writeFileSync(resultsPath, `${JSON.stringify(sorted, null, 2)}\n`)
+  cache = results
+  if (!flushTimer) flushTimer = setTimeout(flushResults, 2000)
 }
 
 const today = () => new Date().toISOString().slice(0, 10)
@@ -220,7 +235,10 @@ function write(): void {
     .map(([v, n]) => `${v} (${n})`)
     .join(', ')
 
-  const doc = (spec: string) => `[${spec}](../openapi/${sources[spec]?.file ?? spec})`
+  const doc = (spec: string) => {
+    const s = sources[spec]
+    return `[${spec}](${s?.pinned ?? s?.url ?? spec})`
+  }
   const out: string[] = []
   out.push('# Typecheck', '')
   out.push(
@@ -278,7 +296,7 @@ function write(): void {
     for (const [spec, s] of Object.entries(sources)) {
       const title = s.title ? `${escape(s.title)}${s.version ? ` ${escape(s.version)}` : ''}` : ''
       const source = s.pinned ? `<${s.url}> ([pinned](${s.pinned}))` : `<${s.url}>`
-      table.push(`| [${spec}](./openapi/${s.file}) | ${title} | ${source} | ${s.added} |`)
+      table.push(`| [${spec}](${s.pinned ?? s.url}) | ${title} | ${source} | ${s.added} |`)
     }
     const next = `${readme.slice(0, readme.indexOf(start) + start.length)}\n${table.join('\n')}\n${readme.slice(readme.indexOf(end))}`
     if (next !== readme) writeFileSync(readmePath, next)

@@ -3,7 +3,7 @@
  * documents under openapi/ each one is generated from. scripts/generate.ts writes the configs
  * from it; scripts/typecheck.ts and scripts/results.ts read it too.
  */
-import { readdirSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 export const root = resolve(import.meta.dirname, '..')
@@ -93,12 +93,13 @@ export const apps: Record<string, App> = {
   },
 }
 
-/** openapi/<name>.{json,yaml}, keyed by <name>. */
+/**
+ * The documents in openapi/sources.json, keyed by name. The value is the URL the generators
+ * read; the document itself is not stored in the repository.
+ */
 export function specs(): Record<string, string> {
-  return Object.fromEntries(
-    readdirSync(join(root, 'openapi'))
-      .filter((f) => /\.(json|ya?ml)$/.test(f) && f !== 'sources.json')
-      .sort()
-      .map((f) => [f.replace(/\.(json|ya?ml)$/, ''), f] as const),
-  )
+  const path = join(root, 'openapi', 'sources.json')
+  if (!existsSync(path)) return {}
+  const sources = JSON.parse(readFileSync(path, 'utf8')) as Record<string, { url: string }>
+  return Object.fromEntries(Object.keys(sources).sort().map((name) => [name, sources[name].url]))
 }

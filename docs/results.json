@@ -2473,9 +2473,10 @@
     },
     "wakusei-server-zod": {
       "generator": "wakusei@0.1.1",
-      "date": "2026-12-01",
+      "date": "2026-12-02",
       "typecheck": {
-        "errors": 0
+        "errors": 0,
+        "stale": true
       }
     }
   },
@@ -3021,10 +3022,11 @@
       }
     },
     "wakusei-server-zod": {
-      "generator": "wakusei@0.1.0",
-      "date": "2026-11-23",
+      "generator": "wakusei@0.1.1",
+      "date": "2026-12-02",
       "typecheck": {
-        "errors": 0
+        "errors": 0,
+        "stale": true
       }
     }
   },
